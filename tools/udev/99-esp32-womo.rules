@@ -11,17 +11,30 @@
 #   ls -l /dev/ttyESP_* /dev/ttyGASBEE_*
 # Werte eines neuen/getauschten Boards auslesen (Board einzeln anstecken):
 #   udevadm info -a -n /dev/ttyACM0 | grep -E 'ATTRS\{(idVendor|idProduct|serial)\}' | head -3
+# Welches Board an einem Port hängt (ESP32-MAC):
+#   esptool.py -p /dev/ttyACM0 read_mac
 #
 # Verwendet in: womo-*.code-workspace (idf.port + Tasks) sowie firmware/*/.vscode/{settings,tasks}.json
 
-# Sensorboard: ESP32-S3-WROOM-1 N16R8 (Espressif native USB)
-# Neue Platine, Seriennummer ausgelesen 2026-10-17 (alte Platine war 1C:DB:D4:74:8D:E4)
+# Sensorboard: ESP32-S3-WROOM-1 N16R8
+# Native USB (303a:1001): Seriennummer = ESP32-MAC.
+# Neues Board 2026-11-30: MAC 3C:0F:02:D6:94:40 (per esptool read_mac ausgelesen).
+# Vorgänger: 44:1B:F6:CF:04:1C (bis 2026-11), davor 1C:DB:D4:74:8D:E4.
 SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", \
-ATTRS{serial}=="44:1B:F6:CF:04:1C", SYMLINK+="ttyESP_SENSOR"
+ATTRS{serial}=="3C:0F:02:D6:94:40", SYMLINK+="ttyESP_SENSOR"
+# UART-Port (USB-UART-Chip CH343, 1a86:55d3) desselben Boards, Seriennummer des CH343.
+# Gleicher Symlink wie oben: pro Board immer nur EINEN der beiden Anschlüsse stecken.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", \
+ATTRS{serial}=="5B42013838", SYMLINK+="ttyESP_SENSOR"
 
-# Display: ESP32-S3-Touch-LCD-7 (Espressif native USB JTAG)
+# Display: ESP32-S3-Touch-LCD-7
+# Native USB (Buchse "USB", Espressif USB JTAG)
 SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", \
 ATTRS{serial}=="50:78:7D:14:E3:CC", SYMLINK+="ttyESP_DISPLAY"
+# UART-Port (CH343, 1a86:55d3), Seriennummer ausgelesen 2026-11-30.
+# Gleicher Symlink wie oben: pro Board immer nur EINEN der beiden Anschlüsse stecken.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", \
+ATTRS{serial}=="5AAF293466", SYMLINK+="ttyESP_DISPLAY"
 
 # GasBee: ESP32-C3 (Espressif native USB JTAG)
 # TODO: Seriennummer eintragen – Board anstecken und mit udevadm (s. o.) auslesen.
