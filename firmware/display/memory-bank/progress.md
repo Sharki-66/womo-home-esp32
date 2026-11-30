@@ -114,6 +114,7 @@
 **Screenshot-Hotspot oben rechts (2026-11-07, gebaut mit 0 und 1, nicht getestet).** Ersetzt den globalen Indev-Long-Press, der alle Widget-Long-Presses und den Service-Zugang blockiert hat. Nur Entwicklung: `WOMO_ENABLE_SCREENSHOT 1` in `display_config.h`.
 - [ ] Long-Press oben rechts (60×60 px) → `/sdcard/screenshots/screen_JJJJMMTT_HHMMSS.bmp`, Hotspot nicht im Bild
 - [ ] Auch bei offenem Modal (Einstellungen, Forecast, Konnektivität) und Popups oben im Einstellungen-Modal
+- [ ] Ton (2026-11-30): Erfolgston nach dem Speichern, Fehlerton ohne SD-Karte bzw. bei zweitem Druck während der Aufnahme (nur mit Systemtönen EIN)
 - [ ] Zwei Screenshots in derselben Sekunde → zweite Datei `_1`, nichts überschrieben
 - [ ] Mit eingeschaltetem Screenshot: Service-PIN (5 s auf „Einstellungen“), elec-Panel, IMU-Nullung funktionieren weiter
 

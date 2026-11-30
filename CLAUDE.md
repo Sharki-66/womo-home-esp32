@@ -23,6 +23,7 @@ Das gilt auch wenn eine Option klar besser erscheint. Keine eigenständige Vorau
 
 ### Dokumentation mitpflegen
 Bei jeder Code-Änderung die betroffenen Dateien mitaktualisieren:
+- `docs/handbuch/README.md` – Nutzerhandbuch, bei jeder Änderung an Bedienung, Anzeigen, Tasten oder Einrichtungsabläufen (Screenshots: `WOMO_ENABLE_SCREENSHOT` in `firmware/display/main/display_config.h`, Bilder als PNG nach `docs/handbuch/img/`)
 - `CLAUDE.md` im jeweiligen Firmware-Verzeichnis (Protokoll, Konfiguration)
 - `README.md` im jeweiligen Firmware-Verzeichnis (Hardware, Struktur, Topics)
 - `sensor_config.h` / analoge Konfigurationsdateien

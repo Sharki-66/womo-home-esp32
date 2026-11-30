@@ -1,0 +1,318 @@
+# WoMoHome – Handbuch
+
+Bedienung des digitalen Cockpits im Wohnmobil: was jede Anzeige bedeutet, was jede Taste macht und wie Geräte eingerichtet werden.
+
+*Stand: 30.11.2026 (Display- und Sensorboard-Firmware von `main`). Bilder sind echte Screenshots des Displays.*
+
+---
+
+## Inhalt
+
+1. [Die Geräte im Überblick](#1-die-geräte-im-überblick)
+2. [Ein- und Ausschalten](#2-ein--und-ausschalten)
+3. [Der Hauptbildschirm](#3-der-hauptbildschirm)
+4. [Tippen, lange drücken, versteckte Flächen](#4-tippen-lange-drücken-versteckte-flächen)
+5. [Statuszeile, Warnungen und Alarme](#5-statuszeile-warnungen-und-alarme)
+6. [Wetter](#6-wetter)
+7. [Konnektivität (Router, WLAN, LTE)](#7-konnektivität-router-wlan-lte)
+8. [Einstellungen](#8-einstellungen)
+9. [Geräte einrichten](#9-geräte-einrichten)
+10. [Display-Licht, Ruhezeit und Strom sparen](#10-display-licht-ruhezeit-und-strom-sparen)
+11. [Web-Dashboard und Parkhilfe](#11-web-dashboard-und-parkhilfe)
+12. [Wenn etwas nicht geht](#12-wenn-etwas-nicht-geht)
+
+---
+
+## 1. Die Geräte im Überblick
+
+| Gerät | Aufgabe |
+|---|---|
+| **Display** (7-Zoll-Touch, ESP32-S3) | Anzeige und Bedienung – alles in diesem Handbuch |
+| **Sensorboard** (ESP32-S3) | misst Tanks, Batterien, Gas, Luft, Neigung; schaltet 12-V-Bordnetz, Multimedia und das Display |
+| **GasBee** (bis zu 2) | Funk-Gaswaage unter der Gasflasche, mit Akku |
+| **Ruuvi-Tag** (bis zu 2) | Funk-Thermometer innen/außen, falls kein Kabelsensor angeschlossen ist |
+| **Router RUTX11** | WLAN-Hotspot im Fahrzeug, Internet über LTE oder Campingplatz-WLAN, GPS |
+
+Display und Sensorboard sprechen per Funk (ESP-NOW, verschlüsselt) miteinander. Das Display holt Wetter, Router-Status und GPS über das WLAN des Routers.
+
+![Sensorboard](../../website/public/Sensor-Board.png)
+
+*Platine des Sensorboards. TODO(Foto): aktuelles Foto des eingebauten Sensorboards mit Anschlüssen, Display von hinten, GasBee mit USB-Buchse.*
+
+---
+
+## 2. Ein- und Ausschalten
+
+**Einschalten:** Das Sensorboard schläft nach dem Anlegen der Versorgung sofort wieder ein (Deep Sleep, kaum Stromverbrauch). Erst eine **Berührung der Touch-Fläche am Sensorboard** weckt es. Dann schaltet es das 12-V-Bordnetz und das Display ein.
+TODO(Hardware): Lage der Touch-Fläche (Sensorboard GPIO6) im Fahrzeug beschreiben, mit Foto.
+
+**Ausschalten:** **Ein/Aus-Taste** unten links (Nr. 15 im Bild) **lange drücken**. Das Sensorboard schaltet das 12-V-Bordnetz ab, schaltet das Display aus und geht in den Deep Sleep. Wieder einschalten wie oben per Touch-Fläche.
+
+> Die Ein/Aus-Taste reagiert nur auf **langes** Drücken, damit das Bordnetz nicht versehentlich abgeschaltet wird.
+
+---
+
+## 3. Der Hauptbildschirm
+
+![Hauptbildschirm mit Nummern](img/haupt-nummeriert.png)
+
+| Nr. | Element | Bedeutung | Bedienung |
+|---|---|---|---|
+| 1 | **Multimedia** (Note) | Radio/Multimedia-Versorgung. Blau = ein, grau = aus | **Tippen** schaltet ein/aus. Geht nur bei eingeschaltetem 12-V-Bordnetz |
+| 2 | **Verbindungs-Pille** | links WLAN-Symbol, Mitte „AP“ (grün = Display im Router-WLAN), rechts LTE-Empfang | **Tippen** öffnet [Konnektivität](#7-konnektivität-router-wlan-lte) |
+| 3 | **Titel und Uhrzeit** | Uhrzeit vom Router/GPS bzw. der Uhr im Sensorboard | – |
+| 4 | **Wettersymbol** | aktuelles Wetter am Standort | **Tippen** öffnet die [5-Tage-Vorhersage](#6-wetter) |
+| 5 | **Luftwerte außen** | Luftdruck mit Trendpfeil, Feuchte, Temperatur | – |
+| 6 | **Frischwasser-Werte** | Liter, Verbrauch in L/h (negativ = Verbrauch), Restlaufzeit in Stunden | – |
+| 7 | **Tanks** Frisch / Grau | Füllstand in %. Farbe nach [Grenzwerten](#grenzwerte) | – |
+| 8 | **220 V** (Blitz) | Landstrom: gelb = vorhanden, grau = nicht vorhanden | nur Anzeige |
+| 9 | **Luftwerte innen** | Feuchte, Temperatur; mit Luftgütesensor zusätzlich bVOC, CO2 und IAQ (grün/orange/rot) | **Lange drücken** wechselt zur Einfachansicht (nur Feuchte und Temperatur) und zurück |
+| 10 | **Gas-Werte** | „Gas (V)“ bzw. „(H)“ = gerade benutzte Flasche vorne/hinten, Restgas in kg, Verbrauch in g/h, Restlaufzeit in Stunden. „nc“ = keine Messung | – |
+| 11 | **Gasflaschen** Vorne / Hinten | Füllstand in % | **Lange drücken** → „Flasche gewechselt?“ (siehe [Gasflasche wechseln](#gasflasche-wechseln)) |
+| 12 | **Neigung** | Pitch (vorn/hinten), Roll (seitlich), Himmelsrichtung | **Lange drücken** → „Neigung kalibrieren“ (siehe [Neigung nullen](#neigung-nullen)) |
+| 13 | **Batterien** Board / Kfz | Spannung. Blau = Ladespannung (Laden aktiv), grün = gut, orange bei 12,0 V und darunter (Warnung), rot bei 11,5 V und darunter (Alarm). „nc“ = nicht angeschlossen | – |
+| 14 | **Zahnrad** | – | **Tippen** öffnet die [Einstellungen](#8-einstellungen) |
+| 15 | **Ein/Aus** (12-V-Bordnetz) | Grün = Bordnetz ein, grau = aus | **Lange drücken** schaltet aus (und das ganze System, siehe [Kapitel 2](#2-ein--und-ausschalten)) |
+| 16 | **GPS** (Fadenkreuz) und Ortsname | Ort aus GPS bzw. letzter bekannter Position | **Tippen** zeigt 10 s lang die GPS-Details |
+| 17 | **Datum** | – | – |
+| 18 | **Statuszeile** | „Status: OK“ oder die wichtigste offene Meldung | **Tippen** quittiert die Meldung (siehe [Kapitel 5](#5-statuszeile-warnungen-und-alarme)) |
+| 19 | **Licht** | Display-Hintergrundlicht. Gelb = an | **Tippen** schaltet das Display dunkel. Berührung irgendwo weckt es wieder |
+
+**Drucktrend (Nr. 5):** Pfeil waagerecht = gleichbleibend, schräg auf/ab = langsam steigend/fallend, steil = schnell steigend/fallend. Schnell fallender Druck kündigt oft Wetterverschlechterung an.
+
+**GPS-Details (Nr. 16):** Koordinaten, Höhe, Geschwindigkeit, Kurs, Anzahl Satelliten (SV), Genauigkeit und Uhrzeit des letzten Fixes.
+
+![GPS-Details](img/gps-details.png)
+
+**Innenluft-Einfachansicht (Nr. 9):**
+
+![Einfachansicht Innenluft](img/innenluft-einfach.png)
+
+---
+
+## 4. Tippen, lange drücken, versteckte Flächen
+
+- **Tippen** = kurz berühren. **Lange drücken** = etwa 1 s gedrückt halten.
+- Ist das Display dunkel, weckt die **erste Berührung nur das Display** – es wird dabei nichts ausgelöst.
+- **Stromanzeige** (rechts, schwarzes Kästchen mit V / mA / W): Eigenverbrauch von Sensorboard und Display. **Lange drücken** blendet sie aus und wieder ein.
+- **Leistungsmonitor** (FPS/CPU und „Sensor: N Pakete“, nur in Entwicklungs-Firmware): unsichtbare Fläche rechts in der Mitte **lange drücken**.
+- **Screenshot** (nur wenn in der Firmware eingeschaltet): Ecke oben rechts lange drücken. Erfolgston = gespeichert auf der SD-Karte.
+
+![Hauptbildschirm mit Strom- und Leistungsanzeige](img/haupt-mit-einblendungen.png)
+
+---
+
+## 5. Statuszeile, Warnungen und Alarme
+
+Die Statuszeile (Nr. 18) zeigt **„Status: OK“** oder die wichtigste Meldung, z. B. „Status: Warnung (Bat)“. Gibt es mehrere, steht dahinter „+1“, „+2“ usw.
+
+| Kürzel | Quelle |
+|---|---|
+| Gas | Gasflasche unter Grenzwert |
+| Wasser | Frischwasser unter Grenzwert |
+| Abw. | Grauwasser über Grenzwert |
+| Bat | Batteriespannung niedrig |
+| Sensor | keine Daten vom Sensorboard |
+| IAQ | schlechte Innenluft (IAQ ab 150 Warnung, ab 250 Alarm) |
+| Tarif | Mobilfunk-Tarif läuft ab oder ist abgelaufen |
+| Daten | Mobilfunk-Restvolumen unter Grenzwert |
+| GasBee | Akku einer Gaswaage unter 10 % oder Laden unter 0 °C |
+
+**So funktionieren Meldungen:**
+- Eine neue Warnung oder ein neuer Alarm erzeugt einen **Ton** (bei eingeschalteten Systemtönen) und kann das dunkle Display einschalten (Einstellung „Bei Meldung einschalten“).
+- Meldungen **bleiben stehen**, auch wenn der Wert wieder gut ist – damit nichts unbemerkt durchrutscht.
+- **Tippen auf die Statuszeile quittiert** die angezeigte Meldung; die nächste offene rückt nach.
+- Eine quittierte Meldung verschwindet, sobald der Wert wieder etwa 3 s lang in Ordnung ist.
+- Die **Farben der Anzeigen** (Tank, Flasche, Batterie) zeigen dagegen immer den aktuellen Zustand.
+
+TODO(Bild): Screenshot mit Warnung in der Statuszeile.
+
+---
+
+## 6. Wetter
+
+Tippen auf das Wettersymbol (Nr. 4) öffnet die 5-Tage-Vorhersage für den aktuellen Standort: Symbol, Höchst-/Tiefsttemperatur, Regenwahrscheinlichkeit und -menge, Sonnenstunden, Wind. Oben rechts Sonnenauf- und -untergang. Unten stehen Wetterwarnungen.
+
+![5-Tage-Vorhersage](img/wetter-vorhersage.png)
+
+Die Warnungen (Sturm, Starkregen, Schnee, Gewitter, Glätte, Frost, Hitze) sind eine **eigene Auswertung der Open-Meteo-Vorhersage, keine amtliche Warnung**. Bei einer neuen Unwetterwarnung erscheint ein Hinweisfenster.
+
+---
+
+## 7. Konnektivität (Router, WLAN, LTE)
+
+Tippen auf die Verbindungs-Pille (Nr. 2) öffnet:
+
+![Konnektivität](img/konnektivitaet.png)
+
+| Bereich | Bedeutung | Bedienung |
+|---|---|---|
+| **AP / HotSpot** | WLAN des Routers im Fahrzeug, mit Signalstärke | – |
+| **WLAN** | Verbindung des Routers nach außen, z. B. Campingplatz-WLAN | Schalter ein/aus, **Netzwerksuche** wählt ein neues Netz |
+| **LTE** | Mobilfunk des Routers mit Anbieter und Signal | Schalter ein/aus |
+
+Der grüne Punkt hinter jedem Bereich zeigt, ob die Verbindung steht.
+**Tippen auf das WLAN-Symbol in der Titelleiste** zeigt die Status-LEDs des Routers (Strom, WLAN, LTE-Balken, SIM):
+
+![Router-Status](img/router-leds.png)
+
+---
+
+## 8. Einstellungen
+
+Zahnrad (Nr. 14) tippen. Oben die Reiter, rechts oben das rote **×** zum Schließen.
+
+### Grenzwerte
+
+![Grenzwerte](img/einst-grenzwerte.png)
+
+Für Gasflaschen, Frischwasser und Grauwasser je ein Wert für **Warnung** und **Alarm**, mit **−** / **+** einstellbar. Bei Gas und Frischwasser gilt: darunter = Meldung; bei Grauwasser: darüber = Meldung.
+
+### Sensoren
+
+![Sensoren](img/einst-sensoren.png)
+
+- **Temperatur (Ruuvi-Tag)**, Innen und Außen: zeigt den zugeordneten Ruuvi-Tag mit Batteriespannung. **Scan** sucht Tags in der Nähe (siehe [Ruuvi-Tag zuordnen](#ruuvi-tag-zuordnen)), **×** entfernt die Zuordnung. „Bus-Sensor aktiv (Vorrang)“ = ein Kabelsensor ist angeschlossen, der Ruuvi wird nicht gebraucht.
+- **Gaswaage (GasBee)**, Flasche A (vorne) und B (hinten): Zustand der Gaswaage mit Akku. **Einrichten** startet den [Assistenten](#gaswaage-gasbee-einrichten), **×** entfernt die Zuordnung. „Kabelwaage aktiv (Vorrang)“ = eine Waage am Kabel ist angeschlossen und hat Vorrang.
+
+### LTE
+
+![LTE / Mobilfunk-Tarif](img/einst-lte.png)
+
+Erinnerung an das Aufladen des Prepaid-Tarifs:
+
+| Zeile | Bedeutung |
+|---|---|
+| Hinweis vor Ablauf | so viele Tage vor dem Ablauf kommt die Meldung „Tarif“ |
+| Warnung Restvolumen | unter diesem Restvolumen kommt die Meldung „Daten“ |
+| Termin (manuell) | nächster Ablauftermin, mit −/+ verstellbar, **×** löscht ihn |
+| Heute aufgeladen | setzt den Termin auf heute + Rhythmus |
+| Rhythmus | Tippen wechselt zwischen 4 Wochen, 30 Tage, 1 Monat |
+
+Darunter steht das automatisch vom Anbieter gelesene Datum (pass.telekom.de), falls vorhanden; es hat Vorrang vor dem manuellen Termin. **×** daneben verwirft es (z. B. nach einem Tarifwechsel – es wird beim nächsten Abruf neu gelesen). Ganz unten: nächster Ablauf.
+
+### AP
+
+![AP / WLAN-Verbindung](img/einst-ap.png)
+
+WLAN, in das sich **Display und Sensorboard** einwählen (normalerweise der Router-Hotspot). Links das gespeicherte Netz, rechts das Netz und die Signalstärke des Sensorboards. **Netze suchen** wählt ein anderes Netz, siehe [WLAN wechseln](#wlan-wechseln).
+
+### System
+
+![System](img/einst-system.png)
+
+| Einstellung | Bedeutung |
+|---|---|
+| Systemtöne | Töne bei Warnung, Alarm, Erfolg/Fehler |
+| Touch-Klick | Klickgeräusch bei jeder Berührung |
+| Sprache | Deutsch / English |
+| Zeit / RTC | Uhrzeit-Quelle, letzte Synchronisation, Zustand der Uhren-Batterie |
+| Display-Aus-Automatik | Display geht nach so vielen Minuten ohne Berührung aus, oder „deaktiviert“ |
+| Bei Meldung einschalten | dunkles Display bei **Nie**, **Nur Alarm** oder **Warnung + Alarm** einschalten |
+
+### Service (mit PIN)
+
+Den Titel **„Einstellungen“ 5 Sekunden gedrückt halten** → Abfrage der Service-PIN. Danach erscheint der Reiter **Service** mit der **Sensorboard-Kopplung**:
+- zeigt, mit welchem Sensorboard das Display gekoppelt ist,
+- **Neu koppeln** nur beim Tausch des Sensorboards: altes Board ausschalten, neues einschalten, dann „Neu koppeln“ (60 s Zeit). Ein neues Display koppelt sich selbst.
+
+TODO(Bild): Service-PIN-Abfrage und Service-Reiter.
+
+---
+
+## 9. Geräte einrichten
+
+### Gaswaage (GasBee) einrichten
+
+Einstellungen → Sensoren → bei Flasche A oder B **Einrichten**.
+
+![Gaswaage suchen](img/gasbee-suche.png)
+
+1. **Gaswaage per USB-Kabel mit Strom verbinden** (ein USB-Ladegerät genügt). Nur die Waage, die eingerichtet werden soll – die an USB steckende Waage wird automatisch erkannt, eine Auswahl ist nicht nötig.
+2. „Gaswaage gefunden“ → **Übernehmen**. War sie schon einer Flasche zugeordnet, wird sie umgehängt.
+3. **Kalibrieren** (beim ersten Mal nötig, sonst „Später“ bzw. „Fertig“):
+   - **Schritt 1 von 2:** Waage leeren – keine Flasche, nichts auflegen – **Weiter**.
+   - **Schritt 2 von 2:** Gegenstand mit bekanntem Gewicht auflegen (z. B. vollen Wasserkanister, 0,5 bis 200 kg), Gewicht **in Gramm** eintippen, **Weiter**.
+   - Das Display prüft das Ergebnis (± 1 %, mindestens ± 50 g). Passt es nicht, **Wiederholen**.
+4. **Fertig.** Das USB-Kabel kann abgezogen werden.
+
+Hinweise: Akku der Gaswaage **nicht unter 0 °C laden**. Eine unkalibrierte Waage zeigt keinen Gasstand. Während des Assistenten löst die Flasche keinen Gas-Alarm aus.
+
+TODO(Bild): „Gaswaage gefunden“, Schritt 1 und Schritt 2.
+
+### Ruuvi-Tag zuordnen
+
+Einstellungen → Sensoren → bei Innen oder Außen **Scan**. Nach kurzer Suche erscheint die Liste aller Tags in der Nähe mit Temperatur und Signalstärke. Den gewünschten antippen – fertig.
+
+![Ruuvi-Tag wählen](img/ruuvi-auswahl.png)
+
+Tipp: Den richtigen Tag erkennt man an der Temperatur (kurz in die Hand nehmen) oder an der stärksten Signalstärke, wenn man ihn ans Display hält.
+
+### WLAN wechseln
+
+Einstellungen → AP → **Netze suchen**, Netz wählen, Passwort eingeben (mindestens 8 Zeichen; offene Netze ohne Passwort sind nicht erlaubt).
+- Zum Wechseln muss zuerst das **bisherige Passwort** bestätigt werden (Schutz gegen Verstellen). Nach zu vielen Fehlversuchen ist die Eingabe kurz gesperrt.
+- Das Display gibt die Zugangsdaten an das Sensorboard weiter. Das Sensorboard **testet** sie erst: Klappt die Verbindung nicht, kehrt es zum alten Netz zurück. Rechts steht dabei „Sensorboard: wechselt WLAN …“.
+
+### Gasflasche wechseln
+
+Nach dem Tausch einer Flasche die **Flasche auf dem Hauptbildschirm lange drücken** → „Flasche gewechselt?“ → **Ja**. Damit beginnt die Verbrauchsrechnung für diese Flasche neu. Bei der Kabelwaage gilt die nächste Messung als neue volle Flasche.
+
+TODO(Bild): Abfrage „Flasche gewechselt?“.
+
+### Neigung nullen
+
+Fahrzeug **waagerecht** hinstellen (z. B. auf ebenem Platz, mit Wasserwaage geprüft), dann **Pitch/Roll lange drücken** → „Neigung kalibrieren“ → **OK**. Pitch und Roll zeigen danach 0°.
+
+TODO(Bild): Abfrage „Neigung kalibrieren“.
+
+### Sensorboard tauschen
+
+Siehe [Service](#service-mit-pin) → „Neu koppeln“. Die Zuordnung von Gaswaagen und Ruuvi-Tags überträgt das Display danach **automatisch** an das neue Sensorboard (innerhalb von etwa 10 s).
+
+---
+
+## 10. Display-Licht, Ruhezeit und Strom sparen
+
+- **Licht-Taste** (Nr. 19) tippen: Display wird dunkel und bleibt dunkel, bis man es berührt.
+- **Ruhezeit 22–8 Uhr:** Das Display geht nach spätestens 5 Minuten ohne Berührung aus (bzw. früher, wenn die Display-Aus-Automatik kürzer eingestellt ist).
+- **Display-Aus-Automatik:** siehe [System](#system).
+- **Bei Meldung einschalten:** Ein dunkles Display geht bei Warnung/Alarm von selbst an (einstellbar).
+- **Eco-Modus:** Ist das Display dunkel und **kein Landstrom** da, spart das Sensorboard Strom (seltener messen, WLAN zum Router getrennt, Web-Dashboard dann nicht erreichbar). Mit dem Einschalten des Displays ist sofort alles wieder aktuell.
+
+---
+
+## 11. Web-Dashboard und Parkhilfe
+
+Wenn Handy oder Laptop im Router-WLAN sind:
+
+| Adresse | Inhalt |
+|---|---|
+| `http://Womo-Sensor.local/` | Dashboard mit allen Messwerten |
+| `http://Womo-Sensor.local/horizon.html` | **Parkhilfe**: künstlicher Horizont mit Roll/Pitch – praktisch beim Ausrichten mit Auffahrkeilen |
+
+Aus Sicherheitsgründen kann man über das Web nur **Multimedia schalten, Gasflasche-gewechselt melden und die Neigung nullen**. 12 V, WLAN und Geräte-Zuordnung gehen nur am Display.
+
+![Parkhilfe](../../website/public/photos/Screen18.png)
+
+Im Eco-Modus (Display dunkel, kein Landstrom) ist das Dashboard nicht erreichbar – Display kurz antippen.
+
+---
+
+## 12. Wenn etwas nicht geht
+
+| Problem | Ursache / Lösung |
+|---|---|
+| Display schwarz | Berühren. Bleibt es schwarz: Sensorboard schläft → Touch-Fläche am Sensorboard berühren ([Kapitel 2](#2-ein--und-ausschalten)) |
+| Statuszeile „Sensor“, keine Messwerte | Sensorboard aus oder außer Reichweite. Nach Tausch des Sensorboards: [Neu koppeln](#service-mit-pin) |
+| Gasflasche zeigt „nc“ | keine Waage angeschlossen, Gaswaage nicht zugeordnet oder **nicht kalibriert** → [Einrichten](#gaswaage-gasbee-einrichten) |
+| Batterie zeigt „nc“ | Messleitung nicht angeschlossen |
+| Multimedia lässt sich nicht einschalten | 12-V-Bordnetz ist aus → zuerst Ein/Aus-Taste lange drücken |
+| Keine Wetterdaten / kein Ort | Display hat kein Internet: [Konnektivität](#7-konnektivität-router-wlan-lte) prüfen (LTE, Tarif abgelaufen?) |
+| Meldung „Tarif“ oder „Daten“ | Prepaid-Guthaben aufladen, danach in [LTE](#lte) **Heute aufgeladen** |
+| Web-Dashboard nicht erreichbar | Eco-Modus: Display antippen; Handy im Router-WLAN? |
+| Gaswaage wird beim Einrichten nicht gefunden | USB-Kabel und Ladegerät prüfen; nur **eine** Gaswaage an USB; nicht zu weit vom Sensorboard |
+
+---
+
+*Für Entwickler: Technische Details stehen in `firmware/display/README.md`, `firmware/sensorboard/README.md` und den jeweiligen `CLAUDE.md`. Dieses Handbuch wird bei Änderungen an Bedienung oder Anzeigen mitgepflegt.*

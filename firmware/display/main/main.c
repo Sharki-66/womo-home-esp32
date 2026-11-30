@@ -3524,22 +3524,30 @@ static void rgb565_row_to_bgr888(const uint16_t *src, uint8_t *dst, uint32_t wid
     }
 }
 
+/* Screenshot-Task beenden: Rückmeldung per Ton (nur bei eingeschalteten
+ * Systemtönen) – Erfolg = Datei vollständig gespeichert, sonst Fehlerton. */
+static void screenshot_finish(volatile bool *running, bool ok)
+{
+    if (ok) display_buzzer_success();
+    else    display_buzzer_error();
+    if (running) *running = false;
+    vTaskDelete(NULL);
+}
+
 static void screenshot_task(void *arg)
 {
     volatile bool *running = (volatile bool *)arg;
 
     if (!womo_sd_is_mounted()) {
         ESP_LOGW(TAG, "Screenshot: SD-Card nicht eingehängt");
-        if (running) *running = false;
-        vTaskDelete(NULL);
+        screenshot_finish(running, false);
         return;
     }
 
     int mk = mkdir(WOMO_SCREENSHOT_DIR, 0777);
     if (mk != 0 && errno != EEXIST) {
         ESP_LOGE(TAG, "Screenshot: mkdir fehlgeschlagen errno=%d (%s)", errno, strerror(errno));
-        if (running) *running = false;
-        vTaskDelete(NULL);
+        screenshot_finish(running, false);
         return;
     }
     ESP_LOGI(TAG, "Screenshot: Verzeichnis %s (%s)", WOMO_SCREENSHOT_DIR,
@@ -3553,8 +3561,7 @@ static void screenshot_task(void *arg)
         if (!tf) {
             ESP_LOGE(TAG, "Screenshot: SD-Karte nicht beschreibbar (errno=%d: %s) "
                      "– Schreibschutz-Tab oder defektes Dateisystem?", errno, strerror(errno));
-            if (running) *running = false;
-            vTaskDelete(NULL);
+            screenshot_finish(running, false);
             return;
         }
         fclose(tf);
@@ -3567,8 +3574,7 @@ static void screenshot_task(void *arg)
     esp_err_t fb_err = womo_lcd_get_frame_buffer(&fb0, &fb1);
     if (fb_err != ESP_OK || !fb0) {
         ESP_LOGE(TAG, "Screenshot: Frame-Buffer nicht verfügbar (%s)", esp_err_to_name(fb_err));
-        if (running) *running = false;
-        vTaskDelete(NULL);
+        screenshot_finish(running, false);
         return;
     }
     const uint16_t *fb = (const uint16_t *)fb0;
@@ -3592,8 +3598,7 @@ static void screenshot_task(void *arg)
     for (unsigned n = 1; stat(path, &st) == 0; n++) {
         if (n > WOMO_SCREENSHOT_MAX_SUFFIX) {
             ESP_LOGE(TAG, "Screenshot: kein freier Dateiname für %s", stamp);
-            if (running) *running = false;
-            vTaskDelete(NULL);
+            screenshot_finish(running, false);
             return;
         }
         snprintf(path, sizeof(path), WOMO_SCREENSHOT_DIR "/screen_%s_%u.bmp", stamp, n);
@@ -3624,8 +3629,7 @@ static void screenshot_task(void *arg)
     FILE *fp = fopen(path, "wb");
     if (!fp) {
         ESP_LOGE(TAG, "Screenshot: fopen fehlgeschlagen: %s (errno=%d)", path, errno);
-        if (running) *running = false;
-        vTaskDelete(NULL);
+        screenshot_finish(running, false);
         return;
     }
     if (fwrite(hdr, 1, sizeof(hdr), fp) != sizeof(hdr)) {
@@ -3633,8 +3637,7 @@ static void screenshot_task(void *arg)
         ESP_LOGE(TAG, "Screenshot: Header-Schreibfehler errno=%d (%s)", err, strerror(err));
         fclose(fp);
         remove(path);
-        if (running) *running = false;
-        vTaskDelete(NULL);
+        screenshot_finish(running, false);
         return;
     }
 
@@ -3664,8 +3667,7 @@ static void screenshot_task(void *arg)
         ESP_LOGE(TAG, "Screenshot: Schreibfehler errno=%d (%s)", write_errno, strerror(write_errno));
         remove(path);
     }
-    if (running) *running = false;
-    vTaskDelete(NULL);
+    screenshot_finish(running, write_ok);
 }
 
 static void take_screenshot(void)
@@ -3673,6 +3675,7 @@ static void take_screenshot(void)
     static volatile bool s_screenshot_running = false;
     if (s_screenshot_running) {
         ESP_LOGW(TAG, "Screenshot läuft bereits");
+        display_buzzer_error();
         return;
     }
     s_screenshot_running = true;
@@ -3684,6 +3687,7 @@ static void take_screenshot(void)
     if (rc != pdPASS) {
         s_screenshot_running = false;
         ESP_LOGE(TAG, "Screenshot-Task konnte nicht gestartet werden");
+        display_buzzer_error();
     }
 }
 

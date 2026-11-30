@@ -1,5 +1,9 @@
 # Active Context — WoMoHome Display
 
+## Screenshots fürs Handbuch (2026-11-30)
+
+`WOMO_ENABLE_SCREENSHOT` vorübergehend auf 1 für neue Handbuch-Bilder (`docs/handbuch/`, Liste im Chat), danach wieder auf 0. Neu: Erfolgs-/Fehlerton über `screenshot_finish()` in `main.c` (`display_buzzer_success/error`, nur mit Systemtönen EIN).
+
 ## Abgleich Gerätezuordnung mit dem Sensorboard (2026-11-30, nicht gebaut)
 
 `womo_sensorboard.c` wertet das neue Topic `cfg` (`crc`) aus: liest die Zuordnung aus NVS (`WOMO_NVS_GASBEE_NS`/`WOMO_NVS_RUUVI_NS`, zwischengespeichert, neu nach `womo_sensorboard_cfg_sync_reload()`), vergleicht die CRC (`firmware/shared/womo_cfg_sync.h`) und sendet bei Abweichung `gasbee_config` + `ruuvi_config` (max. alle `WOMO_CFG_SYNC_RETRY_MS` = 30 s). Anlass und Test: `firmware/sensorboard/memory-bank/activeContext.md`. **Mit Sensorboard zusammen flashen.**

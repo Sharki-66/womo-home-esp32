@@ -1,5 +1,11 @@
 # Dokumentation – WoMo Home ESP32
 
+## Bedienung
+
+| Dokument | Beschreibung |
+|----------|-------------|
+| [Handbuch](handbuch/README.md) | Bedienung von Display, Einstellungen und Einrichtung, mit Screenshots |
+
 ## Hardware
 
 | Dokument | Beschreibung |
