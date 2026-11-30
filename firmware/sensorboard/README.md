@@ -61,6 +61,7 @@ Ein JSON-Frame pro ESP-NOW-Paket, max. 250 Byte (`WOMO_ESPNOW_MAX_PAYLOAD`). Kan
 | `ruuvi_scan` | nur auf Anfrage | ein Frame pro Tag: `sid`, `idx`, `cnt` (0 = keiner) + `mac`, `rssi`, `temp_c`, `has_pressure`, `age_s` – alle gesehenen Ruuvi-Tags (ungefiltert), Antwort auf `cmd:"ruuvi_scan_request"` |
 | `gasbee_scan` | nur auf Anfrage | ein Frame pro GasBee: `sid`, `idx`, `cnt` (0 = keine) + `mac`, `rssi`, `weight_kg`, `batt_mv`, `batt_pct`, `chg`, `cal`, `cfg`, `bee_seq`, `age_s` – alle gesehenen GasBees (ungefiltert), Antwort auf `cmd:"gasbee_scan_request"` |
 | `gasbee_cal_result` | nach `gasbee_cal` | `step` (`zero`/`ref`), `ok`, `err` (0 ok, > 0 ATT-Fehler der GasBee, < 0 Sensorboard-Fehler, s. `gasbee_gatt_cal.h`), `msg` |
+| `cfg` | 10 s (Eco 60 s) | `crc` – CRC-32 über die genutzte Gerätezuordnung (GasBee A/B, Ruuvi innen/außen, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config` + `ruuvi_config` neu (höchstens alle `WOMO_CFG_SYNC_RETRY_MS`) |
 
 **Ruuvi-MAC-Konfiguration:** Display → Sensorboard `cmd:"ruuvi_config"` (`indoor_mac`, `outdoor_mac`) setzt den MAC-Filter des Ruuvi-BLE-Scanners zur Laufzeit und persistiert ihn in NVS (`ruuvi_cfg`); leer = Slot deaktiviert. Kein Compile-Time-Default mehr.
 
@@ -89,6 +90,8 @@ Tara, Voll-Referenz, Netto, Füllstand und Verbrauchsrate berechnet das Sensorbo
 **Verbrauch über Ausschalt-Lücken:** Ausschalt-Lücke: `gas_state` speichert Netto A/B mit Uhrzeit (RTC/NTP) und Quelle; beim ersten Messwert nach dem Boot wird der mittlere Verbrauch über die Lücke direkt als `rate1h`/`rate2h` übernommen (gleiche Quelle, Lücke ≤ `SENSOR_GAS_GAP_MAX_S` = 1 Tag, Abnahme ≥ `SENSOR_GAS_ACTIVE_EPS_KG`), sonst Raten auf 0 und neue Basis.
 
 **GasBee-MAC-Konfiguration:** Display → Sensorboard `cmd:"gasbee_config"` (`bottle_a_mac`, `bottle_b_mac`), NVS `gasbee_cfg`; leer = Slot deaktiviert. `cmd:"gasbee_scan_request"` → Antwort-Topic `gasbee_scan`.
+
+**Abgleich der Zuordnung (seit 2026-11-30):** Das Display ist Quelle der Wahrheit für GasBee- und Ruuvi-Zuordnung. Das Sensorboard meldet im Topic `cfg` eine CRC-32 über die aktiven MAC-Filter (`firmware/shared/womo_cfg_sync.h`); weicht sie von der des Displays ab, sendet das Display `gasbee_config` + `ruuvi_config` erneut. Ein neues oder neu geflashtes Sensorboard bekommt seine Zuordnung so automatisch.
 
 **Einrichten und Kalibrieren (Display-Assistent):** Der Nutzer tippt bei Flasche A/B auf „Einrichten“ und steckt die GasBee an USB. Das Display fragt alle 2 s `gasbee_scan_request` mit `cfg_only` ab; nur GasBees mit Bit 3 (an USB) werden gemeldet, fremde GasBees in Reichweite bleiben außen vor. Genau eine gefunden → Zuordnung per `gasbee_config`. Kalibrierung: `gasbee_cal_start` (Flasche `nc`, kein Alarm durch leere Waage), `gasbee_cal` `zero` (0x2B11 = 01), `gasbee_cal` `ref` mit `g` (0x2B12 = uint32 LE Gramm), `gasbee_cal_end`. `gasbee_gatt_cal.c` verbindet gezielt per MAC (Adresstyp aus der Scan-Liste), sucht Service `4a5b6c7d-8e9f-0a1b-2c3d-4e5f60718293` und die Characteristic per UUID, schreibt und trennt sofort. Timeout `SENSOR_GASBEE_CAL_TIMEOUT_MS`. Der Write bestätigt nur das Format; das Display prüft den Erfolg am Advertising (Bit 2 = 1, mindestens 2 Messzyklen nach dem Write, Gewicht ±1 % bzw. ±50 g zur Eingabe).
 

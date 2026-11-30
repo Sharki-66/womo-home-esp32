@@ -366,6 +366,18 @@ esp_err_t gasbee_ble_scanner_set_macs(const char *bottle_a_mac, const char *bott
     return ESP_OK;
 }
 
+bool gasbee_ble_scanner_get_filter(int slot, uint8_t mac[6])
+{
+    if (slot < 0 || slot >= SLOT_COUNT || !s_mutex) return false;
+    bool active = false;
+    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+        active = s_filter[slot].active;
+        if (active) memcpy(mac, s_filter[slot].mac, 6);
+        xSemaphoreGive(s_mutex);
+    }
+    return active;
+}
+
 bool gasbee_ble_scanner_burst_expected(int64_t now_us)
 {
     if (!s_mutex) return true;

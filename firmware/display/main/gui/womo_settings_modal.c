@@ -44,8 +44,8 @@ static const char *TAG = "settings_modal";
 #define TAB_BAR_H     38
 #define PAD           16
 #define NVS_AP_NS    "womo_ap_cfg"
-#define NVS_RUUVI_NS "womo_ruuvi_cfg"
-#define NVS_GASBEE_NS "womo_gasbee_cfg"
+#define NVS_RUUVI_NS  WOMO_NVS_RUUVI_NS
+#define NVS_GASBEE_NS WOMO_NVS_GASBEE_NS
 #define MAX_AP_SCAN   16
 #define AP_TASK_STACK 4096
 #define AP_TASK_PRIO  5
@@ -355,6 +355,7 @@ static esp_err_t ruuvi_cfg_save(const char *indoor, const char *outdoor)
     nvs_set_str(h, "outdoor_mac", outdoor ? outdoor : "");
     nvs_commit(h);
     nvs_close(h);
+    womo_sensorboard_cfg_sync_reload();
     return ESP_OK;
 }
 
@@ -382,6 +383,7 @@ static esp_err_t gasbee_cfg_save(const char *mac_a, const char *mac_b)
     nvs_set_str(h, "bottle_b_mac", mac_b ? mac_b : "");
     nvs_commit(h);
     nvs_close(h);
+    womo_sensorboard_cfg_sync_reload();
     return ESP_OK;
 }
 

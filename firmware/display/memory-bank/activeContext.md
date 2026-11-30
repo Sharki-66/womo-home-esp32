@@ -1,8 +1,12 @@
 # Active Context — WoMoHome Display
 
+## Abgleich Gerätezuordnung mit dem Sensorboard (2026-11-30, nicht gebaut)
+
+`womo_sensorboard.c` wertet das neue Topic `cfg` (`crc`) aus: liest die Zuordnung aus NVS (`WOMO_NVS_GASBEE_NS`/`WOMO_NVS_RUUVI_NS`, zwischengespeichert, neu nach `womo_sensorboard_cfg_sync_reload()`), vergleicht die CRC (`firmware/shared/womo_cfg_sync.h`) und sendet bei Abweichung `gasbee_config` + `ruuvi_config` (max. alle `WOMO_CFG_SYNC_RETRY_MS` = 30 s). Anlass und Test: `firmware/sensorboard/memory-bank/activeContext.md`. **Mit Sensorboard zusammen flashen.**
+
 ## Strom sparen bei dunklem Hintergrundlicht (2026-10-26, auf Hardware getestet: 1,8 W → 1,5 W)
 
-Messung des Nutzers (INA226): normal 3,3 W, Licht aus 1,8 W, davon Sensorboard 0,7 W → Display dunkel ≈ 1,1 W. Geprüfte Optionen: (1) Pixeltakt senken, (2) DFS 80–240 MHz, (3) UI/Abrufe drosseln, (4) WLAN-Stromsparen/ESP-NOW-Fenster. Entscheidung: erst 1 + 2 umsetzen und messen (`hardware/womo_power.c`), dann über 3/4 entscheiden. 4 berührt den Eco-Modus am Sensorboard (dort parallel vom Nutzer begonnen, nicht committet: `sensor_wifi_set_paused`, `WOMO_TOPIC_*_ECO_INTERVAL_MS`) – gemeinsam planen. Hinweis: `LOG_LEVEL_MAIN`/`SETTINGS_MODAL` stehen auf WARN, INFO-Logs aus `main.c` und `womo_settings_modal.c` sind im Monitor unsichtbar.
+Messung des Nutzers (INA226): normal 3,3 W, Licht aus 1,8 W, davon Sensorboard 0,7 W → Display dunkel ≈ 1,1 W. Geprüfte Optionen: (1) Pixeltakt senken, (2) DFS 80–240 MHz, (3) UI/Abrufe drosseln, (4) WLAN-Stromsparen/ESP-NOW-Fenster. Entscheidung: erst 1 + 2 umsetzen und messen (`hardware/womo_power.c`, Ergebnis 1,8 → 1,5 W). Option 4 (WLAN/ESP-NOW-Fenster) am 2026-10-26 verworfen, WLAN wird nicht angefasst. Nächste Idee „Display nachts ganz stromlos“ zurückgestellt, siehe `progress.md` Backlog. 4 berührt den Eco-Modus am Sensorboard (dort parallel vom Nutzer begonnen, nicht committet: `sensor_wifi_set_paused`, `WOMO_TOPIC_*_ECO_INTERVAL_MS`) – gemeinsam planen. Hinweis: `LOG_LEVEL_MAIN`/`SETTINGS_MODAL` stehen auf WARN, INFO-Logs aus `main.c` und `womo_settings_modal.c` sind im Monitor unsichtbar.
 
 ## Eco-Wunsch ans Sensorboard (2026-10-25, auf Hardware getestet)
 

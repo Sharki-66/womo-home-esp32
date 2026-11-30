@@ -1,11 +1,15 @@
 # Active Context – WoMoHome Sensorboard
 
-*Stand: 2026-11-22*
+*Stand: 2026-11-30*
 
 ## Aktueller Branch
 `main`
 
 ## Laufende Arbeiten
+
+### Abgleich Gerätezuordnung, Topic `cfg` (2026-11-30, nicht gebaut)
+Anlass: neues Sensorboard hatte keine GasBee-MACs – Display-Assistent kalibriert bei schon zugeordneter MAC nur und sendet kein `gasbee_config`, einen Abgleich gab es nicht. Lösung (Option C, Nutzerentscheidung): Display = Quelle der Wahrheit, Sensorboard meldet alle 10 s (Eco 60 s) `{type:"cfg",crc}` über die aktiven Filter (`gasbee_ble_scanner_get_filter`, `ruuvi_ble_scanner_get_filter`, `firmware/shared/womo_cfg_sync.h`), Display sendet bei Abweichung `gasbee_config` + `ruuvi_config` (max. alle 30 s). Nicht in `ctrl`, weil `ctrl` mit 32-Zeichen-SSID schon ~256 Byte erreicht. **Mit Display zusammen flashen.**
+**Test:** Im Display-Log keine Meldung `Zuordnung Sensorboard weicht ab`, solange beide übereinstimmen. Zuordnung im Sensorboard-NVS löschen (`idf.py erase-flash` oder anderes Board) → innerhalb ~10 s Log `GasBee-Config aktualisiert` + `Ruuvi-Config aktualisiert` am Sensorboard.
 
 ### Platine Rev 0.6 (2026-11-22, Layout fertig, nicht bestellt/eingebaut)
 Neu platziert, mit Freerouting (DSN-Modus, Verjüngung aus) geroutet, alle Bahnen 0,2 mm, GND-Flächen beidseitig + 155 Stitching-Vias, DRC 0 Fehler (Ausschlüsse: starved_thermal J7.2/J3.5, Bibliothek U4/U6, Bestückungsdruck DevKit). Fertigungsdaten `hardware/schematics/Sensorboard/production/SensorBoard_Rev_0.6.zip`. Commits `3eb646a`, `be2d6e6`.
@@ -107,6 +111,13 @@ Board, fehlt der Symlink → Flash schlägt fehl statt falsches Board zu treffen
 Sensorboard-Seriennummer in der Regel war noch die der alten Platine
 (`1C:DB:D4:74:8D:E4`) → korrigiert auf `44:1B:F6:CF:04:1C` (neue Platine, per
 `udevadm` ausgelesen). Bei Platinentausch Regel nachziehen.
+**2026-11-30 erneut verwechselt:** `idf.port` stand in beiden `.vscode/settings.json`
+(nicht in Git) wieder auf `/dev/ttyACM0`, vermutlich durch Portauswahl in der
+Statusleiste der ESP-IDF-Erweiterung, die den Wert in die Ordner-Settings schreibt
+und so die Workspace-Einstellung überschreibt → dort keinen Port auswählen. Neues
+Sensorboard eingetragen (MAC `3C:0F:02:D6:94:40`), zusätzlich die UART-Ports (CH343
+1a86:55d3, Sensor `5B42013838`, Display `5AAF293466`) auf denselben Symlink; pro
+Board nur einen Anschluss stecken. Board am Port bestimmen: `esptool.py -p … read_mac`.
 GasBee nRF (XIAO, beliebig viele): allgemeine Regel `ttyGASBEE_<Seriennummer>`
 (VID/PID 2fe3:0004), Monitor mit Auswahl `tools/gasbee-monitor.sh`.
 

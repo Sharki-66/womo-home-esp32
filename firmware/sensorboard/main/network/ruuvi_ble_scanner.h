@@ -82,6 +82,14 @@ bool ruuvi_ble_scanner_all_seen_since(int64_t since_us);
 esp_err_t ruuvi_ble_scanner_set_macs(const char *indoor_mac, const char *outdoor_mac);
 
 /**
+ * @brief Aktiven MAC-Filter lesen (für die Prüfsumme im Topic "cfg").
+ * @param outdoor false = innen, true = außen
+ * @param mac     6 Byte MSB-first, nur gültig bei Rückgabe true
+ * @return true, wenn der Slot einem Ruuvi-Tag zugeordnet ist
+ */
+bool ruuvi_ble_scanner_get_filter(bool outdoor, uint8_t mac[6]);
+
+/**
  * @brief Zuletzt gesehene Ruuvi-Tags (unabhängig vom Filter) für die Auswahl im
  *        Display kopieren. Gibt die Anzahl kopierter Einträge zurück.
  */

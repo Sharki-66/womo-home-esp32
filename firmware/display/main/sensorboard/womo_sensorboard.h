@@ -279,6 +279,16 @@ esp_err_t womo_sensorboard_send_wifi_credentials_wait(const char *ssid, const ch
 esp_err_t womo_sensorboard_send_ruuvi_config(const char *indoor_mac, const char *outdoor_mac);
 esp_err_t womo_sensorboard_send_ruuvi_scan_request(void);
 esp_err_t womo_sensorboard_send_gasbee_config(const char *bottle_a_mac, const char *bottle_b_mac);
+
+// NVS-Ablage der Gerätezuordnung (geschrieben vom Einstellungsdialog)
+#define WOMO_NVS_RUUVI_NS   "womo_ruuvi_cfg"    // indoor_mac, outdoor_mac
+#define WOMO_NVS_GASBEE_NS  "womo_gasbee_cfg"   // bottle_a_mac, bottle_b_mac
+
+// Abgleich mit dem Sensorboard (womo_cfg_sync.h): Das Sensorboard meldet im
+// Topic "cfg" eine Prüfsumme seiner Zuordnung; bei Abweichung sendet das
+// Display gasbee_config + ruuvi_config erneut. Nach jeder Änderung der
+// Zuordnung im NVS aufrufen, damit der Abgleich die neuen Werte nutzt.
+void womo_sensorboard_cfg_sync_reload(void);
 esp_err_t womo_sensorboard_send_gasbee_scan_request(void);
 // Einrichten: nur GasBees im Konfigurationsmodus (an USB) melden lassen
 esp_err_t womo_sensorboard_send_gasbee_setup_scan(void);

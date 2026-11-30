@@ -312,6 +312,19 @@ bool ruuvi_ble_scanner_all_seen_since(int64_t since_us)
     return all;
 }
 
+bool ruuvi_ble_scanner_get_filter(bool outdoor, uint8_t mac[6])
+{
+    if (!s_mutex) return false;
+    bool active = false;
+    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+        const mac_filter_t *f = outdoor ? &s_filter_outdoor : &s_filter_indoor;
+        active = f->active;
+        if (active) memcpy(mac, f->mac, 6);
+        xSemaphoreGive(s_mutex);
+    }
+    return active;
+}
+
 esp_err_t ruuvi_ble_scanner_set_macs(const char *indoor_mac, const char *outdoor_mac)
 {
     const char *indoor  = indoor_mac  ? indoor_mac  : "";

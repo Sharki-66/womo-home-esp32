@@ -7,6 +7,7 @@
 - ACK-Mechanismus (Display quittiert Sensorboard-Pakete mit `need_ack=true`)
 - Merge-Logik: jedes Topic aktualisiert nur seinen Teil in `s_latest_data`
 - Peer-Discovery per `hb` alle 2 s (ersetzt `display_ready`)
+- Abgleich Gerätezuordnung per Topic `cfg` (CRC, 2026-11-30, nicht auf Hardware getestet)
 
 ### GUI-Widgets (Hauptscreen)
 - **Batterie**: 2 Widgets (Board/Kfz), Volt-Anzeige, farbkodiert per Schwellwert

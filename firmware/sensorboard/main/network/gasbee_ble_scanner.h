@@ -81,6 +81,14 @@ void gasbee_ble_scanner_get(int slot, gasbee_snapshot_t *out);
 esp_err_t gasbee_ble_scanner_set_macs(const char *bottle_a_mac, const char *bottle_b_mac);
 
 /**
+ * @brief Aktiven MAC-Filter eines Slots lesen (für die Prüfsumme im Topic "cfg").
+ * @param slot 0 = Flasche A, 1 = Flasche B
+ * @param mac  6 Byte MSB-first, nur gültig bei Rückgabe true
+ * @return true, wenn der Slot einer GasBee zugeordnet ist
+ */
+bool gasbee_ble_scanner_get_filter(int slot, uint8_t mac[6]);
+
+/**
  * @brief Eco-Modus: true, wenn für eine zugeordnete Flasche gerade ein Burst
  *        erwartet wird – oder der Takt (noch) unbekannt ist bzw. zu viele Bursts
  *        verpasst wurden (dann Dauer-Scan). Ohne zugeordnete Flasche false.

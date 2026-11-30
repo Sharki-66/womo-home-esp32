@@ -60,6 +60,13 @@
 #define WOMO_TOPIC_GAS_ECO_INTERVAL_MS      60000
 #define WOMO_TOPIC_BME_ECO_INTERVAL_MS      60000
 
+// Abgleich der Gerätezuordnung (womo_cfg_sync.h): Sensorboard meldet die
+// Prüfsumme seiner GasBee-/Ruuvi-Zuordnung im Topic "cfg", Display sendet bei
+// Abweichung gasbee_config + ruuvi_config erneut, höchstens alle RETRY_MS.
+#define WOMO_TOPIC_CFG_INTERVAL_MS          10000
+#define WOMO_TOPIC_CFG_ECO_INTERVAL_MS      60000
+#define WOMO_CFG_SYNC_RETRY_MS              30000
+
 // ═══════════════════════════════════════════════════════════════════════
 //  Kategorie 3: Netzwerk / Infrastruktur
 // ═══════════════════════════════════════════════════════════════════════

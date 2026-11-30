@@ -23,6 +23,7 @@
 #include "network/wifi/sensor_wifi.h"
 
 #include "cJSON.h"
+#include "womo_cfg_sync.h"
 #include "driver/gpio.h"
 #include "esp_app_desc.h"
 #include "esp_log.h"
@@ -85,6 +86,7 @@ static void modem_publish_gas(void);
 static void modem_publish_bme_in(void);
 static void modem_publish_bme_out(void);
 static void modem_publish_elec(void);
+static void modem_publish_cfg(void);
 static void modem_publish_all(void);
 
 // ── Hilfsfunktionen ─────────────────────────────────────────────────────
@@ -346,6 +348,8 @@ static void modem_publish_all(void)
     modem_publish_bme_out();
     vTaskDelay(pdMS_TO_TICKS(20));
     modem_publish_elec();
+    vTaskDelay(pdMS_TO_TICKS(20));
+    modem_publish_cfg();
     ESP_LOGI(TAG, "Alle Sensor-Daten gesendet");
 }
 
@@ -710,6 +714,25 @@ static void modem_publish_ctrl(void)
              (unsigned long)heap_free, (unsigned long)esp_get_minimum_free_heap_size());
 
     modem_send_frame("ctrl", root, false);
+    cJSON_Delete(root);
+}
+
+// Prüfsumme der tatsächlich genutzten GasBee-/Ruuvi-Zuordnung (womo_cfg_sync.h).
+// Das Display vergleicht mit seiner Zuordnung und sendet bei Abweichung neu.
+static void modem_publish_cfg(void)
+{
+    womo_cfg_mac_t slots[WOMO_CFG_SLOT_COUNT] = {0};
+    slots[WOMO_CFG_GASBEE_A].active      = gasbee_ble_scanner_get_filter(0, slots[WOMO_CFG_GASBEE_A].mac);
+    slots[WOMO_CFG_GASBEE_B].active      = gasbee_ble_scanner_get_filter(1, slots[WOMO_CFG_GASBEE_B].mac);
+    slots[WOMO_CFG_RUUVI_INDOOR].active  = ruuvi_ble_scanner_get_filter(false, slots[WOMO_CFG_RUUVI_INDOOR].mac);
+    slots[WOMO_CFG_RUUVI_OUTDOOR].active = ruuvi_ble_scanner_get_filter(true, slots[WOMO_CFG_RUUVI_OUTDOOR].mac);
+    // Inaktive Slots: Getter hat mac nicht beschrieben, Nullen bleiben (CRC ignoriert sie ohnehin)
+
+    cJSON *root = cJSON_CreateObject();
+    if (!root) return;
+    cJSON_AddStringToObject(root, "type", "cfg");
+    cJSON_AddNumberToObject(root, "crc", (double)womo_cfg_crc(slots));
+    modem_send_frame("cfg", root, false);
     cJSON_Delete(root);
 }
 
@@ -1412,6 +1435,7 @@ static modem_topic_t s_topics[] = {
     { "bme_in",  WOMO_TOPIC_BME_INTERVAL_MS,  WOMO_TOPIC_BME_ECO_INTERVAL_MS,  0, modem_publish_bme_in  },
     { "bme_out", WOMO_TOPIC_BME_INTERVAL_MS,  WOMO_TOPIC_BME_ECO_INTERVAL_MS,  0, modem_publish_bme_out },
     { "elec",    WOMO_TOPIC_ELEC_INTERVAL_MS, WOMO_TOPIC_ELEC_ECO_INTERVAL_MS, 0, modem_publish_elec    },
+    { "cfg",     WOMO_TOPIC_CFG_INTERVAL_MS,  WOMO_TOPIC_CFG_ECO_INTERVAL_MS,  0, modem_publish_cfg     },
 };
 #define MODEM_TOPIC_COUNT (sizeof(s_topics) / sizeof(s_topics[0]))
 static size_t s_topic_rr = 0;

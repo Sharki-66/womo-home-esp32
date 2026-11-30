@@ -7,6 +7,8 @@
 #include "womo_sensorboard.h"
 #include "espnow/womo_espnow.h"
 #include "womo_config.h"
+#include "womo_cfg_sync.h"
+#include "nvs.h"
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -15,6 +17,7 @@
 #include "esp_heap_caps.h"
 #include "cJSON.h"
 #include <string.h>
+#include <inttypes.h>
 #include <strings.h>
 #include <stdlib.h>
 #include <math.h>
@@ -975,6 +978,67 @@ esp_err_t womo_sensorboard_send_buzzer_alert(bool is_alarm)
 // Wird vom womo_espnow rx-Task aufgerufen – kein Zeilenassembler nötig,
 // ESP-NOW liefert vollständige null-terminierte JSON-Frames.
 
+// ── Abgleich der Gerätezuordnung mit dem Sensorboard ──────────────────
+// Das Display ist die Quelle der Wahrheit (NVS, Einstellungsdialog). Das
+// Sensorboard meldet im Topic "cfg" die Prüfsumme seiner Zuordnung; weicht sie
+// ab, werden gasbee_config + ruuvi_config erneut gesendet. Läuft im ESP-NOW-
+// Empfangstask (interner Stack, NVS-Zugriff erlaubt).
+
+static char             s_cfg_mac[WOMO_CFG_SLOT_COUNT][18];
+static uint32_t         s_cfg_crc = 0;
+static volatile bool    s_cfg_dirty = true;     // NVS beim nächsten "cfg" neu lesen
+static int64_t          s_cfg_last_send_us = 0; // 0 = noch nie gesendet
+
+static void sb_cfg_nvs_get(const char *ns, const char *key, char *out, size_t out_sz)
+{
+    out[0] = '\0';
+    nvs_handle_t h;
+    if (nvs_open(ns, NVS_READONLY, &h) != ESP_OK) return;
+    size_t len = out_sz;
+    if (nvs_get_str(h, key, out, &len) != ESP_OK) out[0] = '\0';
+    nvs_close(h);
+}
+
+static void sb_cfg_load(void)
+{
+    sb_cfg_nvs_get(WOMO_NVS_GASBEE_NS, "bottle_a_mac", s_cfg_mac[WOMO_CFG_GASBEE_A],      sizeof(s_cfg_mac[0]));
+    sb_cfg_nvs_get(WOMO_NVS_GASBEE_NS, "bottle_b_mac", s_cfg_mac[WOMO_CFG_GASBEE_B],      sizeof(s_cfg_mac[0]));
+    sb_cfg_nvs_get(WOMO_NVS_RUUVI_NS,  "indoor_mac",   s_cfg_mac[WOMO_CFG_RUUVI_INDOOR],  sizeof(s_cfg_mac[0]));
+    sb_cfg_nvs_get(WOMO_NVS_RUUVI_NS,  "outdoor_mac",  s_cfg_mac[WOMO_CFG_RUUVI_OUTDOOR], sizeof(s_cfg_mac[0]));
+
+    womo_cfg_mac_t slots[WOMO_CFG_SLOT_COUNT];
+    for (int i = 0; i < WOMO_CFG_SLOT_COUNT; i++) {
+        womo_cfg_parse_mac(s_cfg_mac[i], &slots[i]);
+    }
+    s_cfg_crc = womo_cfg_crc(slots);
+}
+
+void womo_sensorboard_cfg_sync_reload(void)
+{
+    s_cfg_dirty = true;
+}
+
+static void sb_cfg_sync_check(uint32_t remote_crc)
+{
+    if (s_cfg_dirty) {
+        s_cfg_dirty = false;
+        sb_cfg_load();
+    }
+    if (remote_crc == s_cfg_crc) return;
+
+    int64_t now_us = esp_timer_get_time();
+    if (s_cfg_last_send_us != 0 &&
+        (now_us - s_cfg_last_send_us) < (int64_t)WOMO_CFG_SYNC_RETRY_MS * 1000) {
+        return;   // letzter Versuch zu frisch – Bestätigung abwarten
+    }
+    s_cfg_last_send_us = now_us;
+
+    ESP_LOGW(TAG, "Zuordnung Sensorboard weicht ab (crc %08" PRIx32 " statt %08" PRIx32 ") – sende neu",
+             remote_crc, s_cfg_crc);
+    womo_sensorboard_send_gasbee_config(s_cfg_mac[WOMO_CFG_GASBEE_A], s_cfg_mac[WOMO_CFG_GASBEE_B]);
+    womo_sensorboard_send_ruuvi_config(s_cfg_mac[WOMO_CFG_RUUVI_INDOOR], s_cfg_mac[WOMO_CFG_RUUVI_OUTDOOR]);
+}
+
 static void espnow_frame_received_cb(const char *json_str)
 {
     if (!json_str || json_str[0] == '\0') return;
@@ -1079,6 +1143,16 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
 
     if (strcmp(frame_kind, "ack") == 0 || strcmp(frame_kind, "cmd_ack") == 0) {
         sb_handle_ack_packet(root);
+        cJSON_Delete(root);
+        return;
+    }
+
+    // ── Abgleich der Gerätezuordnung (womo_cfg_sync.h) ─────────────────
+    if (strcmp(frame_kind, "cfg") == 0) {
+        const cJSON *crc_obj = cJSON_GetObjectItem(root, "crc");
+        if (cJSON_IsNumber(crc_obj)) {
+            sb_cfg_sync_check((uint32_t)crc_obj->valuedouble);
+        }
         cJSON_Delete(root);
         return;
     }

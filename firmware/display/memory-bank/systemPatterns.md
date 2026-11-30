@@ -34,7 +34,8 @@ router_poll_task (15 s)  ──►  s_router_ap / s_router_wifi / s_router_lte
 2. Empfangs-Task `espnow_rx` (Core 0) übergibt an `womo_sensorboard.c`, das die Topics parsed und schreibt in `s_latest_data` (geschützt per Mutex)
 3. `ui_update_timer_cb` läuft alle 500 ms auf dem LVGL-Task (Core 1)
 4. Timer liest `s_latest_data` snapshot, aktualisiert alle Widgets und Error-Stack
-5. Router-Daten kommen separat aus `router_poll_task` (alle 15 s) → `s_router_reachable`, `s_router_ap`, `s_router_wifi`, `s_router_lte`
+5. Gerätezuordnung (GasBee/Ruuvi): Display ist Quelle der Wahrheit (NVS), Sensorboard meldet im Topic `cfg` eine CRC-32 seiner aktiven Filter (`firmware/shared/womo_cfg_sync.h`); `womo_sensorboard.c` sendet bei Abweichung `gasbee_config` + `ruuvi_config` neu (max. alle `WOMO_CFG_SYNC_RETRY_MS`)
+6. Router-Daten kommen separat aus `router_poll_task` (alle 15 s) → `s_router_reachable`, `s_router_ap`, `s_router_wifi`, `s_router_lte`
 
 ## Konnektivitäts-Logik
 
