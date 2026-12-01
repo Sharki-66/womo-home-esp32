@@ -334,15 +334,15 @@ import Layout from '../layouts/Layout.astro';
       <h3 class="text-lg font-semibold text-amber-400 mb-4">Eigenentwicklungen</h3>
       <div class="grid sm:grid-cols-3 gap-6">
         {[
-          { title: "Sensorboard",    price: "150 €", desc: "Fertig aufgebaut und getestet. Inkl. Firmware.",                      available: true  },
+          { title: "Sensorboard",    desc: "Fertig aufgebaut und getestet. Inkl. Firmware.",                      available: true  },
           { title: "GasBee",         price: "Selbstbau", desc: "Kabellose BLE-Gaswaage mit Akku. Aktuell als Selbstbau (Quellen auf GitHub) – eigene Platine in Entwicklung.", available: false, badge: "Platine in Entwicklung", href: "https://github.com/Sharki-66/womo-home-esp32" },
-          { title: "Waageplattform", price: "70 €",  desc: "1 Wägemodul inkl. Wägezellen und Platte (pro Gasflasche).",           available: true  },
+          { title: "Waageplattform", desc: "1 Wägemodul inkl. Wägezellen und Platte (pro Gasflasche).",           available: true  },
         ].map(p => (
           <div class="rounded-2xl p-6 flex flex-col gap-3" style={`background:var(--c-bg-surface);border:1px solid var(--c-border);opacity:${p.available ? '1' : '0.7'}`}>
             <div class="flex items-start justify-between gap-2">
               <div>
                 <h4 class="font-bold text-lg mb-1">{p.title}</h4>
-                <span class="text-amber-400 font-semibold text-sm">{p.price}</span>
+                {p.price && <span class="text-amber-400 font-semibold text-sm">{p.price}</span>}
               </div>
               {!p.available && (
                 <span class="text-xs bg-gray-700 text-gray-400 border border-gray-600 px-2 py-1 rounded-full shrink-0">{p.badge ?? 'demnächst'}</span>
@@ -448,9 +448,9 @@ import Layout from '../layouts/Layout.astro';
         <div>
           <label class="block text-sm font-semibold mb-2">Interesse</label>
           <select name="interest" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:outline-none focus:border-amber-400 transition">
-            <option value="sensorboard">Sensorboard (150 €)</option>
+            <option value="sensorboard">Sensorboard</option>
             <option value="gasbee">GasBee (Selbstbau / Platine)</option>
-            <option value="waage">Waageplattform (70 €)</option>
+            <option value="waage">Waageplattform</option>
             <option value="komplett">Komplettsystem</option>
             <option value="frage" selected>Allgemeine Frage</option>
           </select>
