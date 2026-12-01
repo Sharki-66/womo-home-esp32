@@ -113,13 +113,15 @@ Laufzeit-Puls und Deep-Sleep-AUS-Puls. Das ctrl-Feld `pwr_on` meldet bei aktivem
 gemeldet, bis die 12V-Schiene eingeschwungen ist. Polarität: `SENSOR_PWR_12V_SENSE_ACTIVE_HIGH`
 (TODO: per Messung verifizieren).
 
-**Platinenrevision:** `SENSOR_BOARD_REV` in `sensor_config.h` (5 = verbaute Platine, 6 = Rev 0.6). Ab Rev 0.6 sind 12V EIN/AUS getauscht (GPIO12 = EIN, GPIO11 = AUS); der Wert steuert das automatisch. Beim Einbau von Rev 0.6 auf 6 stellen, sonst schaltet das Relais verkehrt herum. Beim Start loggt die Firmware `Platine Rev N (12V EIN=GPIOx, AUS=GPIOy)`.
+**Platinenrevision:** `SENSOR_BOARD_REV` in `sensor_config.h` (5 = Rev 0.5, 6 = Rev 0.6/0.6a, verbaut: 6). Ab Rev 0.6 sind 12V EIN/AUS getauscht (GPIO12 = EIN, GPIO11 = AUS); der Wert steuert das automatisch. Beim Einbau von Rev 0.6 auf 6 stellen, sonst schaltet das Relais verkehrt herum. Beim Start loggt die Firmware `Platine Rev N (12V EIN=GPIOx, AUS=GPIOy)`.
 
 ⚠️ **Bekannter Hardware-Bug (2026-09, Rev 0.5):** Die Treiber Q1/Q2 für J7 „12V EIN"/„12V AUS" sind mit
 IRLML2244 (P-Kanal, High-Side, schaltet +12V) bestückt. Der EBL erwartet an diesen Pins aber
 Pull-to-GND (Low-Side). Das Relais schaltet dadurch nicht – unabhängig von Pulslänge oder Sense.
 Fix: Q1/Q2 → IRLML6244 (N-Kanal, gleiches SOT-23-Pinout), sofern Source bereits an GND liegt.
 In Rev 0.6 behoben: Q6/Q7 = IRLML6244 (N-Kanal, Source an GND) an J5.1/J5.2 – auf Hardware noch nicht getestet.
+
+⚠️ **INA226 auf Rev 0.6:** Sense-Eingänge durch Schaltplanfehler kurzgeschlossen, Messwerte erst nach Umbau sinnvoll (behoben in Rev 0.6a). Details: `hardware/schematics/Sensorboard/memory-bank/`.
 
 **WiFi-Passwort-Anfrage:** Bei fehlenden WLAN-Zugangsdaten sendet das Sensorboard `type:"wifi_pass_request"` per ESP-NOW.
 
@@ -154,7 +156,7 @@ Statische Dateien (HTML, PNG, favicon) werden aus der SPIFFS-Partition `storage`
 | `ruuvi_cfg` | `indoor_mac`, `outdoor_mac` | MAC-Filter Ruuvi-BLE-Scanner (vom Display konfiguriert) |
 | `gasbee_cfg` | `bottle_a_mac`, `bottle_b_mac` | Zuordnung GasBee → Flasche A/B (vom Display konfiguriert) |
 
-> **INA226 Kalibrierung:** `SENSOR_INA226_SHUNT_MOHM` in `sensor_config.h` auf den verbauten Shunt-Widerstand (mΩ) setzen. `SENSOR_INA226_MAX_CURRENT_A` bestimmt die Auflösung (Current_LSB = MAX_CURRENT / 32768 A). Maximale Shuntspannung: ±81,92 mV → I_max = 81,92 mV / R_shunt.
+> **INA226 Kalibrierung:** `SENSOR_INA226_SHUNT_MOHM` in `sensor_config.h` auf den verbauten Shunt-Widerstand (mΩ) setzen. `SENSOR_INA226_MAX_CURRENT_A` bestimmt die Auflösung (Current_LSB = MAX_CURRENT / 32768 A). Maximale Shuntspannung: ±81,92 mV → I_max = 81,92 mV / R_shunt. Die Library `k0i05/esp_ina226` liest Shunt- und Stromregister ohne Vorzeichen; `ina226_fix_sign()` in `ina226_sensor.c` korrigiert das.
 
 > **BSEC State Version:** Bei Tausch des Indoor-BME680 `SENSOR_BME680_BSEC_STATE_VERSION` in `sensor_config.h` hochzählen, damit kein alter Baseline-State auf den neuen Sensor angewandt wird.
 

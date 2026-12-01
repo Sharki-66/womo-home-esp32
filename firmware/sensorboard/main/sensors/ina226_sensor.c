@@ -7,6 +7,8 @@
 #include "sensors/ina226_sensor.h"
 
 #include <string.h>
+#include <math.h>
+#include <stdint.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/semphr.h"
@@ -23,6 +25,22 @@ static TaskHandle_t     s_task = NULL;
 static SemaphoreHandle_t s_mutex = NULL;
 static ina226_snapshot_t s_snap  = {0};
 
+// Shunt-LSB laut Datenblatt fest 2,5 µV
+#define INA226_SHUNT_LSB_V 2.5e-6f
+
+/*
+ * Vorzeichen-Korrektur: k0i05/esp_ina226 v1.2.7 liest Shunt- und Stromregister
+ * als uint16_t, laut Datenblatt sind beide Zweierkomplement. Ohne Korrektur
+ * wird ein kleiner negativer Wert (Rückstrom, Offset) zu einem großen positiven
+ * (Strom ~6,5 A). Aus dem Float wird der Rohwert zurückgerechnet und als
+ * int16_t interpretiert.
+ */
+static float ina226_fix_sign(float val, float lsb)
+{
+    int32_t raw = (int32_t)lroundf(val / lsb);
+    return (float)(int16_t)(uint16_t)raw * lsb;
+}
+
 static void ina226_task(void *arg)
 {
     while (1) {
@@ -32,6 +50,11 @@ static void ina226_task(void *arg)
                && (ina226_get_shunt_voltage(s_dev, &v_shunt) == ESP_OK)
                && (ina226_get_current(s_dev,        &i_a)    == ESP_OK)
                && (ina226_get_power(s_dev,           &p_w)   == ESP_OK);
+
+        if (ok) {
+            v_shunt = ina226_fix_sign(v_shunt, INA226_SHUNT_LSB_V);
+            i_a     = ina226_fix_sign(i_a, s_dev->current_lsb);
+        }
 
         ina226_snapshot_t snap = {
             .valid        = ok,

@@ -107,7 +107,8 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
 ### INA226 (ina226_sensor.c)
 - Library: `k0i05/esp_ina226` v1.2.7
 - Snapshot thread-safe via `ina226_app_get_snapshot()`
-- Shunt: TODO → `SENSOR_INA226_SHUNT_MOHM` nach Hardwareeinbau setzen
+- Shunt: `SENSOR_INA226_SHUNT_MOHM` = 10 mΩ (R26, nur Zuleitung J5.6 /WB → J4 → +12V)
+- Library liest Shunt-/Stromregister als `uint16_t`; `ina226_fix_sign()` stellt das Vorzeichen (Zweierkomplement) wieder her
 
 ### Ruuvi BLE Scanner (ruuvi_ble_scanner.c)
 - Dekodiert Ruuvi Data Format 5 (RAWv2) aus Advertisement-Manufacturer-Data, registriert als Handler beim zentralen `ble_manager` (kein eigenes NimBLE)

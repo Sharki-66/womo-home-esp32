@@ -42,7 +42,7 @@ Das Sensorboard ist das sensorische Herzstück des digitalen Wohnmobil-Cockpits.
 | RGB-LED | WS2812 onboard | GPIO48 |
 
 ## Platinenrevision
-Verbaut: Rev 0.5. Rev 0.6 ist fertig geroutet (2026-11-22, `hardware/schematics/Sensorboard`), noch nicht eingebaut. Die Firmware wählt revisionsabhängige Pins über `SENSOR_BOARD_REV` in `sensor_config.h` (derzeit 12V EIN/AUS).
+Verbaut: Rev 0.6 (`hardware/schematics/Sensorboard`). Hardware-Stand und bekannte Fehler: `hardware/schematics/Sensorboard/memory-bank/`. Die Firmware wählt revisionsabhängige Pins über `SENSOR_BOARD_REV` in `sensor_config.h` (derzeit 12V EIN/AUS).
 
 ## Eingebettetes System
 Kein RTOS-Shell, keine Konsole. Alle Konfiguration über `sensor_config.h` und NVS. Flashing über VS Code Tasks.

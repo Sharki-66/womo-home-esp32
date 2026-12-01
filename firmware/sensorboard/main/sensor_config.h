@@ -53,12 +53,13 @@
 #define SENSOR_BOARD_NAME "ESP32-S3-WROOM-1"
 
 // Platinenrevision des Sensorboards (Schaltplan hardware/schematics/Sensorboard).
-//   5 = aktuell verbaute Platine (Schaltplanstand 96662a9, 2026-08-20)
-//   6 = Rev 0.6 (Layout 2026-11-22, Commit be2d6e6) – beim Einbau hier auf 6 stellen!
+//   5 = Rev 0.5 (Schaltplanstand 96662a9, 2026-08-20)
+//   6 = Rev 0.6 / 0.6a (Layout 2026-11-22, Commit be2d6e6) – aktuell verbaut.
+//       0.6a behebt nur den INA226-Sense-Kurzschluss, Pinbelegung identisch.
 // Wirkt auf die Pinbelegung, die sich zwischen den Revisionen geändert hat
 // (derzeit: 12V EIN/AUS, siehe "Board Power"). Falscher Wert = Bordnetz-Relais
 // schaltet verkehrt herum (bistabil!).
-#define SENSOR_BOARD_REV 5
+#define SENSOR_BOARD_REV 6
 
 #if !defined(SENSOR_BOARD_REV) || (SENSOR_BOARD_REV != 5 && SENSOR_BOARD_REV != 6)
 #error "SENSOR_BOARD_REV muss 5 oder 6 sein"

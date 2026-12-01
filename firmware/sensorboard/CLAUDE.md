@@ -15,6 +15,7 @@ Build, Flash und Monitor werden vom Nutzer über VS Code Tasks gestartet — nur
 | GPIO35, GPIO36, GPIO37: **nicht verwenden** | Intern vom Octal-PSRAM (N16R8) belegt |
 | GPIO11/12 (12V-Relais): im Ruhezustand **LOW** | Bistabiles Relais — versehentlicher Puls schaltet Bordnetz |
 | `SENSOR_BOARD_REV` (5/6) muss zur verbauten Platine passen | Ab Rev 0.6 sind 12V EIN/AUS getauscht (GPIO12 = EIN, GPIO11 = AUS); falscher Wert schaltet das Bordnetz verkehrt herum |
+| INA226 auf Rev 0.6: Vin+/Vin- kurzgeschlossen (Schaltplanfehler, Fix Rev 0.6a) | Messwerte erst nach Hardware-Umbau sinnvoll, Details `hardware/schematics/Sensorboard/memory-bank/` |
 | Relais-Puls: `SENSOR_PWR_12V_PULSE_MS` (500 ms), eine Konstante für alle 3 Puls-Stellen | 100 ms reichten dem Relais nicht zum Umschalten |
 | GPIO14 (12V-Sense): Eingang, aktiver Pegel per `SENSOR_PWR_12V_SENSE_ACTIVE_HIGH` | **Bekannter Hardware-Bug (2026-09):** J7-Treiber Q1/Q2 für 12V-EIN/AUS sind P-Kanal-FETs (High-Side, +12V) statt N-Kanal (Low-Side, gegen GND) — EBL erwartet Pull-to-GND. Relais schaltet dadurch nicht, unabhängig von Pulslänge/Sense. Fix: IRLML2244→IRLML6244 auf Q1/Q2 (gleiches Footprint). TODO(hardware): Fix verifizieren. Rev 0.6: Q6/Q7 = IRLML6244 gegen GND (J5.1/J5.2), behoben im Schaltplan, Hardware-Test offen. |
 
