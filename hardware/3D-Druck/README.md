@@ -1,0 +1,19 @@
+# 3D-Druckteile
+
+| Ordner | Inhalt |
+|---|---|
+| `BME680-Halter/` | Sensorhalter für das BME680-Modul (Innenklima/IAQ), Panelmontage in 10-mm-Holz, Bohrung Ø22. Material PETG (kein ASA wegen Ausgasung). |
+| `Display-Halter/` | Wandrahmen + Displayträger für das Waveshare ESP32-S3-Touch-LCD-7 als Ersatz für das Schaudt LT 45X. Montage nur von vorne. |
+
+Je Ordner: FreeCAD-Modell (`.FCStd`) mit Zeichnungsblatt, Zeichnung als PDF/SVG, Druckdateien (`.stl`) und STEP.
+
+## Lizenz
+
+© 2026 Hajo Harms
+
+Diese Konstruktionen (FreeCAD-Modelle, Zeichnungen, STL- und STEP-Dateien) sind lizenziert unter der
+**CERN Open Hardware Licence Version 2 – Permissive (CERN-OHL-P v2)**:
+https://ohwr.org/cern_ohl_p_v2.txt
+
+Es gilt wie für die übrige Hardware im Projekt (Sensorboard): Nachbau, Änderung und Weitergabe sind erlaubt,
+der Urheberhinweis muss erhalten bleiben. Nachbau und Einbau erfolgen auf eigene Gefahr.

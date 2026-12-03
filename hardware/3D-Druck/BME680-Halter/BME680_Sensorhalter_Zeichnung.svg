@@ -154,7 +154,7 @@
      <tspan id="tspan2991" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="154.0" xml:space="preserve" y="168.0">Hajo</tspan>
     </text>
     <text freecad:autofill="organization" freecad:editable="owner_1" id="text2993-7" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="109.0" y="171.0">
-     <tspan id="tspan2991-6" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="109.0" xml:space="preserve" y="171.0">Hajo</tspan>
+     <tspan id="tspan2991-6" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="109.0" xml:space="preserve" y="171.0">Hajo Harms</tspan>
     </text>
     <text id="text3985" index:editable="owner_2" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="109.0" y="177.0">
      <tspan id="tspan939" x="109.0" y="177.0"/>
@@ -1431,6 +1431,15 @@
    </g>
    <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#000000" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,1994.72,566.5)">
     <text fill="#000000" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" x="443.141" xml:space="preserve" y="34.625"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,1978.69,1491)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="30" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="31.8438">© 2026 Hajo Harms · Lizenz: CERN-OHL-P v2</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,1978.69,1491)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="30" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="66.8438">https://ohwr.org/cern_ohl_p_v2.txt</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#000000" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,1978.69,1491)">
+    <text fill="#000000" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" x="514.734" xml:space="preserve" y="66.8438"/>
    </g>
   </g>
  </g>
