@@ -28,6 +28,11 @@ Build-Konfiguration: `../netlify.toml` (Basis `website/`, Ausgabe `dist/`).
 
   Revision und KiCad-Version in `schaltplan.astro` anpassen.
 
+- Abschnitt „Mechanik & Einbau“ (`#mechanik` in `index.astro`): Renderbilder, Zeichnungs-PDFs
+  und Verdrahtungs-Excel liegen in `public/mechanik/`. Nach Änderungen an den FreeCAD-Modellen
+  (`hardware/3D-Druck/*`, `hardware/Gaswaage`) die PDFs von dort neu hineinkopieren.
+  STL/STEP werden nicht kopiert, sondern per GitHub-Link auf die Hardware-Ordner verlinkt.
+
 ## Befehle
 
 | Befehl | Aktion |

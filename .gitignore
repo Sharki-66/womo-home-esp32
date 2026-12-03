@@ -64,3 +64,6 @@ hardware/schematics/ruuvitag_hw/
 
 # Datenblätter unter tools/ (lokal, nicht im Repo)
 tools/*.pdf
+
+# FreeCAD-Sicherungsdateien
+*.FCBak

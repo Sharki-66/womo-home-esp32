@@ -13,6 +13,7 @@ import Layout from '../layouts/Layout.astro';
       <nav class="hidden md:flex gap-6 text-sm text-gray-300">
         <a href="#features" class="hover:text-amber-400 transition">Features</a>
         <a href="#selbstbau" class="hover:text-amber-400 transition">Selbst bauen</a>
+        <a href="#mechanik" class="hover:text-amber-400 transition">Mechanik</a>
         <a href="#kaufen" class="hover:text-amber-400 transition">Kaufen</a>
         <a href="#faq" class="hover:text-amber-400 transition">FAQ</a>
         <a href="#kontakt" class="hover:text-amber-400 transition">Kontakt</a>
@@ -236,13 +237,14 @@ import Layout from '../layouts/Layout.astro';
           <ul class="space-y-3 text-sm">
             {[
               { comp: "Display",      desc: "Waveshare ESP32-S3-Touch-LCD-7 (7\", 800×480)", indent: false },
-              { comp: "└ Buzzer",    desc: "Akustische Alarme (On-Board)",                  indent: true  },
+              { comp: "├ Buzzer",    desc: "Akustische Alarme (On-Board)",                  indent: true  },
+              { comp: "└ Halter",    desc: "3D-Druck: Wandrahmen + Träger, ersetzt das LT 45X im Panel", indent: true  },
               { comp: "Sensorboard",  desc: "Heemol ESP32-S3-DevKitC-1 (N16R8)",            indent: false },
               { comp: "├ Horizont",   desc: "BNO055 (I²C, Pitch/Roll/Heading)",              indent: true  },
-              { comp: "├ Klima inn.", desc: "BME680 (Temperatur / Feuchte / IAQ / BSEC)",     indent: true  },
+              { comp: "├ Klima inn.", desc: "BME680 (Temperatur / Feuchte / IAQ / BSEC) im 3D-Druck-Halter fürs Panel", indent: true  },
               { comp: "├ Klima auß.", desc: "BME280 (Temperatur / Feuchte / Druck) oder RuuviTag (BLE)", indent: true  },
               { comp: "├ Eigenverbr.", desc: "INA226 (Strom / Leistung der Sensor-/Display-Einheit, I²C)", indent: true  },
-              { comp: "├ Gas",        desc: "2× Wägezelle + HX711 ADC (am Kabel)",           indent: true  },
+              { comp: "├ Gas",        desc: "2× Gaswaage (Trespa-Platte, 4× 50-kg-Wägezelle) + HX711 ADC (am Kabel)", indent: true  },
               { comp: "├ Tanks",      desc: "2× Votronic kapazitive Sensoren",               indent: true  },
               { comp: "├ Schaltausg.",desc: "2× 12V-Ausgang (Bordnetz, Multimedia), per Display steuerbar", indent: true  },
               { comp: "├ Display-Strom", desc: "MOSFET schaltet Display-Versorgung ein/aus",           indent: true  },
@@ -285,8 +287,142 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
+  <!-- MECHANIK -->
+  <section id="mechanik" class="py-24 px-4 bg-gray-950">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Mechanik &amp; Einbau</h2>
+      <p class="text-center text-gray-400 max-w-2xl mx-auto mb-16">
+        Halter und Waagen sind in FreeCAD konstruiert. Zeichnungen, STL- und STEP-Dateien liegen offen im Repository –
+        die Druckteile gehen ohne Stützmaterial, die Waagenplatte lässt sich mit Oberfräse oder Kreissäge fertigen.
+      </p>
+      <div class="grid lg:grid-cols-3 gap-8">
+        {[
+          {
+            icon: "🖥️",
+            title: "Display-Halter",
+            chip: "3D-Druck · ersetzt LT 45X",
+            img: "/mechanik/display-halter-teile.png",
+            img2: "/mechanik/display-halter-einbau.png",
+            desc: "Das 7\"-Display sitzt im alten LT-45X-Ausschnitt des Panelbretts. Montage nur von vorne: Wandrahmen anschrauben, Display mit Träger einhängen und von unten mit zwei Schrauben sichern. Alles verschwindet hinter dem Glas.",
+            facts: [
+              "Wandrahmen 188 × 106 × 6 mm, Träger 168 × 92 × 5,5 mm",
+              "Ausschnitt LT 45X oben um 5 mm nacharbeiten → 172 × 93 mm",
+              "Träger zwischen M3-Laschen und Abstandshalter M3 × 6 (statt 9 mm)",
+              "Ausbau: 2 Schrauben lösen, Display senkt sich 3 mm ab",
+            ],
+            parts: [
+              { name: "Waveshare ESP32-S3-Touch-LCD-7", note: "Display-Einheit", href: "https://www.waveshare.com/esp32-s3-touch-lcd-7.htm" },
+              { name: "Abstandsbolzen M3 × 6, Innen/Außen", note: "4 Stück, z. B. Würth 971060324", href: "https://de.rs-online.com/web/p/abstandshalter/1842610" },
+              { name: "4× Senkkopfschraube 3,0 × 16 (Holz)", note: "Baumarkt", href: null },
+              { name: "2× Schraube M3 × 16 Linsenkopf", note: "Baumarkt / Elektronikversand", href: null },
+              { name: "ASA- oder PETG-Filament, schwarz", note: "kein PLA (Wohnmobil > 50 °C)", href: null },
+            ],
+            pdf: "/mechanik/display-halter-zeichnung.pdf",
+            cad: "https://github.com/Sharki-66/womo-home-esp32/tree/main/hardware/3D-Druck/Display-Halter",
+            extra: null,
+          },
+          {
+            icon: "🌡️",
+            title: "BME680-Sensorhalter",
+            chip: "3D-Druck · Panelmontage",
+            img: "/mechanik/bme680-halter.png",
+            img2: null,
+            desc: "Hält das BME680-Modul (Innenklima, IAQ) bündig im Panelbrett – Sensor-Nase nach vorne, Elektronik und Kabel dahinter. Das Modul wird von hinten in Führungsnuten geschoben und mit einem Splint aus Filament gesichert.",
+            facts: [
+              "Panel ca. 10 mm Holz, Bohrung Forstner Ø22",
+              "Platine 16 × 14 mm + Nase 5 × 4,5 mm, Führungsnut 1,9 mm",
+              "Querbohrung Ø2,0 für Splint aus 1,75-mm-Filament",
+              "Nasenschlitz hinten mit Silikon oder Heißkleber abdichten",
+            ],
+            parts: [
+              { name: "BME680-Modul (Platine 16 × 14 mm)", note: "Elektronikversand", href: null },
+              { name: "Forstnerbohrer Ø22", note: "Baumarkt", href: null },
+              { name: "PETG- oder ASA-Filament", note: "kein PLA (Wohnmobil > 50 °C)", href: null },
+            ],
+            pdf: "/mechanik/bme680-halter-zeichnung.pdf",
+            cad: "https://github.com/Sharki-66/womo-home-esp32/tree/main/hardware/3D-Druck/BME680-Halter",
+            extra: null,
+          },
+          {
+            icon: "⚖️",
+            title: "Gaswaage",
+            chip: "Trespa 6 mm · 4× 50 kg · HX711",
+            img: "/mechanik/gaswaage-unten.png",
+            img2: null,
+            desc: "Achteckige Platte für die Gasflasche auf vier Halbbrücken-Wägezellen. Die Adern laufen in gefrästen Nuten auf der Unterseite zu einem flach eingelassenen JST-XH-Stecker an der Kante. Verdrahtung und Steckerbelegung sind auf die Unterseite graviert.",
+            facts: [
+              "Ecke-Ecke 325 mm, Schlüsselweite 300,3 mm, Bauhöhe 23,1 mm",
+              "Wägezellen an jeder 2. Ecke, Teilkreis Ø265",
+              "Kabelnuten 3 × 3 mm (Fräser Ø3 oder Sägeblatt)",
+              "Stecker Pin 1–4: E+, E−, A−, A+",
+            ],
+            parts: [
+              { name: "DIYmalls 4× Wägezelle 50 kg + Halter + HX711", note: "Set, Amazon", href: "https://www.amazon.de/dp/B0DQDGV2QK" },
+              { name: "Trespa Meteon HPL 6 mm, Zuschnitt", note: "z. B. kunststoffplattenonline.de", href: "https://kunststoffplattenonline.de/trespa-platten-formate-masse/" },
+              { name: "JST XH B4B-XH-A, 4-polig", note: "Stiftleiste, z. B. Conrad 741206", href: "https://www.conrad.de/de/p/jst-stiftleiste-standard-xh-polzahl-gesamt-4-rastermass-2-50-mm-800330-1-st-741206.html" },
+            ],
+            pdf: "/mechanik/gaswaage-zeichnung.pdf",
+            cad: "https://github.com/Sharki-66/womo-home-esp32/tree/main/hardware/Gaswaage",
+            extra: { href: "/mechanik/gaswaage-verdrahtung.xlsx", label: "Verdrahtung (Excel)" },
+          },
+        ].map(m => (
+          <div class="rounded-2xl p-6 flex flex-col gap-4" style="background:var(--c-bg-surface);border:1px solid var(--c-border)">
+            <div class="rounded-xl overflow-hidden flex items-center justify-center p-3 cursor-pointer hover:ring-2 hover:ring-amber-400 transition"
+                 style="background:var(--c-bg-inset);height:13rem"
+                 onclick={`document.getElementById('lb').style.display='flex';document.getElementById('lb-img').src='${m.img}'`}>
+              <img src={m.img} alt={m.title} class="max-h-full max-w-full object-contain" loading="lazy" />
+            </div>
+            {m.img2 && (
+              <button type="button" class="text-xs text-amber-400 hover:underline -mt-2 self-start"
+                      onclick={`document.getElementById('lb').style.display='flex';document.getElementById('lb-img').src='${m.img2}'`}>
+                → Einbauansicht mit Display
+              </button>
+            )}
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-2xl">{m.icon}</span>
+                <h3 class="text-xl font-bold">{m.title}</h3>
+              </div>
+              <span class="text-xs text-amber-400 font-mono bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded">{m.chip}</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">{m.desc}</p>
+            <ul class="text-gray-400 text-xs space-y-1 list-disc pl-4">
+              {m.facts.map(f => <li>{f}</li>)}
+            </ul>
+            <div>
+              <h4 class="text-sm font-semibold text-amber-400 mb-2">Bezugsquellen</h4>
+              <ul class="text-sm space-y-1.5">
+                {m.parts.map(p => (
+                  <li class="flex flex-col">
+                    {p.href
+                      ? <a href={p.href} target="_blank" rel="noopener" class="hover:text-amber-400 transition">{p.name} ↗</a>
+                      : <span>{p.name}</span>}
+                    <span class="text-xs text-gray-500">{p.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="mt-auto pt-2 flex flex-wrap gap-2">
+              <a href={m.pdf} target="_blank" rel="noopener"
+                 class="text-center bg-amber-400/10 border border-amber-400/30 text-amber-400 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-amber-400/20 transition">📄 Zeichnung (PDF)</a>
+              <a href={m.cad} target="_blank" rel="noopener"
+                 class="text-center bg-amber-400/10 border border-amber-400/30 text-amber-400 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-amber-400/20 transition">🧊 STL / STEP / FreeCAD</a>
+              {m.extra && (
+                <a href={m.extra.href}
+                   class="text-center bg-amber-400/10 border border-amber-400/30 text-amber-400 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-amber-400/20 transition">📊 {m.extra.label}</a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="text-center text-xs text-gray-500 mt-8">
+        Links zu Händlern sind Beispiele ohne Provision – gleichwertige Teile von anderen Anbietern passen genauso.
+      </p>
+    </div>
+  </section>
+
   <!-- KAUFEN -->
-  <section id="kaufen" class="py-24 px-4 bg-gray-950">
+  <section id="kaufen" class="py-24 px-4 bg-gray-900">
     <div class="max-w-5xl mx-auto">
       <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Kaufen</h2>
       <p class="text-center text-gray-400 max-w-2xl mx-auto mb-16">
@@ -336,7 +472,7 @@ import Layout from '../layouts/Layout.astro';
         {[
           { title: "Sensorboard",    desc: "Fertig aufgebaut und getestet. Inkl. Firmware.",                      available: true  },
           { title: "GasBee",         price: "Selbstbau", desc: "Kabellose BLE-Gaswaage mit Akku. Aktuell als Selbstbau (Quellen auf GitHub) – eigene Platine in Entwicklung.", available: false, badge: "Platine in Entwicklung", href: "https://github.com/Sharki-66/womo-home-esp32" },
-          { title: "Waageplattform", desc: "1 Wägemodul inkl. Wägezellen und Platte (pro Gasflasche).",           available: true  },
+          { title: "Waageplattform", desc: "Achteckige Trespa-Platte (6 mm) mit 4 Wägezellen à 50 kg, Kabel in gefrästen Nuten, JST-XH-Stecker an der Kante – eine pro Gasflasche. Pläne siehe Mechanik.", available: true  },
         ].map(p => (
           <div class="rounded-2xl p-6 flex flex-col gap-3" style={`background:var(--c-bg-surface);border:1px solid var(--c-border);opacity:${p.available ? '1' : '0.7'}`}>
             <div class="flex items-start justify-between gap-2">
@@ -371,7 +507,7 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="py-24 px-4 bg-gray-900">
+  <section id="faq" class="py-24 px-4 bg-gray-950">
     <div class="max-w-3xl mx-auto">
       <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">Häufige Fragen</h2>
       <div class="space-y-6">
@@ -424,7 +560,7 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- KONTAKT -->
-  <section id="kontakt" class="py-24 px-4 bg-gray-950">
+  <section id="kontakt" class="py-24 px-4 bg-gray-900">
     <div class="max-w-2xl mx-auto text-center">
       <h2 class="text-3xl md:text-4xl font-bold mb-4">Kontakt & Anfrage</h2>
       <p class="text-gray-400 mb-12">
