@@ -66,3 +66,25 @@
   background: var(--c-bg-card) !important;
   border-color: var(--c-border) !important;
 }
+
+/* Akzentfarbe im Tag-Modus: Amber-400 ist auf Hellblau nicht lesbar -> dunkles Bernstein */
+[data-theme="day"] {
+  --c-accent:       #92400e;  /* amber-800, Kontrast > 5:1 auf --c-bg-deep/--c-bg-surface */
+  --c-accent-hover: #78350f;  /* amber-900 */
+}
+[data-theme="day"] .text-amber-400,
+[data-theme="day"] .text-amber-300 { color: var(--c-accent) !important; }
+[data-theme="day"] .hover\:text-amber-400:hover { color: var(--c-accent-hover) !important; }
+[data-theme="day"] .border-amber-400,
+[data-theme="day"] .hover\:border-amber-400:hover { border-color: var(--c-accent) !important; }
+[data-theme="day"] .border-amber-400\/20,
+[data-theme="day"] .border-amber-400\/30,
+[data-theme="day"] .border-amber-400\/40,
+[data-theme="day"] .hover\:border-amber-400\/40:hover,
+[data-theme="day"] .hover\:border-amber-400\/60:hover { border-color: rgba(146,64,14,0.45) !important; }
+[data-theme="day"] .bg-amber-400\/5,
+[data-theme="day"] .bg-amber-400\/10 { background-color: rgba(146,64,14,0.08) !important; }
+[data-theme="day"] .hover\:bg-amber-400\/20:hover { background-color: rgba(146,64,14,0.16) !important; }
+[data-theme="day"] .hover\:ring-amber-400:hover { --tw-ring-color: var(--c-accent) !important; }
+/* volle Amber-Buttons bleiben gelb, Schrift darauf dunkel */
+[data-theme="day"] .bg-amber-400 { color: #1c1917 !important; }
