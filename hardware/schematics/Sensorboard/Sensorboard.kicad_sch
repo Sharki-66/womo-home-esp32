@@ -7518,12 +7518,6 @@
 		(uuid "76599f58-225e-47fe-9407-862de7956589")
 	)
 	(junction
-		(at 242.57 72.39)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "772f22b6-f078-4ddd-b7a9-edc528f103ed")
-	)
-	(junction
 		(at 138.43 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7558,12 +7552,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8156c96d-5148-4e2b-9193-f3aa797d3176")
-	)
-	(junction
-		(at 240.03 72.39)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8381e306-0135-40bb-901b-6107d721176c")
 	)
 	(junction
 		(at 251.46 179.07)
@@ -8171,6 +8159,16 @@
 	)
 	(wire
 		(pts
+			(xy 247.65 72.39) (xy 358.14 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09dc541c-63fa-49c0-8aa7-72dad49c8284")
+	)
+	(wire
+		(pts
 			(xy 74.93 193.04) (xy 76.2 193.04)
 		)
 		(stroke
@@ -8298,16 +8296,6 @@
 			(type default)
 		)
 		(uuid "1042afb4-6f6b-4e8b-ad7a-3736b1605a08")
-	)
-	(wire
-		(pts
-			(xy 240.03 72.39) (xy 242.57 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "104787be-a111-4dd8-b265-adf0b48049fb")
 	)
 	(wire
 		(pts
@@ -8991,16 +8979,6 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 69.85) (xy 234.95 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "37da07a7-252f-479d-96dd-a2afdc445a9c")
-	)
-	(wire
-		(pts
 			(xy 191.77 214.63) (xy 256.54 214.63)
 		)
 		(stroke
@@ -9371,16 +9349,6 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 69.85) (xy 356.87 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "49c0f024-1bef-47db-8a96-beb6ffdee653")
-	)
-	(wire
-		(pts
 			(xy 100.33 96.52) (xy 100.33 104.14)
 		)
 		(stroke
@@ -9571,13 +9539,13 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 73.66) (xy 247.65 76.2)
+			(xy 247.65 72.39) (xy 247.65 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "562d970e-2857-43c6-9726-4c03916e5ab9")
+		(uuid "559f3a20-7f79-4a1b-9f78-23769032f291")
 	)
 	(wire
 		(pts
@@ -9598,16 +9566,6 @@
 			(type default)
 		)
 		(uuid "577f1eeb-df0e-403a-aa9d-bd14ca9f8978")
-	)
-	(wire
-		(pts
-			(xy 242.57 72.39) (xy 242.57 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5801d546-7df9-4337-87c1-dbfd8cefb817")
 	)
 	(wire
 		(pts
@@ -9848,16 +9806,6 @@
 			(type default)
 		)
 		(uuid "64380b7a-cfc9-44cb-806b-42f5a5922c7b")
-	)
-	(wire
-		(pts
-			(xy 234.95 72.39) (xy 240.03 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "64923017-2cd9-4a5e-9064-f48d32f1350e")
 	)
 	(wire
 		(pts
@@ -10188,16 +10136,6 @@
 			(type default)
 		)
 		(uuid "76dcbe21-cf70-4d1e-bbb2-d6789a01fa52")
-	)
-	(wire
-		(pts
-			(xy 242.57 72.39) (xy 358.14 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7706991a-1353-4251-b042-936ed3bc91f3")
 	)
 	(wire
 		(pts
@@ -10921,6 +10859,16 @@
 	)
 	(wire
 		(pts
+			(xy 242.57 69.85) (xy 242.57 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a33f311e-88c4-4cab-9577-56e585c3f227")
+	)
+	(wire
+		(pts
 			(xy 120.65 114.3) (xy 120.65 154.94)
 		)
 		(stroke
@@ -11381,16 +11329,6 @@
 	)
 	(wire
 		(pts
-			(xy 240.03 73.66) (xy 247.65 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bbeef90e-3e84-4b06-8cd2-b39ff53c439a")
-	)
-	(wire
-		(pts
 			(xy 213.36 165.1) (xy 229.87 165.1)
 		)
 		(stroke
@@ -11638,16 +11576,6 @@
 			(type default)
 		)
 		(uuid "cce2df8f-9b0b-4ec9-929c-02db02bbed6d")
-	)
-	(wire
-		(pts
-			(xy 240.03 72.39) (xy 240.03 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cceb8e4e-bd6a-4cb6-910e-54732221d3b9")
 	)
 	(wire
 		(pts
@@ -12458,6 +12386,16 @@
 			(type default)
 		)
 		(uuid "f6954dc1-3ed5-49e2-ac5a-de79616b8de9")
+	)
+	(wire
+		(pts
+			(xy 242.57 69.85) (xy 356.87 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6adb4a2-1a97-49f4-8cfd-f5416f4ecfd8")
 	)
 	(wire
 		(pts
@@ -19664,7 +19602,7 @@
 				)
 			)
 		)
-		(property "Value" "Wassertank LT45x"
+		(property "Value" "Frischwasser LT45x"
 			(at 190.5 246.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21810,7 +21748,7 @@
 				)
 			)
 		)
-		(property "Value" "Abwassertank LT45x"
+		(property "Value" "Grauwasser LT45x"
 			(at 212.09 246.38 0)
 			(show_name no)
 			(do_not_autoplace no)
