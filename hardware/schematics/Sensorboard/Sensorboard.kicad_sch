@@ -7,7 +7,7 @@
 	(title_block
 		(title "WoMoHome Sensorboard")
 		(date "2026-06-14")
-		(rev "0.6")
+		(rev "0.6a")
 		(company "Hajo Harms / WoMoHome")
 		(comment 1 "BME680/BME260 (Wetter), BNO055 (IMU), PCF8523 (RTC)")
 		(comment 2 "ESP32-S3-DevKitC")
@@ -12567,7 +12567,7 @@
 		)
 		(uuid "2c7f4959-541b-4ab6-a6cd-ece42b9b430b")
 	)
-	(label "Pumpe"
+	(label "Licht"
 		(at 255.27 86.36 180)
 		(effects
 			(font
@@ -12617,7 +12617,7 @@
 		)
 		(uuid "9baa15fb-1fb5-4207-af6c-fc0a72d10082")
 	)
-	(label "Licht"
+	(label "Pumpe"
 		(at 255.27 83.82 180)
 		(effects
 			(font
@@ -12647,7 +12647,7 @@
 		)
 		(uuid "a5d68e6c-c041-48e6-975e-da3e75a85327")
 	)
-	(label "Pumpe"
+	(label "Licht"
 		(at 334.01 148.59 0)
 		(effects
 			(font
@@ -12687,7 +12687,7 @@
 		)
 		(uuid "bff29819-44cb-4fcd-a3f6-d4554813475d")
 	)
-	(label "Licht"
+	(label "Pumpe"
 		(at 335.28 168.91 0)
 		(effects
 			(font

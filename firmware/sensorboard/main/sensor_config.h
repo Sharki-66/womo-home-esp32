@@ -26,8 +26,8 @@
  *   (ADC1_CH6, RTC, GPIO7) Display 5V | I/O/T|  🟨 |    7 | 7          S         7 | 41   | 🟩  | I/O/T | MTDI, GPIO41
  *     (ADC2_CH4, RTC, GPIO15) I2C SCL | I/O/T|  🟨 |   15 | 8          3         8 | 40   | 🟩  | I/O/T | MTDO, GPIO40
  *     (ADC2_CH5, RTC, GPIO16) I2C SDA | I/O/T|  🟨 |   16 | 9          -         9 | 39   | 🟩  | I/O/T | MTCK, GPIO39
- *(ADC2_CH6, U1TXD, RTC, GPIO17) Licht | I/O/T|  🟨 |   17 | 10         W        10 | 38   | 🟨  | I/O/T | RGB_LED  (GPIO38)
- *(ADC2_CH7, U1RXD, RTC, GPIO18) Pumpe | I/O/T|  🟨 |   18 | 11         R        11 | 37   | 🟥  | I/O/T | ⚠ PSRAM (GPIO37, nicht nutzbar!)
+ *(ADC2_CH6, U1TXD, RTC, GPIO17) Pumpe | I/O/T|  🟨 |   17 | 10         W        10 | 38   | 🟨  | I/O/T | RGB_LED  (GPIO38)
+ *(ADC2_CH7, U1RXD, RTC, GPIO18) Licht | I/O/T|  🟨 |   18 | 11         R        11 | 37   | 🟥  | I/O/T | ⚠ PSRAM (GPIO37, nicht nutzbar!)
  *               (ADC1_CH7, RTC) GPIO8 | I/O/T|  ⬜ |    8 | 12         O        12 | 36   | 🟥  | I/O/T | ⚠ PSRAM (GPIO36, nicht nutzbar!)
  *                ADC1_CH2, RTC, GPIO3 | I/O/T|  ⬜ |    3 | 13         O        13 | 35   | 🟥  | I/O/T | ⚠ PSRAM (GPIO35, nicht nutzbar!)
  *                   GPIO46, STRAP/LOG | I/O/T|  🟩 |   46 | 14         M        14 | 0    | 🟩  | I/O/T | BOOT/STRAP, GPIO0
@@ -326,11 +326,11 @@
 //   GPIO → 4k7 → 2N7002 (Gate-Pulldown 100k) → zieht Gate des P-Kanal
 //   IRLML2244 (Pull-up 100k an +12V) → schaltet +12V auf J5
 //   Multimedia: GPIO13 → R37 → Q3 → Q8 → J5.10
-//   GPIO18 → R35 → Q4 → Q9  → J5.9 = Licht  (Schaltplan-Netz "/Pumpe")
-//   GPIO17 → R36 → Q5 → Q10 → J5.8 = Pumpe  (Schaltplan-Netz "/Licht")
-// Schaltplan Rev 0.6 hat Licht/Pumpe an J5 vertauscht. Laut Datenblatt LT 45x
-// (hardware/datasheets/LT 45x.pdf) ist Pin 8 = Pumpe, Pin 9 = Licht. Korrektur nur
-// hier in der Firmware (2026-11-27); beide Kanäle sind identisch aufgebaut.
+//   GPIO18 → R35 → Q4 → Q9  → J5.9 = Licht  (Schaltplan-Netz "/Licht")
+//   GPIO17 → R36 → Q5 → Q10 → J5.8 = Pumpe  (Schaltplan-Netz "/Pumpe")
+// Laut Datenblatt LT 45x (hardware/datasheets/LT 45x.pdf) ist Pin 8 = Pumpe,
+// Pin 9 = Licht. Schaltplan Rev 0.6 hatte die Netznamen vertauscht (Kupfer gleich);
+// ab Rev 0.6a umbenannt (2026-12-05). Rev 0.6 und 0.6a sind hier elektrisch gleich.
 // Rev 5: Licht/Pumpe-Transistoren nicht bestückt, Zuordnung dort ohne Wirkung.
 // (Der frühere Konflikt mit den Tank-Stufensonden ist erledigt: ab Rev 6 auf GPIO9/10.)
 #define SENSOR_LIGHT_GPIO 18           // Schaltausgang: Licht, J5.9 (Firmware TODO)
