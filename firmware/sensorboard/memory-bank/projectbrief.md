@@ -20,7 +20,7 @@ Das Sensorboard ist das sensorische Herzstück des digitalen Wohnmobil-Cockpits.
 | Deep-Sleep + Touch-Wakeup | ✅ |
 | NTP + RTC-Sync (PCF8523) | ✅ |
 | INA226 Strom-/Leistungsmessung Eigenverbrauch Sensorboard/Display | ✅ |
-| Original WoMo-Tanksensoren (4-Stufen Reed-Schwimmer) | ❌ TODO (Hardware ab Platine Rev 0.6, GPIO10/9) |
+| Original-Tanksonden LT 45x (4 Edelstahl-Elektroden) | ✅ Firmware (2026-12-04), Schwellen noch einmessen |
 | NVS-Layer für Kalibrierung (HX711/Bat/Tank per Web-UI) | ❌ TODO |
 
 ## Hardware-Übersicht
@@ -35,7 +35,7 @@ Das Sensorboard ist das sensorische Herzstück des digitalen Wohnmobil-Cockpits.
 | Strom/Leistung | INA226 – Vbus 0–36V, ±81,92mV Shunt | I2C 0x40 |
 | Batterien | 2× ADC + Spannungsteiler | Kfz=GPIO4, Board=GPIO5 |
 | Tanks | 2× Votronic kapazitiv (0–1V) | Frisch=GPIO1, Grau=GPIO2 (ab Rev 0.6 an J9/J10) |
-| Tanks alt (ab Rev 0.6) | 2× Reed-Schwimmer über Widerstandsnetz | Frisch=GPIO10 (J2), Grau=GPIO9 (J3) |
+| Tanksonden alt (ab Rev 0.6) | 2× Elektrodensonde über Widerstandsnetz | Frisch=GPIO10 (J2), Grau=GPIO9 (J3) |
 | RTC | PCF8523 – Echtzeituhr | I2C 0x68 |
 | ESP-NOW | Funk zum Display, MAX3485 entfernt | GPIO8 (ehem. DE) im Deep-Sleep LOW |
 | I2C-Bus | 100 kHz, interne Pull-ups | SDA=GPIO16, SCL=GPIO15 |

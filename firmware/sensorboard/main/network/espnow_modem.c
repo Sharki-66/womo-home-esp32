@@ -117,6 +117,69 @@ static inline int adc_mv_to_percent_cal(int mv, int empty_mv, int full_mv)
     return ((mv - empty_mv) * 100) / (full_mv - empty_mv);
 }
 
+// Original-Tanksonde (Schaudt LT 45x, 4 Elektroden): mV am ADC -> 0/25/50/75/100 %.
+// Je mehr Elektroden eingetaucht sind, desto niedriger die Spannung (s. sensor_config.h).
+static int tank_stage_mv_to_percent(int mv, int thr25, int thr50, int thr75, int thr100)
+{
+    if (mv < thr100) return 100;
+    if (mv < thr75)  return 75;
+    if (mv < thr50)  return 50;
+    if (mv < thr25)  return 25;
+    return 0;
+}
+
+// Liest einen Tank je nach konfigurierter Quelle (SENSOR_TANKx_SRC).
+// *src_out = 'V' (Votronic) oder 'S' (Stufensonde). Verbrauchsrate nur bei 'V':
+// 25-%-Sprünge der Stufensonde ergeben keine sinnvolle Rate.
+static bool tank_read_stage(int tank, int *pct_out)
+{
+    int mv = 0;
+    int ch = (tank == 1) ? SENSOR_TANK1_STAGE_ADC_CHANNEL : SENSOR_TANK2_STAGE_ADC_CHANNEL;
+    if (analog_read_mv_avg(ch, &mv, 3) != ESP_OK) return false;
+    *pct_out = (tank == 1)
+        ? tank_stage_mv_to_percent(mv, SENSOR_TANK1_STAGE_25_MV, SENSOR_TANK1_STAGE_50_MV,
+                                   SENSOR_TANK1_STAGE_75_MV, SENSOR_TANK1_STAGE_100_MV)
+        : tank_stage_mv_to_percent(mv, SENSOR_TANK2_STAGE_25_MV, SENSOR_TANK2_STAGE_50_MV,
+                                   SENSOR_TANK2_STAGE_75_MV, SENSOR_TANK2_STAGE_100_MV);
+    // Info-Log zum Einmessen der Schwellen (TODO(messung) in sensor_config.h)
+    ESP_LOGI(TAG, "TANK-STUFE %s: %d mV -> %d %%", (tank == 1) ? "Frisch" : "Grau", mv, *pct_out);
+    return true;
+}
+
+static bool tank_read_percent(int tank, int *pct_out, char *src_out)
+{
+    const int src = (tank == 1) ? SENSOR_TANK1_SRC : SENSOR_TANK2_SRC;
+    const char *name = (tank == 1) ? "Frisch" : "Grau";
+    *pct_out = 0;
+
+    if (src == SENSOR_TANK_SRC_STAGES) {
+        *src_out = 'S';
+        return tank_read_stage(tank, pct_out);
+    }
+
+    int mv = 0;
+    int ch = (tank == 1) ? SENSOR_TANK1_ADC_CHANNEL : SENSOR_TANK2_ADC_CHANNEL;
+    bool vot_ok = (analog_read_mv_avg(ch, &mv, 3) == ESP_OK);
+    int min_mv = (tank == 1) ? SENSOR_TANK1_VOTRONIC_MIN_MV : SENSOR_TANK2_VOTRONIC_MIN_MV;
+
+    if (src == SENSOR_TANK_SRC_VOTRONIC || (vot_ok && mv >= min_mv)) {
+        *src_out = 'V';
+        if (!vot_ok) return false;
+        *pct_out = (tank == 1)
+            ? adc_mv_to_percent_cal(mv, SENSOR_TANK1_EMPTY_MV, SENSOR_TANK1_FULL_MV)
+            : adc_mv_to_percent_cal(mv, SENSOR_TANK2_EMPTY_MV, SENSOR_TANK2_FULL_MV);
+        if (src == SENSOR_TANK_SRC_AUTO) {
+            ESP_LOGI(TAG, "TANK-QUELLE %s: Votronic %d mV >= %d -> %d %%", name, mv, min_mv, *pct_out);
+        }
+        return true;
+    }
+
+    // AUTO: Votronic fehlt oder Tank leer -> Stufensonde
+    *src_out = 'S';
+    ESP_LOGI(TAG, "TANK-QUELLE %s: Votronic %d mV < %d -> Stufensonde", name, vot_ok ? mv : -1, min_mv);
+    return tank_read_stage(tank, pct_out);
+}
+
 static int64_t modem_epoch_ms(void)
 {
     struct timeval tv;
@@ -1165,22 +1228,36 @@ static void modem_publish_tank(void)
         s_tank_nvs_loaded = true;
     }
 
-    int mv = 0;
     cJSON *root = cJSON_CreateObject();
     if (!root) return;
     cJSON_AddStringToObject(root, "type", "tank");
 
-    bool tank1_ok = (analog_read_mv_avg(SENSOR_TANK1_ADC_CHANNEL, &mv, 3) == ESP_OK);
-    int tank1_pct = tank1_ok ? adc_mv_to_percent_cal(mv, SENSOR_TANK1_EMPTY_MV, SENSOR_TANK1_FULL_MV) : 0;
-    bool tank2_ok = (analog_read_mv_avg(SENSOR_TANK2_ADC_CHANNEL, &mv, 3) == ESP_OK);
-    int tank2_pct = tank2_ok ? adc_mv_to_percent_cal(mv, SENSOR_TANK2_EMPTY_MV, SENSOR_TANK2_FULL_MV) : 0;
+    // Letzte Quelle je Tank: bei Wechsel Rate-Basis neu setzen, sonst zählt der
+    // Sprung zwischen den Sensoren als Verbrauch.
+    static char s_tank1_src = 0, s_tank2_src = 0;
+    int tank1_pct = 0, tank2_pct = 0;
+    char tank1_src = 'V', tank2_src = 'V';
+    bool tank1_ok = tank_read_percent(1, &tank1_pct, &tank1_src);
+    bool tank2_ok = tank_read_percent(2, &tank2_pct, &tank2_src);
+    if (tank1_src != s_tank1_src) {
+        if (s_tank1_src) ESP_LOGW(TAG, "Tank Frisch: Quelle %c -> %c", s_tank1_src, tank1_src);
+        s_tank1_state.last_ts_us = 0;
+        s_tank1_src = tank1_src;
+    }
+    if (tank2_src != s_tank2_src) {
+        if (s_tank2_src) ESP_LOGW(TAG, "Tank Grau: Quelle %c -> %c", s_tank2_src, tank2_src);
+        s_tank2_state.last_ts_us = 0;
+        s_tank2_src = tank2_src;
+    }
+    const bool tank1_rate_ok = (tank1_src == 'V');
+    const bool tank2_rate_ok = (tank2_src == 'V');
 
     // Verbrauchsberechnung Frischwasser (100L, Verbrauch negativ)
     double tank1_liters = tank1_ok ? (tank1_pct / 100.0) * 100.0 : 0.0;
     double tank1_rate1h = 0.0, tank1_rate2h = 0.0, tank1_rest_h = 0.0;
     int64_t now_us = esp_timer_get_time();
     bool tank1_state_changed = false;
-    if (tank1_ok && s_tank1_state.last_ts_us > 0) {
+    if (tank1_ok && tank1_rate_ok && s_tank1_state.last_ts_us > 0) {
         double dt_s = (now_us - s_tank1_state.last_ts_us) / 1000000.0;
         if (dt_s >= SENSOR_TANK_RATE_MIN_DT_SEC) {
             double dt_h = dt_s / 3600.0;
@@ -1193,12 +1270,14 @@ static void modem_publish_tank(void)
             s_tank1_state.last_ts_us = now_us;
             tank1_state_changed = true;
         }
-    } else if (tank1_ok) {
+    } else if (tank1_ok && tank1_rate_ok) {
         s_tank1_state.last_liters = tank1_liters;
         s_tank1_state.last_ts_us = now_us;
     }
-    tank1_rate1h = s_tank1_state.rate1h;
-    tank1_rate2h = s_tank1_state.rate2h;
+    if (tank1_rate_ok) {
+        tank1_rate1h = s_tank1_state.rate1h;
+        tank1_rate2h = s_tank1_state.rate2h;
+    }
     // Restlaufzeit: Negativ bei Verbrauch
     if (tank1_rate2h < -0.1 && tank1_liters > 0) {
         tank1_rest_h = tank1_liters / (-tank1_rate2h);
@@ -1208,7 +1287,7 @@ static void modem_publish_tank(void)
     double tank2_liters = tank2_ok ? (tank2_pct / 100.0) * 92.0 : 0.0;
     double tank2_rate1h = 0.0, tank2_rate2h = 0.0, tank2_rest_h = 0.0;
     bool tank2_state_changed = false;
-    if (tank2_ok && s_tank2_state.last_ts_us > 0) {
+    if (tank2_ok && tank2_rate_ok && s_tank2_state.last_ts_us > 0) {
         double dt_s = (now_us - s_tank2_state.last_ts_us) / 1000000.0;
         if (dt_s >= SENSOR_TANK_RATE_MIN_DT_SEC) {
             double dt_h = dt_s / 3600.0;
@@ -1221,12 +1300,14 @@ static void modem_publish_tank(void)
             s_tank2_state.last_ts_us = now_us;
             tank2_state_changed = true;
         }
-    } else if (tank2_ok) {
+    } else if (tank2_ok && tank2_rate_ok) {
         s_tank2_state.last_liters = tank2_liters;
         s_tank2_state.last_ts_us = now_us;
     }
-    tank2_rate1h = s_tank2_state.rate1h;
-    tank2_rate2h = s_tank2_state.rate2h;
+    if (tank2_rate_ok) {
+        tank2_rate1h = s_tank2_state.rate1h;
+        tank2_rate2h = s_tank2_state.rate2h;
+    }
     // Zeit bis voll: Positiv bei Füllung
     double remaining_l = 92.0 - tank2_liters;
     if (tank2_rate2h > 0.1 && remaining_l > 0) {
@@ -1242,6 +1323,12 @@ static void modem_publish_tank(void)
     cJSON_AddNumberToObject(root, "t2", tank2_pct);
     cJSON_AddBoolToObject(root, "nc1", !tank1_ok);
     cJSON_AddBoolToObject(root, "nc2", !tank2_ok);
+    // Aktive Quelle: "V" = Votronic, "S" = Original-Stufensonde
+    char src_str[2] = {0};
+    src_str[0] = tank1_src;
+    cJSON_AddStringToObject(root, "s1", src_str);
+    src_str[0] = tank2_src;
+    cJSON_AddStringToObject(root, "s2", src_str);
     cJSON_AddNumberToObject(root, "t1_l", round2(tank1_liters));
     cJSON_AddNumberToObject(root, "t2_l", round2(tank2_liters));
     cJSON_AddNumberToObject(root, "t1_rate1h", round2(tank1_rate1h));
@@ -1251,9 +1338,9 @@ static void modem_publish_tank(void)
     cJSON_AddNumberToObject(root, "t2_rate2h", round2(tank2_rate2h));
     cJSON_AddNumberToObject(root, "t2_rest_h", round2(tank2_rest_h));
     
-    ESP_LOGI(TAG, "TANK: Frisch=%d%% (%.1fL), rate=%.2f/%.2f L/h, rest=%.1fh | Grau=%d%% (%.1fL), rate=%.2f/%.2f L/h, rest=%.1fh",
-             tank1_pct, tank1_liters, tank1_rate1h, tank1_rate2h, tank1_rest_h,
-             tank2_pct, tank2_liters, tank2_rate1h, tank2_rate2h, tank2_rest_h);
+    ESP_LOGI(TAG, "TANK: Frisch[%c]=%d%% (%.1fL), rate=%.2f/%.2f L/h, rest=%.1fh | Grau[%c]=%d%% (%.1fL), rate=%.2f/%.2f L/h, rest=%.1fh",
+             tank1_src, tank1_pct, tank1_liters, tank1_rate1h, tank1_rate2h, tank1_rest_h,
+             tank2_src, tank2_pct, tank2_liters, tank2_rate1h, tank2_rate2h, tank2_rest_h);
     
     modem_send_frame("tank", root, false);
     cJSON_Delete(root);

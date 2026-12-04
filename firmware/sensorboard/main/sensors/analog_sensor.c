@@ -141,6 +141,12 @@ esp_err_t analog_init(void)
     configure_channel(ADC_CHANNEL_4); // GPIO5 (Batt2 Board)
     configure_channel(ADC_CHANNEL_0); // GPIO1 (Tank1 Frisch)
     configure_channel(ADC_CHANNEL_1); // GPIO2 (Tank2 Grau)
+#if SENSOR_TANK1_SRC != SENSOR_TANK_SRC_VOTRONIC
+    configure_channel((adc_channel_t)SENSOR_TANK1_STAGE_ADC_CHANNEL); // GPIO10 (J2 Stufensonde Frisch)
+#endif
+#if SENSOR_TANK2_SRC != SENSOR_TANK_SRC_VOTRONIC
+    configure_channel((adc_channel_t)SENSOR_TANK2_STAGE_ADC_CHANNEL); // GPIO9 (J3 Stufensonde Grau)
+#endif
 
     init_adc_calibration();
 

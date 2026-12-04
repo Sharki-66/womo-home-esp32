@@ -136,6 +136,8 @@ typedef struct {
         float tank2_rate1h;  // L/h (1h-Fenster, positiv=Füllrate)
         float tank2_rate2h;  // L/h (2h-Fenster)
         float tank2_rest_h;  // Zeit bis voll Stunden
+        char tank1_src;      // Quelle: 'V' Votronic, 'S' Original-Stufensonde, 0 = unbekannt
+        char tank2_src;
     } tank;
     
     // GPS/GNSS

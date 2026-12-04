@@ -1,11 +1,17 @@
 # Active Context – WoMoHome Sensorboard
 
-*Stand: 2026-11-30*
+*Stand: 2026-12-04*
 
 ## Aktueller Branch
 `main`
 
 ## Laufende Arbeiten
+
+### Original-Tanksonden J2/J3 (2026-12-04, gebaut, Hardware-Test offen)
+Sonden = Edelstahl-Elektroden (Nutzer). Pinbelegung aus Datenblatt LT 45x Anhang A: 1 Voll, 2 3/4, 3 1/2, 4 1/4, 5 Basis (passt zu 1k/2k2/4k7/10k). Entscheidungen: `SENSOR_TANKx_SRC` = AUTO (Nutzer: Votronic hat Vorrang, Fallback auf alte Sonde). Votronic gilt ab 50 mV (Messung Nutzer: leerer 10-l-Kanister 7 mV); „nicht gesteckt“ vs. „leer“ nicht unterscheidbar, für den Fallback egal. Quellwechsel setzt Rate-Basis zurück, Rate/Restzeit bei Sonde = 0. Topic `tank` + `s1`/`s2` ("V"/"S", Frame max. ~225 Byte), Display zeigt „Frisch [V]“ / „Grau [S]“ (Nutzerwunsch). Code: `tank_read_percent()`/`tank_read_stage()` in `espnow_modem.c`, `tank_captions_update()` in `display/main/main.c`. **Sensorboard + Display zusammen flashen.**
+**Teststand 2026-12-04 (Grau, Brücken J3, Basis = innerster Pin):** 0/25/50/75 % ok, 100 % zeigt 75 %. Vermutung: nur Brücke Pin 1 gesteckt (1k allein ≈ 300 mV > Schwelle 280) statt aller vier (≈ 177 mV). Offen: mit allen Brücken prüfen + mV aus `TANK-STUFE` notieren; bei Bestätigung Schwellen auf 2400/1200/700/340 mV (deckt Einzel- und Kumulativ-Brücken ab, noch nicht freigegeben).
+**Test:** Frisch (Votronic dran) → `[V]`, Votronic abziehen → `[S]` + Log `Quelle V -> S`, ADC-mV ohne Votronic notieren. Grau (kein Votronic) → `[S]`, Brücken J2/J3 Pin 4..1 → Pin 5, Log `TANK-STUFE … mV -> … %` (erwartet ~1650/800/380/180 mV). Im Fahrzeug je Stufe mV notieren, Schwellen in `sensor_config.h` nachziehen.
+
 
 ### Abgleich Gerätezuordnung, Topic `cfg` (2026-11-30, nicht gebaut)
 Anlass: neues Sensorboard hatte keine GasBee-MACs – Display-Assistent kalibriert bei schon zugeordneter MAC nur und sendet kein `gasbee_config`, einen Abgleich gab es nicht. Lösung (Option C, Nutzerentscheidung): Display = Quelle der Wahrheit, Sensorboard meldet alle 10 s (Eco 60 s) `{type:"cfg",crc}` über die aktiven Filter (`gasbee_ble_scanner_get_filter`, `ruuvi_ble_scanner_get_filter`, `firmware/shared/womo_cfg_sync.h`), Display sendet bei Abweichung `gasbee_config` + `ruuvi_config` (max. alle 30 s). Nicht in `ctrl`, weil `ctrl` mit 32-Zeichen-SSID schon ~256 Byte erreicht. **Mit Display zusammen flashen.**
@@ -15,7 +21,7 @@ Anlass: neues Sensorboard hatte keine GasBee-MACs – Display-Assistent kalibrie
 Neu platziert, mit Freerouting (DSN-Modus, Verjüngung aus) geroutet, alle Bahnen 0,2 mm, GND-Flächen beidseitig + 155 Stitching-Vias, DRC 0 Fehler (Ausschlüsse: starved_thermal J7.2/J3.5, Bibliothek U4/U6, Bestückungsdruck DevKit). Fertigungsdaten `hardware/schematics/Sensorboard/production/SensorBoard_Rev_0.6.zip`. Commits `3eb646a`, `be2d6e6`.
 Firmware: `SENSOR_BOARD_REV` steht seit 2026-12-01 auf 6 (Rev 0.6 verbaut). Bei 6 werden 12V EIN/AUS getauscht (GPIO12 = EIN, GPIO11 = AUS, Schaltplan seit `25c2ed2` so, vom Nutzer bestätigt). Bootlog `Platine Rev N (…)`.
 J5-Abgleich mit Datenblatt LT 45x (2026-11-27): Pins 1–7/10 stimmen, Licht/Pumpe im Schaltplan vertauscht (Pin 8 = Pumpe, Pin 9 = Licht) → nur Firmware korrigiert: Licht = GPIO18, Pumpe = GPIO17 (beim Nutzer unbenutzt). Offen: J5.5 („− Fühler WB“) liegt auf GND – im Fahrzeug gegen Masse messen.
-**Nach Einbau Rev 0.6 (offen):** EBL-Relais EIN/AUS testen (Q6/Q7 jetzt N-Kanal), Votronic-Tanks an J9/J10 gegen Multimeter prüfen (4k7 + Z-Diode neu), Reed-Tanks J2/J3 (GPIO10/9): Pin → Füllstufe messen, dann Firmware.
+**Nach Einbau Rev 0.6 (offen):** EBL-Relais EIN/AUS testen (Q6/Q7 jetzt N-Kanal), Votronic-Tanks an J9/J10 gegen Multimeter prüfen (4k7 + Z-Diode neu), Tanksonden J2/J3 (GPIO10/9): Schwellen einmessen (s. o.).
 
 INA226 auf Rev 0.6 misst nicht (Sense-Eingänge kurzgeschlossen, Hardwarefehler) – Details und Umbau in `hardware/schematics/Sensorboard/memory-bank/`.
 Firmware: Vorzeichen-Korrektur für Shunt/Strom in `ina226_sensor.c` (`ina226_fix_sign`), weil die Library die Register als `uint16_t` liest.
@@ -267,7 +273,7 @@ wieder ein Modul vor `ble_manager_init()` auf den Manager zugreift.
 ## Offene Entscheidungen / TODOs
 
 1. **BNO055 (IMU):** Antwortet nicht im I2C-Scan (erwartet 0x28/0x29, gefunden: 0x40/0x68/0x76/0x77) → Hardwarefehler auf neuer Platine klären
-2. **Original WoMo-Tanksensoren:** 4-Stufen Reed-Schwimmer (5 Leitungen) noch nicht implementiert. Ab Rev 0.6 an GPIO10 (Frisch, J2) und GPIO9 (Grau, J3), Schaltung in `sensor_config.h`
+2. **Original-Tanksonden:** Firmware fertig (2026-12-04), Schwellen im Fahrzeug einmessen; Elektrolyse durch Dauer-Gleichspannung beobachten
 3. **Kalibrierungs-Web-UI:** HX711/Batterie/Tank-Kalibrierung aktuell hardcodiert in `sensor_config.h`, NVS-Layer + Web-UI fehlt noch
 4. **Deep Sleep:** Noch nicht getestet auf neuer Platine
 

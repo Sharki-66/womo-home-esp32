@@ -63,8 +63,8 @@ TODO(Hardware): Lage der Touch-Fläche (Sensorboard GPIO6) im Fahrzeug beschreib
 | 3 | **Titel und Uhrzeit** | Uhrzeit vom Router/GPS bzw. der Uhr im Sensorboard | – |
 | 4 | **Wettersymbol** | aktuelles Wetter am Standort | **Tippen** öffnet die [5-Tage-Vorhersage](#6-wetter) |
 | 5 | **Luftwerte außen** | Luftdruck mit Trendpfeil, Feuchte, Temperatur | – |
-| 6 | **Frischwasser-Werte** | Liter, Verbrauch in L/h (negativ = Verbrauch), Restlaufzeit in Stunden | – |
-| 7 | **Tanks** Frisch / Grau | Füllstand in %. Farbe nach [Grenzwerten](#grenzwerte) | – |
+| 6 | **Frischwasser-Werte** | Liter, Verbrauch in L/h (negativ = Verbrauch), Restlaufzeit in Stunden. Mit den Original-Tanksonden des Fahrzeugs bleiben Verbrauch und Restlaufzeit bei 0 | – |
+| 7 | **Tanks** Frisch / Grau | Füllstand in %. Hinter dem Namen steht, welcher Sensor misst: **[V]** = Votronic-Sensor (stufenlos), **[S]** = Original-Tanksonde des Fahrzeugs (nur 0/25/50/75/100 %). Der Votronic hat Vorrang; meldet er nichts (nicht angeschlossen oder Tank leer), gilt die Original-Sonde. Ein leerer Tank und eine abgezogene Sonde sehen gleich aus (0 %). Farbe nach [Grenzwerten](#grenzwerte) | – |
 | 8 | **220 V** (Blitz) | Landstrom: gelb = vorhanden, grau = nicht vorhanden | nur Anzeige |
 | 9 | **Luftwerte innen** | Feuchte, Temperatur; mit Luftgütesensor zusätzlich bVOC, CO2 und IAQ (grün/orange/rot) | **Lange drücken** wechselt zur Einfachansicht (nur Feuchte und Temperatur) und zurück |
 | 10 | **Gas-Werte** | „Gas (V)“ bzw. „(H)“ = gerade benutzte Flasche vorne/hinten, Restgas in kg, Verbrauch in g/h, Restlaufzeit in Stunden. „nc“ = keine Messung | – |
@@ -104,14 +104,15 @@ TODO(Hardware): Lage der Touch-Fläche (Sensorboard GPIO6) im Fahrzeug beschreib
 
 ## 5. Statuszeile, Warnungen und Alarme
 
-Die Statuszeile (Nr. 18) zeigt **„Status: OK“** oder die wichtigste Meldung, z. B. „Status: Warnung (Bat)“. Gibt es mehrere, steht dahinter „+1“, „+2“ usw.
+Die Statuszeile (Nr. 18) zeigt **„Status: OK“** oder die wichtigste Meldung mit ihrem Grund, z. B. „Status: Warnung (Gas Vorne 8%)“, „Status: Alarm (Wasser 0%)“ oder „Status: Warnung (Tank: keine Daten)“. Gibt es mehrere, steht dahinter „+1“, „+2“ usw.
 
 | Kürzel | Quelle |
 |---|---|
-| Gas | Gasflasche unter Grenzwert |
-| Wasser | Frischwasser unter Grenzwert |
-| Abw. | Grauwasser über Grenzwert |
+| Gas Vorne / Hinten … % | Gasflasche unter Grenzwert (Füllstand dahinter) |
+| Wasser … % | Frischwasser unter Grenzwert |
+| Abw. … % | Grauwasser über Grenzwert |
 | Bat | Batteriespannung niedrig |
+| Gas / Tank / Bat: keine Daten | Sensorboard ist erreichbar, schickt diese Werte aber seit 3 Sendeintervallen nicht mehr (normal 30 s, bei dunklem Display 3 min) |
 | Sensor | keine Daten vom Sensorboard |
 | IAQ | schlechte Innenluft (IAQ ab 150 Warnung, ab 250 Alarm) |
 | Tarif | Mobilfunk-Tarif läuft ab oder ist abgelaufen |
@@ -122,7 +123,7 @@ Die Statuszeile (Nr. 18) zeigt **„Status: OK“** oder die wichtigste Meldung,
 - Eine neue Warnung oder ein neuer Alarm erzeugt einen **Ton** (bei eingeschalteten Systemtönen) und kann das dunkle Display einschalten (Einstellung „Bei Meldung einschalten“).
 - Meldungen **bleiben stehen**, auch wenn der Wert wieder gut ist – damit nichts unbemerkt durchrutscht.
 - **Tippen auf die Statuszeile quittiert** die angezeigte Meldung; die nächste offene rückt nach.
-- Eine quittierte Meldung verschwindet, sobald der Wert wieder etwa 3 s lang in Ordnung ist.
+- Eine quittierte Meldung verschwindet, sobald der Wert wieder etwa 3 s lang in Ordnung ist. Solange der Wert schlecht bleibt, kommt sie nach dem Quittieren nicht wieder – erst wenn es schlimmer wird (Warnung → Alarm).
 - Die **Farben der Anzeigen** (Tank, Flasche, Batterie) zeigen dagegen immer den aktuellen Zustand.
 
 TODO(Bild): Screenshot mit Warnung in der Statuszeile.

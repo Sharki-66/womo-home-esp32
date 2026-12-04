@@ -57,7 +57,7 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
 | `ctrl` | 2 s | `pwr_on` (12V-Sense GPIO14, s. Abschnitt „12V Bordnetz"), `radio_on`, `ac_present`, `uptime`, `heap` (ehemals `hb`), `ssid`, optional `eco` (nur `true`), `rtc_bat_low`, `rtc_bat_switched`, `rssi`, `wifi_trial` |
 | `imu` | 2 s | `yaw_deg`, `pitch_deg`, `roll_deg`, `hdg`, `cal`, `calibrated` |
 | `bat` | 5 s | `b1`, `b2` (V), `nc1`, `nc2` |
-| `tank` | 10 s | `t1`, `t2` (%), `t1_l`, `t2_l` (L), Rate-Felder |
+| `tank` | 10 s | `t1`, `t2` (%), `t1_l`, `t2_l` (L), Rate-Felder; `s1`/`s2` = aktive Quelle `"V"` Votronic (GPIO1/2, stufenlos) oder `"S"` Original-Elektrodensonde (GPIO10/9, 0/25/50/75/100 %, Rate-Felder = 0); `SENSOR_TANKx_SRC` VOTRONIC/STAGES/AUTO, AUTO (Standard): Votronic hat Vorrang ab `SENSOR_TANKx_VOTRONIC_MIN_MV` (50 mV, leerer Tank misst 7 mV), darunter (Votronic fehlt oder leer) gilt die Stufensonde, Quellwechsel setzt Rate-Basis zurück |
 | `hx` | 10 s | `src` (`hx`/`ble`/`none`), `a`, `b` (kg), `sum`, `nc`; bei `src:"ble"` `batt_a_mv`, `batt_a_pct`, `chg_a`, `cal_a`, `cfg_a` (nur wenn an USB/Konfigurationsmodus, analog `_b`) |
 | `gas` | 10 s | `src`, `active`, `net`, `rate1h`, `rate2h`, `rest_h`, ... |
 | `bme_in` | 10 s | `chip` (`bme680`/`bme280`/`bme260`/`ruuvi`), `addr`, `temp_c`, `rh_pct`, `press_hpa`, `ts`; nur BME680: `gas_kohm` (wenn Gas gültig) sowie – erst wenn BSEC einen IAQ-Wert liefert (nach Burn-in) – `iaq`, `iaq_acc` (0–3), `eco2_ppm`, `bvoc_ppm`; Ruuvi-Fallback zusätzlich `batt_mv` |
@@ -147,8 +147,8 @@ Wenn kein SSID in NVS: Sensorboard sendet `type:"wifi_pass_request"` per ESP-NOW
 
 ## Pin-Übersicht (Kurzfassung)
 ```
-GPIO1  Tank1 Frisch (ADC1_CH0)     GPIO9  Rev 0.5 frei; Rev 0.6 Reed-Tank Grau (J3)
-GPIO2  Tank2 Grau  (ADC1_CH1)      GPIO10 Rev 0.5 frei; Rev 0.6 Reed-Tank Frisch (J2)
+GPIO1  Tank1 Frisch (ADC1_CH0)     GPIO9  Rev 0.5 frei; Rev 0.6 Tanksonde Grau (J3)
+GPIO2  Tank2 Grau  (ADC1_CH1)      GPIO10 Rev 0.5 frei; Rev 0.6 Tanksonde Frisch (J2)
 GPIO4  Batt1 Kfz  (ADC1_CH3)       GPIO8  ehem. RS485 DE, im Deep-Sleep LOW
 GPIO5  Batt2 Board (ADC1_CH4)      GPIO11 12V LBE EIN (Rev 0.6: AUS), Relais-Puls
 GPIO6  Touch-Wakeup (TOUCH_PAD6)   GPIO12 12V LBE AUS (Rev 0.6: EIN), Relais-Puls

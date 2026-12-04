@@ -15,7 +15,7 @@ ESP-IDF v5.5.2 · ESP32-S3-WROOM-1 (N16R8)
 | **INA226** | Strom-/Leistungsmessung Eigenverbrauch Sensorboard-/Display-Einheit (Vbus 0–36V, ±81,92mV Shunt) | I2C 0x40 |
 | **Batterien** | 2× ADC mit Spannungsteiler | Kfz=GPIO4, Board=GPIO5 |
 | **Tanks** | 2× Votronic kapazitiv (0–1V) | Frisch=GPIO1 (100L), Grau=GPIO2 (92L); ab Rev 0.6 an J9/J10 |
-| **Tanks alt** (ab Rev 0.6) | 2× Original-WoMo-Reed-Schwimmer (4 Stufen) über Widerstandsnetz, Firmware TODO | Frisch J2=GPIO10, Grau J3=GPIO9 |
+| **Tanksonden alt** (ab Rev 0.6) | 2× Schaudt-LT-45x-Sonde (4 Edelstahl-Elektroden) über Widerstandsnetz, 0/25/50/75/100 % | Frisch J2=GPIO10, Grau J3=GPIO9 |
 | **RTC** | PCF8523 – Echtzeituhr | I2C 0x68 |
 | **ESP-NOW** | Funkverbindung zum Display (ersetzt seit 2026-06 RS485/MAX3485, Transceiver aus Schaltplan entfernt) | GPIO8 (ehem. DE) im Deep-Sleep LOW |
 | **I2C** | 100 kHz, interne Pull-ups | SDA=GPIO16, SCL=GPIO15 |
@@ -39,7 +39,7 @@ ESP-IDF v5.5.2 · ESP32-S3-WROOM-1 (N16R8)
 Alle Batterie-/Sense-Kanäle: **100 kΩ / 22 kΩ** Teiler → Faktor 122/22.
 - Batterien: 12V → ~2,17V am ADC (BZV55B3V3 Zener-Schutz)
 - Tanks: Votronic 0–1V → direkt am ADC, 0–1000 mV = 0–100%. Ab Rev 0.6: 4k7 in Reihe, BZV55B3V3 am ADC, 100k nach GND, Sensorversorgung +12V an J9/J10 Pin 1
-- Tanks alt (ab Rev 0.6): Pull-up 10k an 3,3V, Stufenwiderstände 1k/2k2/4k7/10k an Pin 1–4, 10k zum ADC; Zuordnung Pin → Füllstufe noch zu messen (siehe `sensor_config.h`)
+- Tanksonden alt (ab Rev 0.6): Pull-up 10k an 3,3V, Stufenwiderstände 1k/2k2/4k7/10k an Pin 1–4 (= Voll/3/4/1/2/1/4 laut Datenblatt LT 45x), Pin 5 = Basis/GND, 10k zum ADC. Quelle pro Tank per `SENSOR_TANK1_SRC`/`SENSOR_TANK2_SRC`: VOTRONIC, STAGES oder AUTO (Standard): Votronic hat Vorrang ab `SENSOR_TANKx_VOTRONIC_MIN_MV` (50 mV, leerer Tank misst 7 mV), darunter (Votronic fehlt oder leer) gilt die Stufensonde; Log `TANK-QUELLE`, Wechsel setzt die Rate-Basis zurück; Stufenschwellen `SENSOR_TANKx_STAGE_*_MV` (Startwerte gerechnet, im Fahrzeug einmessen, Log `TANK-STUFE`). Bei Stufensonde keine Verbrauchsrate (`*_rate*`, `*_rest_h` = 0), leer und nicht gesteckt sind nicht unterscheidbar.
 - Nicht angeschlossen: < 1V → `nc=true`
 
 ## ESP-NOW-Protokoll (Topic-basiert)
@@ -52,7 +52,7 @@ Ein JSON-Frame pro ESP-NOW-Paket, max. 250 Byte (`WOMO_ESPNOW_MAX_PAYLOAD`). Kan
 | `ctrl` | 2 s (Eco 10 s) | `pwr_on` (12V-Sense GPIO14, s. u.), `radio_on`, `ac_present`, `uptime`, `heap`, `ssid` (verbundenes WLAN, leer = keins); optional: `eco` (nur `true`), `rtc_bat_low`, `rtc_bat_switched`, `rssi`, `wifi_trial` |
 | `imu` | 2 s | `yaw_deg`, `pitch_deg`, `roll_deg`, `hdg`, `cal:{sys,gyro,acc,mag}`, `calibrated`, `ts` |
 | `bat` | 5 s | `b1`, `b2` (Volt), `nc1`, `nc2` |
-| `tank` | 10 s | `t1`, `t2` (%), `nc1`, `nc2`, `t1_l`, `t2_l` (Liter), `t1_rate1h`, `t1_rate2h`, `t1_rest_h`, `t2_rate1h`, `t2_rate2h`, `t2_rest_h` |
+| `tank` | 10 s | `t1`, `t2` (%), `nc1`, `nc2`, `t1_l`, `t2_l` (Liter), `t1_rate1h`, `t1_rate2h`, `t1_rest_h`, `t2_rate1h`, `t2_rate2h`, `t2_rest_h` `s1`, `s2` (aktive Quelle `"V"` Votronic / `"S"` Stufensonde; bei `"S"`: `t1`/`t2` nur 0/25/50/75/100, Rate-Felder 0) |
 | `hx` | 10 s | `src` (`hx`/`ble`/`none`), `a`, `b` (kg, optional), `sum` (optional), `nc`, `ts`; nur bei `src:"ble"` je Flasche `batt_a_mv`/`batt_a_pct`, `chg_a`, `cal_a`, `cfg_a` (nur wenn an USB/Konfigurationsmodus, analog `_b`) |
 | `gas` | 10 s | `src`, `active`, `net`, `rate1h`, `rate2h`, `rest_h`, `net_a`, `net_b`, `cap_kg`, `pct`, `pct_a`, `pct_b` |
 | `bme_in` | 10 s | `chip` (`bme680`/`bme280`/`bme260`/`ruuvi`), `addr`?, `temp_c`, `rh_pct`, `press_hpa`, `ts`; BME680 zusätzlich: `gas_kohm`? (wenn Gas gültig) sowie `iaq`, `iaq_acc` (0–3), `eco2_ppm`, `bvoc_ppm` – erst nach BSEC-Burn-in (fehlen während der Stabilisierung); bei Ruuvi-Fallback zusätzlich `batt_mv`? |

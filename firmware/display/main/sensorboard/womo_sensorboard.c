@@ -1608,6 +1608,11 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
             if (t2_rate1h && cJSON_IsNumber(t2_rate1h)) s_latest_data.tank.tank2_rate1h = (float)t2_rate1h->valuedouble;
             if (t2_rate2h && cJSON_IsNumber(t2_rate2h)) s_latest_data.tank.tank2_rate2h = (float)t2_rate2h->valuedouble;
             if (t2_rest_h && cJSON_IsNumber(t2_rest_h)) s_latest_data.tank.tank2_rest_h = (float)t2_rest_h->valuedouble;
+            // Aktive Tank-Quelle ("V"/"S"), fehlt bei älterer Sensorboard-Firmware
+            cJSON *s1 = cJSON_GetObjectItem(root, "s1");
+            cJSON *s2 = cJSON_GetObjectItem(root, "s2");
+            s_latest_data.tank.tank1_src = (cJSON_IsString(s1) && s1->valuestring) ? s1->valuestring[0] : 0;
+            s_latest_data.tank.tank2_src = (cJSON_IsString(s2) && s2->valuestring) ? s2->valuestring[0] : 0;
             s_latest_data.tank_topic_rx_us = esp_timer_get_time();
             notify_snapshot = s_latest_data;
             xSemaphoreGive(s_data_mutex);

@@ -56,6 +56,9 @@ sensor_err_state_t:
 ```
 
 - Widget-Farben folgen `.current` (Echtzeit)
+- `current` nur über `sensor_err_raise(src, lvl, grund)` anheben; der Grund (z. B. „Gas Vorne 8%“, „Tank: keine Daten“, `STR_ERR_REASON_*`) landet in `sensor_err_reason[]` und in der Statuszeile, jede Änderung von `current` als `Alarm <Quelle>: …` im Log (2026-12-04)
+- Gas/Tank-Füllstand: Status je Flasche/Tank in `s_gas_status[]`/`s_tank_status[]` (neu bewertet bei Wertänderung), **jeden Tick** in den Stapel – vorher nur im Änderungs-Tick → Alarm nach Quittierung bei jeder Schwankung neu
+- „Keine Daten“ (bat/tank/gas): Grenze 3 × Sendeintervall, min. 30 s; bei `ctrl.eco` (`power.sb_eco`) und 3 Eco-Intervalle danach die `*_ECO_INTERVAL_MS` aus `womo_config.h` – vorher fest 60 s = Eco-Intervall → Fehlalarme bei dunklem Display. Fehlendes `tank` → Quelle FRESH mit Text „Tank: keine Daten“
 - Buzzer löst auf steigender Flanke von unacknowledged `stack_max` aus
 
 ## Patterns

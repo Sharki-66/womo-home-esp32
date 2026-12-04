@@ -191,39 +191,84 @@
 #define SENSOR_TANK2_FULL_MV 1000
 
 // ====================================================================================
-// TODO: Wohnmobil-Tanksensoren (4-Stufen Reed-Schwimmer, 5 Leitungen)
+// Original-Tanksonden Schaudt LT 45x (4 Stufen, Edelstahl-Elektroden), ab Rev 6
 // ====================================================================================
-// Die originalen WoMo-Tanksensoren haben 5 Leitungen:
-//   Masse, 25%, 50%, 75%, Voll (100%)
-// Die Schalter schließen kumulativ (bei 75% sind 25%+50%+75% alle geschlossen).
+// Steckerbelegung laut Datenblatt LT 45x (hardware/datasheets/LT 45x.pdf, Anhang A,
+// MicroFit ST2 Wassertank / ST3 Abwassertank, beide gleich):
+//   Pin 1 = Voll, Pin 2 = 3/4, Pin 3 = 1/2, Pin 4 = 1/4, Pin 5 = Basis (ST2.6 n.c.)
+// Die Sonden sind Edelstahl-Elektroden (Nutzer, 2026-12-04): das Wasser verbindet
+// Basis mit allen eingetauchten Stufen-Elektroden (kumulativ). Zwischen Elektrode und
+// Basis liegt der Wasserwiderstand (TODO(messung): Größenordnung im Fahrzeug messen).
 //
-// Lösung ab Rev 6: 1 ADC-Pin pro Tank über ein Widerstandsnetzwerk
-// (Pin-Konflikt mit GPIO17/18 damit erledigt – neue Pins GPIO9/10).
-//
-// Schaltung Rev 6 (aus Schaltplan, Molex Micro-Fit J2/J3, Pin 5 = GND):
+// Schaltung Rev 6 (Netzliste geprüft 2026-12-04, Molex Micro-Fit J2/J3, Pin 5 = GND):
 //   Frischwasser J2 ("Wassertank LT45x")  → GPIO10 (ADC1_CH9)
 //     3.3V ─ R5 10k ─┬─ R6 10k ─ GPIO10
-//                    ├─ R7  1k  ─ J2.1
-//                    ├─ R8  2k2 ─ J2.2
-//                    ├─ R9  4k7 ─ J2.3
-//                    └─ R10 10k ─ J2.4         (J2.6 nicht belegt)
+//                    ├─ R7  1k  ─ J2.1 (Voll)
+//                    ├─ R8  2k2 ─ J2.2 (3/4)
+//                    ├─ R9  4k7 ─ J2.3 (1/2)
+//                    └─ R10 10k ─ J2.4 (1/4)   (J2.6 nicht belegt)
 //   Grauwasser J3 ("Abwassertank LT45x")  → GPIO9 (ADC1_CH8)
 //     3.3V ─ R28 10k ─┬─ R25 10k ─ GPIO9
-//                     ├─ R23 1k  ─ J3.1
-//                     ├─ R22 2k2 ─ J3.2
-//                     ├─ R21 4k7 ─ J3.3
-//                     └─ R20 10k ─ J3.4
+//                     ├─ R23 1k  ─ J3.1 (Voll)
+//                     ├─ R22 2k2 ─ J3.2 (3/4)
+//                     ├─ R21 4k7 ─ J3.3 (1/2)
+//                     └─ R20 10k ─ J3.4 (1/4)
 //
-// TODO(messung): Zuordnung J2/J3-Pin → Füllstufe (25/50/75/100 %) am echten
-// Sensor bzw. Kabelbaum ermitteln. Erst danach die Pegel berechnen
-// (Pull-up 10k gegen Parallelschaltung der geschlossenen Stufenwiderstände)
-// und am Board nachmessen. Die früheren Beispielwerte (4k/3k/2k/1k) gelten nicht mehr.
+// Rechnerische Knotenspannung bei 0 Ω Wasserwiderstand (Pull-up 10k gegen die
+// Parallelschaltung der eingetauchten Stufen):
+//   leer ≈ 3300 mV (ADC sättigt bei ~3100), 1/4 = 1650, 1/2 = 799, 3/4 = 380,
+//   voll = 177 mV. Schwellen = Mitte zwischen benachbarten Stufen.
+// Wasserwiderstand liegt in Reihe → reale Spannungen höher als gerechnet.
+// TODO(messung): Mit echter Sonde je Stufe die mV aus dem Log ("TANK-STUFE") notieren
+// und die Schwellen unten anpassen. Test ohne Sonde: Brücken J2/J3 Pin 4..1 → Pin 5.
 //
-// Implementierung (noch ausstehend, erst ab SENSOR_BOARD_REV 6):
-//   - analog_sensor.c: Pegelerkennung anhand ADC-Spannungsschwellen
-//   - sensor_config.h: ADC-Kanäle (ADC1_CH9/CH8) + Schwellwerte hier eintragen
-//   - Offen: Vorrang, wenn neue (GPIO1/2) und alte Tanksensoren angeschlossen sind
+// Grenzen:
+//   - "Leer" und "Sonde nicht gesteckt" sind elektrisch gleich (alles offen) → kein nc.
+//   - Dauerhafte Gleichspannung an den Elektroden (~0,16 mA je Stufe). Das LT 45x misst
+//     nur auf Tastendruck. TODO(hardware): Elektrolyse/Belagbildung beobachten; Abhilfe
+//     wäre ein per GPIO schaltbarer Pull-up (nächste Platinenrevision).
 // ====================================================================================
+
+// Tank-Quelle pro Tank:
+//   VOTRONIC = nur kapazitiver Sensor an J9/J10 (GPIO1/2), stufenlos, mit Verbrauchsrate
+//   STAGES   = nur Original-Elektrodensonde an J2/J3 (GPIO10/9), 0/25/50/75/100 %,
+//              Verbrauchsrate/Restzeit werden nicht berechnet (gesendet als 0)
+//   AUTO     = Votronic hat Vorrang: liegt der Votronic-Eingang über
+//              SENSOR_TANKx_VOTRONIC_MIN_MV, gilt der Votronic-Wert, sonst die
+//              Stufensonde (Votronic fehlt oder Tank leer). "Nicht gesteckt" und
+//              "leer" sind elektrisch nicht unterscheidbar (100k nach GND ≈ 0 V).
+// Die aktive Quelle steht im tank-Topic als s1/s2 ("V"/"S") und am Display.
+#define SENSOR_TANK_SRC_VOTRONIC 0
+#define SENSOR_TANK_SRC_STAGES   1
+#define SENSOR_TANK_SRC_AUTO     2
+#define SENSOR_TANK1_SRC SENSOR_TANK_SRC_AUTO   // Frischwasser
+#define SENSOR_TANK2_SRC SENSOR_TANK_SRC_AUTO   // Grauwasser
+
+#if (SENSOR_TANK1_SRC != SENSOR_TANK_SRC_VOTRONIC || SENSOR_TANK2_SRC != SENSOR_TANK_SRC_VOTRONIC) \
+    && SENSOR_BOARD_REV < 6
+#error "Tank-Stufensonden (J2/J3) gibt es erst ab SENSOR_BOARD_REV 6"
+#endif
+
+// AUTO: Mindestspannung am Votronic-Eingang, ab der der Votronic gilt.
+// Messung Nutzer 2026-12-04: leerer 10-l-Kanister = 7 mV am Sensor.
+// 50 mV ≈ 5 % (bei 0..1000 mV) liegt sicher über Leerwert + ADC-Rauschen.
+// TODO(messung): ADC-Wert bei abgezogenem Votronic aus dem Log (TANK-QUELLE) notieren.
+#define SENSOR_TANK1_VOTRONIC_MIN_MV 50
+#define SENSOR_TANK2_VOTRONIC_MIN_MV 50
+
+#define SENSOR_TANK1_STAGE_ADC_CHANNEL 9   // GPIO10 (J2 Frischwasser)
+#define SENSOR_TANK2_STAGE_ADC_CHANNEL 8   // GPIO9  (J3 Grauwasser)
+
+// Stufenschwellen (mV am ADC): Messwert UNTER der Schwelle = Stufe erreicht.
+// Startwerte = Mitte der gerechneten Stufenspannungen, TODO(messung) s. o.
+#define SENSOR_TANK1_STAGE_25_MV  2400
+#define SENSOR_TANK1_STAGE_50_MV  1200
+#define SENSOR_TANK1_STAGE_75_MV   590
+#define SENSOR_TANK1_STAGE_100_MV  280
+#define SENSOR_TANK2_STAGE_25_MV  2400
+#define SENSOR_TANK2_STAGE_50_MV  1200
+#define SENSOR_TANK2_STAGE_75_MV   590
+#define SENSOR_TANK2_STAGE_100_MV  280
 
 // ====================================================================================
 // Board Power / Multimedia GPIOs (LBE-Steuerung über bistabiles Relais)
@@ -287,7 +332,7 @@
 // (hardware/datasheets/LT 45x.pdf) ist Pin 8 = Pumpe, Pin 9 = Licht. Korrektur nur
 // hier in der Firmware (2026-11-27); beide Kanäle sind identisch aufgebaut.
 // Rev 5: Licht/Pumpe-Transistoren nicht bestückt, Zuordnung dort ohne Wirkung.
-// (Der frühere Konflikt mit dem Tanksensor-TODO ist erledigt: Tanks ab Rev 6 auf GPIO9/10.)
+// (Der frühere Konflikt mit den Tank-Stufensonden ist erledigt: ab Rev 6 auf GPIO9/10.)
 #define SENSOR_LIGHT_GPIO 18           // Schaltausgang: Licht, J5.9 (Firmware TODO)
 #define SENSOR_PUMP_GPIO 17            // Schaltausgang: Pumpe, J5.8 (Firmware TODO)
 

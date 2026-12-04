@@ -47,6 +47,7 @@
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "display_config.h"
+#include "womo_config.h"
 
 static const char *TAG = "womo_main";
 
@@ -279,8 +280,15 @@ static char sensor_err_tariff_text[24] = "";
 static char sensor_err_data_text[24] = "";
 static char sensor_err_gasbee_text[24] = "";
 
+// Grund des aktuellen Alarms je Quelle (z. B. "Gas Vorne 8%", "Tank: keine Daten"),
+// sensor_err_reason_tick wird pro Tick neu gefüllt, sensor_err_reason hält den Grund
+// des gelatchten Alarms bis zur Erholung (siehe Latch-Schleife).
+static char sensor_err_reason_tick[SENSOR_ERR_SRC_MAX][24];
+static char sensor_err_reason[SENSOR_ERR_SRC_MAX][24];
+
 static const char *sensor_err_src_label(int idx)
 {
+    if (sensor_err_reason[idx][0]) return sensor_err_reason[idx];
     if (idx == SENSOR_ERR_SRC_TARIFF && sensor_err_tariff_text[0]) return sensor_err_tariff_text;
     if (idx == SENSOR_ERR_SRC_DATA && sensor_err_data_text[0]) return sensor_err_data_text;
     if (idx == SENSOR_ERR_SRC_GASBEE && sensor_err_gasbee_text[0]) return sensor_err_gasbee_text;
@@ -295,6 +303,23 @@ typedef struct {
 } sensor_err_state_t;
 
 static sensor_err_state_t sensor_err_states[SENSOR_ERR_SRC_MAX] = {0};
+static womo_status_level_t sensor_err_prev_current[SENSOR_ERR_SRC_MAX] = {0};
+
+// Hebt current einer Quelle an (nie ab) und merkt sich den Grund des höchsten Levels.
+static void sensor_err_raise(int src, womo_status_level_t lvl, const char *reason)
+{
+    if (lvl <= sensor_err_states[src].current) return;
+    sensor_err_states[src].current = lvl;
+    snprintf(sensor_err_reason_tick[src], sizeof(sensor_err_reason_tick[src]), "%s", reason ? reason : "");
+}
+
+// Letzter Füllstandsstatus je Gasflasche (0 = Vorne/A, 1 = Hinten/B) und Tank (0 = Frisch,
+// 1 = Grau). Wird bei Wertänderung neu bewertet, aber in JEDEM Tick in den Fehlerstapel
+// übernommen – sonst gilt ein Alarm nach Quittierung als erholt und meldet sich bei jeder
+// kleinen Wertänderung neu (bzw. bei konstantem Wert gar nicht mehr).
+static womo_status_level_t s_gas_status[2] = {WOMO_STATUS_OK, WOMO_STATUS_OK};
+static uint8_t s_gas_fill[2] = {0, 0};
+static womo_status_level_t s_tank_status[2] = {WOMO_STATUS_OK, WOMO_STATUS_OK};
 static int sensor_err_display_idx = -1;
 static char sensor_detail_text[40] = "";  // Name (max. 23, Tarif-Texte) + "+N"
 static portMUX_TYPE system_status_spinlock = portMUX_INITIALIZER_UNLOCKED;
@@ -1380,6 +1405,33 @@ static void screen_event_handler(lv_event_t * e)
     }
 }
 
+// Tank-Beschriftung "Frisch [V]" / "Grau [S]": aktive Quelle vom Sensorboard
+// (V = Votronic, S = Original-Stufensonde, 0 = unbekannt → nur Name).
+static char s_tank1_src_shown = 0;
+static char s_tank2_src_shown = 0;
+
+static void tank_caption_set(lv_obj_t *label, womo_tank_t *tank, womo_string_id_t name_id, char src)
+{
+    if (!label) return;
+    char buf[32];
+    if (src) {
+        snprintf(buf, sizeof(buf), "%s [%c]", womo_locale_get_string(name_id), src);
+    } else {
+        snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(name_id));
+    }
+    lv_label_set_text(label, buf);
+    // Breite ändert sich mit dem Zusatz → neu zentrieren
+    if (tank) {
+        lv_obj_align_to(label, tank->container, LV_ALIGN_OUT_BOTTOM_MID, 0, -24);
+    }
+}
+
+static void tank_captions_update(void)
+{
+    tank_caption_set(fresh_water_caption_label, fresh_water_tank, STR_TANK_FRESH, s_tank1_src_shown);
+    tank_caption_set(grey_water_caption_label, grey_water_tank, STR_TANK_GREY, s_tank2_src_shown);
+}
+
 static void ui_update_timer_cb(lv_timer_t *timer)
 {
     (void)timer;
@@ -1400,6 +1452,7 @@ static void ui_update_timer_cb(lv_timer_t *timer)
     // Per-Sensor-Quellen-Level für Stapel zurücksetzen (globale States)
     for (int _si = 0; _si < SENSOR_ERR_SRC_MAX; _si++) {
         sensor_err_states[_si].current = WOMO_STATUS_OK;
+        sensor_err_reason_tick[_si][0] = '\0';
     }
     int64_t last_packet_us = 0;
     const int64_t now_us = esp_timer_get_time();
@@ -1888,12 +1941,14 @@ static void ui_update_timer_cb(lv_timer_t *timer)
         if (gas_bottle_a && nc_a) {
             womo_gas_bottle_set_nc(gas_bottle_a);
             womo_gas_bottle_set_status(gas_bottle_a, WOMO_STATUS_OK);
+            s_gas_status[0] = WOMO_STATUS_OK;
             gas_has_data_a = false;
             last_level_a = NAN;
         }
         if (gas_bottle_b && nc_b) {
             womo_gas_bottle_set_nc(gas_bottle_b);
             womo_gas_bottle_set_status(gas_bottle_b, WOMO_STATUS_OK);
+            s_gas_status[1] = WOMO_STATUS_OK;
             gas_has_data_b = false;
             last_level_b = NAN;
         }
@@ -1916,9 +1971,8 @@ static void ui_update_timer_cb(lv_timer_t *timer)
                     uint8_t fill = womo_gas_bottle_get_fill_percent(gas_bottle_a);
                     womo_status_level_t status = evaluate_low_is_bad(fill, thr.gas_warn, thr.gas_crit);
                     womo_gas_bottle_set_status(gas_bottle_a, status);
-                    if (status > sensor_err_states[SENSOR_ERR_SRC_GAS].current) {
-                        sensor_err_states[SENSOR_ERR_SRC_GAS].current = status;
-                    }
+                    s_gas_status[0] = status;
+                    s_gas_fill[0] = fill;
                 }
                 last_level_a = pct;
                 gas_has_data_a = true;
@@ -1928,15 +1982,15 @@ static void ui_update_timer_cb(lv_timer_t *timer)
                     uint8_t fill = womo_gas_bottle_get_fill_percent(gas_bottle_a);
                     womo_status_level_t status = evaluate_low_is_bad(fill, thr.gas_warn, thr.gas_crit);
                     womo_gas_bottle_set_status(gas_bottle_a, status);
-                    if (status > sensor_err_states[SENSOR_ERR_SRC_GAS].current) {
-                        sensor_err_states[SENSOR_ERR_SRC_GAS].current = status;
-                    }
+                    s_gas_status[0] = status;
+                    s_gas_fill[0] = fill;
                 }
                 last_level_a = snapshot.hx711.weight_a_kg;
                 gas_has_data_a = true;
             } else if (gas_has_data_a) {
                 womo_gas_bottle_set_no_data(gas_bottle_a);
                 womo_gas_bottle_set_status(gas_bottle_a, WOMO_STATUS_OK);
+            s_gas_status[0] = WOMO_STATUS_OK;
                 gas_has_data_a = false;
                 last_level_a = NAN;
             }
@@ -1950,9 +2004,8 @@ static void ui_update_timer_cb(lv_timer_t *timer)
                     uint8_t fill = womo_gas_bottle_get_fill_percent(gas_bottle_b);
                     womo_status_level_t status = evaluate_low_is_bad(fill, thr.gas_warn, thr.gas_crit);
                     womo_gas_bottle_set_status(gas_bottle_b, status);
-                    if (status > sensor_err_states[SENSOR_ERR_SRC_GAS].current) {
-                        sensor_err_states[SENSOR_ERR_SRC_GAS].current = status;
-                    }
+                    s_gas_status[1] = status;
+                    s_gas_fill[1] = fill;
                 }
                 last_level_b = pct;
                 gas_has_data_b = true;
@@ -1962,15 +2015,15 @@ static void ui_update_timer_cb(lv_timer_t *timer)
                     uint8_t fill = womo_gas_bottle_get_fill_percent(gas_bottle_b);
                     womo_status_level_t status = evaluate_low_is_bad(fill, thr.gas_warn, thr.gas_crit);
                     womo_gas_bottle_set_status(gas_bottle_b, status);
-                    if (status > sensor_err_states[SENSOR_ERR_SRC_GAS].current) {
-                        sensor_err_states[SENSOR_ERR_SRC_GAS].current = status;
-                    }
+                    s_gas_status[1] = status;
+                    s_gas_fill[1] = fill;
                 }
                 last_level_b = snapshot.hx711.weight_b_kg;
                 gas_has_data_b = true;
             } else if (gas_has_data_b) {
                 womo_gas_bottle_set_no_data(gas_bottle_b);
                 womo_gas_bottle_set_status(gas_bottle_b, WOMO_STATUS_OK);
+            s_gas_status[1] = WOMO_STATUS_OK;
                 gas_has_data_b = false;
                 last_level_b = NAN;
             }
@@ -2037,6 +2090,16 @@ static void ui_update_timer_cb(lv_timer_t *timer)
     }
 
 gas_done:
+    // Gas-Füllstand jeden Tick in den Fehlerstapel (s. s_gas_status)
+    for (int i = 0; i < 2; i++) {
+        if (s_gas_status[i] > WOMO_STATUS_OK) {
+            char reason[24];
+            snprintf(reason, sizeof(reason), womo_locale_get_string(STR_ERR_REASON_GAS_PCT),
+                     womo_locale_get_string(i == 0 ? STR_GAS_FRONT : STR_GAS_REAR),
+                     (unsigned)s_gas_fill[i]);
+            sensor_err_raise(SENSOR_ERR_SRC_GAS, s_gas_status[i], reason);
+        }
+    }
 
     // Tank summary (Frischwasser: Verbrauch L/h, Restlaufzeit)
     if (snapshot.tank.valid && tank_info_label) {
@@ -2184,9 +2247,7 @@ gas_done:
                                                                  thr.fresh_warn,
                                                                  thr.fresh_crit);
                 womo_tank_set_status(fresh_water_tank, status);
-                if (status > sensor_err_states[SENSOR_ERR_SRC_FRESH].current) {
-                    sensor_err_states[SENSOR_ERR_SRC_FRESH].current = status;
-                }
+                s_tank_status[0] = status;
             }
             if (grey_water_tank && (!tank_has_data || last_tank2 != snapshot.tank.tank2_percent)) {
                 womo_tank_set_level(grey_water_tank, snapshot.tank.tank2_percent);
@@ -2194,23 +2255,46 @@ gas_done:
                                                                   thr.grey_warn,
                                                                   thr.grey_crit);
                 womo_tank_set_status(grey_water_tank, status);
-                if (status > sensor_err_states[SENSOR_ERR_SRC_GREY].current) {
-                    sensor_err_states[SENSOR_ERR_SRC_GREY].current = status;
-                }
+                s_tank_status[1] = status;
             }
             last_tank1 = snapshot.tank.tank1_percent;
             last_tank2 = snapshot.tank.tank2_percent;
             tank_has_data = true;
+            if (snapshot.tank.tank1_src != s_tank1_src_shown ||
+                snapshot.tank.tank2_src != s_tank2_src_shown) {
+                s_tank1_src_shown = snapshot.tank.tank1_src;
+                s_tank2_src_shown = snapshot.tank.tank2_src;
+                tank_captions_update();
+            }
         } else if (!snapshot.tank.valid && tank_has_data) {
             if (fresh_water_tank) {
                 womo_tank_set_no_data(fresh_water_tank);
                 womo_tank_set_status(fresh_water_tank, WOMO_STATUS_OK);
+                s_tank_status[0] = WOMO_STATUS_OK;
             }
             if (grey_water_tank) {
                 womo_tank_set_no_data(grey_water_tank);
                 womo_tank_set_status(grey_water_tank, WOMO_STATUS_OK);
+                s_tank_status[1] = WOMO_STATUS_OK;
             }
             tank_has_data = false;
+            s_tank1_src_shown = 0;
+            s_tank2_src_shown = 0;
+            tank_captions_update();
+        }
+        // Tank-Füllstand jeden Tick in den Fehlerstapel (s. s_tank_status)
+        if (snapshot.tank.valid) {
+            char reason[24];
+            if (s_tank_status[0] > WOMO_STATUS_OK) {
+                snprintf(reason, sizeof(reason), womo_locale_get_string(STR_ERR_REASON_PCT),
+                         womo_locale_get_string(STR_ERR_SRC_FRESH), (unsigned)snapshot.tank.tank1_percent);
+                sensor_err_raise(SENSOR_ERR_SRC_FRESH, s_tank_status[0], reason);
+            }
+            if (s_tank_status[1] > WOMO_STATUS_OK) {
+                snprintf(reason, sizeof(reason), womo_locale_get_string(STR_ERR_REASON_PCT),
+                         womo_locale_get_string(STR_ERR_SRC_GREY), (unsigned)snapshot.tank.tank2_percent);
+                sensor_err_raise(SENSOR_ERR_SRC_GREY, s_tank_status[1], reason);
+            }
         }
     }
 
@@ -2255,26 +2339,52 @@ gas_done:
         }
     }
 
-    // Per-Topic Stale-Prüfung: Topic seit > 60 s nicht empfangen, aber Sensorboard-Link läuft → WARNING
+    // Per-Topic Stale-Prüfung: Topic seit 3 Sendeintervallen (min. 30 s) nicht empfangen,
+    // Sensorboard-Link läuft aber → WARNING. Im Eco-Modus des Sensorboards (ctrl.eco)
+    // gelten die Eco-Intervalle; nach dem Ende von Eco noch ein Eco-Fenster lang, bis die
+    // Topics wieder im Normaltakt da sind. Vorher: feste 60 s = Eco-Intervall Tank/Gas →
+    // Fehlalarme bei dunklem Display.
     {
-        const int64_t STALE_TOPIC_US = 60LL * 1000000LL;
+        static bool s_prev_sb_eco = false;
+        static int64_t s_eco_end_us = 0;
+        const bool sb_eco = snapshot.power.sb_eco;
+        if (s_prev_sb_eco && !sb_eco) {
+            s_eco_end_us = now_us;
+        }
+        s_prev_sb_eco = sb_eco;
+        const int64_t eco_grace_us = 3LL * WOMO_TOPIC_GAS_ECO_INTERVAL_MS * 1000LL;
+        const bool eco_limits = sb_eco || (s_eco_end_us > 0 && (now_us - s_eco_end_us) < eco_grace_us);
+
+        #define STALE_LIMIT_US(normal_ms, eco_ms) \
+            ((int64_t)((3U * (eco_limits ? (eco_ms) : (normal_ms))) > 30000U \
+                        ? (3U * (eco_limits ? (eco_ms) : (normal_ms))) : 30000U) * 1000LL)
+
         if (!sensor_link_timeout_snapshot && packet_count > 0) {
+            char reason[24];
             if (snapshot.bat_topic_rx_us > 0 &&
-                (now_us - snapshot.bat_topic_rx_us) > STALE_TOPIC_US &&
-                sensor_err_states[SENSOR_ERR_SRC_BAT].current < WOMO_STATUS_WARNING) {
-                sensor_err_states[SENSOR_ERR_SRC_BAT].current = WOMO_STATUS_WARNING;
+                (now_us - snapshot.bat_topic_rx_us) >
+                    STALE_LIMIT_US(WOMO_TOPIC_BAT_INTERVAL_MS, WOMO_TOPIC_BAT_ECO_INTERVAL_MS)) {
+                snprintf(reason, sizeof(reason), womo_locale_get_string(STR_ERR_REASON_NO_DATA),
+                         womo_locale_get_string(STR_ERR_SRC_BAT));
+                sensor_err_raise(SENSOR_ERR_SRC_BAT, WOMO_STATUS_WARNING, reason);
             }
             if (snapshot.tank_topic_rx_us > 0 &&
-                (now_us - snapshot.tank_topic_rx_us) > STALE_TOPIC_US &&
-                sensor_err_states[SENSOR_ERR_SRC_FRESH].current < WOMO_STATUS_WARNING) {
-                sensor_err_states[SENSOR_ERR_SRC_FRESH].current = WOMO_STATUS_WARNING;
+                (now_us - snapshot.tank_topic_rx_us) >
+                    STALE_LIMIT_US(WOMO_TOPIC_TANK_INTERVAL_MS, WOMO_TOPIC_TANK_ECO_INTERVAL_MS)) {
+                // tank-Topic trägt beide Tanks → eigener Name statt "Wasser"
+                snprintf(reason, sizeof(reason), womo_locale_get_string(STR_ERR_REASON_NO_DATA),
+                         womo_locale_get_string(STR_ERR_SRC_TANK));
+                sensor_err_raise(SENSOR_ERR_SRC_FRESH, WOMO_STATUS_WARNING, reason);
             }
             if (snapshot.gas_topic_rx_us > 0 &&
-                (now_us - snapshot.gas_topic_rx_us) > STALE_TOPIC_US &&
-                sensor_err_states[SENSOR_ERR_SRC_GAS].current < WOMO_STATUS_WARNING) {
-                sensor_err_states[SENSOR_ERR_SRC_GAS].current = WOMO_STATUS_WARNING;
+                (now_us - snapshot.gas_topic_rx_us) >
+                    STALE_LIMIT_US(WOMO_TOPIC_GAS_INTERVAL_MS, WOMO_TOPIC_GAS_ECO_INTERVAL_MS)) {
+                snprintf(reason, sizeof(reason), womo_locale_get_string(STR_ERR_REASON_NO_DATA),
+                         womo_locale_get_string(STR_ERR_SRC_GAS));
+                sensor_err_raise(SENSOR_ERR_SRC_GAS, WOMO_STATUS_WARNING, reason);
             }
         }
+        #undef STALE_LIMIT_US
     }
 
     // Mobilfunk-Tarif: Ablauf-Hinweis + Restvolumen (Termin/Volumen aus router_poll_task,
@@ -2359,11 +2469,28 @@ gas_done:
     //                      (b) genug aufeinanderfolgende OK-Ticks (Entprellung)
     //
     for (int _si = 0; _si < SENSOR_ERR_SRC_MAX; _si++) {
+        // Diagnose: jede Zustandsänderung einer Quelle mit Grund ins Log
+        if (sensor_err_states[_si].current != sensor_err_prev_current[_si]) {
+            const char *name = womo_locale_get_string(sensor_err_src_str[_si]);
+            if (sensor_err_states[_si].current > WOMO_STATUS_OK) {
+                ESP_LOGW(TAG, "Alarm %s: %s (%s)", name,
+                         sensor_err_states[_si].current >= WOMO_STATUS_CRITICAL ? "KRITISCH" : "WARNUNG",
+                         sensor_err_reason_tick[_si][0] ? sensor_err_reason_tick[_si] : "-");
+            } else {
+                ESP_LOGI(TAG, "Alarm %s: wieder OK", name);
+            }
+            sensor_err_prev_current[_si] = sensor_err_states[_si].current;
+        }
         if (sensor_err_states[_si].current > WOMO_STATUS_OK) {
             // Fehler aktiv → Latch hochziehen, OK-Streak resetten
             sensor_err_states[_si].ok_streak = 0;
             if (sensor_err_states[_si].current > sensor_err_states[_si].latched) {
                 sensor_err_states[_si].latched = sensor_err_states[_si].current;
+            }
+            // Grund des gelatchten Levels für die Statuszeile merken
+            if (sensor_err_states[_si].current >= sensor_err_states[_si].latched &&
+                sensor_err_reason_tick[_si][0]) {
+                memcpy(sensor_err_reason[_si], sensor_err_reason_tick[_si], sizeof(sensor_err_reason[_si]));
             }
         } else {
             // Sensor meldet OK
@@ -2375,6 +2502,7 @@ gas_done:
                 sensor_err_states[_si].ok_streak >= SENSOR_ERR_OK_DEBOUNCE) {
                 sensor_err_states[_si].latched = WOMO_STATUS_OK;
                 sensor_err_states[_si].acked   = WOMO_STATUS_OK;
+                sensor_err_reason[_si][0] = '\0';
             }
         }
     }
@@ -2540,8 +2668,7 @@ static void on_locale_changed(void)
 {
     if (air_title_label)          lv_label_set_text(air_title_label,          womo_locale_get_string(STR_AIR_OUTDOOR));
     if (air_title_label_in)       lv_label_set_text(air_title_label_in,       womo_locale_get_string(STR_AIR_INDOOR));
-    if (fresh_water_caption_label)lv_label_set_text(fresh_water_caption_label, womo_locale_get_string(STR_TANK_FRESH));
-    if (grey_water_caption_label) lv_label_set_text(grey_water_caption_label,  womo_locale_get_string(STR_TANK_GREY));
+    tank_captions_update();
     if (gas_label_front)          lv_label_set_text(gas_label_front,           womo_locale_get_string(STR_GAS_FRONT));
     if (gas_label_rear)           lv_label_set_text(gas_label_rear,            womo_locale_get_string(STR_GAS_REAR));
     if (battery_kfz_label)        lv_label_set_text(battery_kfz_label,         womo_locale_get_string(STR_BATTERY_KFZ));

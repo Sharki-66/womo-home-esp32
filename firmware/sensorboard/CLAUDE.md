@@ -34,7 +34,7 @@ Topics (Round-Robin, max. 1 pro 100 ms, Intervalle aus `firmware/shared/womo_con
 | `imu` | 2 s | `yaw_deg`, `pitch_deg`, `roll_deg`, `hdg`, `cal`, `calibrated` |
 | `elec` | 1 s | `v_bus`, `i_a`, `p_w`, `v_shunt_mv` |
 | `bat` | 5 s | `b1`, `b2` (V), `nc1`, `nc2` |
-| `tank` | 10 s | `t1`, `t2` (%), `t1_l`, `t2_l` (L), Rate-Felder |
+| `tank` | 10 s | `t1`, `t2` (%), `t1_l`, `t2_l` (L), Rate-Felder; `s1`/`s2` = aktive Quelle (`"V"` Votronic GPIO1/2, `"S"` Original-Elektrodensonde J2/J3 GPIO10/9 in 25-%-Stufen, dann Rate-Felder 0); `SENSOR_TANKx_SRC` AUTO = Votronic ab 50 mV, sonst Sonde |
 | `hx` | 10 s | `src` (`hx`/`ble`/`none`), `a`, `b` (kg), `sum`, `nc`; bei `src:"ble"` `batt_a_mv`, `batt_a_pct`, `chg_a`, `cal_a`, `cfg_a` (nur wenn an USB/Konfigurationsmodus, analog `_b`) |
 | `gas` | 10 s | `src`, `active`, `net`, `rate1h`, `rate2h`, `rest_h`, … |
 | `bme_in` | 10 s | `chip`, `addr`, `temp_c`, `rh_pct`, `press_hpa`, `ts`; nur BME680: `gas_kohm` sowie – erst nach BSEC-Burn-in – `iaq`, `iaq_acc` (0–3), `eco2_ppm`, `bvoc_ppm`; Ruuvi-Fallback zusätzlich `batt_mv` |

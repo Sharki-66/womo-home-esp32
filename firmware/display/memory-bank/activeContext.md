@@ -1,5 +1,14 @@
 # Active Context — WoMoHome Display
 
+## Alarme Gas/Wasser nachvollziehbar (2026-12-04, gebaut, Hardware-Test offen)
+
+Anlass: Nutzer sah Gas-/Wasser-Alarme ohne erkennbaren Auslöser. Befunde in `main.c`: (1) „keine Daten“-Grenze fest 60 s = Eco-Intervall von `tank`/`gas` → Fehlalarme bei dunklem Display; (2) Füllstand setzte `current` nur im Tick der Wertänderung → nach Quittierung bei jeder Schwankung neuer Alarm; (3) kein Grund sichtbar. Umsetzung (Option A1): Grenze 3 × Intervall (min. 30 s), im Eco-Modus Eco-Intervalle; Status je Flasche/Tank jeden Tick; Grund in der Statuszeile + Log `Alarm <Quelle>: WARNUNG (Gas Vorne 8%)`. Details `systemPatterns.md` (Error-Stack). Nur Display flashen.
+**Test:** Display dunkel lassen (ohne Landstrom) → keine „keine Daten“-Meldung mehr. Statuszeile zeigt Grund. Gas unter Grenzwert → einmal quittieren → bleibt ruhig, solange Wert unter Grenze.
+
+## Tank-Quelle in der Beschriftung (2026-12-04, gebaut, Hardware-Test offen)
+
+`tank`-Topic hat neu `s1`/`s2` (`"V"` Votronic, `"S"` Original-Stufensonde). `womo_sensorboard.c` übernimmt sie nach `tank.tank1_src/tank2_src`, `main.c` (`tank_captions_update()`) zeigt „Frisch [V]“ / „Grau [S]“ unter den Tanks und zentriert neu; ohne Feld (alte Sensorboard-Firmware) bzw. ohne Tankdaten nur der Name. Hintergrund (AUTO-Fallback): `firmware/sensorboard/memory-bank/activeContext.md`. **Mit Sensorboard zusammen flashen.**
+
 ## Screenshots fürs Handbuch (2026-11-30)
 
 `WOMO_ENABLE_SCREENSHOT` vorübergehend auf 1 für neue Handbuch-Bilder (`docs/handbuch/`, Liste im Chat), danach wieder auf 0. Neu: Erfolgs-/Fehlerton über `screenshot_finish()` in `main.c` (`display_buzzer_success/error`, nur mit Systemtönen EIN).

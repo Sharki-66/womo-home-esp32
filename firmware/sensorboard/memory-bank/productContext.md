@@ -69,4 +69,4 @@ Zeigt an ob 230V Landstrom vorhanden (passiver Eingang).
 - Grauwasser: 92 Liter
 - Tankfüllstand: Votronic kapazitiv (0–1V), direkt am ADC (kein Spannungsteiler);
   ab Rev 0.6 mit 4k7 in Reihe + Z-Diode 3,3V als Schutz (J9/J10)
-- Ab Rev 0.6 zusätzlich Eingänge für die Original-Reed-Tanksensoren (J2/J3 → GPIO10/9), Firmware offen
+- Ab Rev 0.6 zusätzlich Eingänge für die Original-Tanksonden LT 45x (Edelstahl-Elektroden, J2/J3 → GPIO10/9), Anzeige in 25-%-Stufen, Quelle pro Tank in `sensor_config.h`
