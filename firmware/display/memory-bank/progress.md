@@ -19,6 +19,7 @@
 - **Online-Wetter**: Open-Meteo (aktuell, 5 Tage, 24 h Stundenwerte); Unwetter als eigene Auswertung nach DWD-Kriterien (`womo_weather_warn`), Meteoalarm entfernt (2026-10-20, auf Hardware getestet)
 - **GPS**: Koordinaten + GNSS-Status vom RUTX11 (HTTP-Poll)
 - **Systemstatus-Label**: 2-Stufen (MANUAL, SENSOR), Acknowledge per Touch
+- **Uhrzeit**: Label mit fester Breite (breiteste Ziffer "dd:dd:dd"), linksbündig → HH:MM springt nicht mehr im Sekundentakt (2026-12-05, auf Hardware geprüft)
 
 ### Error-Stack
 - 9 Fehlerquellen (Gas, Frisch, Grau, Batterie, Sensorboard-Link, IAQ, Tarif, Daten, GasBee-Akku) mit Latching, Debounce (ok_streak 6 = 3 s) und Acknowledge

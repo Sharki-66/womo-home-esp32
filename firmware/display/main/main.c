@@ -4512,7 +4512,22 @@ void app_main()
     lv_label_set_text(time_label, "--:--:--");
     lv_obj_set_style_text_font(time_label, &lv_font_montserrat_20_german, 0);
     lv_obj_set_style_text_color(time_label, lv_color_black(), 0);
-    lv_obj_set_style_text_align(time_label, LV_TEXT_ALIGN_CENTER, 0);
+    // Feste Breite + linksbündig: Montserrat hat proportionale Ziffern, mit
+    // Inhaltsbreite würde das zentrierte Label bei jedem Sekundenwechsel
+    // springen. Breite = breiteste Ziffer in "dd:dd:dd".
+    {
+        int32_t time_w = 0;
+        char probe[] = "00:00:00";
+        for (char d = '0'; d <= '9'; d++) {
+            probe[0] = probe[1] = probe[3] = probe[4] = probe[6] = probe[7] = d;
+            lv_point_t sz;
+            lv_text_get_size(&sz, probe, &lv_font_montserrat_20_german, 0, 0,
+                             LV_COORD_MAX, LV_TEXT_FLAG_NONE);
+            if (sz.x > time_w) time_w = sz.x;
+        }
+        lv_obj_set_width(time_label, time_w);
+    }
+    lv_obj_set_style_text_align(time_label, LV_TEXT_ALIGN_LEFT, 0);
     lv_obj_align(time_label, LV_ALIGN_TOP_MID, 0, 35);  // Direkt unter dem Titel
     lv_label_set_long_mode(time_label, LV_LABEL_LONG_CLIP);
         
