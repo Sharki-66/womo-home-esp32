@@ -530,7 +530,7 @@
 #define LOG_LEVEL_GASBEE_BLE     ESP_LOG_INFO    // temporär INFO: Erkennung GasBee nRF (XIAO) prüfen
 #define LOG_LEVEL_GASBEE_CAL     ESP_LOG_INFO    // Kalibrierung per GATT (selten, immer protokollieren)
 #define LOG_LEVEL_GAS_SOURCE     ESP_LOG_INFO    // Wechsel der Gas-Quelle (HX711/GasBee) – selten
-#define LOG_LEVEL_RUUVI_BLE      ESP_LOG_INFO    // temporär INFO für Außensensor-Fehlersuche
+#define LOG_LEVEL_RUUVI_BLE      ESP_LOG_WARN    // für Außensensor-Fehlersuche vorübergehend ESP_LOG_INFO
 #define LOG_LEVEL_I2C_BUS        ESP_LOG_INFO    // temporär INFO für I2C-Scan Diagnose
 #define LOG_LEVEL_PCF8523        ESP_LOG_WARN
 #define LOG_LEVEL_TIME_SYNC      ESP_LOG_WARN
