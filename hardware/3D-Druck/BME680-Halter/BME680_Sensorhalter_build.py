@@ -18,7 +18,7 @@ import Part
 V = App.Vector
 
 # --- Rohr / Bohrung -------------------------------------------------------
-L_ROHR = 17.6        # Rohrlänge (Panel ca. 10 mm + Platine)
+L_ROHR = 22.0        # Rohrlänge (Panel 10 mm + Federzungen dahinter)
 R_ROHR = 10.0        # Rohr außen Ø20 = Forstner-Bohrung im Panel
 R_BOHRUNG = 8.5      # Bohrung innen Ø17 = Nutgrund (Platine 16 mm breit)
 
@@ -30,8 +30,33 @@ RIPPEN_Y = [(-2.9, -1.7),        # Rippe vorne
 # --- Splint (1,75-mm-Filament) --------------------------------------------
 SPLINT_D = 2.0                   # Querbohrung
 SPLINT_Y = -0.75                 # Mitte Nut
-SPLINT_Z = -L_ROHR + 2.5         # 2,5 mm über Rohrende
+SPLINT_Z = -15.1                 # fest an der Platinenunterkante (z -14),
+                                 # nicht an das Rohrende gekoppelt
 SPLINT_FIL_D = 1.75
+
+# --- Befestigung in der Wand (MDF) ----------------------------------------
+PANEL_DICKE = 10.0
+RAST_SPIEL = 0.1                 # Rastfläche 0,1 mm hinter der Plattenrückseite
+
+# Sägezahn-Rippen im Plattenbereich (Haupthalt). Schräge zum Rohrende,
+# Stufe zum Kopf (beim Druck oben, überhangfrei).
+ZAHN_WINKEL = [0, 60, 120, 180, 240, 300]
+ZAHN_B = 1.2                     # Rippenbreite tangential
+ZAHN_H = 0.3                     # Zahnhöhe über Ø20
+ZAHN_TEILUNG = 1.5
+ZAHN_Z = (-9.8, -0.8)
+
+# Federzungen mit Rastnase (Zusatzsicherung). Fuß unten (Rohrende),
+# freies Ende oben an der Plattenrückseite.
+ZUNGE_WINKEL = [90, 270]         # 90° versetzt zu den Platinennuten
+ZUNGE_B = 4.0
+ZUNGE_SPALT = 0.8                # Schlitzbreite
+ZUNGE_FUSS_Z = -L_ROHR + 2.0     # 2 mm Ring am Rohrende bleibt stehen
+ZUNGE_DICKE_FUSS = 1.5
+ZUNGE_DICKE_SPITZE = 1.0
+ZUNGE_SPALT_OBEN = 0.5           # Luft über der Zunge (Dach 45°)
+RAST_NASE_R = 10.4               # 0,4 mm Überstand
+RAST_RAMPE = 30.0                # Einführschräge, Grad zur Rohrachse
 
 # --- Kopf -----------------------------------------------------------------
 R_KOPF = 13.0        # Kopf außen Ø26
@@ -74,6 +99,66 @@ def _schlitz_cutter():
     prof = Part.Face(Part.makePolygon(pts))
     prof.translate(V(5.0, 0, 0))
     return prof.extrude(V(R_KOPF + 5.0, 0, 0))
+
+
+def _zahnrippe():
+    """Eine Sägezahn-Rippe radial entlang +x (Profil in x-z, Breite in y)."""
+    z0, z1 = ZAHN_Z
+    n = int(round((z1 - z0) / ZAHN_TEILUNG))
+    r0, r1 = R_ROHR, R_ROHR + ZAHN_H
+    pts = [V(r0 - 0.2, 0, z0 - 0.2), V(r0, 0, z0)]   # Fuß 45°, kein Überhang
+    for i in range(n):
+        z = z0 + (i + 1) * ZAHN_TEILUNG
+        pts += [V(r1, 0, z)]
+        if i < n - 1:
+            pts += [V(r0, 0, z)]
+    pts += [V(r0 - 0.2, 0, z0 + n * ZAHN_TEILUNG), V(r0 - 0.2, 0, z0 - 0.2)]
+    prof = Part.Face(Part.makePolygon(pts))
+    prof.translate(V(0, -ZAHN_B / 2, 0))
+    return prof.extrude(V(0, ZAHN_B, 0))
+
+
+def _zungen_teile():
+    """Schnittkörper und Rastnase einer Federzunge radial entlang +x."""
+    b = ZUNGE_B / 2
+    s = ZUNGE_SPALT
+    w = b + s
+    z_f = ZUNGE_FUSS_Z
+    z_t = -PANEL_DICKE - RAST_SPIEL          # Oberkante Zunge = Rastfläche
+    z_g = z_t + ZUNGE_SPALT_OBEN
+    x0, x1 = R_BOHRUNG - 0.5, R_ROHR + 1.0
+
+    schnitt = []
+    # Seitliche Schlitze mit halbrundem Fuß
+    for yc in (b + s / 2, -b - s / 2):
+        schnitt.append(Part.makeBox(x1 - x0, s, z_g - z_f - s / 2,
+                                    V(x0, yc - s / 2, z_f + s / 2)))
+        schnitt.append(Part.makeCylinder(s / 2, x1 - x0, V(x0, yc, z_f + s / 2),
+                                         V(1, 0, 0)))
+    # Spalt über der Zunge mit 45°-Dach
+    dach = Part.Face(Part.makePolygon([
+        V(0, -w, z_t), V(0, w, z_t), V(0, w, z_g), V(0, 0, z_g + w),
+        V(0, -w, z_g), V(0, -w, z_t)]))
+    dach.translate(V(x0, 0, 0))
+    schnitt.append(dach.extrude(V(x1 - x0, 0, 0)))
+    # Zunge innen nach oben dünner (Keil)
+    keil = Part.Face(Part.makePolygon([
+        V(x0, 0, z_f), V(R_ROHR - ZUNGE_DICKE_FUSS, 0, z_f),
+        V(R_ROHR - ZUNGE_DICKE_SPITZE, 0, z_t), V(x0, 0, z_t), V(x0, 0, z_f)]))
+    keil.translate(V(0, -b, 0))
+    schnitt.append(keil.extrude(V(0, 2 * b, 0)))
+
+    # Rastnase: rotationssymmetrisch (Außenkontur R_NASE), auf Zungenbreite
+    z_r1 = z_t - 0.3
+    z_r0 = z_r1 - (RAST_NASE_R - R_ROHR) / math.tan(math.radians(RAST_RAMPE))
+    r_in = R_ROHR - 0.3              # Nasenfuß liegt ganz auf der Zunge
+    prof = Part.Face(Part.makePolygon([
+        V(r_in, 0, z_r0), V(R_ROHR, 0, z_r0), V(RAST_NASE_R, 0, z_r1),
+        V(RAST_NASE_R, 0, z_t), V(r_in, 0, z_t), V(r_in, 0, z_r0)]))
+    ring = prof.revolve(V(0, 0, 0), V(0, 0, 1), 360)
+    nase = ring.common(Part.makeBox(x1, 2 * b, z_t - z_r0 + 1,
+                                    V(0, -b, z_r0 - 0.5)))
+    return schnitt, nase
 
 
 def build_halter():
@@ -135,6 +220,25 @@ def build_halter():
             LOCH_D / 2, R_KOPF, V(LOCH_R * math.cos(a), LOCH_R * math.sin(a), BODEN)))
     if loecher:
         body = body.cut(Part.makeCompound(loecher))
+
+    # Sägezahn-Rippen
+    zaehne = []
+    for a in ZAHN_WINKEL:
+        r = _zahnrippe()
+        r.rotate(V(0, 0, 0), V(0, 0, 1), a)
+        zaehne.append(r)
+    body = body.fuse(Part.makeCompound(zaehne))
+
+    # Federzungen mit Rastnase
+    schnitte, nasen = [], []
+    for a in ZUNGE_WINKEL:
+        schnitt, nase = _zungen_teile()
+        for s in schnitt:
+            s.rotate(V(0, 0, 0), V(0, 0, 1), a)
+            schnitte.append(s)
+        nase.rotate(V(0, 0, 0), V(0, 0, 1), a)
+        nasen.append(nase)
+    body = body.cut(Part.makeCompound(schnitte)).fuse(Part.makeCompound(nasen))
 
     # Durchbruch Platinennase im Boden
     body = body.cut(Part.makeBox(NASE_X[1] - NASE_X[0], NASE_Y[1] - NASE_Y[0],
