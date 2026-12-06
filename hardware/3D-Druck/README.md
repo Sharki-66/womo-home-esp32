@@ -3,7 +3,7 @@
 | Ordner | Inhalt |
 |---|---|
 | `BME680-Halter/` | Sensorhalter für das BME680-Modul (Innenklima/IAQ), Panelmontage in 10-mm-MDF, Bohrung Ø20, Halt durch Sägezahnrippen + 2 Federzungen mit Rastnase (eindrücken, rastet hinter der Platte). Material PETG (kein ASA wegen Ausgasung). Stützfrei bis auf den Kopfring (45°-Kegel im Kopf, 45°-Satteldach als Bohrungsdecke). Geometrie parametrisch in `BME680_Sensorhalter_build.py`. |
-| `Display-Halter/` | Wandrahmen + Displayträger für das Waveshare ESP32-S3-Touch-LCD-7 als Ersatz für das Schaudt LT 45X. Montage nur von vorne. |
+| `Display-Halter/` | Wandrahmen + Displayträger für das Waveshare ESP32-S3-Touch-LCD-7 als Ersatz für das Schaudt LT 45X. Montage nur von vorne: Träger oben in die Taschen einstecken, unten einschwenken, mit 2× M3 × 16 von unten sichern. Träger 170 × 95 mm; das Sensorboard liegt mit der Lötseite auf 4 angeformten Vierkanten 8 × 8 × 3 mm (H1–H4), keine Abstandshalter. Träger nur mit Stützmaterial druckbar (Vierkante hinten, Dome vorne). |
 
 Je Ordner: FreeCAD-Modell (`.FCStd`) mit Zeichnungsblatt, Zeichnung als PDF/SVG, Druckdateien (`.stl`) und STEP.
 
