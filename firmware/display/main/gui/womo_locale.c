@@ -308,6 +308,7 @@ static const char* s_strings[WOMO_LOCALE_MAX][STR_MAX] = {
         [STR_DISP_WAKE_NEVER]         = "Nie",
         [STR_DISP_WAKE_ALARM]         = "Nur Alarm",
         [STR_DISP_WAKE_ALL]           = "Warnung + Alarm",
+        [STR_DISP_QUIET]              = "Nachtruhe 22-8 Uhr",
     },
     // English strings
     {
@@ -600,6 +601,7 @@ static const char* s_strings[WOMO_LOCALE_MAX][STR_MAX] = {
         [STR_DISP_WAKE_NEVER]         = "Never",
         [STR_DISP_WAKE_ALARM]         = "Alarm only",
         [STR_DISP_WAKE_ALL]           = "Warning + alarm",
+        [STR_DISP_QUIET]              = "Night mode 10 pm-8 am",
     }
 };
 

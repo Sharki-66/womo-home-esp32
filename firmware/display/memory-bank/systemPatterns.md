@@ -65,7 +65,7 @@ sensor_err_state_t:
 
 - **Snapshot-Prinzip**: UI-Callbacks lesen immer einen vollständigen Snapshot, nie Teilfelder direkt aus geteiltem State
 - **Modale**: `womo_*_modal_show()` erzeugt Modal neu, `_refresh()` aktualisiert es, `_is_open()` für Guard
-- **NVS-Namespaces**: `womo_ap_cfg` (AP-Credentials), `rtr_wifi` (Router-WiFi-Pool, max. 20 MRU), `womo_thr` (Schwellwerte), `womo_tariff` (Tarif-Einstellungen + letzter Auto-Termin), `womo_disp` (Display-Aus-Automatik, Einschalten bei Meldung), `espnow_peer` (gekoppeltes Sensorboard)
+- **NVS-Namespaces**: `womo_ap_cfg` (AP-Credentials), `rtr_wifi` (Router-WiFi-Pool, max. 20 MRU), `womo_thr` (Schwellwerte), `womo_tariff` (Tarif-Einstellungen + letzter Auto-Termin), `womo_disp` (Display-Aus-Automatik, Nachtruhe, Einschalten bei Meldung), `espnow_peer` (gekoppeltes Sensorboard)
 - **NVS nur aus Tasks mit internem Stack**: Flash-Schreiben schaltet den Cache ab → Task-Stack im PSRAM löst Assert `s_task_stack_is_sane_when_cache_frozen` aus. LVGL-Task (intern) darf, `router_poll_task` und `sensorboard_init_task` (PSRAM) nicht → dort nur RAM setzen + Dirty-Flag, Flush im LVGL-Tick (`womo_tariff_flush()`)
 - **LVGL-Thread-Safety**: Alle LVGL-Aufrufe nur im LVGL-Task (Core 1) oder unter `lv_lock()`
 

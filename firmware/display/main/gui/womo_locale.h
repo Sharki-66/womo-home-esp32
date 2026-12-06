@@ -335,6 +335,7 @@ typedef enum {
     STR_DISP_WAKE_NEVER,
     STR_DISP_WAKE_ALARM,
     STR_DISP_WAKE_ALL,
+    STR_DISP_QUIET,
     // Max value
     STR_MAX
 } womo_string_id_t;

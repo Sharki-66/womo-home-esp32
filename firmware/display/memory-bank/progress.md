@@ -87,6 +87,11 @@
 - [ ] Web-Dashboard: 12V-Button nur Anzeige, kein WLAN-Formular in den Einstellungen; Radio/Gas/IMU funktionieren weiter
 - [ ] `curl -X POST http://womo-sensor.local/api/cmd -d '{"cmd":"pwr_12v_off"}'` → HTTP 403, Log `über HTTP gesperrt`
 
+**Nachtruhe abschaltbar (2026-12-06, gebaut).** Anlass: „deaktiviert“ ließ das Display trotzdem ab 22 Uhr nach 5 min ausgehen (Ruhezeit war fest).
+- [ ] System-Tab: drei Zeilen im Abschnitt Display passen, nichts abgeschnitten (DE/EN)
+- [ ] Nachtruhe AUS + Automatik „deaktiviert“ → nach 22 Uhr bleibt das Display an
+- [ ] Nachtruhe nachts wieder EIN → nach 5 min dunkel; Einstellung bleibt nach Neustart
+
 **Display-Aus-Automatik + Einschalten bei Meldung (2026-10-25, Layout auf Hardware geprüft).**
 - [x] System-Tab: Töne | Sprache | Zeit / RTC nebeneinander, „Display“ darunter auf einer Seite (2026-10-25)
 - [ ] Werte der Display-Einstellungen bleiben nach Neustart; Zeit-/RTC-Text auch auf Englisch ohne Überlappung

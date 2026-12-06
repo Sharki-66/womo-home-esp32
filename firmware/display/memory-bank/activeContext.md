@@ -1,5 +1,9 @@
 # Active Context — WoMoHome Display
 
+## Nachtruhe abschaltbar (2026-12-06, gebaut, Hardware-Test offen)
+
+Nutzer meldete: Display-Aus-Automatik „deaktiviert“, trotzdem ab 22 Uhr nach 5 min dunkel. War so gebaut (Ruhezeit fest), aber nicht sichtbar. Entscheidung Option 1: eigener Schalter „Nachtruhe 22-8 Uhr“ (EIN/AUS, Standard EIN, `womo_disp_cfg_t.quiet`) im System-Tab; verworfen: Uhrzeiten einstellbar (später möglich), „deaktiviert“ = nie, nur Text. `SYS_DISP_Y` 172 → 164, damit drei Zeilen passen. Tests: `progress.md`. Danach geplant: OTA-Update per PULL (GitHub Releases, signierte Images ohne Secure Boot) im Branch `feature/ota-update`.
+
 ## Alarme Gas/Wasser nachvollziehbar (2026-12-04, gebaut, Hardware-Test offen)
 
 Anlass: Nutzer sah Gas-/Wasser-Alarme ohne erkennbaren Auslöser. Befunde in `main.c`: (1) „keine Daten“-Grenze fest 60 s = Eco-Intervall von `tank`/`gas` → Fehlalarme bei dunklem Display; (2) Füllstand setzte `current` nur im Tick der Wertänderung → nach Quittierung bei jeder Schwankung neuer Alarm; (3) kein Grund sichtbar. Umsetzung (Option A1): Grenze 3 × Intervall (min. 30 s), im Eco-Modus Eco-Intervalle; Status je Flasche/Tank jeden Tick; Grund in der Statuszeile + Log `Alarm <Quelle>: WARNUNG (Gas Vorne 8%)`. Details `systemPatterns.md` (Error-Stack). Nur Display flashen.

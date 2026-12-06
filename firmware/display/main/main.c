@@ -2762,10 +2762,14 @@ static void time_update_timer_cb(lv_timer_t *timer)
     }
 
     // Quiet hours: 22:00-08:00 Backlight aus, außerhalb einschalten; Touch in Ruhezeit bekommt 5min Timeout
-    // (oder die kürzere Display-Aus-Automatik, siehe backlight_idle_timeout_ms)
+    // (oder die kürzere Display-Aus-Automatik, siehe backlight_idle_timeout_ms).
+    // Nur mit eingeschalteter Nachtruhe (Einstellungen > System > Display); Abschalten in der
+    // Nacht wirkt wie das Ende der Ruhezeit, Einschalten wie ihr Beginn.
     if (time_valid_now) {
         static bool last_quiet_state = false;
-        bool quiet_now = is_quiet_hours(&timeinfo);
+        womo_disp_cfg_t disp_cfg;
+        womo_disp_cfg_get(&disp_cfg);
+        bool quiet_now = disp_cfg.quiet && is_quiet_hours(&timeinfo);
         quiet_hours_active = quiet_now;
 
         if (quiet_now && !last_quiet_state) {

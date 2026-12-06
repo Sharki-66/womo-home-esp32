@@ -113,6 +113,8 @@ static lv_obj_t *s_disp_auto_val_lbl  = NULL;
 static lv_obj_t *s_disp_wake_lbl      = NULL;
 static lv_obj_t *s_disp_wake_btn[WOMO_DISP_WAKE_COUNT];
 static lv_obj_t *s_disp_wake_btn_lbl[WOMO_DISP_WAKE_COUNT];
+static lv_obj_t *s_disp_quiet_lbl     = NULL;
+static lv_obj_t *s_disp_quiet_btn     = NULL;
 static lv_obj_t *s_pair_title_lbl     = NULL;  /* Service-Tab: ESP-NOW-Kopplung */
 static lv_obj_t *s_pair_status_lbl    = NULL;
 static lv_obj_t *s_pair_btn_lbl       = NULL;
@@ -431,6 +433,7 @@ static void disp_refresh(void)
             lv_obj_set_style_text_color(s_disp_wake_btn_lbl[i], sel ? lv_color_white() : lv_color_black(), 0);
         }
     }
+    if (s_disp_quiet_btn) sound_btn_update(s_disp_quiet_btn, cfg.quiet);
 }
 
 static void disp_auto_step_cb(lv_event_t *e)
@@ -441,6 +444,16 @@ static void disp_auto_step_cb(lv_event_t *e)
     int v = (int)cfg.auto_off_min + dir;
     if (v < 0 || v > WOMO_DISP_AUTO_OFF_MAX_MIN) return;
     cfg.auto_off_min = (uint8_t)v;
+    womo_disp_cfg_set(&cfg);
+    disp_refresh();
+}
+
+static void disp_quiet_cb(lv_event_t *e)
+{
+    (void)e;
+    womo_disp_cfg_t cfg;
+    womo_disp_cfg_get(&cfg);
+    cfg.quiet = !cfg.quiet;
     womo_disp_cfg_set(&cfg);
     disp_refresh();
 }
@@ -510,6 +523,7 @@ static void settings_locale_cb(void)
     set_label_str(s_disp_title_lbl,  STR_DISP_SECTION);
     set_label_str(s_disp_auto_lbl,   STR_DISP_AUTO_OFF);
     set_label_str(s_disp_wake_lbl,   STR_DISP_WAKE);
+    set_label_str(s_disp_quiet_lbl,  STR_DISP_QUIET);
     disp_refresh();
     set_label_str(s_pair_btn_lbl,    STR_PAIR_BTN);
     pair_status_refresh();
@@ -767,6 +781,8 @@ static void close_modal(void)
     s_disp_wake_lbl    = NULL;
     memset(s_disp_wake_btn, 0, sizeof(s_disp_wake_btn));
     memset(s_disp_wake_btn_lbl, 0, sizeof(s_disp_wake_btn_lbl));
+    s_disp_quiet_lbl   = NULL;
+    s_disp_quiet_btn   = NULL;
     s_pair_status_lbl  = NULL;
     s_pair_btn_lbl     = NULL;
     s_ruuvi_title_lbl  = NULL;
@@ -2974,7 +2990,7 @@ static void build_tab_lte(lv_obj_t *tab)
 #define SYS_COL_GAP  ((MODAL_W - 2 * PAD - 3 * SYS_COL_W) / 2)
 #define SYS_COL2_X   (SYS_COL_W + SYS_COL_GAP)
 #define SYS_COL3_X   (2 * (SYS_COL_W + SYS_COL_GAP))
-#define SYS_DISP_Y   172
+#define SYS_DISP_Y   164   /* drei Zeilen Display müssen in die Tab-Höhe (302 px) passen */
 
 static lv_obj_t *make_sound_row(lv_obj_t *tab, int y, womo_string_id_t name,
                                 lv_obj_t **name_out, bool on, lv_event_cb_t cb)
@@ -3037,14 +3053,28 @@ static void build_tab_system(lv_obj_t *tab)
     lv_obj_set_style_text_align(s_disp_auto_val_lbl, LV_TEXT_ALIGN_CENTER, 0);
     lte_make_sym_btn(tab, xc + 152, y0 + 36, 0x1565C0, LV_SYMBOL_PLUS, disp_auto_step_cb, (void *)(intptr_t)1);
 
-    s_disp_wake_lbl = lte_make_label(tab, 0, y0 + 82, xc - 10, 0x333333);
+    /* Nachtruhe: EIN/AUS wie bei den Tönen */
+    s_disp_quiet_lbl = lte_make_label(tab, 0, y0 + 74, xc - 10, 0x333333);
+    lv_label_set_text(s_disp_quiet_lbl, womo_locale_get_string(STR_DISP_QUIET));
+    s_disp_quiet_btn = lv_btn_create(tab);
+    lv_obj_set_size(s_disp_quiet_btn, 64, 30);
+    lv_obj_set_pos(s_disp_quiet_btn, xc, y0 + 68);
+    lv_obj_set_style_radius(s_disp_quiet_btn, 6, 0);
+    lv_obj_set_style_border_width(s_disp_quiet_btn, 0, 0);
+    lv_obj_set_style_pad_all(s_disp_quiet_btn, 0, 0);
+    lv_obj_t *quiet_lbl = lv_label_create(s_disp_quiet_btn);
+    lv_obj_set_style_text_font(quiet_lbl, &lv_font_montserrat_14, 0);
+    lv_obj_center(quiet_lbl);
+    lv_obj_add_event_cb(s_disp_quiet_btn, disp_quiet_cb, LV_EVENT_CLICKED, NULL);
+
+    s_disp_wake_lbl = lte_make_label(tab, 0, y0 + 112, xc - 10, 0x333333);
     lv_label_set_text(s_disp_wake_lbl, womo_locale_get_string(STR_DISP_WAKE));
     static const int wake_w[WOMO_DISP_WAKE_COUNT] = { 80, 110, 150 };
     int x = xc;
     for (int i = 0; i < WOMO_DISP_WAKE_COUNT; i++) {
         lv_obj_t *btn = lv_btn_create(tab);
         lv_obj_set_size(btn, wake_w[i], 32);
-        lv_obj_set_pos(btn, x, y0 + 74);
+        lv_obj_set_pos(btn, x, y0 + 104);
         lv_obj_set_style_radius(btn, 8, 0);
         lv_obj_set_style_border_width(btn, 0, 0);
         lv_obj_add_event_cb(btn, disp_wake_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);

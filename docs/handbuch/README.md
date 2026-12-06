@@ -208,7 +208,8 @@ WLAN, in das sich **Display und Sensorboard** einwählen (normalerweise der Rout
 | Touch-Klick | Klickgeräusch bei jeder Berührung |
 | Sprache | Deutsch / English |
 | Zeit / RTC | Uhrzeit-Quelle, letzte Synchronisation, Zustand der Uhren-Batterie |
-| Display-Aus-Automatik | Display geht nach so vielen Minuten ohne Berührung aus, oder „deaktiviert“ |
+| Display-Aus-Automatik | Display geht nach so vielen Minuten ohne Berührung aus, oder „deaktiviert“ (gilt tagsüber, nachts siehe Nachtruhe) |
+| Nachtruhe 22-8 Uhr | **EIN** (Standard): nachts geht das Display nach spätestens 5 Minuten ohne Berührung aus, auch wenn die Display-Aus-Automatik „deaktiviert“ ist, und nur ein Alarm schaltet es ein. **AUS**: nachts wie tagsüber |
 | Bei Meldung einschalten | dunkles Display bei **Nie**, **Nur Alarm** oder **Warnung + Alarm** einschalten |
 
 ### Service (mit PIN)
@@ -276,7 +277,7 @@ Siehe [Service](#service-mit-pin) → „Neu koppeln“. Die Zuordnung von Gaswa
 ## 10. Display-Licht, Ruhezeit und Strom sparen
 
 - **Licht-Taste** (Nr. 19) tippen: Display wird dunkel und bleibt dunkel, bis man es berührt.
-- **Ruhezeit 22–8 Uhr:** Das Display geht nach spätestens 5 Minuten ohne Berührung aus (bzw. früher, wenn die Display-Aus-Automatik kürzer eingestellt ist).
+- **Nachtruhe 22–8 Uhr** (abschaltbar, siehe [System](#system)): Das Display geht nach spätestens 5 Minuten ohne Berührung aus (bzw. früher, wenn die Display-Aus-Automatik kürzer eingestellt ist), um 8 Uhr wieder an. Nachts weckt nur ein Alarm.
 - **Display-Aus-Automatik:** siehe [System](#system).
 - **Bei Meldung einschalten:** Ein dunkles Display geht bei Warnung/Alarm von selbst an (einstellbar).
 - **Eco-Modus:** Ist das Display dunkel und **kein Landstrom** da, spart das Sensorboard Strom (seltener messen, WLAN zum Router getrennt, Web-Dashboard dann nicht erreichbar). Mit dem Einschalten des Displays ist sofort alles wieder aktuell.
