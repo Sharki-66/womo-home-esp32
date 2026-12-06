@@ -10,6 +10,7 @@ Build, Flash und Monitor werden vom Nutzer über VS Code Tasks gestartet — nur
 
 | Constraint | Grund |
 |---|---|
+| Start: nur Touch-Wakeup oder Software-Neustart (`ESP_RST_SW`) laufen weiter, alles andere → Kaltstart-Deep-Sleep (`app_main.c`) | Sonst schliefe das Board nach dem OTA-Neustart ein, das neue Image würde nie bestätigt und beim Wecken zurückgerollt (Fehler beim ersten Test 2026-12-06). `esp_restart()` nur über `ota_restart()` (hält GPIO7/Display-5V per `gpio_hold_en()` über den Reset) |
 | GPIO8 (ehemals RS485-DE, `SENSOR_ESPNOW_DE_LEGACY_GPIO`): im Deep-Sleep **LOW** halten | Altlast aus RS485-Zeit, Transceiver ist seit der ESP-NOW-Migration aus dem Schaltplan entfernt |
 | GPIO7 (Display 5V): **HIGH=EIN, LOW/Hi-Z=AUS** | Neue Platine: Q5 (2N7002) als Treiber vor Q4 (AO3401A) — OUTPUT HIGH jetzt sicher. Rev 0.6: gleiches Prinzip mit Q2 → Q1 → J1 |
 | GPIO35, GPIO36, GPIO37: **nicht verwenden** | Intern vom Octal-PSRAM (N16R8) belegt |

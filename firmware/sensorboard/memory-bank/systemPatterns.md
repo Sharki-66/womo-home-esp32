@@ -4,18 +4,19 @@
 
 ```
 1. sensor_log_init()          – Log-Level aus sensor_config.h setzen
-2. rtc_gpio_hold_dis(GPIO7)   – Display-MOSFET Hold nach Deep-Sleep aufheben
-3. GPIO7 = OUTPUT LOW         – Display 5V aus (Q5 sperrt → Q4 sperrt)
-4. GPIO13 = OUTPUT LOW        – Multimedia AUS (kein Hardware-Pulldown!)
+2. sw_restart = esp_reset_reason() == ESP_RST_SW (nur OTA-Neustart/Rollback, ota_update.c)
+3. GPIO7: sw_restart → HIGH vorbereiten, Hold lösen (Display bleibt an);
+          sonst Hold nach Deep-Sleep aufheben, OUTPUT LOW (Display 5V aus)
+4. GPIO13 = OUTPUT LOW        – Multimedia AUS (kein Hardware-Pulldown!, auch nach OTA-Neustart)
 5. deep_sleep_init()          – Touch immer zuerst initialisieren
-6. deep_sleep_wakeup_by_touch() prüfen
+6. Touch-Wakeup oder sw_restart → weiter, sonst deep_sleep_enter_cold() (Kaltstart = schlafen)
 7. pwr_12v_on_early()         – Display 5V EIN + 12V-Relais-Puls
 8. rgb_led_off()              – WS2812 GPIO48 ausschalten
 9. nvs_flash_init()
 10. time_sync_init()          – RTC + I2C-Bus
 11. power_mode_init()        – Takt 80–240 MHz (esp_pm, ohne Light Sleep)
     sensor_wifi_init()        – STA zum RUTX11
-12. sensor_http_start()       – HTTP-Server (Port 80, SPIFFS)
+12. sensor_http_start()       – HTTP-Server (Port 80, eingebettete Dateien)
 13. time_sync_start_ntp()     – NTP → setzt RTC nach Connect
 14. analog_init()             – ADC (Batterien + Tanks)
 15. bme680_app_start()        – BME680 + BME280 + BSEC

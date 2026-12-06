@@ -26,6 +26,7 @@
 #include "esp_ota_ops.h"
 #include "esp_system.h"
 #include "esp_timer.h"
+#include "driver/gpio.h"
 
 #include "sensor_config.h"
 #include "network/wifi/sensor_wifi.h"
@@ -55,6 +56,15 @@ const char *ota_update_running_version(void)
     return esp_app_get_description()->version;
 }
 
+/* Neustart für Update/Rollback: Display-5V (GPIO7, steht auf HIGH) über den Reset
+ * festhalten, sonst verlöre das Display mitten im Update den Strom. app_main()
+ * erkennt ESP_RST_SW, bleibt wach und löst den Hold ohne Aus-Puls. */
+static void ota_restart(void)
+{
+    gpio_hold_en(SENSOR_DISPLAY_PWR_GPIO);
+    esp_restart();
+}
+
 // ── Rollback-Schutz ─────────────────────────────────────────────────────
 
 static void confirm_timeout_cb(void *arg)
@@ -62,7 +72,7 @@ static void confirm_timeout_cb(void *arg)
     (void)arg;
     ESP_LOGE(TAG, "Neues Image nach %d s nicht bestätigt (kein Display) → Neustart, Rollback",
              SENSOR_OTA_CONFIRM_TIMEOUT_MS / 1000);
-    esp_restart();
+    ota_restart();
 }
 
 void ota_update_boot_check(void)
@@ -154,7 +164,7 @@ static void ota_task(void *arg)
     ESP_LOGI(TAG, "Update %s installiert, Neustart", s_version);
     set_status(OTA_UPD_DONE, 100, NULL);
     vTaskDelay(pdMS_TO_TICKS(SENSOR_OTA_RESTART_DELAY_MS));   /* Topic "ota" noch senden */
-    esp_restart();
+    ota_restart();
 
 abort:
     esp_https_ota_abort(h);

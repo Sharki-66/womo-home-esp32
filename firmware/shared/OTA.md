@@ -72,6 +72,9 @@ espsecure.py verify_signature --version 2 --keyfile firmware/shared/ota_signing_
 3. „Installieren“: Display schickt `{"cmd":"ota_start","version":"x.y.z"}` per ESP-NOW. Das
    Sensorboard lädt `sensorboard.bin` selbst (`ota_update.c`, Zertifikats-Bundle), meldet sich
    per Topic `ota`, startet neu und muss danach im `cfg`-Topic `fw = x.y.z` melden.
+   Beim Neustart bleibt das Display mit Strom versorgt (GPIO7-Hold), und das Sensorboard geht
+   nach `ESP_RST_SW` nicht in den Kaltstart-Schlaf (sonst Rollback beim Wecken, siehe
+   Release 1.1.1). Erst Sensorboards mit dieser Firmware lassen sich so aktualisieren.
 4. Danach lädt das Display `display.bin` und startet neu.
 5. Beide bestätigen das neue Image erst nach erfolgreichem Start (Display: 30 s Betrieb,
    Sensorboard: erster Frame vom Display, sonst nach 5 min Neustart → Rollback).

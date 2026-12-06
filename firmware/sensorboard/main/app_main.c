@@ -133,10 +133,11 @@ void app_main(void)
     ESP_LOGI(TAG, "Platine Rev %d (12V EIN=GPIO%d, AUS=GPIO%d)",
              SENSOR_BOARD_REV, SENSOR_PWR_12V_ON_GPIO, SENSOR_PWR_12V_OFF_GPIO);
 
-    /* Display 5V sperren – GPIO7 OUTPUT LOW: Q5 (2N7002) sperrt → Q4 (AO3401A) sperrt.
-     * Nach Deep Sleep: RTC-Hold aufheben, dann normalen GPIO-Modus zurücksetzen. */
-    rtc_gpio_hold_dis(SENSOR_DISPLAY_PWR_GPIO);
-    rtc_gpio_deinit(SENSOR_DISPLAY_PWR_GPIO);
+    /* Software-Neustart (esp_restart, nur im OTA-Update: neues Image oder Rollback,
+     * network/ota_update.c): wach bleiben wie nach Touch, sonst schliefe das Board
+     * ein, das neue Image würde nie bestätigt und beim Wecken zurückgerollt.
+     * Absturz, Watchdog, Brownout und Einschalten bleiben Kaltstart (→ Deep Sleep). */
+    const bool sw_restart = (esp_reset_reason() == ESP_RST_SW);
 
     /* GPIO11/12 (12V EIN/AUS) werden in deep_sleep.c per gpio_hold_en() ein-
      * gefroren (sowohl beim Touch- als auch beim Cold-Sleep-Pfad).
@@ -151,6 +152,7 @@ void app_main(void)
      * Freigabe mehr. */
     gpio_hold_dis(SENSOR_PWR_12V_ON_GPIO);
     gpio_hold_dis(SENSOR_PWR_12V_OFF_GPIO);
+
     gpio_config_t disp_cfg = {
         .pin_bit_mask = BIT64(SENSOR_DISPLAY_PWR_GPIO),
         .mode         = GPIO_MODE_OUTPUT,
@@ -158,8 +160,22 @@ void app_main(void)
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
         .intr_type    = GPIO_INTR_DISABLE,
     };
-    gpio_config(&disp_cfg);
-    gpio_set_level(SENSOR_DISPLAY_PWR_GPIO, 0);  /* LOW → Q5 aus → Display AUS */
+    if (sw_restart) {
+        /* ota_update.c hält GPIO7 per gpio_hold_en() auf HIGH, damit das Display
+         * (es führt das Update gerade durch) über den Neustart Strom behält.
+         * Pegel erst auf HIGH vorbereiten, dann den Hold lösen – kein Aus-Puls. */
+        gpio_config(&disp_cfg);
+        gpio_set_level(SENSOR_DISPLAY_PWR_GPIO, 1);
+        gpio_hold_dis(SENSOR_DISPLAY_PWR_GPIO);
+        ESP_LOGI(TAG, "Software-Neustart (OTA): Display bleibt an, kein Kaltstart-Schlaf");
+    } else {
+        /* Display 5V sperren – GPIO7 OUTPUT LOW: Q5 (2N7002) sperrt → Q4 (AO3401A) sperrt.
+         * Nach Deep Sleep: RTC-Hold aufheben, dann normalen GPIO-Modus zurücksetzen. */
+        rtc_gpio_hold_dis(SENSOR_DISPLAY_PWR_GPIO);
+        rtc_gpio_deinit(SENSOR_DISPLAY_PWR_GPIO);
+        gpio_config(&disp_cfg);
+        gpio_set_level(SENSOR_DISPLAY_PWR_GPIO, 0);  /* LOW → Q5 aus → Display AUS */
+    }
     /* GPIO13 (N-Kanal MOSFET Radio): OUTPUT LOW = sicher aus (kein passiver Pulldown in Hardware) */
     gpio_config_t mm_cfg = {
         .pin_bit_mask = BIT64(SENSOR_MULTIMEDIA_PWR_GPIO),
@@ -191,6 +207,8 @@ void app_main(void)
     bool is_touch_wakeup = deep_sleep_wakeup_by_touch();
     if (is_touch_wakeup) {
         ESP_LOGI(TAG, "Touch-Wakeup erkannt");
+    } else if (sw_restart) {
+        ESP_LOGI(TAG, "Software-Neustart → wach bleiben (wie Touch-Wakeup)");
     } else {
         deep_sleep_enter_cold();
         /* Kehrt nicht zurück */

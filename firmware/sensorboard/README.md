@@ -146,7 +146,7 @@ Statische Dateien (HTML, PNG, favicon) liegen in `web/` und sind per `EMBED_FILE
 
 ## Firmware-Update (OTA)
 
-Das Display stößt das Update an (`cmd:"ota_start"` mit `version`), das Sensorboard lädt `sensorboard.bin` des GitHub-Releases selbst über sein WLAN (`network/ota_update.c`, `esp_https_ota`) und meldet den Fortschritt im Topic `ota`. Das Image muss mit dem Projektschlüssel signiert sein. Nach dem Neustart gilt es erst als gültig, wenn das Display wieder Frames schickt (`ota_update_confirm()` in `modem_handle_display_ready()`); sonst nach `SENSOR_OTA_CONFIRM_TIMEOUT_MS` (5 min) Neustart → Rollback auf die alte Version. Partitionen, Schlüssel, Release: `firmware/shared/OTA.md`.
+Das Display stößt das Update an (`cmd:"ota_start"` mit `version`), das Sensorboard lädt `sensorboard.bin` des GitHub-Releases selbst über sein WLAN (`network/ota_update.c`, `esp_https_ota`) und meldet den Fortschritt im Topic `ota`. Das Image muss mit dem Projektschlüssel signiert sein. Der Neustart (`ota_restart()`) hält die Display-5V (GPIO7) per `gpio_hold_en()` fest, `app_main()` erkennt den Software-Neustart (`ESP_RST_SW`) und bleibt wach statt in den Kaltstart-Schlaf zu gehen. Nach dem Neustart gilt es erst als gültig, wenn das Display wieder Frames schickt (`ota_update_confirm()` in `modem_handle_display_ready()`); sonst nach `SENSOR_OTA_CONFIRM_TIMEOUT_MS` (5 min) Neustart → Rollback auf die alte Version. Partitionen, Schlüssel, Release: `firmware/shared/OTA.md`.
 
 ## NVS-Namespaces
 
