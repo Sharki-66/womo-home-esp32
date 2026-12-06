@@ -214,7 +214,7 @@ WLAN, in das sich **Display und Sensorboard** einwählen (normalerweise der Rout
 
 ### Software
 
-Zeigt die Firmware-Version von **Display** und **Sensorboard** und die **neueste Version** auf dem Update-Server. Das Display sucht einmal am Tag selbst nach neuer Software (Internet nötig). Gibt es eine, sind der **Punkt am Zahnrad** und der Reiter **Software** orange.
+Zeigt die Firmware-Version von **Display** und **Sensorboard** (mit dem Grund seines letzten Starts, z. B. „Touch“ oder „Unterspannung“) und die **neueste Version** auf dem Update-Server. Bei einem Fehler steht der technische Grund in Klammern dahinter – den bei Problemen bitte mitteilen. Das Display sucht einmal am Tag selbst nach neuer Software (Internet nötig). Gibt es eine, sind der **Punkt am Zahnrad** und der Reiter **Software** orange.
 
 | Taste | Wirkung |
 |---|---|
@@ -333,6 +333,7 @@ Im Eco-Modus (Display dunkel, kein Landstrom) ist das Dashboard nicht erreichbar
 | Meldung „Tarif“ oder „Daten“ | Prepaid-Guthaben aufladen, danach in [LTE](#lte) **Heute aufgeladen** |
 | Web-Dashboard nicht erreichbar | Eco-Modus: Display antippen; Handy im Router-WLAN? |
 | „Keine Verbindung zum Update-Server“ | Display hat kein Internet → [Konnektivität](#7-konnektivität-router-wlan-lte) prüfen |
+| „Uhrzeit noch nicht gestellt“ beim Update | kurz nach dem Einschalten: etwas warten, dann erneut **Nach Updates suchen** |
 | „Sensorboard antwortet nicht“ beim Update | Sensorboard aus oder ohne WLAN (Reiter [AP](#ap) zeigt rechts oben sein WLAN); dann erneut **Installieren** |
 | Gaswaage wird beim Einrichten nicht gefunden | USB-Kabel und Ladegerät prüfen; nur **eine** Gaswaage an USB; nicht zu weit vom Sensorboard |
 

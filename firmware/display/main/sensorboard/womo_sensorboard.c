@@ -982,6 +982,7 @@ esp_err_t womo_sensorboard_send_buzzer_alert(bool is_alarm)
 
 static portMUX_TYPE  s_ota_lock = portMUX_INITIALIZER_UNLOCKED;
 static char          s_sb_fw[WOMO_OTA_VERSION_MAX_LEN] = "";
+static char          s_sb_rst[12] = "";
 static int64_t       s_sb_fw_us = 0;
 static womo_sb_ota_t s_sb_ota = { .state = WOMO_SB_OTA_NONE };
 
@@ -994,6 +995,14 @@ bool womo_sensorboard_get_fw(char *out, size_t out_len, uint32_t max_age_ms)
     strlcpy(out, ok ? s_sb_fw : "", out_len);
     taskEXIT_CRITICAL(&s_ota_lock);
     return ok;
+}
+
+void womo_sensorboard_get_reset_reason(char *out, size_t out_len)
+{
+    if (!out || out_len == 0) return;
+    taskENTER_CRITICAL(&s_ota_lock);
+    strlcpy(out, s_sb_rst, out_len);
+    taskEXIT_CRITICAL(&s_ota_lock);
 }
 
 void womo_sensorboard_get_ota(womo_sb_ota_t *out)
@@ -1209,9 +1218,11 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
         if (cJSON_IsNumber(crc_obj)) {
             sb_cfg_sync_check((uint32_t)crc_obj->valuedouble);
         }
-        const cJSON *fw_obj = cJSON_GetObjectItem(root, "fw");
+        const cJSON *fw_obj  = cJSON_GetObjectItem(root, "fw");
+        const cJSON *rst_obj = cJSON_GetObjectItem(root, "rst");
         taskENTER_CRITICAL(&s_ota_lock);
         strlcpy(s_sb_fw, cJSON_IsString(fw_obj) ? fw_obj->valuestring : "", sizeof(s_sb_fw));
+        strlcpy(s_sb_rst, cJSON_IsString(rst_obj) ? rst_obj->valuestring : "", sizeof(s_sb_rst));
         s_sb_fw_us = esp_timer_get_time();
         taskEXIT_CRITICAL(&s_ota_lock);
         cJSON_Delete(root);

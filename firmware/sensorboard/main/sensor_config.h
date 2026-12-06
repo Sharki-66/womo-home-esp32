@@ -519,7 +519,7 @@
 // ====================================================================================
 #define LOG_LEVEL_SENSOR_MAIN    ESP_LOG_INFO
 #define LOG_LEVEL_DEEP_SLEEP     ESP_LOG_WARN
-#define LOG_LEVEL_SENSORBOARD    ESP_LOG_INFO    // temporär INFO für ESP-NOW-ACK-Fehlersuche
+#define LOG_LEVEL_SENSORBOARD    ESP_LOG_WARN    // espnow_modem; für Fehlersuche vorübergehend ESP_LOG_INFO
 #define LOG_LEVEL_ANALOG         ESP_LOG_WARN
 #define LOG_LEVEL_BNO055         ESP_LOG_WARN    // bno055_app + BNO055-Komponente
 #define LOG_LEVEL_BME680         ESP_LOG_WARN    // bme680_app + bme680-Komponente

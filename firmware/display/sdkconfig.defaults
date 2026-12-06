@@ -57,9 +57,13 @@ CONFIG_LV_DEMO_MUSIC_AUTO_PLAY=y
 # mbedTLS muss PSRAM nutzen – internes SRAM reicht nicht (~39 KB frei)
 CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
 CONFIG_MBEDTLS_ASYMMETRIC_CONTENT_LEN=y
-# IN 8192: GEANT-Intermediate (~1.6 KB) + Leaf-Cert (~2.5 KB) + TLS-Overhead > 4096 Bytes
-# → MBEDTLS_ERR_SSL_BAD_INPUT_DATA bei 4096. Mit DYNAMIC_BUFFER+EXTERNAL_MEM kommt aus PSRAM.
-CONFIG_MBEDTLS_SSL_IN_CONTENT_LEN=8192
+# IN 16384 = maximale TLS-Record-Größe. Ein Record größer als der Puffer endet mit
+# MBEDTLS_ERR_SSL_BAD_INPUT_DATA (-0x7100). Bei 4096 schon im Handshake (GEANT-Zertifikats-
+# kette), bei 8192 beim OTA-Update: github.com-Umleitung (~5,5 KB Header) und der Image-
+# Download vom CDN kommen in Records bis 16 KB (2026-12-07). Puffer liegt im PSRAM
+# (MBEDTLS_EXTERNAL_MEM_ALLOC). Hinweis: MBEDTLS_DYNAMIC_BUFFER unten ist in der erzeugten
+# sdkconfig nicht aktiv (Abhängigkeit nicht erfüllt).
+CONFIG_MBEDTLS_SSL_IN_CONTENT_LEN=16384
 CONFIG_MBEDTLS_SSL_OUT_CONTENT_LEN=4096
 CONFIG_MBEDTLS_DYNAMIC_BUFFER=y
 CONFIG_MBEDTLS_SSL_VARIABLE_BUFFER_LENGTH=y

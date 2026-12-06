@@ -3183,7 +3183,29 @@ static void sw_refresh(void)
     bool have_sb = womo_sensorboard_get_fw(sb_fw, sizeof(sb_fw), SW_SB_FW_AGE_MS);
 
     lv_label_set_text(s_sw_val_lbl[0], womo_ota_running_version());
-    lv_label_set_text(s_sw_val_lbl[1], have_sb ? sb_fw : womo_locale_get_string(STR_SW_NO_DATA));
+    if (have_sb) {
+        /* Version plus Startgrund des Sensorboards (cfg.rst, Diagnose z. B. nach Unterspannung) */
+        static const struct { const char *code; womo_string_id_t str; } rst_map[] = {
+            { "poweron", STR_SW_RST_POWERON }, { "sleep", STR_SW_RST_SLEEP }, { "sw", STR_SW_RST_SW },
+            { "panic", STR_SW_RST_PANIC }, { "wdt", STR_SW_RST_WDT }, { "brownout", STR_SW_RST_BROWNOUT },
+            { "ext", STR_SW_RST_EXT }, { "usb", STR_SW_RST_EXT },
+        };
+        char rst[12], sb_txt[80];
+        womo_sensorboard_get_reset_reason(rst, sizeof(rst));
+        const char *rst_txt = rst;
+        for (size_t i = 0; i < sizeof(rst_map) / sizeof(rst_map[0]); i++) {
+            if (strcmp(rst, rst_map[i].code) == 0) rst_txt = womo_locale_get_string(rst_map[i].str);
+        }
+        if (rst[0]) {
+            int n = snprintf(sb_txt, sizeof(sb_txt), "%s, ", sb_fw);
+            snprintf(sb_txt + n, sizeof(sb_txt) - n, womo_locale_get_string(STR_SW_RST_FMT), rst_txt);
+        } else {
+            strlcpy(sb_txt, sb_fw, sizeof(sb_txt));
+        }
+        lv_label_set_text(s_sw_val_lbl[1], sb_txt);
+    } else {
+        lv_label_set_text(s_sw_val_lbl[1], womo_locale_get_string(STR_SW_NO_DATA));
+    }
     lv_label_set_text(s_sw_val_lbl[2], st.latest[0] ? st.latest : womo_locale_get_string(STR_SW_UNKNOWN));
     lv_obj_set_style_text_color(s_sw_val_lbl[2], lv_color_hex(avail ? SW_COLOR_HINT : 0x333333), 0);
 
@@ -3198,7 +3220,7 @@ static void sw_refresh(void)
     set_btn_str(s_sw_install_btn, confirm ? STR_SW_INSTALL_CONFIRM : STR_SW_INSTALL);
     lv_obj_set_style_bg_color(s_sw_install_btn, lv_color_hex(confirm ? SW_COLOR_HINT : 0x2E7D32), 0);
 
-    char buf[96];
+    char buf[128];
     buf[0] = '\0';
     int pct = st.pct < 0 ? 0 : st.pct;
     bool show_bar = (st.phase == WOMO_OTA_SB || st.phase == WOMO_OTA_DISPLAY);
@@ -3226,10 +3248,16 @@ static void sw_refresh(void)
         case WOMO_OTA_ERR_SB_LINK:    snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_SB_LINK)); break;
         case WOMO_OTA_ERR_SB:         snprintf(buf, sizeof(buf), womo_locale_get_string(STR_SW_ERR_SB_FMT), st.sb_err); break;
         case WOMO_OTA_ERR_SB_TIMEOUT: snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_SB_TIMEOUT)); break;
-        case WOMO_OTA_ERR_DOWNLOAD:   snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_DOWNLOAD)); break;
+        case WOMO_OTA_ERR_DOWNLOAD:   snprintf(buf, sizeof(buf), womo_locale_get_string(STR_SW_ERR_DOWNLOAD_FMT), pct); break;
+        case WOMO_OTA_ERR_NO_WIFI:    snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_NO_WIFI)); break;
+        case WOMO_OTA_ERR_TIME:       snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_TIME)); break;
         case WOMO_OTA_ERR_VERIFY:     snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_VERIFY)); break;
         case WOMO_OTA_ERR_NO_MEM:     snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_NO_MEM)); break;
         default: break;
+        }
+        if (st.detail[0]) {   /* technischer Grund, z. B. „(ESP_ERR_HTTP_FETCH_HEADER)“ */
+            size_t n = strlen(buf);
+            snprintf(buf + n, sizeof(buf) - n, " (%s)", st.detail);
         }
         break;
     default:
@@ -3260,7 +3288,7 @@ static void build_tab_software(lv_obj_t *tab)
     for (int i = 0; i < 3; i++) {
         s_sw_name_lbl[i] = lte_make_label(tab, 0, 40 + i * 28, xv - 10, 0x333333);
         lv_label_set_text(s_sw_name_lbl[i], womo_locale_get_string(names[i]));
-        s_sw_val_lbl[i] = lte_make_label(tab, xv, 40 + i * 28, 200, 0x333333);
+        s_sw_val_lbl[i] = lte_make_label(tab, xv, 40 + i * 28, w - xv, 0x333333);
     }
 
     s_sw_check_btn   = lte_make_btn(tab, 0, 132, 220, 0x1565C0,

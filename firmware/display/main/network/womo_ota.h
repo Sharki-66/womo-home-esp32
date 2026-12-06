@@ -36,7 +36,9 @@ typedef enum {
 
 typedef enum {
     WOMO_OTA_ERR_NONE = 0,
-    WOMO_OTA_ERR_CHECK,     /* Manifest nicht ladbar (kein Internet?) */
+    WOMO_OTA_ERR_CHECK,     /* Manifest nicht ladbar (detail: esp_err bzw. HTTP-Code) */
+    WOMO_OTA_ERR_NO_WIFI,   /* Display nicht mit dem Router verbunden */
+    WOMO_OTA_ERR_TIME,      /* Uhrzeit ungültig → TLS-Zertifikate nicht prüfbar */
     WOMO_OTA_ERR_SB_LINK,   /* Sensorboard antwortet nicht / meldet keine Version */
     WOMO_OTA_ERR_SB,        /* Sensorboard meldet Fehler (sb_err) */
     WOMO_OTA_ERR_SB_TIMEOUT,/* Sensorboard kam nicht mit der neuen Version zurück (Rollback?) */
@@ -50,6 +52,7 @@ typedef struct {
     womo_ota_err_t   err;
     int   pct;                                  /* Fortschritt der aktuellen Phase, -1 = unbekannt */
     char  sb_err[24];                           /* Fehlercode des Sensorboards bei ERR_SB */
+    char  detail[40];                           /* technischer Grund (esp_err-Name, HTTP-Code) */
     bool  checked;                              /* Manifest mindestens einmal geladen */
     char  latest[WOMO_OTA_VERSION_MAX_LEN];     /* Version im Manifest ("" = unbekannt) */
 } womo_ota_status_t;

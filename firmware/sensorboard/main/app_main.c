@@ -134,9 +134,9 @@ void app_main(void)
              SENSOR_BOARD_REV, SENSOR_PWR_12V_ON_GPIO, SENSOR_PWR_12V_OFF_GPIO);
 
     /* Software-Neustart (esp_restart, nur im OTA-Update: neues Image oder Rollback,
-     * network/ota_update.c): wach bleiben wie nach Touch, sonst schliefe das Board
-     * ein, das neue Image würde nie bestätigt und beim Wecken zurückgerollt.
-     * Absturz, Watchdog, Brownout und Einschalten bleiben Kaltstart (→ Deep Sleep). */
+     * network/ota_update.c): Display-5V über den Reset halten (s. u.). Ob das Board
+     * wach bleibt, entscheidet deep_sleep_is_cold_boot(): nur Einschalten, Unterspannung
+     * und Deep-Sleep ohne Touch gehen in den Kaltstart-Schlaf. */
     const bool sw_restart = (esp_reset_reason() == ESP_RST_SW);
 
     /* GPIO11/12 (12V EIN/AUS) werden in deep_sleep.c per gpio_hold_en() ein-
@@ -204,11 +204,12 @@ void app_main(void)
     deep_sleep_init();
 
     // ── Wakeup-Behandlung ────────────────────────────────────────────
-    bool is_touch_wakeup = deep_sleep_wakeup_by_touch();
-    if (is_touch_wakeup) {
+    ESP_LOGW(TAG, "Startgrund: %s (esp_reset_reason %d)",
+             deep_sleep_reset_reason_code(), (int)esp_reset_reason());
+    if (deep_sleep_wakeup_by_touch()) {
         ESP_LOGI(TAG, "Touch-Wakeup erkannt");
-    } else if (sw_restart) {
-        ESP_LOGI(TAG, "Software-Neustart → wach bleiben (wie Touch-Wakeup)");
+    } else if (!deep_sleep_is_cold_boot()) {
+        ESP_LOGW(TAG, "Kein Kaltstart (%s) → wach bleiben wie nach Touch", deep_sleep_reset_reason_code());
     } else {
         deep_sleep_enter_cold();
         /* Kehrt nicht zurück */

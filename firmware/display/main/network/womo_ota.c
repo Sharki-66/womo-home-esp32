@@ -12,6 +12,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -62,14 +63,26 @@ static void set_phase(womo_ota_phase_t ph, int pct)
     taskEXIT_CRITICAL(&s_lock);
 }
 
-static void set_error(womo_ota_err_t err, const char *sb_err)
+/* pct bleibt auf dem letzten Fortschritt stehen (Anzeige „bei 37 %“) */
+static void set_error_detail(womo_ota_err_t err, const char *sb_err, const char *detail)
 {
     taskENTER_CRITICAL(&s_lock);
     s_st.phase = WOMO_OTA_ERROR;
     s_st.err   = err;
     strlcpy(s_st.sb_err, sb_err ? sb_err : "", sizeof(s_st.sb_err));
+    strlcpy(s_st.detail, detail ? detail : "", sizeof(s_st.detail));
     taskEXIT_CRITICAL(&s_lock);
-    ESP_LOGE(TAG, "Update-Fehler %d %s", (int)err, sb_err ? sb_err : "");
+    ESP_LOGE(TAG, "Update-Fehler %d %s %s", (int)err, sb_err ? sb_err : "", detail ? detail : "");
+}
+
+static void set_error(womo_ota_err_t err, const char *sb_err)
+{
+    set_error_detail(err, sb_err, NULL);
+}
+
+static void set_error_esp(womo_ota_err_t err, esp_err_t e)
+{
+    set_error_detail(err, NULL, esp_err_to_name(e));
 }
 
 void womo_ota_get_status(womo_ota_status_t *out)
@@ -127,6 +140,15 @@ static bool check_manifest(void)
 {
     if (!womo_wifi_is_connected()) {
         ESP_LOGI(TAG, "Update-Prüfung: kein WLAN");
+        if (!s_install_running) set_error(WOMO_OTA_ERR_NO_WIFI, NULL);
+        return false;
+    }
+    time_t now = time(NULL);
+    struct tm tm_now;
+    localtime_r(&now, &tm_now);
+    if (tm_now.tm_year + 1900 < 2024) {
+        ESP_LOGW(TAG, "Update-Prüfung: Uhrzeit ungültig (%d)", tm_now.tm_year + 1900);
+        if (!s_install_running) set_error(WOMO_OTA_ERR_TIME, NULL);
         return false;
     }
     body_t body = { .buf = heap_caps_calloc(1, OTA_MANIFEST_MAX, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT) };
@@ -143,6 +165,7 @@ static bool check_manifest(void)
         .buffer_size_tx = 2048,
     };
     bool ok = false;
+    char detail[40] = "";
     womo_http_mutex_acquire();
     esp_http_client_handle_t c = esp_http_client_init(&cfg);
     esp_err_t err = c ? esp_http_client_perform(c) : ESP_ERR_NO_MEM;
@@ -163,16 +186,19 @@ static bool check_manifest(void)
             ok = true;
         } else {
             ESP_LOGW(TAG, "Manifest ohne gültige Version: %.80s", body.buf);
+            strlcpy(detail, "manifest", sizeof(detail));
         }
         cJSON_Delete(root);
     } else {
         ESP_LOGW(TAG, "Manifest nicht ladbar: %s, HTTP %d", esp_err_to_name(err), status);
+        if (err != ESP_OK) strlcpy(detail, esp_err_to_name(err), sizeof(detail));
+        else               snprintf(detail, sizeof(detail), "HTTP %d", status);
     }
     free(body.buf);
 
     if (!s_install_running) {
         if (ok) set_phase(WOMO_OTA_IDLE, 0);
-        else    set_error(WOMO_OTA_ERR_CHECK, NULL);
+        else    set_error_detail(WOMO_OTA_ERR_CHECK, NULL, detail);
     }
     return ok;
 }
@@ -277,17 +303,20 @@ static bool install_display(const char *latest)
     esp_https_ota_config_t cfg = { .http_config = &http };
     esp_https_ota_handle_t h = NULL;
     womo_ota_err_t fail = WOMO_OTA_ERR_DOWNLOAD;
+    esp_err_t fail_err = ESP_OK;
 
     womo_http_mutex_acquire();   /* Wetter/Geocode warten, TLS-Speicher reicht nur für eine Sitzung */
     esp_err_t err = esp_https_ota_begin(&cfg, &h);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "esp_https_ota_begin: %s", esp_err_to_name(err));
+        fail_err = err;
         goto out;
     }
     esp_app_desc_t desc;
     if (esp_https_ota_get_img_desc(h, &desc) != ESP_OK || strcmp(desc.version, latest) != 0) {
         ESP_LOGE(TAG, "Image-Version passt nicht (erwartet %s)", latest);
         fail = WOMO_OTA_ERR_VERIFY;
+        fail_err = ESP_ERR_INVALID_VERSION;
         goto abort;
     }
     int last_pct = -2;
@@ -301,7 +330,8 @@ static bool install_display(const char *latest)
         }
     }
     if (err != ESP_OK || !esp_https_ota_is_complete_data_received(h)) {
-        ESP_LOGE(TAG, "Download abgebrochen: %s", esp_err_to_name(err));
+        ESP_LOGE(TAG, "Download abgebrochen bei %d %%: %s", last_pct, esp_err_to_name(err));
+        fail_err = (err != ESP_OK) ? err : ESP_ERR_INVALID_SIZE;
         goto abort;
     }
     err = esp_https_ota_finish(h);   /* prüft Image + Signatur, setzt Boot-Partition */
@@ -309,7 +339,7 @@ static bool install_display(const char *latest)
     womo_http_mutex_release();
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Image ungültig: %s", esp_err_to_name(err));
-        set_error(err == ESP_ERR_OTA_VALIDATE_FAILED ? WOMO_OTA_ERR_VERIFY : WOMO_OTA_ERR_DOWNLOAD, NULL);
+        set_error_esp(err == ESP_ERR_OTA_VALIDATE_FAILED ? WOMO_OTA_ERR_VERIFY : WOMO_OTA_ERR_DOWNLOAD, err);
         return false;
     }
     return true;
@@ -318,7 +348,7 @@ abort:
     esp_https_ota_abort(h);
 out:
     womo_http_mutex_release();
-    set_error(fail, NULL);
+    set_error_esp(fail, fail_err);
     return false;
 }
 

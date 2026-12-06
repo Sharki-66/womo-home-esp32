@@ -296,6 +296,9 @@ void womo_sensorboard_cfg_sync_reload(void);
 // Version aus dem Topic "cfg" (Feld fw); false, wenn seit max_age_ms keines kam
 // oder die Sensorboard-Firmware noch keine Version meldet.
 bool womo_sensorboard_get_fw(char *out, size_t out_len, uint32_t max_age_ms);
+// Startgrund des Sensorboards aus dem Topic "cfg" (Feld rst: "poweron", "sw", "panic",
+// "wdt", "brownout", "sleep", "ext", "usb", "other"); "" = unbekannt/ältere Firmware
+void womo_sensorboard_get_reset_reason(char *out, size_t out_len);
 
 typedef enum {
     WOMO_SB_OTA_NONE = 0,   // noch kein Topic "ota" empfangen

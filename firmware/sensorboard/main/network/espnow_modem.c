@@ -798,6 +798,7 @@ static void modem_publish_cfg(void)
     cJSON_AddStringToObject(root, "type", "cfg");
     cJSON_AddNumberToObject(root, "crc", (double)womo_cfg_crc(slots));
     cJSON_AddStringToObject(root, "fw", ota_update_running_version());   // OTA-Vergleich im Display
+    cJSON_AddStringToObject(root, "rst", deep_sleep_reset_reason_code()); // Startgrund (Diagnose im Display)
     modem_send_frame("cfg", root, false);
     cJSON_Delete(root);
 }
