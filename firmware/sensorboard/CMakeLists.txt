@@ -15,6 +15,3 @@ include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 add_compile_options(-fdiagnostics-color=always)
 
 project(womo_sensorboard)
-
-# SPIFFS-Image für Parkhilfe-Webseite (horizon.html, favicon.ico)
-spiffs_create_partition_image(storage spiffs FLASH_IN_PROJECT)

@@ -20,6 +20,7 @@ idf_component_register(
         "network/gasbee_gatt_cal.c"
         "sensors/gas_source.c"
         "network/ruuvi_ble_scanner.c"
+        "network/ota_update.c"
     INCLUDE_DIRS
         "."
         "sensors"
@@ -36,7 +37,9 @@ idf_component_register(
         esp_netif
         esp_http_server
         mdns
-        spiffs
+        esp_https_ota
+        app_update
+        mbedtls
         esp_app_format
         esp_adc
         bme680
@@ -48,4 +51,10 @@ idf_component_register(
         bt
         driver
         esp_pm
+    EMBED_FILES
+        "../web/dashboard.html"
+        "../web/horizon.html"
+        "../web/favicon.ico"
+        "../web/Ducato-grau.png"
+        "../web/Ducato-weiss.png"
 )

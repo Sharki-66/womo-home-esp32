@@ -8,7 +8,8 @@ dann sich selbst.
 
 Beide Boards: `nvs`/`phy_init` wie vorher (Einstellungen bleiben erhalten),
 `otadata` 0x10000, `ota_0` 0x20000 und `ota_1` 0x420000 mit je 4 MB.
-Sensorboard zusätzlich `storage` (SPIFFS) ab 0x820000.
+Keine SPIFFS-Partitionen mehr: Die Webseiten des Sensorboards (`firmware/sensorboard/web/`)
+sind in die App eingebettet, damit ein Update sie mitbringt.
 Der Umstieg auf diese Tabelle braucht **einmal USB-Flashen** (Bootloader,
 Partitionstabelle, otadata, App) – danach geht alles OTA.
 

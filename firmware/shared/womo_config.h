@@ -130,3 +130,23 @@
 #endif
 _Static_assert(sizeof(WOMO_ESPNOW_PMK) == 17, "WOMO_ESPNOW_PMK muss genau 16 Zeichen haben");
 _Static_assert(sizeof(WOMO_ESPNOW_LMK) == 17, "WOMO_ESPNOW_LMK muss genau 16 Zeichen haben");
+
+/* ── OTA-Update (firmware/shared/OTA.md) ─────────────────────────────────
+ * PULL von GitHub Releases. Das Display lädt das Manifest und installiert
+ * auf Knopfdruck; das Sensorboard lädt sein Image selbst (Kommando
+ * ota_start mit Version, Frame-Grenze 250 Byte → URL wird hier gebaut).
+ * Release-Tag: "v<version>", Assets: manifest.json, display.bin, sensorboard.bin.
+ * Die Images sind signiert, die Prüfung macht esp_https_ota. */
+#define WOMO_OTA_RELEASES_URL               "https://github.com/Sharki-66/womo-home-esp32/releases"
+#define WOMO_OTA_MANIFEST_URL               WOMO_OTA_RELEASES_URL "/latest/download/manifest.json"
+#define WOMO_OTA_IMAGE_URL_FMT              WOMO_OTA_RELEASES_URL "/download/v%s/%s.bin"
+#define WOMO_OTA_IMAGE_DISPLAY              "display"
+#define WOMO_OTA_IMAGE_SENSORBOARD          "sensorboard"
+/** Versionsstring "MAJOR.MINOR.PATCH", max. Länge inkl. '\0'. */
+#define WOMO_OTA_VERSION_MAX_LEN            16
+/** Display: Manifest prüfen nach dem Boot (sobald Internet) und dann alle 24 h. */
+#define WOMO_OTA_CHECK_INTERVAL_MS          (24UL * 60 * 60 * 1000)
+/** Abbruch, wenn der Download so lange (ms) keinen Fortschritt macht. */
+#define WOMO_OTA_STALL_TIMEOUT_MS           30000
+/** Display wartet so lange (ms) auf das Sensorboard-Update (Download + Neustart + erstes cfg). */
+#define WOMO_OTA_SB_TIMEOUT_MS              (10UL * 60 * 1000)

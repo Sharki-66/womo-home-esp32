@@ -557,7 +557,7 @@ function updateWifiPill(st){
   if(ok){
     const s=st.ssid||'';
     $('wifi-txt').textContent=s.length>9?s.substring(0,8)+'~':s;
-    $('wifi-txt').title=s+'\n'+st.ip+'\nRSSI: '+rssi+' dBm';
+    $('wifi-txt').title=s+'\n'+st.ip+'\nRSSI: '+rssi+' dBm'+(st.fw?'\nFirmware '+st.fw:'');
   } else {
     $('wifi-txt').textContent='Kein WLAN';$('wifi-txt').title='Nicht verbunden';
   }

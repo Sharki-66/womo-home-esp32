@@ -23,6 +23,7 @@
 #include "network/espnow_modem.h"
 #include "network/wifi/sensor_wifi.h"
 #include "network/wifi/sensor_http.h"
+#include "network/ota_update.h"
 #include "network/ble_manager.h"
 #include "network/gasbee_ble_scanner.h"
 #include "network/gasbee_gatt_cal.h"
@@ -213,6 +214,9 @@ void app_main(void)
 
     // Dynamische Taktanpassung (Eco-Modus selbst steuert espnow_modem über power_mode_tick)
     power_mode_init();
+
+    // Frisch per OTA installiert? → Bestätigung durch ersten Display-Frame abwarten (sonst Rollback)
+    ota_update_boot_check();
 
     // WiFi-Verbindung zum RUTX11 herstellen (im Eco-Modus getrennt, s. power_mode.c)
     esp_err_t wifi_err = sensor_wifi_init();

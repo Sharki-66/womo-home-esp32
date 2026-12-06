@@ -406,9 +406,13 @@
 
 // HTTP Server (Parkhilfe / Horizont)
 #define SENSOR_HTTP_PORT            80
-#define SENSOR_SPIFFS_BASE_PATH     "/spiffs"
-#define SENSOR_SPIFFS_PARTITION     "storage"
-#define SENSOR_SPIFFS_MAX_FILES     5
+// Webdateien (web/) sind in die App eingebettet (EMBED_FILES), damit ein OTA-Update sie mitbringt
+
+// OTA-Update (network/ota_update.c, firmware/shared/OTA.md)
+#define SENSOR_OTA_TASK_STACK       8192
+#define SENSOR_OTA_TASK_PRIO        3
+#define SENSOR_OTA_RESTART_DELAY_MS 1500        // Topic "ota" (done) vor dem Neustart noch senden
+#define SENSOR_OTA_CONFIRM_TIMEOUT_MS (5 * 60 * 1000)  // neues Image ohne Display-Frame → Neustart → Rollback
 
 // NTP Zeit-Synchronisation (setzt RTC nach WiFi-Verbindung)
 #define SENSOR_NTP_SERVER           "pool.ntp.org"

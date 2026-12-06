@@ -61,7 +61,8 @@ Ein JSON-Frame pro ESP-NOW-Paket, max. 250 Byte (`WOMO_ESPNOW_MAX_PAYLOAD`). Kan
 | `ruuvi_scan` | nur auf Anfrage | ein Frame pro Tag: `sid`, `idx`, `cnt` (0 = keiner) + `mac`, `rssi`, `temp_c`, `has_pressure`, `age_s` – alle gesehenen Ruuvi-Tags (ungefiltert), Antwort auf `cmd:"ruuvi_scan_request"` |
 | `gasbee_scan` | nur auf Anfrage | ein Frame pro GasBee: `sid`, `idx`, `cnt` (0 = keine) + `mac`, `rssi`, `weight_kg`, `batt_mv`, `batt_pct`, `chg`, `cal`, `cfg`, `bee_seq`, `age_s` – alle gesehenen GasBees (ungefiltert), Antwort auf `cmd:"gasbee_scan_request"` |
 | `gasbee_cal_result` | nach `gasbee_cal` | `step` (`zero`/`ref`), `ok`, `err` (0 ok, > 0 ATT-Fehler der GasBee, < 0 Sensorboard-Fehler, s. `gasbee_gatt_cal.h`), `msg` |
-| `cfg` | 10 s (Eco 60 s) | `crc` – CRC-32 über die genutzte Gerätezuordnung (GasBee A/B, Ruuvi innen/außen, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config` + `ruuvi_config` neu (höchstens alle `WOMO_CFG_SYNC_RETRY_MS`) |
+| `cfg` | 10 s (Eco 60 s) | `crc` – CRC-32 über die genutzte Gerätezuordnung (GasBee A/B, Ruuvi innen/außen, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config` + `ruuvi_config` neu (höchstens alle `WOMO_CFG_SYNC_RETRY_MS`); `fw` = eigene Firmware-Version (OTA-Vergleich im Display) |
+| `ota` | bei Änderung | Stand des Firmware-Updates nach `cmd:"ota_start"`: `state` (`run`/`done`/`error`), `pct` (0–100, -1 = Größe unbekannt), `err` (`no_wifi`, `http`, `version`, `verify`, `flash`, `no_mem`) – `done` = geprüft, Neustart folgt |
 
 **Ruuvi-MAC-Konfiguration:** Display → Sensorboard `cmd:"ruuvi_config"` (`indoor_mac`, `outdoor_mac`) setzt den MAC-Filter des Ruuvi-BLE-Scanners zur Laufzeit und persistiert ihn in NVS (`ruuvi_cfg`); leer = Slot deaktiviert. Kein Compile-Time-Default mehr.
 
@@ -141,7 +142,11 @@ Erreichbar unter `http://Womo-Sensor.local/` nach WiFi-Verbindung mit RUTX11.
 | `/api/imu` | GET | IMU-Snapshot (JSON) |
 | `/api/cmd` | POST | Steuerkommandos (JSON, gleiche `cmd`-Syntax wie über ESP-NOW). **Ohne Anmeldung, daher nur Freigabeliste:** `radio_on/off`, `gas_bottle_replace`, `imu_zero`, alles andere (u. a. `pwr_12v_*`, `wifi_config`, Sensor-Konfiguration) → HTTP 403. Das Dashboard zeigt 12V nur noch an und hat kein WLAN-Formular mehr. |
 
-Statische Dateien (HTML, PNG, favicon) werden aus der SPIFFS-Partition `storage` → `/spiffs` geladen.
+Statische Dateien (HTML, PNG, favicon) liegen in `web/` und sind per `EMBED_FILES` in die App eingebettet (`s_web_files` in `sensor_http.c`, neue Datei dort und in `main/CMakeLists.txt` eintragen). Seit dem OTA-Umbau gibt es keine SPIFFS-Partition mehr: ein Update bringt Firmware und Webseiten immer gemeinsam. `/api/status` liefert zusätzlich `fw` (Firmware-Version, Tooltip am WLAN-Symbol).
+
+## Firmware-Update (OTA)
+
+Das Display stößt das Update an (`cmd:"ota_start"` mit `version`), das Sensorboard lädt `sensorboard.bin` des GitHub-Releases selbst über sein WLAN (`network/ota_update.c`, `esp_https_ota`) und meldet den Fortschritt im Topic `ota`. Das Image muss mit dem Projektschlüssel signiert sein. Nach dem Neustart gilt es erst als gültig, wenn das Display wieder Frames schickt (`ota_update_confirm()` in `modem_handle_display_ready()`); sonst nach `SENSOR_OTA_CONFIRM_TIMEOUT_MS` (5 min) Neustart → Rollback auf die alte Version. Partitionen, Schlüssel, Release: `firmware/shared/OTA.md`.
 
 ## NVS-Namespaces
 
@@ -184,6 +189,7 @@ main/
 │   ├── ruuvi_ble_scanner   Ruuvi DF5 (Innen/Außen)
 │   ├── gasbee_ble_scanner  GasBee Advertising v1 (Flasche A/B)
 │   ├── gasbee_gatt_cal     GATT-Client nur für die GasBee-Kalibrierung (USB-Modus)
+│   ├── ota_update          Firmware-Update per HTTPS (GitHub Release), Rollback-Schutz
 │   └── wifi/
 │       ├── sensor_wifi     STA-Verbindung (RUTX11), NVS-Credentials
 │       └── sensor_http     HTTP-Server (Dashboard, Parkhilfe, API)
