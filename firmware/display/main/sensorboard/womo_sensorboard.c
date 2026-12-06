@@ -978,6 +978,62 @@ esp_err_t womo_sensorboard_send_buzzer_alert(bool is_alarm)
 // Wird vom womo_espnow rx-Task aufgerufen – kein Zeilenassembler nötig,
 // ESP-NOW liefert vollständige null-terminierte JSON-Frames.
 
+// ── Firmware-Version und OTA-Stand des Sensorboards ───────────────────
+
+static portMUX_TYPE  s_ota_lock = portMUX_INITIALIZER_UNLOCKED;
+static char          s_sb_fw[WOMO_OTA_VERSION_MAX_LEN] = "";
+static int64_t       s_sb_fw_us = 0;
+static womo_sb_ota_t s_sb_ota = { .state = WOMO_SB_OTA_NONE };
+
+bool womo_sensorboard_get_fw(char *out, size_t out_len, uint32_t max_age_ms)
+{
+    if (!out || out_len == 0) return false;
+    taskENTER_CRITICAL(&s_ota_lock);
+    bool ok = s_sb_fw[0] != '\0' && s_sb_fw_us != 0 &&
+              (esp_timer_get_time() - s_sb_fw_us) <= (int64_t)max_age_ms * 1000;
+    strlcpy(out, ok ? s_sb_fw : "", out_len);
+    taskEXIT_CRITICAL(&s_ota_lock);
+    return ok;
+}
+
+void womo_sensorboard_get_ota(womo_sb_ota_t *out)
+{
+    if (!out) return;
+    taskENTER_CRITICAL(&s_ota_lock);
+    *out = s_sb_ota;
+    taskEXIT_CRITICAL(&s_ota_lock);
+}
+
+static void sb_ota_frame(const cJSON *root)
+{
+    const cJSON *j_state = cJSON_GetObjectItem(root, "state");
+    const cJSON *j_pct   = cJSON_GetObjectItem(root, "pct");
+    const cJSON *j_err   = cJSON_GetObjectItem(root, "err");
+    const char *st = cJSON_IsString(j_state) ? j_state->valuestring : "";
+    womo_sb_ota_state_t state = strcmp(st, "run")   == 0 ? WOMO_SB_OTA_RUN  :
+                                strcmp(st, "done")  == 0 ? WOMO_SB_OTA_DONE :
+                                strcmp(st, "error") == 0 ? WOMO_SB_OTA_ERROR : WOMO_SB_OTA_NONE;
+    taskENTER_CRITICAL(&s_ota_lock);
+    s_sb_ota.state = state;
+    s_sb_ota.pct   = cJSON_IsNumber(j_pct) ? j_pct->valueint : -1;
+    strlcpy(s_sb_ota.err, cJSON_IsString(j_err) ? j_err->valuestring : "", sizeof(s_sb_ota.err));
+    s_sb_ota.count++;
+    taskEXIT_CRITICAL(&s_ota_lock);
+    ESP_LOGI(TAG, "Sensorboard-Update: %s %d%% %s", st, s_sb_ota.pct, s_sb_ota.err);
+}
+
+esp_err_t womo_sensorboard_send_ota_start(const char *version)
+{
+    cJSON *root = cJSON_CreateObject();
+    if (!root) return ESP_ERR_NO_MEM;
+    cJSON_AddStringToObject(root, "cmd", "ota_start");
+    cJSON_AddStringToObject(root, "version", version ? version : "");
+    esp_err_t err = sb_send_frame(root, "ota_start");
+    cJSON_Delete(root);
+    ESP_LOGI(TAG, "ota_start %s an Sensorboard: %s", version ? version : "", esp_err_to_name(err));
+    return err;
+}
+
 // ── Abgleich der Gerätezuordnung mit dem Sensorboard ──────────────────
 // Das Display ist die Quelle der Wahrheit (NVS, Einstellungsdialog). Das
 // Sensorboard meldet im Topic "cfg" die Prüfsumme seiner Zuordnung; weicht sie
@@ -1153,6 +1209,18 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
         if (cJSON_IsNumber(crc_obj)) {
             sb_cfg_sync_check((uint32_t)crc_obj->valuedouble);
         }
+        const cJSON *fw_obj = cJSON_GetObjectItem(root, "fw");
+        taskENTER_CRITICAL(&s_ota_lock);
+        strlcpy(s_sb_fw, cJSON_IsString(fw_obj) ? fw_obj->valuestring : "", sizeof(s_sb_fw));
+        s_sb_fw_us = esp_timer_get_time();
+        taskEXIT_CRITICAL(&s_ota_lock);
+        cJSON_Delete(root);
+        return;
+    }
+
+    // ── Stand des Sensorboard-Updates ─────────────────────────────────
+    if (strcmp(frame_kind, "ota") == 0) {
+        sb_ota_frame(root);
         cJSON_Delete(root);
         return;
     }

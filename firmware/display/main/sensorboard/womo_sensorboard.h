@@ -291,6 +291,29 @@ esp_err_t womo_sensorboard_send_gasbee_config(const char *bottle_a_mac, const ch
 // Display gasbee_config + ruuvi_config erneut. Nach jeder Änderung der
 // Zuordnung im NVS aufrufen, damit der Abgleich die neuen Werte nutzt.
 void womo_sensorboard_cfg_sync_reload(void);
+
+// ── Firmware-Update des Sensorboards (firmware/shared/OTA.md) ─────────
+// Version aus dem Topic "cfg" (Feld fw); false, wenn seit max_age_ms keines kam
+// oder die Sensorboard-Firmware noch keine Version meldet.
+bool womo_sensorboard_get_fw(char *out, size_t out_len, uint32_t max_age_ms);
+
+typedef enum {
+    WOMO_SB_OTA_NONE = 0,   // noch kein Topic "ota" empfangen
+    WOMO_SB_OTA_RUN,
+    WOMO_SB_OTA_DONE,       // geprüft, Sensorboard startet neu
+    WOMO_SB_OTA_ERROR,
+} womo_sb_ota_state_t;
+
+typedef struct {
+    womo_sb_ota_state_t state;
+    int      pct;           // 0–100, -1 = unbekannt
+    char     err[24];       // Fehlercode vom Sensorboard (no_wifi, http, verify …)
+    uint32_t count;         // zählt jeden empfangenen ota-Frame
+} womo_sb_ota_t;
+
+void womo_sensorboard_get_ota(womo_sb_ota_t *out);
+// Sensorboard lädt die Version selbst von GitHub; Fortschritt über womo_sensorboard_get_ota()
+esp_err_t womo_sensorboard_send_ota_start(const char *version);
 esp_err_t womo_sensorboard_send_gasbee_scan_request(void);
 // Einrichten: nur GasBees im Konfigurationsmodus (an USB) melden lassen
 esp_err_t womo_sensorboard_send_gasbee_setup_scan(void);

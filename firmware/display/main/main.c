@@ -27,6 +27,7 @@
 #include "network/womo_geocode.h"
 #include "network/womo_router_uci.h"
 #include "network/womo_http_mutex.h"
+#include "network/womo_ota.h"
 #include "network/womo_buzzer_http.h"
 #include "storage/womo_sd.h"
 #include "sensorboard/womo_sensorboard.h"
@@ -100,6 +101,7 @@ static lv_obj_t *backlight_btn = NULL;
 static lv_obj_t *backlight_icon_label = NULL;  // Material-Font-Icon für Helligkeit
 static lv_obj_t *settings_btn  = NULL;  // Zahnrad-Taste → Einstellungs-Modal
 static lv_obj_t *settings_icon_label = NULL;  // Material-Font-Icon für Einstellungen
+static lv_obj_t *settings_update_dot = NULL;  // Punkt am Einstellungs-Button: Firmware-Update verfügbar
 static lv_obj_t *classic_btn = NULL;
 static lv_obj_t *classic_label = NULL;  // Material-Font-Icon für 12V
 static lv_obj_t *radio_btn = NULL;
@@ -1448,6 +1450,18 @@ static void ui_update_timer_cb(lv_timer_t *timer)
     // Tarif-Termin ins NVS: hier (LVGL, interner Stack), nicht im router_poll_task (PSRAM-Stack),
     // und vor dem frühen return weiter unten, damit es auch ohne Sensordaten passiert
     womo_tariff_flush();
+
+    // Firmware-Update: laufendes Image nach 30 s stabilem Betrieb bestätigen (sonst Rollback
+    // beim nächsten Neustart, womo_ota.c), Hinweis-Punkt am Einstellungs-Button nachführen.
+    // Beides im LVGL-Task: interner Stack, die Bestätigung schreibt otadata in den Flash.
+    {
+        static uint16_t s_ota_ticks = 0;
+        if (s_ota_ticks < 60 && ++s_ota_ticks == 60) womo_ota_confirm();
+        if (settings_update_dot) {
+            if (womo_ota_update_available()) lv_obj_clear_flag(settings_update_dot, LV_OBJ_FLAG_HIDDEN);
+            else                             lv_obj_add_flag(settings_update_dot, LV_OBJ_FLAG_HIDDEN);
+        }
+    }
     womo_weather_http_flush();   /* GPS-Position fürs Wetter (NVS nur im LVGL-Task) */
     // Per-Sensor-Quellen-Level für Stapel zurücksetzen (globale States)
     for (int _si = 0; _si < SENSOR_ERR_SRC_MAX; _si++) {
@@ -4634,6 +4648,18 @@ void app_main()
                                            settings_button_event_cb, LV_EVENT_CLICKED);
         lv_obj_align(settings_btn, LV_ALIGN_BOTTOM_LEFT, 10, -80);  // bündig links wie Radio-Button
         settings_icon_label = round_button_add_icon(settings_btn, ICON_SETTINGS);
+        // Hinweis-Punkt oben rechts: neue Firmware verfügbar (ui_update_timer_cb)
+        settings_update_dot = lv_obj_create(settings_btn);
+        lv_obj_set_size(settings_update_dot, 14, 14);
+        lv_obj_set_style_radius(settings_update_dot, LV_RADIUS_CIRCLE, 0);
+        lv_obj_set_style_bg_color(settings_update_dot, lv_color_hex(0xFF6D00), 0);
+        lv_obj_set_style_bg_opa(settings_update_dot, LV_OPA_COVER, 0);
+        lv_obj_set_style_border_color(settings_update_dot, lv_color_white(), 0);
+        lv_obj_set_style_border_width(settings_update_dot, 2, 0);
+        lv_obj_set_style_pad_all(settings_update_dot, 0, 0);
+        lv_obj_add_flag(settings_update_dot, LV_OBJ_FLAG_IGNORE_LAYOUT | LV_OBJ_FLAG_HIDDEN);
+        lv_obj_clear_flag(settings_update_dot, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_align(settings_update_dot, LV_ALIGN_TOP_RIGHT, 0, 0);
 
         // Landstrom-Anzeige (Mitte unten, kein Click) – lv_obj als Container (nicht lv_label,
         // da Kind-lv_obj auf lv_label Touch-Events blockiert)
@@ -5179,6 +5205,11 @@ void app_main()
 
     // ── HTTPS-Mutex initialisieren (vor allen HTTP-Tasks) ─────────────
     womo_http_mutex_init();
+
+    // ── Firmware-Update: Manifest-Prüfung (erste nach 60 s, dann alle 24 h) ─
+    if (womo_ota_init() != ESP_OK) {
+        ESP_LOGW(TAG, "OTA-Prüfung nicht gestartet");
+    }
 
     // ── WiFi-Verbindungsergebnis abholen ────────────────────────────────
     // WiFi läuft seit womo_wifi_init() im Hintergrund (connect_async).

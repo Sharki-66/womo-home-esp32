@@ -32,6 +32,7 @@ idf_component_register(
         "network/womo_router_uci.c"
         "network/womo_http_mutex.c"
         "network/womo_buzzer_http.c"
+        "network/womo_ota.c"
         "storage/womo_sd.c"
         "sensorboard/womo_sensorboard.c"
         "espnow/womo_espnow.c"
@@ -60,6 +61,8 @@ idf_component_register(
         driver
         esp_timer
         esp_pm
+        esp_https_ota
+        app_update
     EMBED_TXTFILES
         "../tools/buzzer_studio.html"
 )

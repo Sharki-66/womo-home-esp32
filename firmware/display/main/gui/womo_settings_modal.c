@@ -30,6 +30,8 @@
 #include "nvs.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "womo_ota.h"
+#include "womo_version.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -72,7 +74,7 @@ static bool      s_locale_cb_reg  = false;
 
 /* Tab-Reihenfolge = Reihenfolge in der Tab-Leiste, erster Tab = Starttab */
 /* Normale Tabs; der Service-Tab wird erst nach der Service-PIN als Index TAB_COUNT angehängt */
-enum { TAB_THRESH = 0, TAB_SENSORS, TAB_LTE, TAB_AP, TAB_SYSTEM, TAB_COUNT };
+enum { TAB_THRESH = 0, TAB_SENSORS, TAB_LTE, TAB_AP, TAB_SYSTEM, TAB_SOFTWARE, TAB_COUNT };
 static lv_obj_t *s_tabview = NULL;
 
 /* Ton-Buttons */
@@ -115,6 +117,17 @@ static lv_obj_t *s_disp_wake_btn[WOMO_DISP_WAKE_COUNT];
 static lv_obj_t *s_disp_wake_btn_lbl[WOMO_DISP_WAKE_COUNT];
 static lv_obj_t *s_disp_quiet_lbl     = NULL;
 static lv_obj_t *s_disp_quiet_btn     = NULL;
+
+/* Software-Tab (Firmware-Update, network/womo_ota.c) */
+static lv_obj_t *s_sw_title_lbl       = NULL;
+static lv_obj_t *s_sw_name_lbl[3]     = { NULL };   /* Display | Sensorboard | Neueste Version */
+static lv_obj_t *s_sw_val_lbl[3]      = { NULL };
+static lv_obj_t *s_sw_check_btn       = NULL;
+static lv_obj_t *s_sw_install_btn     = NULL;
+static lv_obj_t *s_sw_bar             = NULL;
+static lv_obj_t *s_sw_status_lbl      = NULL;
+static lv_obj_t *s_sw_hint_lbl        = NULL;
+static uint32_t  s_sw_confirm_tick    = 0;          /* 0 = keine Rückfrage offen */
 static lv_obj_t *s_pair_title_lbl     = NULL;  /* Service-Tab: ESP-NOW-Kopplung */
 static lv_obj_t *s_pair_status_lbl    = NULL;
 static lv_obj_t *s_pair_btn_lbl       = NULL;
@@ -392,6 +405,7 @@ static esp_err_t gasbee_cfg_save(const char *mac_a, const char *mac_b)
 /* ── Locale-Callback ────────────────────────────────────────── */
 
 static void sound_btn_update(lv_obj_t *btn, bool on);
+static void sw_refresh(void);
 static void system_time_info_refresh(void);
 static void lte_tab_refresh(void);
 
@@ -505,6 +519,7 @@ static void settings_locale_cb(void)
     if (!s_panel) return;
     static const womo_string_id_t tab_str[TAB_COUNT] = {
         STR_SET_TAB_THRESH, STR_SET_TAB_SENSORS, STR_SET_TAB_LTE, STR_SET_TAB_AP, STR_SET_TAB_SYSTEM,
+        STR_SET_TAB_SOFTWARE,
     };
     if (s_tabview) {
         for (int i = 0; i < TAB_COUNT; i++) {
@@ -525,6 +540,16 @@ static void settings_locale_cb(void)
     set_label_str(s_disp_wake_lbl,   STR_DISP_WAKE);
     set_label_str(s_disp_quiet_lbl,  STR_DISP_QUIET);
     disp_refresh();
+
+    /* Software-Tab */
+    set_label_str(s_sw_title_lbl,    STR_SW_SECTION);
+    set_label_str(s_sw_name_lbl[0],  STR_SW_DISPLAY);
+    set_label_str(s_sw_name_lbl[1],  STR_SW_SENSORBOARD);
+    set_label_str(s_sw_name_lbl[2],  STR_SW_LATEST);
+    set_label_str(s_sw_hint_lbl,     STR_SW_HINT);
+    set_btn_str(s_sw_check_btn,      STR_SW_CHECK);
+    s_sw_confirm_tick = 0;
+    sw_refresh();
     set_label_str(s_pair_btn_lbl,    STR_PAIR_BTN);
     pair_status_refresh();
     if (s_btn_tones) sound_btn_update(s_btn_tones, display_buzzer_is_enabled());
@@ -768,6 +793,15 @@ static void close_modal(void)
     s_btn_tones        = NULL;
     s_btn_touch        = NULL;
     s_tabview          = NULL;
+    s_sw_title_lbl     = NULL;
+    memset(s_sw_name_lbl, 0, sizeof(s_sw_name_lbl));
+    memset(s_sw_val_lbl, 0, sizeof(s_sw_val_lbl));
+    s_sw_check_btn     = NULL;
+    s_sw_install_btn   = NULL;
+    s_sw_bar           = NULL;
+    s_sw_status_lbl    = NULL;
+    s_sw_hint_lbl      = NULL;
+    s_sw_confirm_tick  = 0;
     s_sound_title_lbl  = NULL;
     s_tones_lbl        = NULL;
     s_touch_lbl        = NULL;
@@ -2535,6 +2569,12 @@ static void rtc_poll_timer_cb(lv_timer_t *t)
 
     ap_pwchk_tick();
 
+    static uint32_t last_sw_refresh = 0;
+    if (lv_tick_elaps(last_sw_refresh) >= 500) {
+        last_sw_refresh = lv_tick_get();
+        sw_refresh();
+    }
+
     if (lv_tick_elaps(last_label_refresh) >= 2000) {
         last_label_refresh = lv_tick_get();
         gasbee_refresh_labels();
@@ -3087,6 +3127,163 @@ static void build_tab_system(lv_obj_t *tab)
     disp_refresh();
 }
 
+/* ── Software-Tab: Firmware-Update (network/womo_ota.c) ─────────────── */
+
+#define SW_CONFIRM_MS   5000    /* Rückfrage „Wirklich installieren?“ gilt so lange */
+#define SW_SB_FW_AGE_MS 20000   /* Version aus dem cfg-Topic (alle 10 s) */
+#define SW_COLOR_HINT   0xE65100
+
+static void sw_check_cb(lv_event_t *e)
+{
+    (void)e;
+    womo_ota_check_now();
+    s_sw_confirm_tick = 0;
+    sw_refresh();
+}
+
+static void sw_install_cb(lv_event_t *e)
+{
+    (void)e;
+    /* Erst tippen fragt nach, zweites Tippen innerhalb SW_CONFIRM_MS installiert */
+    if (s_sw_confirm_tick == 0 || lv_tick_elaps(s_sw_confirm_tick) > SW_CONFIRM_MS) {
+        s_sw_confirm_tick = lv_tick_get();
+    } else {
+        s_sw_confirm_tick = 0;
+        esp_err_t err = womo_ota_install();
+        ESP_LOGI(TAG, "Firmware-Update starten: %s", esp_err_to_name(err));
+    }
+    sw_refresh();
+}
+
+static void sw_btn_enable(lv_obj_t *btn, bool en)
+{
+    if (!btn) return;
+    if (en) lv_obj_clear_state(btn, LV_STATE_DISABLED);
+    else    lv_obj_add_state(btn, LV_STATE_DISABLED);
+}
+
+/* Werte, Buttons und Status aus womo_ota; alle 500 ms aus rtc_poll_timer_cb */
+static void sw_refresh(void)
+{
+    bool avail = womo_ota_update_available();
+
+    /* Tab-Titel einfärben, solange ein Update bereitliegt (Hinweis wie am Einstellungs-Button) */
+    if (s_tabview) {
+        lv_obj_t *tab_btn = lv_obj_get_child(lv_tabview_get_tab_bar(s_tabview), TAB_SOFTWARE);
+        if (tab_btn) {
+            if (avail) lv_obj_set_style_text_color(tab_btn, lv_color_hex(SW_COLOR_HINT), 0);
+            else       lv_obj_remove_local_style_prop(tab_btn, LV_STYLE_TEXT_COLOR, 0);
+        }
+    }
+    if (!s_sw_status_lbl) return;
+
+    womo_ota_status_t st;
+    womo_ota_get_status(&st);
+    char sb_fw[WOMO_OTA_VERSION_MAX_LEN];
+    bool have_sb = womo_sensorboard_get_fw(sb_fw, sizeof(sb_fw), SW_SB_FW_AGE_MS);
+
+    lv_label_set_text(s_sw_val_lbl[0], womo_ota_running_version());
+    lv_label_set_text(s_sw_val_lbl[1], have_sb ? sb_fw : womo_locale_get_string(STR_SW_NO_DATA));
+    lv_label_set_text(s_sw_val_lbl[2], st.latest[0] ? st.latest : womo_locale_get_string(STR_SW_UNKNOWN));
+    lv_obj_set_style_text_color(s_sw_val_lbl[2], lv_color_hex(avail ? SW_COLOR_HINT : 0x333333), 0);
+
+    bool busy = (st.phase == WOMO_OTA_SB || st.phase == WOMO_OTA_SB_RESTART ||
+                 st.phase == WOMO_OTA_DISPLAY || st.phase == WOMO_OTA_CHECKING ||
+                 st.phase == WOMO_OTA_DONE);
+    sw_btn_enable(s_sw_check_btn, !busy);
+    sw_btn_enable(s_sw_install_btn, avail && !busy);
+
+    bool confirm = s_sw_confirm_tick != 0 && lv_tick_elaps(s_sw_confirm_tick) <= SW_CONFIRM_MS && avail && !busy;
+    if (!confirm) s_sw_confirm_tick = 0;
+    set_btn_str(s_sw_install_btn, confirm ? STR_SW_INSTALL_CONFIRM : STR_SW_INSTALL);
+    lv_obj_set_style_bg_color(s_sw_install_btn, lv_color_hex(confirm ? SW_COLOR_HINT : 0x2E7D32), 0);
+
+    char buf[96];
+    buf[0] = '\0';
+    int pct = st.pct < 0 ? 0 : st.pct;
+    bool show_bar = (st.phase == WOMO_OTA_SB || st.phase == WOMO_OTA_DISPLAY);
+    switch (st.phase) {
+    case WOMO_OTA_CHECKING:
+        snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_CHECKING));
+        break;
+    case WOMO_OTA_SB:
+        snprintf(buf, sizeof(buf), womo_locale_get_string(STR_SW_SB_FMT), pct);
+        break;
+    case WOMO_OTA_SB_RESTART:
+        snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_SB_RESTART));
+        break;
+    case WOMO_OTA_DISPLAY:
+        snprintf(buf, sizeof(buf), womo_locale_get_string(STR_SW_DISP_FMT), pct);
+        break;
+    case WOMO_OTA_DONE:
+        /* Display aktualisiert → startet gleich neu; sonst war nur das Sensorboard dran */
+        snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(
+                 womo_version_cmp(st.latest, womo_ota_running_version()) > 0 ? STR_SW_DONE_RESTART : STR_SW_DONE));
+        break;
+    case WOMO_OTA_ERROR:
+        switch (st.err) {
+        case WOMO_OTA_ERR_CHECK:      snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_CHECK)); break;
+        case WOMO_OTA_ERR_SB_LINK:    snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_SB_LINK)); break;
+        case WOMO_OTA_ERR_SB:         snprintf(buf, sizeof(buf), womo_locale_get_string(STR_SW_ERR_SB_FMT), st.sb_err); break;
+        case WOMO_OTA_ERR_SB_TIMEOUT: snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_SB_TIMEOUT)); break;
+        case WOMO_OTA_ERR_DOWNLOAD:   snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_DOWNLOAD)); break;
+        case WOMO_OTA_ERR_VERIFY:     snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_VERIFY)); break;
+        case WOMO_OTA_ERR_NO_MEM:     snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_ERR_NO_MEM)); break;
+        default: break;
+        }
+        break;
+    default:
+        if (avail)           snprintf(buf, sizeof(buf), womo_locale_get_string(STR_SW_AVAILABLE_FMT), st.latest);
+        else if (st.checked) snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_UP_TO_DATE));
+        break;
+    }
+    lv_label_set_text(s_sw_status_lbl, buf);
+    lv_obj_set_style_text_color(s_sw_status_lbl,
+        lv_color_hex(st.phase == WOMO_OTA_ERROR ? 0xC62828 : (avail ? SW_COLOR_HINT : 0x333333)), 0);
+
+    if (show_bar) {
+        lv_obj_clear_flag(s_sw_bar, LV_OBJ_FLAG_HIDDEN);
+        lv_bar_set_value(s_sw_bar, pct, LV_ANIM_OFF);
+    } else {
+        lv_obj_add_flag(s_sw_bar, LV_OBJ_FLAG_HIDDEN);
+    }
+}
+
+static void build_tab_software(lv_obj_t *tab)
+{
+    make_tab_base(tab);
+    const int w  = MODAL_W - 2 * PAD;
+    const int xv = 200;   /* Spalte der Werte */
+
+    s_sw_title_lbl = make_section_title(tab, 0, 0, w, STR_SW_SECTION);
+    static const womo_string_id_t names[3] = { STR_SW_DISPLAY, STR_SW_SENSORBOARD, STR_SW_LATEST };
+    for (int i = 0; i < 3; i++) {
+        s_sw_name_lbl[i] = lte_make_label(tab, 0, 40 + i * 28, xv - 10, 0x333333);
+        lv_label_set_text(s_sw_name_lbl[i], womo_locale_get_string(names[i]));
+        s_sw_val_lbl[i] = lte_make_label(tab, xv, 40 + i * 28, 200, 0x333333);
+    }
+
+    s_sw_check_btn   = lte_make_btn(tab, 0, 132, 220, 0x1565C0,
+                                    womo_locale_get_string(STR_SW_CHECK), sw_check_cb, NULL);
+    s_sw_install_btn = lte_make_btn(tab, 236, 132, 220, 0x2E7D32,
+                                    womo_locale_get_string(STR_SW_INSTALL), sw_install_cb, NULL);
+
+    s_sw_bar = lv_bar_create(tab);
+    lv_obj_set_size(s_sw_bar, w, 14);
+    lv_obj_set_pos(s_sw_bar, 0, 178);
+    lv_bar_set_range(s_sw_bar, 0, 100);
+    lv_obj_add_flag(s_sw_bar, LV_OBJ_FLAG_HIDDEN);
+
+    s_sw_status_lbl = lte_make_label(tab, 0, 200, w, 0x333333);
+    lv_label_set_long_mode(s_sw_status_lbl, LV_LABEL_LONG_WRAP);
+
+    s_sw_hint_lbl = lte_make_label(tab, 0, 250, w, 0x666666);
+    lv_label_set_long_mode(s_sw_hint_lbl, LV_LABEL_LONG_WRAP);
+    lv_label_set_text(s_sw_hint_lbl, womo_locale_get_string(STR_SW_HINT));
+
+    sw_refresh();
+}
+
 /* Servicebereich (nur nach Service-PIN): ESP-NOW-Kopplung beim Tausch eines Boards */
 static void build_tab_service(lv_obj_t *tab)
 {
@@ -3346,6 +3543,7 @@ void womo_settings_modal_show(lv_obj_t *parent)
     lv_obj_t *tab_lte    = lv_tabview_add_tab(tabview, womo_locale_get_string(STR_SET_TAB_LTE));
     lv_obj_t *tab_ap     = lv_tabview_add_tab(tabview, womo_locale_get_string(STR_SET_TAB_AP));
     lv_obj_t *tab_sys    = lv_tabview_add_tab(tabview, womo_locale_get_string(STR_SET_TAB_SYSTEM));
+    lv_obj_t *tab_sw     = lv_tabview_add_tab(tabview, womo_locale_get_string(STR_SET_TAB_SOFTWARE));
 
     s_tabview = tabview;  /* für Tab-Texte bei Sprachwechsel */
 
@@ -3354,6 +3552,7 @@ void womo_settings_modal_show(lv_obj_t *parent)
     build_tab_grenzwerte(tab_thresh);
     build_tab_lte(tab_lte);
     build_tab_system(tab_sys);
+    build_tab_software(tab_sw);
 
     /* ── QWERTZ-Tastatur auf Overlay (für AP-Passwort) ────── */
     s_ap_keyboard = lv_keyboard_create(s_overlay);
