@@ -58,15 +58,18 @@ CONFIG_LV_DEMO_MUSIC_AUTO_PLAY=y
 CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
 CONFIG_MBEDTLS_ASYMMETRIC_CONTENT_LEN=y
 # IN 16384 = maximale TLS-Record-Größe. Ein Record größer als der Puffer endet mit
-# MBEDTLS_ERR_SSL_BAD_INPUT_DATA (-0x7100). Bei 4096 schon im Handshake (GEANT-Zertifikats-
-# kette), bei 8192 beim OTA-Update: github.com-Umleitung (~5,5 KB Header) und der Image-
-# Download vom CDN kommen in Records bis 16 KB (2026-12-07). Puffer liegt im PSRAM
-# (MBEDTLS_EXTERNAL_MEM_ALLOC). Hinweis: MBEDTLS_DYNAMIC_BUFFER unten ist in der erzeugten
-# sdkconfig nicht aktiv (Abhängigkeit nicht erfüllt).
+# MBEDTLS_ERR_SSL_BAD_INPUT_DATA (-0x7100, „requesting more data than fits“). GitHub-
+# Umleitung (~5,5 KB Header) und CDN-Download (OTA) kommen in Records bis 16 KB.
+# Puffer liegt im PSRAM (MBEDTLS_EXTERNAL_MEM_ALLOC), Sitzungen laufen nacheinander (womo_http_mutex).
+# Hinweis: MBEDTLS_DYNAMIC_BUFFER unten ist in der erzeugten sdkconfig nicht aktiv.
 CONFIG_MBEDTLS_SSL_IN_CONTENT_LEN=16384
 CONFIG_MBEDTLS_SSL_OUT_CONTENT_LEN=4096
 CONFIG_MBEDTLS_DYNAMIC_BUFFER=y
-CONFIG_MBEDTLS_SSL_VARIABLE_BUFFER_LENGTH=y
+# VARIABLE_BUFFER_LENGTH AUS: verkleinert nach dem Handshake den Empfangspuffer auf
+# MBEDTLS_TLS_EXT_ADV_CONTENT_LEN = min(IN, OUT) = 4096 (ssl_tls.c
+# mbedtls_ssl_get_input_max_frag_len, Client ohne MFL) → jeder Record > 4 KB brach mit
+# -0x7100 ab, OTA-Suche/-Download scheiterten trotz IN 16384 (2026-12-07). Spart nur PSRAM.
+# CONFIG_MBEDTLS_SSL_VARIABLE_BUFFER_LENGTH is not set
 # AES-Hardwarepfad nutzt auf ESP32-S3 interne DMA-/GDMA-Ressourcen und faellt
 # hier mit "esp-aes: Failed to allocate memory" auf. Fuer kleine HTTPS-JSON-
 # Requests ist Software-AES langsamer, aber deutlich robuster.
