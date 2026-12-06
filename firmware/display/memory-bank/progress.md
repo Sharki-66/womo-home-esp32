@@ -87,6 +87,14 @@
 - [ ] Web-Dashboard: 12V-Button nur Anzeige, kein WLAN-Formular in den Einstellungen; Radio/Gas/IMU funktionieren weiter
 - [ ] `curl -X POST http://womo-sensor.local/api/cmd -d '{"cmd":"pwr_12v_off"}'` → HTTP 403, Log `über HTTP gesperrt`
 
+**OTA-Update (2026-12-06, Branch `feature/ota-update`, gebaut).** Erst beide Boards einmal per USB flashen (neue Partitionstabelle, Version 1.1.0).
+- [ ] Nach USB-Flash: Einstellungen/Kopplung erhalten (NVS), Log `Firmware 1.1.0 aus ota_0`, Web-Dashboard (eingebettete Dateien) inkl. Bilder
+- [ ] Tab Software: Versionen Display/Sensorboard, „Nach Updates suchen“ ohne Release → „Keine Verbindung zum Update-Server“ (404)
+- [ ] Test-Release 1.1.1 mit `tools/release.sh` → oranger Punkt + Tab-Titel, „Installieren“ zweimal → Sensorboard lädt (Fortschritt), startet neu, Display lädt, startet neu, beide 1.1.1
+- [ ] Freier Heap Sensorboard während des Downloads (TLS ohne PSRAM), Bildstörungen am Display beim Flashen
+- [ ] Rollback: Image ohne Bestätigung (z. B. Display während der ersten 30 s neu starten) → alte Version
+- [ ] Unsigniertes/fremd signiertes Image wird abgelehnt („Update ungültig (Signatur)“)
+
 **Nachtruhe abschaltbar (2026-12-06, gebaut).** Anlass: „deaktiviert“ ließ das Display trotzdem ab 22 Uhr nach 5 min ausgehen (Ruhezeit war fest).
 - [ ] System-Tab: drei Zeilen im Abschnitt Display passen, nichts abgeschnitten (DE/EN)
 - [ ] Nachtruhe AUS + Automatik „deaktiviert“ → nach 22 Uhr bleibt das Display an

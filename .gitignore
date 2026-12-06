@@ -69,3 +69,6 @@ tools/*.pdf
 
 # FreeCAD-Sicherungsdateien
 *.FCBak
+
+# Release-Ausgabe (tools/release.sh)
+dist/

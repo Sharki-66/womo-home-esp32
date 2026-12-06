@@ -2,7 +2,7 @@
 
 Bedienung des digitalen Cockpits im Wohnmobil: was jede Anzeige bedeutet, was jede Taste macht und wie Geräte eingerichtet werden.
 
-*Stand: 30.11.2026 (Display- und Sensorboard-Firmware von `main`). Bilder sind echte Screenshots des Displays.*
+*Stand: 06.12.2026 (Display- und Sensorboard-Firmware von `main`). Bilder sind echte Screenshots des Displays.*
 
 ---
 
@@ -212,6 +212,17 @@ WLAN, in das sich **Display und Sensorboard** einwählen (normalerweise der Rout
 | Nachtruhe 22-8 Uhr | **EIN** (Standard): nachts geht das Display nach spätestens 5 Minuten ohne Berührung aus, auch wenn die Display-Aus-Automatik „deaktiviert“ ist, und nur ein Alarm schaltet es ein. **AUS**: nachts wie tagsüber |
 | Bei Meldung einschalten | dunkles Display bei **Nie**, **Nur Alarm** oder **Warnung + Alarm** einschalten |
 
+### Software
+
+Zeigt die Firmware-Version von **Display** und **Sensorboard** und die **neueste Version** auf dem Update-Server. Das Display sucht einmal am Tag selbst nach neuer Software (Internet nötig). Gibt es eine, sind der **Punkt am Zahnrad** und der Reiter **Software** orange.
+
+| Taste | Wirkung |
+|---|---|
+| Nach Updates suchen | sofort nachsehen statt auf die tägliche Prüfung zu warten |
+| Installieren | zweimal tippen („Wirklich installieren?“) – siehe [Software aktualisieren](#software-aktualisieren) |
+
+TODO(Bild): Reiter Software mit verfügbarem Update.
+
 ### Service (mit PIN)
 
 Den Titel **„Einstellungen“ 5 Sekunden gedrückt halten** → Abfrage der Service-PIN. Danach erscheint der Reiter **Service** mit der **Sensorboard-Kopplung**:
@@ -268,6 +279,14 @@ Fahrzeug **waagerecht** hinstellen (z. B. auf ebenem Platz, mit Wasserwaage gepr
 
 TODO(Bild): Abfrage „Neigung kalibrieren“.
 
+### Software aktualisieren
+
+1. Zahnrad → Reiter **Software** → **Installieren** zweimal tippen.
+2. Erst lädt das **Sensorboard** die neue Software und startet neu, dann das **Display** (Fortschrittsbalken). Das Display startet am Ende selbst neu. Dauer etwa 5 Minuten.
+3. **Währenddessen nicht ausschalten.** Geht trotzdem etwas schief (Stromausfall, Abbruch, neue Software startet nicht richtig), arbeitet das Gerät beim nächsten Start mit der **alten Software** weiter. Einfach erneut installieren.
+
+Das Gerät nimmt nur Software an, die vom Hersteller signiert ist.
+
 ### Sensorboard tauschen
 
 Siehe [Service](#service-mit-pin) → „Neu koppeln“. Die Zuordnung von Gaswaagen und Ruuvi-Tags überträgt das Display danach **automatisch** an das neue Sensorboard (innerhalb von etwa 10 s).
@@ -313,6 +332,8 @@ Im Eco-Modus (Display dunkel, kein Landstrom) ist das Dashboard nicht erreichbar
 | Keine Wetterdaten / kein Ort | Display hat kein Internet: [Konnektivität](#7-konnektivität-router-wlan-lte) prüfen (LTE, Tarif abgelaufen?) |
 | Meldung „Tarif“ oder „Daten“ | Prepaid-Guthaben aufladen, danach in [LTE](#lte) **Heute aufgeladen** |
 | Web-Dashboard nicht erreichbar | Eco-Modus: Display antippen; Handy im Router-WLAN? |
+| „Keine Verbindung zum Update-Server“ | Display hat kein Internet → [Konnektivität](#7-konnektivität-router-wlan-lte) prüfen |
+| „Sensorboard antwortet nicht“ beim Update | Sensorboard aus oder ohne WLAN (Reiter [AP](#ap) zeigt rechts oben sein WLAN); dann erneut **Installieren** |
 | Gaswaage wird beim Einrichten nicht gefunden | USB-Kabel und Ladegerät prüfen; nur **eine** Gaswaage an USB; nicht zu weit vom Sensorboard |
 
 ---

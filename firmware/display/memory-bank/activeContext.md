@@ -1,5 +1,9 @@
 # Active Context — WoMoHome Display
 
+## OTA-Update per GitHub Release (2026-12-06, Branch `feature/ota-update`, gebaut, Hardware-Test offen)
+
+Nutzerwunsch: Updates im eingebauten Zustand per PULL, Display prüft und zeigt einen Hinweis, jeder darf installieren. Entscheidungen (Empfehlungen freigegeben): GitHub Releases, Webdateien des Sensorboards eingebettet, gemeinsame Version, Flackern beim Flashen vorerst hinnehmen (kein `SPIRAM_XIP_FROM_PSRAM`). Signierte Images ohne Secure Boot: Die OTA-Prüfung vertraut dem Schlüssel der **laufenden** App (`get_secure_boot_key_digests()` in ESP-IDF), daher signiert jeder Build, privater Schlüssel in `firmware/shared/keys/` (ignoriert). Tab „Software“ statt System-Tab (dort seit Nachtruhe kein Platz). TLS über PEM-Liste `womo_ota_ca_pem.h` (Bundle-Pfad scheitert hier bei knappem SRAM). Code: `network/womo_ota.c`, `sw_*` in `womo_settings_modal.c`, `settings_update_dot` in `main.c`. Release: `tools/release.sh`. Tests: `progress.md`.
+
 ## Nachtruhe abschaltbar (2026-12-06, gebaut, Hardware-Test offen)
 
 Nutzer meldete: Display-Aus-Automatik „deaktiviert“, trotzdem ab 22 Uhr nach 5 min dunkel. War so gebaut (Ruhezeit fest), aber nicht sichtbar. Entscheidung Option 1: eigener Schalter „Nachtruhe 22-8 Uhr“ (EIN/AUS, Standard EIN, `womo_disp_cfg_t.quiet`) im System-Tab; verworfen: Uhrzeiten einstellbar (später möglich), „deaktiviert“ = nie, nur Text. `SYS_DISP_Y` 172 → 164, damit drei Zeilen passen. Tests: `progress.md`. Danach geplant: OTA-Update per PULL (GitHub Releases, signierte Images ohne Secure Boot) im Branch `feature/ota-update`.

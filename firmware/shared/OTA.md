@@ -60,3 +60,45 @@ espsecure.py verify_signature --version 2 --keyfile firmware/shared/ota_signing_
 „zu prüfen“. Erst wenn es sich selbst für gültig erklärt
 (`esp_ota_mark_app_valid_cancel_rollback()`), bleibt es. Startet es vorher neu
 (Absturz, Watchdog), lädt der Bootloader wieder die alte Version.
+
+## Ablauf am Gerät
+
+1. Display (`firmware/display/main/network/womo_ota.c`) lädt `manifest.json` über
+   `WOMO_OTA_MANIFEST_URL` (60 s nach dem Boot, dann alle 24 h, Button „Nach Updates suchen“).
+   TLS über die PEM-Liste `womo_ota_ca_pem.h` (GitHub nutzt USERTrust/Sectigo, das CDN
+   `release-assets.githubusercontent.com` ISRG/Let's Encrypt).
+2. Neuere Version für Display oder Sensorboard → oranger Punkt am Einstellungs-Button,
+   Tab „Software“.
+3. „Installieren“: Display schickt `{"cmd":"ota_start","version":"x.y.z"}` per ESP-NOW. Das
+   Sensorboard lädt `sensorboard.bin` selbst (`ota_update.c`, Zertifikats-Bundle), meldet sich
+   per Topic `ota`, startet neu und muss danach im `cfg`-Topic `fw = x.y.z` melden.
+4. Danach lädt das Display `display.bin` und startet neu.
+5. Beide bestätigen das neue Image erst nach erfolgreichem Start (Display: 30 s Betrieb,
+   Sensorboard: erster Frame vom Display, sonst nach 5 min Neustart → Rollback).
+
+Voraussetzung: beide Boards haben einmal per USB eine Firmware ab 1.1.0 bekommen
+(Partitionen, Bootloader mit Rollback, Schlüssel der laufenden App).
+
+## Release erstellen
+
+```bash
+tools/release.sh 1.2.0 "Kurzbeschreibung"
+```
+
+Das Skript setzt `firmware/VERSION`, baut beide Boards, prüft Signatur und eingebettete
+Version, erzeugt `dist/release-1.2.0/manifest.json` und fragt dann, ob es committen, den Tag
+`v1.2.0` setzen, pushen und das GitHub-Release mit `manifest.json`, `display.bin`,
+`sensorboard.bin` anlegen soll. Voraussetzungen: keine offenen Änderungen in `firmware/`
+und `tools/`, privater Schlüssel vorhanden, `gh` angemeldet.
+
+Die Geräte sehen immer nur das **neueste** Release (`/releases/latest/`). Ein Pre-Release
+oder Entwurf wird ignoriert – damit lässt sich ein Release vorbereiten, ohne dass es
+ausgeliefert wird.
+
+Manifest (nur `version` wird ausgewertet, der Rest dient der Nachvollziehbarkeit):
+
+```json
+{ "version": "1.2.0", "date": "2026-12-06", "notes": "…",
+  "display": { "size": 2297856, "sha256": "…" },
+  "sensorboard": { "size": 1577984, "sha256": "…" } }
+```

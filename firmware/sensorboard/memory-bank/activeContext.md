@@ -1,11 +1,14 @@
 # Active Context – WoMoHome Sensorboard
 
-*Stand: 2026-12-04*
+*Stand: 2026-12-06*
 
 ## Aktueller Branch
-`main`
+`feature/ota-update` (OTA-Update, PR nach `main` folgt)
 
 ## Laufende Arbeiten
+
+### OTA-Update per GitHub Release (2026-12-06, Branch `feature/ota-update`, gebaut, Hardware-Test offen)
+Nutzerwunsch: Updates im eingebauten Zustand per PULL, Display prüft und installiert, jeder darf installieren. Entscheidungen: GitHub Releases als Quelle, gemeinsame Version (`firmware/VERSION`), Webdateien per `EMBED_FILES` statt SPIFFS (`spiffs/` → `web/`, keine `storage`-Partition mehr), signierte Images ohne Secure Boot (RSA-3072, keine eFuses), Rollback. Kommando `ota_start` trägt nur `version` (250-Byte-Grenze), URL aus `WOMO_OTA_IMAGE_URL_FMT`. Code: `network/ota_update.c`, Topic `ota`, `fw` im `cfg`-Topic und `/api/status`. Bestätigung in `modem_handle_display_ready()`, sonst nach 5 min Neustart → Rollback. Offen: TLS-Speicher ohne PSRAM (freier Heap beim Download im Log prüfen). Gesamtablauf: `firmware/shared/OTA.md`. **Einmal per USB flashen** (neue Partitionstabelle).
 
 ### Original-Tanksonden J2/J3 (2026-12-04, gebaut, Hardware-Test offen)
 Sonden = Edelstahl-Elektroden (Nutzer). Pinbelegung aus Datenblatt LT 45x Anhang A: 1 Voll, 2 3/4, 3 1/2, 4 1/4, 5 Basis (passt zu 1k/2k2/4k7/10k). Entscheidungen: `SENSOR_TANKx_SRC` = AUTO (Nutzer: Votronic hat Vorrang, Fallback auf alte Sonde). Votronic gilt ab 50 mV (Messung Nutzer: leerer 10-l-Kanister 7 mV); „nicht gesteckt“ vs. „leer“ nicht unterscheidbar, für den Fallback egal. Quellwechsel setzt Rate-Basis zurück, Rate/Restzeit bei Sonde = 0. Topic `tank` + `s1`/`s2` ("V"/"S", Frame max. ~225 Byte), Display zeigt „Frisch [V]“ / „Grau [S]“ (Nutzerwunsch). Code: `tank_read_percent()`/`tank_read_stage()` in `espnow_modem.c`, `tank_captions_update()` in `display/main/main.c`. **Sensorboard + Display zusammen flashen.**
