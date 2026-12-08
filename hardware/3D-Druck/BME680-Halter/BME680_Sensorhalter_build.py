@@ -8,7 +8,15 @@ Maß-Referenzen (Vertex-Nummern) müssen danach ggf. neu gesetzt werden.
 
 Koordinaten: z = 0 Unterkante Kopfring (Anlage am Panel), Rohr nach -z,
 Kopf nach +z. Platinenebene = XZ-Ebene (Nut bei y = -1,7 ... 0,2).
-Druckrichtung: Rohrende auf dem Druckbett, Kopf oben.
+Druckrichtung: Kopf-Vorderseite (Raster) auf dem Druckbett, Rohr oben.
+Komplett stützfrei: Rasterstege senkrecht, Boden als Brücke über den
+Rasterzellen, Sägezahnstufen/Rastnasen nur 0,3/0,4 mm Überhang.
+
+Luftführung: Der Kopf ist eine Kammer vor dem Panel, offen zum Raum
+(Raster vorne + Schlitze im Rand), zum Rohr hin durch den Boden
+geschlossen. Nur die Sensornase ragt durch den Boden in die Kammer;
+der Nasenschlitz wird hinten abgedichtet. Die Luft im Rohr/Totraum
+hinter dem Panel erreicht den Sensor nicht.
 """
 import math
 
@@ -58,47 +66,52 @@ ZUNGE_SPALT_OBEN = 0.5           # Luft über der Zunge (Dach 45°)
 RAST_NASE_R = 10.4               # 0,4 mm Überstand
 RAST_RAMPE = 30.0                # Einführschräge, Grad zur Rohrachse
 
-# --- Kopf -----------------------------------------------------------------
+# --- Kopf (Kammer vor dem Panel) ------------------------------------------
 R_KOPF = 13.0        # Kopf außen Ø26
-WAND_KOPF = 1.6
+H_KOPF = 7.0         # Kopfhöhe über Panel (Kammer für 4,5 mm hohe Nase)
+FASE_KOPF = 1.5      # 45°-Fase an der Vorderkante (Druckbett, überhangfrei)
+WAND_KOPF = 1.2      # geschlossener Außenrand
 R_KOPF_IN = R_KOPF - WAND_KOPF
-BODEN = 1.2          # Boden zwischen Bohrung und Kopfinnenraum
+BODEN = 1.2          # geschlossener Boden Kammer/Rohr = Anschlag der Platine
 NASE_X = (-2.8, 2.8)             # Durchbruch für Platinennase (5 x 4,5 mm)
 NASE_Y = (-1.85, 1.28)
+NASE_H = 4.5                     # Nase ragt bis z = 4,5 in die Kammer
+NASE_LUFT = 0.5                  # Freiraum um die Nase (seitlich + oben)
 
-# Kopfinnenraum stützfrei: Schnittmenge aus Innenkugel und 45°-Kegel.
-# Liegt die Kegelspitze über der Außenkugel, entsteht oben eine
-# Mittelöffnung (KEGEL_SPITZE 14,0 -> Ø2,1; R_KOPF_IN*sqrt(2) -> Kamin
-# tangential an die Innenkugel).
-KEGEL_SPITZE = 14.0
+# Raster vorne: senkrechte Stege, quadratisch, 45° gedreht
+RASTER_STEG = 0.8                # 2 Bahnen bei 0,4-mm-Düse
+RASTER_ZELLE = 2.5               # lichte Zellweite
+RASTER_WINKEL = 45.0
 
-# Lochkranz oben (senkrechte Bohrungen in den Kegel, überhangfrei)
-LOCH_N = 6
-LOCH_D = 2.0
-LOCH_R = 3.5
-LOCH_WINKEL0 = 0.0
-
-# Bohrungsdecke als Satteldach (45° in y), First = flacher Anschlagstreifen
-# über der Platinenoberkante (z = 0). Streifen deckt Platine + Bauteile
-# (y -2,05 .. 2,05) mit Luft ab, wird als kurze Brücke gedruckt.
-ANSCHLAG_Y = (-2.3, 2.3)
-
-# --- Lüftungsschlitze -----------------------------------------------------
+# Schlitze im Kopfrand (Querlüftung)
 SCHLITZ_N = 10
 SCHLITZ_WINKEL0 = 18.0           # Grad, Versatz zu den Nuten (x-Achse)
 SCHLITZ_B = 1.6
-SCHLITZ_Z = (2.2, 8.0)           # Unterkante / Beginn 45°-Dach
+SCHLITZ_Z = (BODEN + 0.6, H_KOPF - FASE_KOPF - 0.6)
+
+
+def _raster():
+    """Quadratisches Stegraster (senkrecht) in der Kammer."""
+    teil = RASTER_STEG + RASTER_ZELLE
+    n = int(2 * R_KOPF / teil) + 2
+    h = H_KOPF - BODEN
+    stege = []
+    for k in range(-n, n + 1):
+        c = k * teil
+        stege.append(Part.makeBox(RASTER_STEG, 4 * R_KOPF, h,
+                                  V(c - RASTER_STEG / 2, -2 * R_KOPF, BODEN)))
+        stege.append(Part.makeBox(4 * R_KOPF, RASTER_STEG, h,
+                                  V(-2 * R_KOPF, c - RASTER_STEG / 2, BODEN)))
+    r = stege[0].multiFuse(stege[1:])
+    r.rotate(V(0, 0, 0), V(0, 0, 1), RASTER_WINKEL)
+    return r.common(Part.makeCylinder(R_KOPF_IN + 0.05, h, V(0, 0, BODEN)))
 
 
 def _schlitz_cutter():
-    """Ein Schlitz mit 45°-Dach, radial entlang +x."""
-    b = SCHLITZ_B / 2
+    """Ein Schlitz durch den Kopfrand, radial entlang +x."""
     z0, z1 = SCHLITZ_Z
-    pts = [V(0, -b, z0), V(0, b, z0), V(0, b, z1), V(0, 0, z1 + b),
-           V(0, -b, z1), V(0, -b, z0)]
-    prof = Part.Face(Part.makePolygon(pts))
-    prof.translate(V(5.0, 0, 0))
-    return prof.extrude(V(R_KOPF + 5.0, 0, 0))
+    return Part.makeBox(WAND_KOPF + 2.0, SCHLITZ_B, z1 - z0,
+                        V(R_KOPF_IN - 1.0, -SCHLITZ_B / 2, z0))
 
 
 def _zahnrippe():
@@ -162,14 +175,16 @@ def _zungen_teile():
 
 
 def build_halter():
-    # Grundkörper: Rohr + Kopfhalbkugel
+    # Grundkörper: Rohr + Kopf (flacher Pilz, Vorderkante gefast)
     rohr = Part.makeCylinder(R_ROHR, L_ROHR, V(0, 0, -L_ROHR))
-    halb = Part.makeBox(4 * R_KOPF, 4 * R_KOPF, R_KOPF + 1,
-                        V(-2 * R_KOPF, -2 * R_KOPF, 0))
-    kopf = Part.makeSphere(R_KOPF).common(halb)
+    f = FASE_KOPF
+    prof = Part.Face(Part.makePolygon([
+        V(0, 0, 0), V(R_KOPF, 0, 0), V(R_KOPF, 0, H_KOPF - f),
+        V(R_KOPF - f, 0, H_KOPF), V(0, 0, H_KOPF), V(0, 0, 0)]))
+    kopf = prof.revolve(V(0, 0, 0), V(0, 0, 1), 360)
     body = rohr.fuse(kopf)
 
-    # Bohrung bis Unterkante Kopfring
+    # Bohrung bis Unterkante Kopf (Boden darüber bleibt geschlossen)
     body = body.cut(Part.makeCylinder(R_BOHRUNG, L_ROHR + 1,
                                       V(0, 0, -L_ROHR - 1)))
 
@@ -184,42 +199,16 @@ def build_halter():
         Part.makeCylinder(R_ROHR, L_ROHR, V(0, 0, -L_ROHR)))
     body = body.fuse(rippen)
 
-    # Bohrungsdecke: Satteldach füllen (Raum über den Dachflächen massiv)
-    tiefe = R_BOHRUNG + 1
-    y0, y1 = ANSCHLAG_Y
-    dach_frei = Part.Face(Part.makePolygon([
-        V(0, y0, 0), V(0, y1, 0), V(0, y1 + tiefe, -tiefe),
-        V(0, y0 - tiefe, -tiefe), V(0, y0, 0)]))
-    dach_frei.translate(V(-R_BOHRUNG - 1, 0, 0))
-    dach_frei = dach_frei.extrude(V(2 * R_BOHRUNG + 2, 0, 0))
-    dach = Part.makeCylinder(R_BOHRUNG + 0.1, tiefe, V(0, 0, -tiefe)).cut(dach_frei)
-    body = body.fuse(dach)
-
-    # Kopfinnenraum: Innenkugel ∩ 45°-Kegel (stützfrei)
-    zone = Part.makeSphere(R_KOPF_IN).common(
-        Part.makeBox(4 * R_KOPF, 4 * R_KOPF, R_KOPF,
-                     V(-2 * R_KOPF, -2 * R_KOPF, BODEN)))
-    kegel = Part.makeCone(KEGEL_SPITZE - BODEN, 0, KEGEL_SPITZE - BODEN,
-                          V(0, 0, BODEN))
-    innen = zone.common(kegel)
-    # Oberhalb des unteren Schnittpunkts Kegel/Innenkugel nur Kegel, sonst
-    # bliebe oben eine flache Kugelkappe als Überhang stehen. Durchstößt die
-    # Spitze die Außenkugel, entsteht so die Mittelöffnung.
-    disk = 2 * R_KOPF_IN ** 2 - KEGEL_SPITZE ** 2
-    if disk >= 0:
-        z_u = (KEGEL_SPITZE - math.sqrt(disk)) / 2
-        innen = innen.fuse(kegel.common(Part.makeBox(
-            4 * R_KOPF, 4 * R_KOPF, 2 * R_KOPF, V(-2 * R_KOPF, -2 * R_KOPF, z_u))))
-    body = body.cut(innen)
-
-    # Lochkranz oben
-    loecher = []
-    for k in range(LOCH_N):
-        a = math.radians(LOCH_WINKEL0 + k * 360 / LOCH_N)
-        loecher.append(Part.makeCylinder(
-            LOCH_D / 2, R_KOPF, V(LOCH_R * math.cos(a), LOCH_R * math.sin(a), BODEN)))
-    if loecher:
-        body = body.cut(Part.makeCompound(loecher))
+    # Kammer: Innenraum über dem Boden ausräumen, Raster wieder einsetzen,
+    # Freiraum um die Sensornase
+    kammer = Part.makeCylinder(R_KOPF_IN, H_KOPF, V(0, 0, BODEN))
+    body = body.cut(kammer)
+    a = NASE_LUFT
+    nase_frei = Part.makeBox(NASE_X[1] - NASE_X[0] + 2 * a,
+                             NASE_Y[1] - NASE_Y[0] + 2 * a,
+                             NASE_H + a - BODEN,
+                             V(NASE_X[0] - a, NASE_Y[0] - a, BODEN))
+    body = body.fuse(_raster().cut(nase_frei))
 
     # Sägezahn-Rippen
     zaehne = []
@@ -249,7 +238,7 @@ def build_halter():
                                       V(-R_ROHR - 1, SPLINT_Y, SPLINT_Z),
                                       V(1, 0, 0)))
 
-    # Lüftungsschlitze
+    # Schlitze im Kopfrand
     cutter = _schlitz_cutter()
     schlitze = []
     for k in range(SCHLITZ_N):
