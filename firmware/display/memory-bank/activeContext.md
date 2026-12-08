@@ -1,5 +1,10 @@
 # Active Context — WoMoHome Display
 
+## WLAN-Suche ohne Router schont ESP-NOW (2026-12-08, nicht gebaut)
+
+Anlass: Bei ausgeschaltetem RUTX11 ständig „Gas/Tank/Bat: keine Daten“. Ursache (aus Code, nicht gemessen): Beide Boards versuchten dauernd zu verbinden (Sensorboard 5 × + 30 s Pause, Display Watchdog 15 s + Autoretry 30 s), jeder Versuch sucht alle Kanäle ab → ESP-NOW-Frames verloren, `ctrl` (2 s) hält die Verbindung, die 10-s-Topics fallen 3 × aus. Mit Router an keine Meldungen. Entscheidung Nutzer: Option A (Suche nur auf dem Router-Kanal) + B (Suche über alle Kanäle selten); verworfen: Grenze für „keine Daten“ anheben. Details `CLAUDE.md` (WLAN-Wiederverbindung), Konstanten `WOMO_WIFI_*` in `firmware/shared/womo_config.h`. **Sensorboard + Display zusammen flashen.**
+**Test:** Router aus → über 10 min keine „keine Daten“-Meldung; Log `Router nicht gefunden`, alle 2–5 min `Suche Router auf allen Kanälen`. Router wieder an (gleicher Kanal) → beide verbinden sich innerhalb ~15 s (`Router auf Kanal N gefunden`). Neustart mit Router aus, dann Router an → Verbindung spätestens nach 2 min.
+
 ## OTA-Update per GitHub Release (2026-12-06, Branch `feature/ota-update`, gebaut, Hardware-Test offen)
 
 Nutzerwunsch: Updates im eingebauten Zustand per PULL, Display prüft und zeigt einen Hinweis, jeder darf installieren. Entscheidungen (Empfehlungen freigegeben): GitHub Releases, Webdateien des Sensorboards eingebettet, gemeinsame Version, Flackern beim Flashen vorerst hinnehmen (kein `SPIRAM_XIP_FROM_PSRAM`). Signierte Images ohne Secure Boot: Die OTA-Prüfung vertraut dem Schlüssel der **laufenden** App (`get_secure_boot_key_digests()` in ESP-IDF), daher signiert jeder Build, privater Schlüssel in `firmware/shared/keys/` (ignoriert). Tab „Software“ statt System-Tab (dort seit Nachtruhe kein Platz). TLS über PEM-Liste `womo_ota_ca_pem.h` (Bundle-Pfad scheitert hier bei knappem SRAM). Code: `network/womo_ota.c`, `sw_*` in `womo_settings_modal.c`, `settings_update_dot` in `main.c`. Release: `tools/release.sh`. Tests: `progress.md`.

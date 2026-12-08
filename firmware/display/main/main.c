@@ -3165,6 +3165,12 @@ static void wifi_autoretry_task(void *arg)
             continue;
         }
 
+        /* Suche über alle Kanäle unterbricht ESP-NOW → nur selten (womo_config.h
+         * WOMO_WIFI_FULL_SCAN_*). Den bekannten Router-Kanal prüft womo_wifi_watchdog. */
+        if (!womo_wifi_full_scan_due()) {
+            continue;
+        }
+
         /* Priorität: 1. AP-Konfiguration (womo_ap_cfg), 2. NVS-Pool, 3. Kconfig-Fallback */
         char ap_ssid[33] = {0}, ap_pass[65] = {0};
         bool has_ap_cfg = (womo_ap_cfg_load(ap_ssid, sizeof(ap_ssid),

@@ -124,9 +124,18 @@ void womo_wifi_set_auto_reconnect(bool enable);
  * @brief Periodically check WiFi connection and attempt reconnect if needed
  * 
  * Call this function periodically (e.g. every 15s) to ensure persistent WiFi connection.
- * Resets retry counter and attempts reconnect if in ERROR state.
+ * Ohne Verbindung wird nur der Kanal der letzten Verbindung kurz nach der SSID
+ * abgesucht und erst bei Treffer verbunden (schont ESP-NOW, WOMO_WIFI_* in womo_config.h).
  */
 void womo_wifi_watchdog(void);
+
+/**
+ * @brief Darf ein automatischer Verbindungsversuch über alle Kanäle laufen?
+ *
+ * true, wenn der letzte länger als WOMO_WIFI_FULL_SCAN_KNOWN_MS (Router-Kanal
+ * bekannt) bzw. WOMO_WIFI_FULL_SCAN_UNKNOWN_MS zurückliegt. Für wifi_autoretry_task.
+ */
+bool womo_wifi_full_scan_due(void);
 
 /**
  * @brief Get last connection error

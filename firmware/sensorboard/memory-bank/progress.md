@@ -28,6 +28,7 @@
 
 | Feature | Status | Nächste Schritte |
 |---|---|---|
+| WLAN-Suche ohne Router schont ESP-NOW (2026-12-08) | Umgesetzt, nicht gebaut | Mit Display flashen, Router aus/an testen (siehe `activeContext.md`) |
 | OTA-Update `ota_start` (2026-12-06, Branch `feature/ota-update`) | Gebaut, nicht auf Hardware | Einmal per USB flashen, dann Test-Release mit `tools/release.sh` (Liste: `firmware/display/memory-bank/progress.md`); Heap beim Download prüfen |
 | Eco-Modus / Stromsparen (2026-10-25) | Läuft auf Hardware, Ersparnis nur ~0,1 W (Sensorboard 0,7 W, Display ~1,1 W bei Licht aus) | Display-Seite angehen (A/B/C offen). Je Stufe `elec.p_w` messen (Basis 1,8 W bei Licht aus), Ruuvi-Fensterlänge `SENSOR_ECO_RUUVI_WINDOW_S` aus Messung festlegen (TODO in `sensor_config.h`). Danach entscheiden: Phase 2 ESP-NOW-Wake-Window (`esp_now_set_wake_window`, braucht Wiederholung bis ACK am Display), Phase 3 Display-ESP sparen, BME680 ULP. |
 | GasBee einrichten (USB) + kalibrieren am Display | Auf Hardware getestet 2026-10-18 | Weitere Praxistests (zwei GasBees, Fehlerfälle) |

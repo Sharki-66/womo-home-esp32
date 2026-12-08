@@ -401,8 +401,8 @@
 #define SENSOR_WIFI_NVS_KEY_PASS    "pass"
 #define SENSOR_WIFI_HOSTNAME        "Womo-Sensor"
 #define SENSOR_WIFI_MDNS_INSTANCE   "WoMoHome Sensor Board"
-#define SENSOR_WIFI_RETRY_MAX       5           // Verbindungsversuche bevor Pause
-#define SENSOR_WIFI_RETRY_PAUSE_MS  30000       // 30s Pause nach fehlgeschlagenen Versuchen
+#define SENSOR_WIFI_RETRY_MAX       5           // Sofort-Wiederholungen bei vorhandenem Router (dann Passwort-Anfrage)
+// Wiederverbindung ohne Router: WOMO_WIFI_PROBE_* / WOMO_WIFI_FULL_SCAN_* in womo_config.h
 
 // HTTP Server (Parkhilfe / Horizont)
 #define SENSOR_HTTP_PORT            80

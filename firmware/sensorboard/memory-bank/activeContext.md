@@ -1,11 +1,18 @@
 # Active Context – WoMoHome Sensorboard
 
-*Stand: 2026-12-06*
+*Stand: 2026-12-08*
 
 ## Aktueller Branch
 `feature/ota-update` (OTA-Update, PR nach `main` folgt)
 
 ## Laufende Arbeiten
+
+### WLAN-Suche ohne Router schont ESP-NOW (2026-12-08, nicht gebaut)
+
+Anlass: Bei ausgeschaltetem RUTX11 ständig „Gas/Tank/Bat: keine Daten“. Ursache (aus Code, nicht gemessen): Beide Boards versuchten dauernd zu verbinden (Sensorboard 5 × + 30 s Pause, Display Watchdog 15 s + Autoretry 30 s), jeder Versuch sucht alle Kanäle ab → ESP-NOW-Frames verloren, `ctrl` (2 s) hält die Verbindung, die 10-s-Topics fallen 3 × aus. Mit Router an keine Meldungen. Entscheidung Nutzer: Option A (Suche nur auf dem Router-Kanal) + B (Suche über alle Kanäle selten); verworfen: Grenze für „keine Daten“ anheben. Details `CLAUDE.md` (WLAN-Wiederverbindung), Konstanten `WOMO_WIFI_*` in `firmware/shared/womo_config.h`. **Sensorboard + Display zusammen flashen.**
+**Test:** Router aus → über 10 min keine „keine Daten“-Meldung; Log `Router nicht gefunden`, alle 2–5 min `Suche Router auf allen Kanälen`. Router wieder an (gleicher Kanal) → beide verbinden sich innerhalb ~15 s (`Router auf Kanal N gefunden`). Neustart mit Router aus, dann Router an → Verbindung spätestens nach 2 min.
+
+Sensorboard zusätzlich: `vTaskDelay(30 s)` im WLAN-Event-Handler (blockierte die Default-Event-Loop) ersetzt durch `wifi_reconnect_task`; Passwort-Anfrage ans Display nur noch, wenn der Router gefunden wurde.
 
 ### OTA-Update per GitHub Release (2026-12-06, Branch `feature/ota-update`, gebaut, Hardware-Test offen)
 Nutzerwunsch: Updates im eingebauten Zustand per PULL, Display prüft und installiert, jeder darf installieren. Entscheidungen: GitHub Releases als Quelle, gemeinsame Version (`firmware/VERSION`), Webdateien per `EMBED_FILES` statt SPIFFS (`spiffs/` → `web/`, keine `storage`-Partition mehr), signierte Images ohne Secure Boot (RSA-3072, keine eFuses), Rollback. Kommando `ota_start` trägt nur `version` (250-Byte-Grenze), URL aus `WOMO_OTA_IMAGE_URL_FMT`. Code: `network/ota_update.c`, Topic `ota`, `fw` im `cfg`-Topic und `/api/status`. Bestätigung in `modem_handle_display_ready()`, sonst nach 5 min Neustart → Rollback. Offen: TLS-Speicher ohne PSRAM (freier Heap beim Download im Log prüfen). Gesamtablauf: `firmware/shared/OTA.md`. **Einmal per USB flashen** (neue Partitionstabelle).

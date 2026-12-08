@@ -8,13 +8,18 @@
  * WiFi STA-Modul – verbindet sich mit dem RUTX11 Router.
  *
  * - Credentials aus NVS (Fallback: SENSOR_WIFI_DEFAULT_SSID/PASS)
- * - Auto-Reconnect mit Retry-Pause
+ * - Auto-Reconnect, schonend für ESP-NOW (WOMO_WIFI_* in womo_config.h):
+ *   nach „Router nicht gefunden“ kein sofortiger Neuversuch, sondern Suche nur
+ *   auf dem bekannten Router-Kanal (wifi_reconnect_task); Suche über alle
+ *   Kanäle höchstens alle WOMO_WIFI_FULL_SCAN_*_MS. Dazwischen bleibt das
+ *   Funkteil auf dem Kanal der letzten Verbindung (wifi_park_channel).
  * - mDNS: womo-sensor.local
  */
 
 #include "network/wifi/sensor_wifi.h"
 
 #include "esp_event.h"
+#include "esp_timer.h"
 #include "esp_log.h"
 #include "esp_mac.h"
 #include "esp_netif.h"
@@ -42,7 +47,11 @@ static int                s_retry_count       = 0;
 static char               s_ip_str[16]        = "";
 // Eco-Modus: Verbindung bewusst getrennt, keine Reconnects. Kanal bleibt für ESP-NOW stehen.
 static volatile bool      s_paused            = false;
-static uint8_t            s_pause_channel     = 0;
+// Kanal der letzten Verbindung (0 = seit dem Start noch keine). Ziel der
+// Kanalsuche und Ruhekanal für ESP-NOW, solange keine Verbindung besteht.
+static volatile uint8_t   s_home_channel      = 0;
+static volatile bool      s_connecting        = false;   // esp_wifi_connect() läuft
+static int64_t            s_last_full_us      = 0;       // letzte Suche über alle Kanäle
 static sensor_wifi_auth_fail_cb_t s_auth_fail_cb = NULL;
 
 // Probeverbindung mit neuen Zugangsdaten (sensor_wifi_set_credentials):
@@ -112,6 +121,87 @@ static void wifi_apply_config(const char *ssid, const char *pass)
     esp_wifi_set_config(WIFI_IF_STA, &wifi_config);
 }
 
+// ── Verbindungsaufbau ───────────────────────────────────────────────────
+
+// Ohne Verbindung: Funkteil zurück auf den Kanal der letzten Verbindung, auf dem
+// auch die Gegenstelle ESP-NOW erwartet. Kanal unbekannt → nicht anfassen (wie bisher).
+static void wifi_park_channel(void)
+{
+    if (s_home_channel != 0) {
+        esp_wifi_set_channel(s_home_channel, WIFI_SECOND_CHAN_NONE);
+    }
+}
+
+// Verbindungsversuch mit dem Router-Kanal als Hinweis (wird zuerst abgesucht).
+static void wifi_connect_now(void)
+{
+    wifi_config_t cfg;
+    if (esp_wifi_get_config(WIFI_IF_STA, &cfg) == ESP_OK && cfg.sta.channel != s_home_channel) {
+        cfg.sta.channel = s_home_channel;
+        esp_wifi_set_config(WIFI_IF_STA, &cfg);
+    }
+    s_connecting = true;
+    if (esp_wifi_connect() != ESP_OK) {
+        s_connecting = false;
+    }
+}
+
+// Router nicht da: kein sofortiger Neuversuch (würde alle Kanäle absuchen)
+static bool wifi_reason_no_ap(uint8_t reason)
+{
+    return reason == WIFI_REASON_NO_AP_FOUND ||
+           reason == WIFI_REASON_NO_AP_FOUND_W_COMPATIBLE_SECURITY ||
+           reason == WIFI_REASON_NO_AP_FOUND_IN_AUTHMODE_THRESHOLD ||
+           reason == WIFI_REASON_NO_AP_FOUND_IN_RSSI_THRESHOLD;
+}
+
+// Kurze aktive Suche nur auf dem bekannten Router-Kanal (ESP-NOW läuft weiter).
+static bool wifi_probe_home_channel(void)
+{
+    wifi_config_t cfg;
+    if (s_home_channel == 0 || esp_wifi_get_config(WIFI_IF_STA, &cfg) != ESP_OK) {
+        return false;
+    }
+    wifi_scan_config_t scan = {
+        .ssid = cfg.sta.ssid,
+        .channel = s_home_channel,
+        .show_hidden = false,
+        .scan_type = WIFI_SCAN_TYPE_ACTIVE,
+        .scan_time.active = { .min = 0, .max = WOMO_WIFI_PROBE_SCAN_MS },
+    };
+    if (esp_wifi_scan_start(&scan, true) != ESP_OK) {
+        return false;
+    }
+    uint16_t n = 0;
+    esp_wifi_scan_get_ap_num(&n);
+    esp_wifi_clear_ap_list();
+    return n > 0;
+}
+
+static void wifi_reconnect_task(void *arg)
+{
+    (void)arg;
+    for (;;) {
+        vTaskDelay(pdMS_TO_TICKS(WOMO_WIFI_PROBE_INTERVAL_MS));
+        if (s_paused || s_trial_active || s_connecting || sensor_wifi_is_connected()) {
+            continue;
+        }
+        const int64_t now = esp_timer_get_time();
+        const int64_t full_us = 1000LL * (s_home_channel ? WOMO_WIFI_FULL_SCAN_KNOWN_MS
+                                                         : WOMO_WIFI_FULL_SCAN_UNKNOWN_MS);
+        if (now - s_last_full_us >= full_us) {
+            ESP_LOGI(TAG, "Suche Router auf allen Kanälen");
+            s_last_full_us = now;
+            s_retry_count = 0;
+            wifi_connect_now();
+        } else if (wifi_probe_home_channel()) {
+            ESP_LOGI(TAG, "Router auf Kanal %u gefunden, verbinde", s_home_channel);
+            s_retry_count = 0;
+            wifi_connect_now();
+        }
+    }
+}
+
 // ── Event Handler ───────────────────────────────────────────────────────
 
 static void wifi_event_handler(void *arg, esp_event_base_t base,
@@ -119,15 +209,16 @@ static void wifi_event_handler(void *arg, esp_event_base_t base,
 {
     if (base == WIFI_EVENT && id == WIFI_EVENT_STA_START) {
         ESP_LOGI(TAG, "STA gestartet, verbinde...");
-        esp_wifi_connect();
+        s_last_full_us = esp_timer_get_time();
+        wifi_connect_now();
     } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
+        const uint8_t reason = ((wifi_event_sta_disconnected_t *)data)->reason;
         s_ip_str[0] = '\0';
+        s_connecting = false;
         if (s_paused) {
             // Kein Reconnect (Kanalsuche würde ESP-NOW unterbrechen), Kanal festhalten
-            if (s_pause_channel != 0) {
-                esp_wifi_set_channel(s_pause_channel, WIFI_SECOND_CHAN_NONE);
-            }
-            ESP_LOGI(TAG, "WLAN pausiert (Eco), ESP-NOW bleibt auf Kanal %u", s_pause_channel);
+            wifi_park_channel();
+            ESP_LOGI(TAG, "WLAN pausiert (Eco), ESP-NOW bleibt auf Kanal %u", s_home_channel);
         } else if (s_trial_active && s_retry_count >= SENSOR_WIFI_RETRY_MAX) {
             // Neue Zugangsdaten funktionieren nicht → gespeicherte wieder aktivieren
             char ssid[33] = {0};
@@ -138,33 +229,44 @@ static void wifi_event_handler(void *arg, esp_event_base_t base,
             s_trial_active = false;
             wifi_apply_config(ssid, pass);
             s_retry_count = 0;
-            esp_wifi_connect();
+            wifi_connect_now();
+        } else if (s_trial_active) {
+            // Neue Zugangsdaten: direkt wiederholen (vom Nutzer ausgelöst)
+            s_retry_count++;
+            ESP_LOGW(TAG, "Neue SSID: Retry %d/%d (reason=%u)",
+                     s_retry_count, SENSOR_WIFI_RETRY_MAX, reason);
+            wifi_connect_now();
+        } else if (wifi_reason_no_ap(reason)) {
+            // Router nicht da: wifi_reconnect_task sucht auf dem Router-Kanal weiter
+            wifi_park_channel();
+            ESP_LOGW(TAG, "Router nicht gefunden (reason=%u), ESP-NOW-Kanal %u",
+                     reason, s_home_channel);
         } else if (s_retry_count < SENSOR_WIFI_RETRY_MAX) {
             s_retry_count++;
-            ESP_LOGW(TAG, "Verbindung verloren, Retry %d/%d",
-                     s_retry_count, SENSOR_WIFI_RETRY_MAX);
-            esp_wifi_connect();
+            ESP_LOGW(TAG, "Verbindung verloren (reason=%u), Retry %d/%d",
+                     reason, s_retry_count, SENSOR_WIFI_RETRY_MAX);
+            wifi_connect_now();
         } else {
-            ESP_LOGW(TAG, "Max Retries erreicht – Passwort falsch?");
+            ESP_LOGW(TAG, "Max Retries erreicht (reason=%u) – Passwort falsch?", reason);
             xEventGroupSetBits(s_wifi_event_group, WIFI_FAIL_BIT);
             // Callback aufrufen (z.B. ESP-NOW Passwort-Anfrage ans Display)
             if (s_auth_fail_cb) {
                 ESP_LOGI(TAG, "→ Auth-Failure-Callback wird aufgerufen");
                 s_auth_fail_cb();
             }
-            // Nach Pause erneut versuchen (evtl. mit neuem Passwort)
-            ESP_LOGI(TAG, "Pause %d ms, dann neuer Versuch...", SENSOR_WIFI_RETRY_PAUSE_MS);
-            vTaskDelay(pdMS_TO_TICKS(SENSOR_WIFI_RETRY_PAUSE_MS));
+            // Nächster Versuch über wifi_reconnect_task (evtl. mit neuem Passwort)
             s_retry_count = 0;
-            if (!s_paused) esp_wifi_connect();
         }
     } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
         ip_event_got_ip_t *event = (ip_event_got_ip_t *)data;
         snprintf(s_ip_str, sizeof(s_ip_str), IPSTR, IP2STR(&event->ip_info.ip));
-        ESP_LOGI(TAG, "✓ Verbunden! IP: %s", s_ip_str);
         s_retry_count = 0;
+        s_connecting = false;
+        uint8_t ch = 0;
         wifi_second_chan_t second;
-        esp_wifi_get_channel(&s_pause_channel, &second);   // Kanal für eine spätere Pause merken
+        esp_wifi_get_channel(&ch, &second);   // Router-Kanal für Suche und Eco-Pause merken
+        s_home_channel = ch;
+        ESP_LOGI(TAG, "✓ Verbunden! IP: %s (Kanal %u)", s_ip_str, ch);
         if (s_trial_active) {
             char ssid[33], pass[65];
             taskENTER_CRITICAL(&s_trial_lock);
@@ -253,6 +355,12 @@ esp_err_t sensor_wifi_init(void)
 
     ESP_LOGI(TAG, "WiFi STA gestartet: SSID=\"%s\"", ssid);
 
+    static TaskHandle_t s_reconnect_task = NULL;
+    if (!s_reconnect_task) {
+        xTaskCreate(wifi_reconnect_task, "wifi_reconn", 3584, NULL,
+                    tskIDLE_PRIORITY + 2, &s_reconnect_task);
+    }
+
     // mDNS starten
     wifi_mdns_init();
 
@@ -324,7 +432,7 @@ esp_err_t sensor_wifi_set_credentials(const char *ssid, const char *pass)
     esp_wifi_disconnect();
     wifi_apply_config(new_ssid, new_pass);
     s_retry_count = 0;
-    esp_wifi_connect();
+    wifi_connect_now();
     return ESP_OK;
 }
 
@@ -343,7 +451,7 @@ void sensor_wifi_set_paused(bool paused)
     } else {
         ESP_LOGI(TAG, "Eco beendet: verbinde WLAN neu");
         s_retry_count = 0;
-        esp_wifi_connect();
+        wifi_connect_now();
     }
 }
 

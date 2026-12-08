@@ -54,6 +54,11 @@
 
 ## Offene Hardware-Tests
 
+**WLAN-Suche ohne Router (2026-12-08, nicht gebaut).** Sensorboard + Display gemeinsam flashen.
+- [ ] Router aus: über 10 min keine „keine Daten“-Meldung für Gas/Tank/Bat
+- [ ] Router wieder an: beide Boards verbinden sich innerhalb ~15 s
+- [ ] Neustart beider Boards mit Router aus, dann Router an: Verbindung spätestens nach ~2 min
+
 **WLAN-Wechsel Einstellungen > AP (2026-10-25, gebaut, nicht getestet).** Display und Sensorboard gemeinsam flashen (`womo_config.h` geändert).
 - [ ] AP-Tab rechts oben: „Sensorboard: <SSID> (… dBm)“ grün; Sensorboard aus → nach 10 s „keine Daten“
 - [ ] Richtiges Passwort, neues Netz: Sensorboard-Log `Neue Zugangsdaten bestätigt`, Label zeigt das neue Netz; wenn möglich Netz auf **anderem Kanal**
