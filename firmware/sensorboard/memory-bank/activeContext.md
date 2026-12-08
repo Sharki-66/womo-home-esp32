@@ -1,11 +1,18 @@
 # Active Context – WoMoHome Sensorboard
 
-*Stand: 2026-12-04*
+*Stand: 2026-12-08*
 
 ## Aktueller Branch
 `main`
 
 ## Laufende Arbeiten
+
+### WLAN-Suche ohne Router schont ESP-NOW (2026-12-08, nicht gebaut)
+
+Anlass: Bei ausgeschaltetem RUTX11 ständig „Gas/Tank/Bat: keine Daten“. Ursache (aus Code, nicht gemessen): Beide Boards versuchten dauernd zu verbinden (Sensorboard 5 × + 30 s Pause, Display Watchdog 15 s + Autoretry 30 s), jeder Versuch sucht alle Kanäle ab → ESP-NOW-Frames verloren, `ctrl` (2 s) hält die Verbindung, die 10-s-Topics fallen 3 × aus. Mit Router an keine Meldungen. Entscheidung Nutzer: Option A (Suche nur auf dem Router-Kanal) + B (Suche über alle Kanäle selten); verworfen: Grenze für „keine Daten“ anheben. Details `CLAUDE.md` (WLAN-Wiederverbindung), Konstanten `WOMO_WIFI_*` in `firmware/shared/womo_config.h`. **Sensorboard + Display zusammen flashen.**
+**Test:** Router aus → über 10 min keine „keine Daten“-Meldung; Log `Router nicht gefunden`, alle 2–5 min `Suche Router auf allen Kanälen`. Router wieder an (gleicher Kanal) → beide verbinden sich innerhalb ~15 s (`Router auf Kanal N gefunden`). Neustart mit Router aus, dann Router an → Verbindung spätestens nach 2 min.
+
+Sensorboard zusätzlich: `vTaskDelay(30 s)` im WLAN-Event-Handler (blockierte die Default-Event-Loop) ersetzt durch `wifi_reconnect_task`; Passwort-Anfrage ans Display nur noch, wenn der Router gefunden wurde.
 
 ### Original-Tanksonden J2/J3 (2026-12-04, gebaut, Hardware-Test offen)
 Sonden = Edelstahl-Elektroden (Nutzer). Pinbelegung aus Datenblatt LT 45x Anhang A: 1 Voll, 2 3/4, 3 1/2, 4 1/4, 5 Basis (passt zu 1k/2k2/4k7/10k). Entscheidungen: `SENSOR_TANKx_SRC` = AUTO (Nutzer: Votronic hat Vorrang, Fallback auf alte Sonde). Votronic gilt ab 50 mV (Messung Nutzer: leerer 10-l-Kanister 7 mV); „nicht gesteckt“ vs. „leer“ nicht unterscheidbar, für den Fallback egal. Quellwechsel setzt Rate-Basis zurück, Rate/Restzeit bei Sonde = 0. Topic `tank` + `s1`/`s2` ("V"/"S", Frame max. ~225 Byte), Display zeigt „Frisch [V]“ / „Grau [S]“ (Nutzerwunsch). Code: `tank_read_percent()`/`tank_read_stage()` in `espnow_modem.c`, `tank_captions_update()` in `display/main/main.c`. **Sensorboard + Display zusammen flashen.**

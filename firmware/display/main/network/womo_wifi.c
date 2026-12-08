@@ -12,6 +12,8 @@
 #include "esp_log.h"
 #include "esp_wifi.h"
 #include "esp_event.h"
+#include "esp_timer.h"
+#include "womo_config.h"
 #include "esp_netif.h"
 #include "nvs_flash.h"
 #include "nvs.h"
@@ -36,6 +38,11 @@ static bool auto_reconnect_enabled = true;
 static char last_error[64] = "No error";
 static esp_netif_t *sta_netif = NULL;
 static TaskHandle_t s_wifi_scan_task = NULL;
+// Kanal der letzten Verbindung (0 = seit dem Start noch keine): Ziel der Suche im
+// Watchdog und Ruhekanal für ESP-NOW, solange keine Verbindung besteht.
+// Hintergrund siehe WOMO_WIFI_* in womo_config.h.
+static volatile uint8_t s_home_channel = 0;
+static int64_t s_last_full_us = 0;   // letzter Verbindungsversuch über alle Kanäle
 static womo_wifi_scan_callback_t s_wifi_scan_callback = NULL;
 static void *s_wifi_scan_user_data = NULL;
 // Persistenz für bis zu 50 bekannte SSIDs mit Passwort
@@ -145,6 +152,54 @@ static void wifi_known_ensure_loaded(void)
 
 static void wifi_scan_task(void *arg);
 
+// Ohne Verbindung: Funkteil zurück auf den Kanal der letzten Verbindung, auf dem
+// auch die Gegenstelle ESP-NOW erwartet. Kanal unbekannt → nicht anfassen (wie bisher).
+static void wifi_park_channel(void)
+{
+    if (s_home_channel != 0) {
+        esp_wifi_set_channel(s_home_channel, WIFI_SECOND_CHAN_NONE);
+    }
+}
+
+static bool wifi_reason_no_ap(uint8_t reason)
+{
+    return reason == WIFI_REASON_NO_AP_FOUND ||
+           reason == WIFI_REASON_NO_AP_FOUND_W_COMPATIBLE_SECURITY ||
+           reason == WIFI_REASON_NO_AP_FOUND_IN_AUTHMODE_THRESHOLD ||
+           reason == WIFI_REASON_NO_AP_FOUND_IN_RSSI_THRESHOLD;
+}
+
+// Kurze aktive Suche nach der konfigurierten SSID nur auf dem Router-Kanal.
+static bool wifi_probe_home_channel(void)
+{
+    wifi_config_t cfg;
+    if (s_home_channel == 0 || esp_wifi_get_config(WIFI_IF_STA, &cfg) != ESP_OK ||
+        cfg.sta.ssid[0] == '\0') {
+        return false;
+    }
+    wifi_scan_config_t scan = {
+        .ssid = cfg.sta.ssid,
+        .channel = s_home_channel,
+        .show_hidden = false,
+        .scan_type = WIFI_SCAN_TYPE_ACTIVE,
+        .scan_time.active = { .min = 0, .max = WOMO_WIFI_PROBE_SCAN_MS },
+    };
+    if (esp_wifi_scan_start(&scan, true) != ESP_OK) {
+        return false;   // z. B. Nutzer-Scan läuft gerade
+    }
+    uint16_t n = 0;
+    esp_wifi_scan_get_ap_num(&n);
+    esp_wifi_clear_ap_list();
+    return n > 0;
+}
+
+bool womo_wifi_full_scan_due(void)
+{
+    const int64_t full_us = 1000LL * (s_home_channel ? WOMO_WIFI_FULL_SCAN_KNOWN_MS
+                                                     : WOMO_WIFI_FULL_SCAN_UNKNOWN_MS);
+    return s_last_full_us == 0 || (esp_timer_get_time() - s_last_full_us) >= full_us;
+}
+
 // WiFi event handler
 static void wifi_event_handler(void* arg, esp_event_base_t event_base,
                                 int32_t event_id, void* event_data)
@@ -163,7 +218,15 @@ static void wifi_event_handler(void* arg, esp_event_base_t event_base,
         
         current_status = WOMO_WIFI_DISCONNECTED;
         
-        if (auto_reconnect_enabled && (max_retry_count == 0 || retry_count < max_retry_count)) {
+        if (wifi_reason_no_ap(disconnected->reason)) {
+            // Router nicht da: kein sofortiger Neuversuch, der alle Kanäle absucht und
+            // ESP-NOW unterbricht. Weiter über womo_wifi_watchdog (Router-Kanal) bzw.
+            // wifi_autoretry_task (alle Kanäle, womo_wifi_full_scan_due).
+            xEventGroupSetBits(s_wifi_event_group, WIFI_FAIL_BIT);
+            snprintf(last_error, sizeof(last_error), "AP not found (reason=%d)",
+                     disconnected->reason);
+            wifi_park_channel();
+        } else if (auto_reconnect_enabled && (max_retry_count == 0 || retry_count < max_retry_count)) {
             esp_wifi_connect();
             retry_count++;
             current_status = WOMO_WIFI_CONNECTING;
@@ -178,7 +241,11 @@ static void wifi_event_handler(void* arg, esp_event_base_t event_base,
     }
     else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP) {
         ip_event_got_ip_t* event = (ip_event_got_ip_t*) event_data;
-        ESP_LOGI(TAG, "Got IP: " IPSTR, IP2STR(&event->ip_info.ip));
+        uint8_t ch = 0;
+        wifi_second_chan_t second;
+        esp_wifi_get_channel(&ch, &second);
+        s_home_channel = ch;
+        ESP_LOGI(TAG, "Got IP: " IPSTR " (Kanal %u)", IP2STR(&event->ip_info.ip), ch);
         retry_count = 0;
         current_status = WOMO_WIFI_CONNECTED;
         xEventGroupSetBits(s_wifi_event_group, WIFI_CONNECTED_BIT);
@@ -282,6 +349,8 @@ esp_err_t womo_wifi_connect(const char *ssid, const char *password, uint8_t max_
     wifi_config.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
     wifi_config.sta.pmf_cfg.capable = true;
     wifi_config.sta.pmf_cfg.required = false;
+    wifi_config.sta.channel = s_home_channel;   // Hinweis: diesen Kanal zuerst absuchen
+    s_last_full_us = esp_timer_get_time();
 
     esp_err_t cfg_err = esp_wifi_set_config(WIFI_IF_STA, &wifi_config);
     if (cfg_err != ESP_OK) {
@@ -368,6 +437,7 @@ esp_err_t womo_wifi_connect_best_known(uint8_t max_retry)
         return err;
     }
 
+    s_last_full_us = esp_timer_get_time();
     err = esp_wifi_scan_start(&scan_cfg, true);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "WiFi scan failed: %s", esp_err_to_name(err));
@@ -408,6 +478,7 @@ esp_err_t womo_wifi_connect_best_known(uint8_t max_retry)
 
     if (!target_ssid) {
         ESP_LOGI(TAG, "No known WiFi found in scan");
+        wifi_park_channel();
         return ESP_ERR_NOT_FOUND;
     }
 
@@ -437,27 +508,29 @@ womo_wifi_status_t womo_wifi_get_status(void)
 
 void womo_wifi_watchdog(void)
 {
-    /* Wenn im ERROR-Zustand (nach max Retries), retry_count zurücksetzen
-     * und erneuten Connect-Versuch starten */
-    if (current_status == WOMO_WIFI_ERROR && auto_reconnect_enabled) {
-        ESP_LOGW(TAG, "WiFi watchdog: Connection lost, resetting retry counter and attempting reconnect");
-        retry_count = 0;
-        current_status = WOMO_WIFI_CONNECTING;
-        xEventGroupClearBits(s_wifi_event_group, WIFI_CONNECTED_BIT | WIFI_FAIL_BIT);
-        esp_err_t err = esp_wifi_connect();
-        if (err != ESP_OK) {
-            ESP_LOGE(TAG, "WiFi watchdog reconnect failed: %s", esp_err_to_name(err));
-        }
+    /* Ohne Verbindung nur den bekannten Router-Kanal kurz absuchen und erst bei
+     * Treffer verbinden – esp_wifi_connect() ohne Router würde alle Kanäle
+     * absuchen und ESP-NOW unterbrechen. Suche über alle Kanäle: wifi_autoretry_task. */
+    if (!auto_reconnect_enabled || womo_wifi_is_connected() ||
+        current_status == WOMO_WIFI_CONNECTING) {
+        return;
     }
-    /* Wenn DISCONNECTED aber auto_reconnect enabled, auch versuchen */
-    else if (current_status == WOMO_WIFI_DISCONNECTED && auto_reconnect_enabled) {
-        ESP_LOGI(TAG, "WiFi watchdog: Disconnected, attempting reconnect");
-        retry_count = 0;
-        current_status = WOMO_WIFI_CONNECTING;
-        esp_err_t err = esp_wifi_connect();
-        if (err != ESP_OK) {
-            ESP_LOGE(TAG, "WiFi watchdog connect failed: %s", esp_err_to_name(err));
-        }
+    if (!wifi_probe_home_channel()) {
+        return;
+    }
+    ESP_LOGI(TAG, "WiFi watchdog: Router auf Kanal %u gefunden, verbinde", s_home_channel);
+    wifi_config_t cfg;
+    if (esp_wifi_get_config(WIFI_IF_STA, &cfg) == ESP_OK && cfg.sta.channel != s_home_channel) {
+        cfg.sta.channel = s_home_channel;
+        esp_wifi_set_config(WIFI_IF_STA, &cfg);
+    }
+    retry_count = 0;
+    current_status = WOMO_WIFI_CONNECTING;
+    xEventGroupClearBits(s_wifi_event_group, WIFI_CONNECTED_BIT | WIFI_FAIL_BIT);
+    esp_err_t err = esp_wifi_connect();
+    if (err != ESP_OK) {
+        current_status = WOMO_WIFI_DISCONNECTED;
+        ESP_LOGE(TAG, "WiFi watchdog connect failed: %s", esp_err_to_name(err));
     }
 }
 
@@ -711,6 +784,8 @@ esp_err_t womo_wifi_connect_async(const char *ssid, const char *password, uint8_
     wifi_config.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
     wifi_config.sta.pmf_cfg.capable  = true;
     wifi_config.sta.pmf_cfg.required = false;
+    wifi_config.sta.channel = s_home_channel;
+    s_last_full_us = esp_timer_get_time();
     esp_err_t cfg_err2 = esp_wifi_set_config(WIFI_IF_STA, &wifi_config);
     if (cfg_err2 != ESP_OK) {
         ESP_LOGW(TAG, "esp_wifi_set_config (async) fehlgeschlagen (%s)",

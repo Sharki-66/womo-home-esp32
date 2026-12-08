@@ -81,6 +81,28 @@
 /** IP-Adresse des RUTX11 Routers im internen Netz. */
 #define WOMO_ROUTER_IP                      "192.168.55.1"
 
+/* ── WLAN-Wiederverbindung ohne Router (schont ESP-NOW) ───────────────────
+ * ESP-NOW und WLAN teilen sich das Funkteil. Jeder Verbindungsversuch ohne
+ * erreichbaren Router (esp_wifi_connect → Suche über alle Kanäle) holt es für
+ * einige Sekunden vom ESP-NOW-Kanal → verlorene Topics, „keine Daten“-Meldungen
+ * (beobachtet 2026-12-08 bei ausgeschaltetem RUTX11).
+ * Deshalb: nach „Router nicht gefunden“ kein sofortiger Neuversuch. Ist der
+ * Kanal des Routers bekannt (letzte Verbindung), wird nur dieser kurz abgesucht
+ * und erst bei Treffer verbunden. Die Suche über alle Kanäle (Router mit anderem
+ * Kanal, noch nie verbunden) höchstens alle ..._FULL_..._MS. */
+
+/** Abstand der Suche auf dem bekannten Router-Kanal (ms). Display: Takt router_poll_task. */
+#define WOMO_WIFI_PROBE_INTERVAL_MS         15000
+
+/** Aktive Scanzeit auf dem einen Kanal (ms). */
+#define WOMO_WIFI_PROBE_SCAN_MS             120
+
+/** Mindestabstand der Suche über alle Kanäle, wenn der Router-Kanal bekannt ist (ms). */
+#define WOMO_WIFI_FULL_SCAN_KNOWN_MS        (5 * 60 * 1000)
+
+/** Dto., solange seit dem Start noch keine Verbindung bestand (ms). */
+#define WOMO_WIFI_FULL_SCAN_UNKNOWN_MS      (2 * 60 * 1000)
+
 // ═══════════════════════════════════════════════════════════════════════
 //  Kategorie 4: ESP-NOW Transport (ersetzt RS485)
 // ═══════════════════════════════════════════════════════════════════════

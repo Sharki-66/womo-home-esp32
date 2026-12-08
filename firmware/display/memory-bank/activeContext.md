@@ -1,5 +1,10 @@
 # Active Context — WoMoHome Display
 
+## WLAN-Suche ohne Router schont ESP-NOW (2026-12-08, nicht gebaut)
+
+Anlass: Bei ausgeschaltetem RUTX11 ständig „Gas/Tank/Bat: keine Daten“. Ursache (aus Code, nicht gemessen): Beide Boards versuchten dauernd zu verbinden (Sensorboard 5 × + 30 s Pause, Display Watchdog 15 s + Autoretry 30 s), jeder Versuch sucht alle Kanäle ab → ESP-NOW-Frames verloren, `ctrl` (2 s) hält die Verbindung, die 10-s-Topics fallen 3 × aus. Mit Router an keine Meldungen. Entscheidung Nutzer: Option A (Suche nur auf dem Router-Kanal) + B (Suche über alle Kanäle selten); verworfen: Grenze für „keine Daten“ anheben. Details `CLAUDE.md` (WLAN-Wiederverbindung), Konstanten `WOMO_WIFI_*` in `firmware/shared/womo_config.h`. **Sensorboard + Display zusammen flashen.**
+**Test:** Router aus → über 10 min keine „keine Daten“-Meldung; Log `Router nicht gefunden`, alle 2–5 min `Suche Router auf allen Kanälen`. Router wieder an (gleicher Kanal) → beide verbinden sich innerhalb ~15 s (`Router auf Kanal N gefunden`). Neustart mit Router aus, dann Router an → Verbindung spätestens nach 2 min.
+
 ## Nachtruhe abschaltbar (2026-12-06, gebaut, Hardware-Test offen)
 
 Nutzer meldete: Display-Aus-Automatik „deaktiviert“, trotzdem ab 22 Uhr nach 5 min dunkel. War so gebaut (Ruhezeit fest), aber nicht sichtbar. Entscheidung Option 1: eigener Schalter „Nachtruhe 22-8 Uhr“ (EIN/AUS, Standard EIN, `womo_disp_cfg_t.quiet`) im System-Tab; verworfen: Uhrzeiten einstellbar (später möglich), „deaktiviert“ = nie, nur Text. `SYS_DISP_Y` 172 → 164, damit drei Zeilen passen. Tests: `progress.md`. Danach geplant: OTA-Update per PULL (GitHub Releases, signierte Images ohne Secure Boot) im Branch `feature/ota-update`.
