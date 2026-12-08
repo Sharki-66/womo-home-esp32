@@ -24,12 +24,18 @@
 extern "C" {
 #endif
 
+/* Hinweis vor dem Display-Download. Danach ist das Licht bis zum Neustart aus:
+ * Beim Flash-Schreiben ist der Cache gesperrt, der RGB-Bounce-Interrupt kommt nicht an
+ * die Bildspeicher im PSRAM → Bild zittert/verrutscht über den ganzen Download. */
+#define WOMO_OTA_DARK_NOTICE_MS 4000
+
 typedef enum {
     WOMO_OTA_IDLE = 0,
     WOMO_OTA_CHECKING,      /* Manifest wird geladen */
     WOMO_OTA_SB,            /* Sensorboard lädt (pct) */
     WOMO_OTA_SB_RESTART,    /* Sensorboard startet neu, warten auf neue Version im cfg */
-    WOMO_OTA_DISPLAY,       /* Display lädt (pct) */
+    WOMO_OTA_DISPLAY_PREP,  /* Hinweis „Bildschirm bleibt dunkel“, WOMO_OTA_DARK_NOTICE_MS lang */
+    WOMO_OTA_DISPLAY,       /* Display lädt (pct); main.c schaltet dafür das Licht aus */
     WOMO_OTA_DONE,          /* fertig; Display startet neu, falls es selbst aktualisiert wurde */
     WOMO_OTA_ERROR,
 } womo_ota_phase_t;

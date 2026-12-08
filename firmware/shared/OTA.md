@@ -75,7 +75,8 @@ espsecure.py verify_signature --version 2 --keyfile firmware/shared/ota_signing_
    Beim Neustart bleibt das Display mit Strom versorgt (GPIO7-Hold), und das Sensorboard geht
    nach `ESP_RST_SW` nicht in den Kaltstart-Schlaf (sonst Rollback beim Wecken, siehe
    Release 1.1.1). Erst Sensorboards mit dieser Firmware lassen sich so aktualisieren.
-4. Danach lädt das Display `display.bin` und startet neu.
+4. Danach lädt das Display `display.bin` und startet neu. Vorher erscheint 4 s lang ein Hinweis, dann ist
+   das Hintergrundlicht bis zum Neustart aus (beim Flash-Schreiben flackert das RGB-Bild).
 5. Beide bestätigen das neue Image erst nach erfolgreichem Start (Display: 30 s Betrieb,
    Sensorboard: erster Frame vom Display, sonst nach 5 min Neustart → Rollback).
 

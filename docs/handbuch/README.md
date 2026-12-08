@@ -282,7 +282,7 @@ TODO(Bild): Abfrage „Neigung kalibrieren“.
 ### Software aktualisieren
 
 1. Zahnrad → Reiter **Software** → **Installieren** zweimal tippen.
-2. Erst lädt das **Sensorboard** die neue Software und startet neu, dann das **Display** (Fortschrittsbalken). Das Display startet am Ende selbst neu. Dauer etwa 5 Minuten.
+2. Erst lädt das **Sensorboard** die neue Software und startet neu (Fortschrittsbalken), dann das **Display**. Während das Display lädt, ist der **Bildschirm etwa 2 Minuten dunkel**, danach startet es selbst neu. Dauer insgesamt etwa 5 Minuten.
 3. **Währenddessen nicht ausschalten.** Geht trotzdem etwas schief (Stromausfall, Abbruch, neue Software startet nicht richtig), arbeitet das Gerät beim nächsten Start mit der **alten Software** weiter. Einfach erneut installieren.
 
 Das Gerät nimmt nur Software an, die vom Hersteller signiert ist.

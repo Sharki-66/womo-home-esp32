@@ -1457,6 +1457,23 @@ static void ui_update_timer_cb(lv_timer_t *timer)
     {
         static uint16_t s_ota_ticks = 0;
         if (s_ota_ticks < 60 && ++s_ota_ticks == 60) womo_ota_confirm();
+
+        // Display-Download: Licht aus bis zum Neustart (Bild flackert beim Flash-Schreiben,
+        // WOMO_OTA_DARK_NOTICE_MS in womo_ota.h). Bei Fehler wieder an, damit die Meldung
+        // im Tab Software lesbar ist. Berührung weckt wie immer (dann sieht man das Flackern).
+        static bool s_ota_dark = false;
+        womo_ota_status_t ota_st;
+        womo_ota_get_status(&ota_st);
+        if (!s_ota_dark && ota_st.phase == WOMO_OTA_DISPLAY) {
+            s_ota_dark = true;
+            backlight_stop_idle_timer();
+            if (backlight_on) backlight_set(false);
+            ESP_LOGI(TAG, "Display-Update: Licht aus bis zum Neustart");
+        } else if (s_ota_dark && ota_st.phase == WOMO_OTA_ERROR) {
+            s_ota_dark = false;
+            if (!backlight_on) backlight_set(true);
+            backlight_start_idle_timer();
+        }
         if (settings_update_dot) {
             if (womo_ota_update_available()) lv_obj_clear_flag(settings_update_dot, LV_OBJ_FLAG_HIDDEN);
             else                             lv_obj_add_flag(settings_update_dot, LV_OBJ_FLAG_HIDDEN);

@@ -3210,6 +3210,7 @@ static void sw_refresh(void)
     lv_obj_set_style_text_color(s_sw_val_lbl[2], lv_color_hex(avail ? SW_COLOR_HINT : 0x333333), 0);
 
     bool busy = (st.phase == WOMO_OTA_SB || st.phase == WOMO_OTA_SB_RESTART ||
+                 st.phase == WOMO_OTA_DISPLAY_PREP ||
                  st.phase == WOMO_OTA_DISPLAY || st.phase == WOMO_OTA_CHECKING ||
                  st.phase == WOMO_OTA_DONE);
     sw_btn_enable(s_sw_check_btn, !busy);
@@ -3233,6 +3234,9 @@ static void sw_refresh(void)
         break;
     case WOMO_OTA_SB_RESTART:
         snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_SB_RESTART));
+        break;
+    case WOMO_OTA_DISPLAY_PREP:
+        snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_SW_DISP_DARK));
         break;
     case WOMO_OTA_DISPLAY:
         snprintf(buf, sizeof(buf), womo_locale_get_string(STR_SW_DISP_FMT), pct);

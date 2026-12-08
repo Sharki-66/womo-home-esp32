@@ -24,6 +24,7 @@
 #include "esp_ota_ops.h"
 #include "esp_system.h"
 #include "esp_timer.h"
+#include "esp_pm.h"
 #include "cJSON.h"
 
 #include "womo_version.h"
@@ -363,7 +364,26 @@ static void install_task(void *arg)
     /* Erst das Sensorboard: es kennt danach ggf. ein neues Protokoll, das neue Display kommt gleich nach */
     bool ok = true;
     if (sb) ok = install_sensorboard(st.latest);
-    if (ok && disp) ok = install_display(st.latest);
+    if (ok && disp) {
+        /* Hinweis zeigen, dann dunkel (main.c reagiert auf WOMO_OTA_DISPLAY). Das Licht-aus
+         * schaltet den Eco-Modus mit DFS ein → vollen CPU-Takt hier selbst festhalten,
+         * sonst rechnet Software-AES über 2,3 MB mit 80 MHz. */
+        set_phase(WOMO_OTA_DISPLAY_PREP, 0);
+        vTaskDelay(pdMS_TO_TICKS(WOMO_OTA_DARK_NOTICE_MS));
+#if CONFIG_PM_ENABLE
+        esp_pm_lock_handle_t cpu_lock = NULL;
+        if (esp_pm_lock_create(ESP_PM_CPU_FREQ_MAX, 0, "womo_ota", &cpu_lock) == ESP_OK) {
+            esp_pm_lock_acquire(cpu_lock);
+        }
+#endif
+        ok = install_display(st.latest);
+#if CONFIG_PM_ENABLE
+        if (cpu_lock) {
+            esp_pm_lock_release(cpu_lock);
+            esp_pm_lock_delete(cpu_lock);
+        }
+#endif
+    }
 
     if (ok) {
         set_phase(WOMO_OTA_DONE, 100);
