@@ -55,6 +55,9 @@ done
 mkdir -p "$DIST"
 cp "$FW/display/build/lvgl_porting.bin"         "$DIST/display.bin"
 cp "$FW/sensorboard/build/womo_sensorboard.bin" "$DIST/sensorboard.bin"
+# ELF nur lokal (nicht hochgeladen): zum Auswerten von Core Dumps/Backtraces dieser Version
+cp "$FW/display/build/lvgl_porting.elf"         "$DIST/display.elf"
+cp "$FW/sensorboard/build/womo_sensorboard.elf" "$DIST/sensorboard.elf"
 
 for img in display sensorboard; do
     espsecure.py verify_signature --version 2 --keyfile "$PUB" "$DIST/$img.bin" 2>&1 \

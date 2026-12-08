@@ -38,6 +38,7 @@ idf_component_register(
         esp_http_server
         mdns
         esp_https_ota
+        espcoredump
         app_update
         mbedtls
         esp_app_format

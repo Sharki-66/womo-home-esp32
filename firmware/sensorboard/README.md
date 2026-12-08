@@ -148,6 +148,18 @@ Statische Dateien (HTML, PNG, favicon) liegen in `web/` und sind per `EMBED_FILE
 
 Das Display stößt das Update an (`cmd:"ota_start"` mit `version`), das Sensorboard lädt `sensorboard.bin` des GitHub-Releases selbst über sein WLAN (`network/ota_update.c`, `esp_https_ota`) und meldet den Fortschritt im Topic `ota`. Das Image muss mit dem Projektschlüssel signiert sein. Der Neustart (`ota_restart()`) hält die Display-5V (GPIO7) per `gpio_hold_en()` fest, `app_main()` erkennt den Software-Neustart (`ESP_RST_SW`) und bleibt wach statt in den Kaltstart-Schlaf zu gehen. Nach dem Neustart gilt es erst als gültig, wenn das Display wieder Frames schickt (`ota_update_confirm()` in `modem_handle_display_ready()`); sonst nach `SENSOR_OTA_CONFIRM_TIMEOUT_MS` (5 min) Neustart → Rollback auf die alte Version. Partitionen, Schlüssel, Release: `firmware/shared/OTA.md`.
 
+## Core Dump bei Absturz
+
+Seit 1.1.6 schreibt das Sensorboard bei einem Absturz einen Core Dump (ELF) in die Partition `coredump` (128 KB). Beim nächsten Start steht eine Kurzfassung im Log (`Core Dump vom letzten Absturz: Task … PC … Backtrace: …`), der Startgrund `panic`/`wdt` erscheint im Display (Einstellungen > Software). Vollständig auslesen, solange kein neuer Absturz ihn überschrieben hat:
+
+```bash
+cd firmware/sensorboard
+idf.py -p /dev/ttyESP_SENSOR coredump-info                              # mit build/womo_sensorboard.elf
+idf.py -p /dev/ttyESP_SENSOR coredump-info --prog dist-ELF-Pfad.elf     # per OTA installierte Version
+```
+
+Die ELF-Datei muss exakt zur laufenden Version passen: per USB geflasht → `build/`, per OTA installiert → `dist/release-<version>/sensorboard.elf` (legt `tools/release.sh` ab).
+
 ## NVS-Namespaces
 
 | Namespace | Key(s) | Inhalt |

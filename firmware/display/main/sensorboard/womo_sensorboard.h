@@ -329,6 +329,10 @@ esp_err_t womo_sensorboard_send_pwr_12v(bool enable);
 /* Eco-Wunsch (Hintergrundlicht aus) – geht mit jedem hb ans Sensorboard, bei Änderung sofort.
  * Das Sensorboard spart nur ohne Landstrom, Ergebnis in power.sb_eco. */
 void womo_sensorboard_set_eco(bool eco);
+// Firmware-Update: Eco-Wunsch unterdrücken, obwohl das Display dunkel ist. Das Sensorboard
+// bleibt im Normalbetrieb (Eco trennt sein WLAN; beim 1.1.5-Test stürzte es kurz nach seinem
+// Update-Neustart ab, Verdacht: Eco-Trennung während des WLAN-Neuaufbaus).
+void womo_sensorboard_block_eco(bool block);
 esp_err_t womo_sensorboard_send_radio(bool enable);
 esp_err_t womo_sensorboard_send_imu_zero(void);
 esp_err_t womo_sensorboard_send_buzzer(bool enable);

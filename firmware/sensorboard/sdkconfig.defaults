@@ -68,3 +68,12 @@ CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME=y
 CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
 CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
 CONFIG_SECURE_BOOT_SIGNING_KEY="../shared/keys/ota_signing_key.pem"
+
+#
+# Core Dump: bei Absturz Stacks aller Tasks in die Partition "coredump" (128 KB) schreiben.
+# Beim nächsten Start Kurzfassung (Task, PC, Backtrace) im Log; vollständig per
+# idf.py coredump-info mit der passenden ELF-Datei (tools/release.sh legt sie in dist/ ab).
+#
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+CONFIG_ESP_COREDUMP_DATA_FORMAT_ELF=y
+CONFIG_ESP_COREDUMP_CHECKSUM_SHA256=y

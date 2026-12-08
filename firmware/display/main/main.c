@@ -1462,8 +1462,18 @@ static void ui_update_timer_cb(lv_timer_t *timer)
         // WOMO_OTA_DARK_NOTICE_MS in womo_ota.h). Bei Fehler wieder an, damit die Meldung
         // im Tab Software lesbar ist. Berührung weckt wie immer (dann sieht man das Flackern).
         static bool s_ota_dark = false;
+        static bool s_ota_eco_blocked = false;
         womo_ota_status_t ota_st;
         womo_ota_get_status(&ota_st);
+        // Während der ganzen Installation kein Eco am Sensorboard (Eco trennt sein WLAN –
+        // sein eigener Download braucht es, und beim 1.1.5-Test stürzte es nach dem Update-
+        // Neustart ab, als das Display dunkel wurde). Vor dem Licht-aus setzen.
+        bool ota_busy = ota_st.phase == WOMO_OTA_SB || ota_st.phase == WOMO_OTA_SB_RESTART ||
+                        ota_st.phase == WOMO_OTA_DISPLAY_PREP || ota_st.phase == WOMO_OTA_DISPLAY;
+        if (ota_busy != s_ota_eco_blocked) {
+            s_ota_eco_blocked = ota_busy;
+            womo_sensorboard_block_eco(ota_busy);
+        }
         if (!s_ota_dark && ota_st.phase == WOMO_OTA_DISPLAY) {
             s_ota_dark = true;
             backlight_stop_idle_timer();

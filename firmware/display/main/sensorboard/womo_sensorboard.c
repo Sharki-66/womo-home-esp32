@@ -63,6 +63,7 @@ static portMUX_TYPE s_seq_lock = portMUX_INITIALIZER_UNLOCKED;
 static uint32_t s_tx_seq_counter = 1;
 static uint32_t s_last_rx_seq = 0;
 static volatile bool s_eco_requested = false;   // hb-Feld "eco": Hintergrundlicht aus → Sensorboard spart
+static volatile bool s_eco_blocked   = false;   // Firmware-Update: Sensorboard bleibt im Normalbetrieb
 static uint32_t s_last_ack_seq = 0;
 static int64_t s_last_ack_time_us = 0;
 static int64_t s_last_heartbeat_tx_us = 0;
@@ -338,7 +339,7 @@ static esp_err_t sb_send_heartbeat(void)
 
     cJSON_AddStringToObject(hb, "type", "hb");
     cJSON_AddBoolToObject(hb, "need_ack", false);
-    cJSON_AddBoolToObject(hb, "eco", s_eco_requested);
+    cJSON_AddBoolToObject(hb, "eco", s_eco_requested && !s_eco_blocked);
     cJSON_AddNumberToObject(hb, "uptime", (double)esp_timer_get_time() / 1000000.0);
     if (s_last_rx_seq != 0) {
         cJSON_AddNumberToObject(hb, "rx_seq", (double)s_last_rx_seq);
@@ -900,6 +901,17 @@ void womo_sensorboard_set_eco(bool eco)
         if (err != ESP_OK) {
             ESP_LOGW(TAG, "Eco-Heartbeat send failed: %s", esp_err_to_name(err));
         }
+    }
+}
+
+void womo_sensorboard_block_eco(bool block)
+{
+    if (s_eco_blocked == block) return;
+    s_eco_blocked = block;
+    ESP_LOGI(TAG, "Eco-Wunsch ans Sensorboard %s", block ? "gesperrt (Firmware-Update)" : "wieder frei");
+    if (s_initialized && s_eco_requested) {
+        esp_err_t err = sb_send_heartbeat();   // geänderten Wert sofort melden
+        if (err != ESP_OK) ESP_LOGW(TAG, "Eco-Heartbeat send failed: %s", esp_err_to_name(err));
     }
 }
 

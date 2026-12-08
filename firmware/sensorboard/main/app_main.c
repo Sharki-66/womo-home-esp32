@@ -6,6 +6,8 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <inttypes.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_log.h"
@@ -24,6 +26,7 @@
 #include "network/wifi/sensor_wifi.h"
 #include "network/wifi/sensor_http.h"
 #include "network/ota_update.h"
+#include "esp_core_dump.h"
 #include "network/ble_manager.h"
 #include "network/gasbee_ble_scanner.h"
 #include "network/gasbee_gatt_cal.h"
@@ -127,6 +130,26 @@ static void pwr_12v_on_early(void)
              SENSOR_PWR_12V_ON_GPIO, SENSOR_PWR_12V_PULSE_MS);
 }
 
+/* Gibt es einen Core Dump vom letzten Absturz? Kurzfassung ins Log (WARN, also immer
+ * sichtbar). Das Abbild bleibt stehen, damit es per idf.py coredump-info vollständig
+ * gelesen werden kann; der nächste Absturz überschreibt es. */
+static void coredump_report(void)
+{
+    if (esp_core_dump_image_check() != ESP_OK) return;
+    esp_core_dump_summary_t *sum = calloc(1, sizeof(*sum));
+    if (!sum) return;
+    if (esp_core_dump_get_summary(sum) == ESP_OK) {
+        char bt[16 * 11 + 1] = "";
+        size_t n = 0;
+        for (uint32_t i = 0; i < sum->exc_bt_info.depth && i < 16 && n < sizeof(bt) - 12; i++) {
+            n += snprintf(bt + n, sizeof(bt) - n, " 0x%08" PRIx32, sum->exc_bt_info.bt[i]);
+        }
+        ESP_LOGW(TAG, "Core Dump vom letzten Absturz: Task '%s' PC 0x%08" PRIx32 " Backtrace:%s%s",
+                 sum->exc_task, sum->exc_pc, bt, sum->exc_bt_info.corrupted ? " (unvollständig)" : "");
+    }
+    free(sum);
+}
+
 void app_main(void)
 {
     sensor_log_init();
@@ -206,6 +229,7 @@ void app_main(void)
     // ── Wakeup-Behandlung ────────────────────────────────────────────
     ESP_LOGW(TAG, "Startgrund: %s (esp_reset_reason %d)",
              deep_sleep_reset_reason_code(), (int)esp_reset_reason());
+    coredump_report();
     if (deep_sleep_wakeup_by_touch()) {
         ESP_LOGI(TAG, "Touch-Wakeup erkannt");
     } else if (!deep_sleep_is_cold_boot()) {

@@ -8,6 +8,7 @@ dann sich selbst.
 
 Beide Boards: `nvs`/`phy_init` wie vorher (Einstellungen bleiben erhalten),
 `otadata` 0x10000, `ota_0` 0x20000 und `ota_1` 0x420000 mit je 4 MB.
+Sensorboard zusätzlich `coredump` (128 KB) ab 0x820000 (seit 1.1.6, Core Dump bei Absturz).
 Keine SPIFFS-Partitionen mehr: Die Webseiten des Sensorboards (`firmware/sensorboard/web/`)
 sind in die App eingebettet, damit ein Update sie mitbringt.
 Der Umstieg auf diese Tabelle braucht **einmal USB-Flashen** (Bootloader,
@@ -94,6 +95,10 @@ Version, erzeugt `dist/release-1.2.0/manifest.json` und fragt dann, ob es commit
 `v1.2.0` setzen, pushen und das GitHub-Release mit `manifest.json`, `display.bin`,
 `sensorboard.bin` anlegen soll. Voraussetzungen: keine offenen Änderungen in `firmware/`
 und `tools/`, privater Schlüssel vorhanden, `gh` angemeldet.
+
+Die ELF-Dateien beider Boards bleiben lokal in `dist/release-<version>/` (nicht hochgeladen).
+Sie werden gebraucht, um Backtraces oder Core Dumps einer per OTA installierten Version
+auszuwerten, siehe `firmware/sensorboard/README.md` (Core Dump).
 
 Die Geräte sehen immer nur das **neueste** Release (`/releases/latest/`). Ein Pre-Release
 oder Entwurf wird ignoriert – damit lässt sich ein Release vorbereiten, ohne dass es
