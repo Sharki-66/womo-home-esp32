@@ -705,6 +705,10 @@ static esp_err_t modem_set_radio(bool enable)
 // ── Topic Publishers ────────────────────────────────────────────────────
 
 static volatile bool s_ctrl_immediate = false;
+/* Erst nach dem Einrichten aller Sensoren (Ende app_main) Topics senden. Nach dem OTA-Neustart
+ * läuft das Display schon und sein hb kommt sofort – vorher stürzte modem_publish_all() ab,
+ * weil der Ruuvi-Scanner noch keinen Mutex hatte (Core Dump 1.1.6, 2026-12-08). */
+static volatile bool s_sensors_ready = false;
 static volatile bool s_ruuvi_scan_requested = false;
 static volatile bool s_gasbee_scan_requested = false;
 static volatile bool s_gasbee_scan_cfg_only = false;   // nur GasBees im Konfigurationsmodus (Einrichten)
@@ -1809,6 +1813,12 @@ static void modem_process_rx_line(const char *line)
     }
 }
 
+void espnow_modem_set_sensors_ready(void)
+{
+    s_sensors_ready = true;
+    ESP_LOGW(TAG, "Sensoren eingerichtet – Topics frei");
+}
+
 // ── TX Task ─────────────────────────────────────────────────────────────
 // RX läuft im espnow_transport: espnow_rx_task → modem_process_rx_line()
 
@@ -1829,7 +1839,7 @@ static void modem_tx_task(void *arg)
         TickType_t now = xTaskGetTickCount();
 
         // Display-Peer über ESP-NOW bekannt? → Topics einmalig freischalten + Initial-Burst
-        if (!s_display_ready && espnow_transport_peer_known()) {
+        if (!s_display_ready && s_sensors_ready && espnow_transport_peer_known()) {
             modem_handle_display_ready();
         }
 

@@ -60,6 +60,13 @@ static gasbee_snapshot_t s_slot[SLOT_COUNT] = {0};
 static uint8_t           s_slot_pkts[SLOT_COUNT] = {0}; // Pakete zur aktuellen seq (Coex-Diagnose)
 static SemaphoreHandle_t s_mutex = NULL;
 
+/* Mutex nehmen; vor scanner_init() (Mutex noch NULL) einfach „nicht bekommen“ statt Assert.
+ * Abfragen können vor der Initialisierung kommen (ESP-NOW startet früher, OTA-Neustart 2026-12). */
+static BaseType_t mutex_take(TickType_t ticks)
+{
+    return s_mutex ? xSemaphoreTake(s_mutex, ticks) : pdFALSE;
+}
+
 // ── Burst-Takt (Eco-Modus: Scan nur, wenn ein Burst erwartet wird) ──────────
 // Die GasBee misst in festem Takt ab Zyklusbeginn (gasbee_nrf main.c), daher
 // lässt sich der nächste Burst aus dem letzten und dem gelernten Intervall
@@ -259,7 +266,7 @@ static void gasbee_on_adv(const struct ble_gap_disc_desc *disc)
     uint8_t prev_seq[SLOT_COUNT]  = {0};
     uint8_t prev_pkts[SLOT_COUNT] = {0};
 
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) != pdTRUE) return;
+    if (mutex_take(pdMS_TO_TICKS(10)) != pdTRUE) return;
 
     // Scan-Liste: jede GasBee wird erfasst (unabhängig vom Filter)
     bool first_seen = scan_list_update_locked(&e);
@@ -328,7 +335,7 @@ void gasbee_ble_scanner_get(int slot, gasbee_snapshot_t *out)
     if (!out) return;
     memset(out, 0, sizeof(*out));
     if (slot < 0 || slot >= SLOT_COUNT || !s_mutex) return;
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+    if (mutex_take(pdMS_TO_TICKS(10)) == pdTRUE) {
         *out = s_slot[slot];
         xSemaphoreGive(s_mutex);
     }
@@ -346,7 +353,7 @@ esp_err_t gasbee_ble_scanner_set_macs(const char *bottle_a_mac, const char *bott
     parse_mac_filter(mac_a, &new_filter[0]);
     parse_mac_filter(mac_b, &new_filter[1]);
 
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
+    if (mutex_take(pdMS_TO_TICKS(50)) == pdTRUE) {
         for (int i = 0; i < SLOT_COUNT; i++) {
             // Bei Filteränderung alten Snapshot verwerfen – sonst würden Werte
             // der vorher zugeordneten GasBee weiter gemeldet.
@@ -370,7 +377,7 @@ bool gasbee_ble_scanner_get_filter(int slot, uint8_t mac[6])
 {
     if (slot < 0 || slot >= SLOT_COUNT || !s_mutex) return false;
     bool active = false;
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+    if (mutex_take(pdMS_TO_TICKS(10)) == pdTRUE) {
         active = s_filter[slot].active;
         if (active) memcpy(mac, s_filter[slot].mac, 6);
         xSemaphoreGive(s_mutex);
@@ -381,7 +388,7 @@ bool gasbee_ble_scanner_get_filter(int slot, uint8_t mac[6])
 bool gasbee_ble_scanner_burst_expected(int64_t now_us)
 {
     if (!s_mutex) return true;
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) != pdTRUE) return true;
+    if (mutex_take(pdMS_TO_TICKS(10)) != pdTRUE) return true;
 
     const int64_t pre  = (int64_t)SENSOR_ECO_GASBEE_PRE_S * 1000000LL;
     const int64_t tail = (int64_t)(SENSOR_GASBEE_BURST_S + SENSOR_ECO_GASBEE_POST_S) * 1000000LL;
@@ -413,7 +420,7 @@ size_t gasbee_ble_scanner_get_scan_list(gasbee_scan_entry_t *out, size_t max_ent
     int64_t now = esp_timer_get_time();
     int64_t max_age_us = (int64_t)SENSOR_GASBEE_SCAN_MAX_AGE_S * 1000000LL;
 
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(20)) == pdTRUE) {
+    if (mutex_take(pdMS_TO_TICKS(20)) == pdTRUE) {
         for (size_t i = 0; i < s_scan_list_count && n < max_entries; i++) {
             if ((now - s_scan_list[i].last_seen_us) <= max_age_us) {
                 out[n++] = s_scan_list[i];
@@ -431,7 +438,7 @@ bool gasbee_ble_scanner_find(const char *mac_str, gasbee_scan_entry_t *out)
     if (!want.active || !out || !s_mutex) return false;
 
     bool found = false;
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(20)) == pdTRUE) {
+    if (mutex_take(pdMS_TO_TICKS(20)) == pdTRUE) {
         for (size_t i = 0; i < s_scan_list_count; i++) {
             if (mac_matches(s_scan_list[i].mac, &want)) {
                 *out  = s_scan_list[i];

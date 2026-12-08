@@ -25,7 +25,7 @@
 18. ble_manager_init() + gasbee_ble_scanner_init() + gasbee_gatt_cal_init() + ruuvi_ble_scanner_init() – passiver BLE-Scan, GATT nur zur GasBee-Kalibrierung
 19. vTaskDelay(1000ms)        – BNO055 braucht kurze Pause
 20. bno055_app_start()        – IMU
-21. espnow_modem_init()       – ESP-NOW-Transport + Topic-Scheduler starten
+21. espnow_modem_set_sensors_ready() – Topics frei (espnow_modem_init() läuft schon direkt nach sensor_wifi_init(), Schritt 11)
 22. deep_sleep_start_monitor() – Touch-Debug-Log
 23. while(1) vTaskDelay(1s)   – Idle
 ```
@@ -36,7 +36,7 @@ Seit 2026-06 (Commit `e1eae83`) ESP-NOW statt RS485. Interne Funktionen in `espn
 
 **Transport (`espnow_transport.c`):** Ein JSON-Frame pro ESP-NOW-Paket, max. `WOMO_ESPNOW_MAX_PAYLOAD` (250 Byte), Voll-Duplex (keine TX-Sperren mehr). Display-MAC im NVS, nur verschlüsselter Unicast von/zu ihr; Kopplung per Beacon (Details `firmware/sensorboard/CLAUDE.md`). Empfang über Queue + RX-Task (Stack 8192 Byte).
 
-**Scheduler-Task:** Round-Robin über alle Topics (100 ms-Zyklus, max. 1 Topic pro Zyklus). Sobald `espnow_transport_peer_known()` → `s_display_ready = true` + Initial-Burst. Scan-Listen und `gasbee_cal_result` haben Vorrang vor dem Round-Robin.
+**Scheduler-Task:** Round-Robin über alle Topics (100 ms-Zyklus, max. 1 Topic pro Zyklus). Sobald `espnow_transport_peer_known()` **und** `espnow_modem_set_sensors_ready()` (Ende `app_main`) → `s_display_ready = true` + Initial-Burst + OTA-Bestätigung. Vorher keine Topics: nach dem OTA-Neustart kommt der hb des laufenden Displays sofort, `modem_publish_all()` griff auf den noch nicht angelegten Ruuvi-Mutex zu (Absturz, Core Dump 1.1.6). Ruuvi-/GasBee-Scanner nehmen ihren Mutex über `mutex_take()` (NULL-sicher). Scan-Listen und `gasbee_cal_result` haben Vorrang vor dem Round-Robin.
 
 **RX:** ACK (`ack`/`cmd_ack`) → `s_pending[]` aufräumen; `hb` vom Display ohne ACK (Peer-Erkennung, Feld `eco` → `power_mode_set_requested()`); Commands (`pwr_12v_on/off`, `radio_on/off`, `tare_a/b`, `wifi_config`, ...) direkt ausführen und mit `cmd_ack` quittieren.
 

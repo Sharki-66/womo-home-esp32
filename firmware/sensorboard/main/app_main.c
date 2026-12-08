@@ -339,6 +339,9 @@ void app_main(void)
         ESP_LOGW(TAG, "BNO055 nicht aktiv (err=%s)", esp_err_to_name(bno_err));
     }
 
+    // Alles eingerichtet → Topics frei, OTA-Bestätigung erst jetzt möglich (beim ersten Display-Frame)
+    espnow_modem_set_sensors_ready();
+
     // Touch-Debug-Monitor (nur Log-Ausgabe, keine Aktion)
     deep_sleep_start_monitor();
 
