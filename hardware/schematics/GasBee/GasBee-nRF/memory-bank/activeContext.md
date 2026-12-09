@@ -2,7 +2,7 @@
 
 Stand: 2026-12-09
 
-## Rev 0.1 – Fertigungsdaten für JLCPCB erstellt (Commit 2e7af7b)
+## Rev 0.1 – bestellbereit, Fertigungsdaten für JLCPCB (Stand Commit e40f806)
 
 Platine: XIAO nRF52840 auf Stiftleiste aufgelötet, HX711 (U1) mit PNP-Regler Q1 (AVDD 2,75 V über R4 12k / R5 10k), Wägezelle an J1 (JST XH 4-pol.), LiPo an J3 (Molex PicoBlade 53261-0271, 2-pol.) über SW1 an die BAT-Pads des XIAO (J2).
 Firmware-Pins: DOUT → D2 (linke Leiste Pin 3), PD_SCK → D3 (Pin 4), siehe `firmware/gasbee_nrf/app.overlay`.
