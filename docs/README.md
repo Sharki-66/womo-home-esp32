@@ -22,6 +22,12 @@
 | [Sensorboard README](../firmware/sensorboard/README.md) | Hardware, Pins, ESP-NOW-Protokoll, NVS, Projektstruktur |
 | [Display README](../firmware/display/README.md) | Hardware, Funktionen, Externe APIs, Projektstruktur |
 
+## Planung
+
+| Dokument | Beschreibung |
+|----------|-------------|
+| [TankBee-Recherche](tankbee/recherche.md) | Funk-Füllstandssensor Frischwasser mit TI FDC1004: Datenblatt, Elektroden, Bauteile, Schaltung, Advertising-Format, Prüfstand |
+
 ## System
 
 | Komponente | Hardware | Funktion |
