@@ -402,9 +402,9 @@ Vom Nutzer festgelegt. Gehen den Empfehlungen in den Abschnitten a–g vor.
 | 7 | Platzierung | **Platine direkt am Tank**, Kupferband über wenige cm Draht an J4 |
 | 8 | Kalibrierung | **wie GasBee:** leer/voll im NVS des TankBee, geschrieben vom Sensorboard per GATT, nur im Konfigurationsmodus (USB). Bedienung über Assistent am Display. Grund: im Konfigurationsmodus misst der TankBee alle 5 s und sendet jede Sekunde, im Normalbetrieb gäbe es nur alle 5 min neue Werte. Folge: Zum Kalibrieren braucht der TankBee am Tank USB-Versorgung (Powerbank). Kann geändert werden, falls sich das nicht bewährt. |
 | 9 | Funkformat | **wie GasBee**, Entwurf aus Abschnitt e mit Tankart-Byte und Promille-Feld. Bytes 4–5 = C_LEVEL unten, 8–9 = C_LEVEL oben, Flag-Bit 5 entfällt. |
-| 10 | Quellenvorrang | **TankBee vor Stufensonde.** Verhältnis zu Votronic: **TODO Nutzer** |
+| 10 | Quellenvorrang | **Votronic vor TankBee vor Stufensonde.** Der TankBee springt nur ein, wenn Votronic fehlt oder ausfällt. |
 | 11 | Frost | kein Thema: Der Tank wird im Winter entleert (sonst nähmen Leitungen Schaden) |
-| 12 | Fahrzeug | **TODO Fahrzeug:** Tankwand eben und frei? Wanddicke an der Klebestelle? Metall (Halteband, Rahmen) in der Nähe? |
+| 12 | Fahrzeug | **Tankwand eben, kein Metall in unmittelbarer Nähe.** **TODO Nutzer:** Wanddicke an der späteren Klebestelle messen (Messschieber an einer Tanköffnung, z. B. Einfüllstutzen oder Revisionsdeckel, sonst Ultraschall-Dickenmesser). Die Platine hängt nicht davon ab, wohl aber der Kapazitätshub und damit die Breite des Kupferbands. |
 | 13 | Erstes Muster | **direkt die TankBee-Platine** bei JLCPCB, kein Prüfstand mit Adapter. Die Versuche aus Abschnitt f laufen mit dieser Platine (Kanister oder direkt im Fahrzeug). |
 | 14 | Projektstruktur | wie vorgeschlagen |
 
@@ -420,8 +420,7 @@ Damit sich mit derselben Platine Betrieb mit und ohne Lastschalter testen lässt
 
 ### Offene Punkte (TODO)
 
-- Votronic-Vorrang gegenüber TankBee (Nutzer)
-- Tank am Fahrzeug, Punkt 12 (Nutzer, vor Ort)
+- Wanddicke an der Klebestelle messen (Nutzer, Punkt 12)
 - Elektrodenmaße (Breite, Abstände, Höhe der Abschnitte, Isolierschicht): am Kupferband festlegen, Platine hängt nicht davon ab
 - QOD-Beschaltung im TPS22919-Datenblatt prüfen
 - GATT-UUIDs und Ablauf der Kalibrierung (leer, voll, Kalibrierwerte lesen/schreiben) analog GasBee 0x2B11–0x2B13 festlegen
