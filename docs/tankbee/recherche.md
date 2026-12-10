@@ -1,6 +1,6 @@
 # TankBee – Recherche Füllstandssensor Frischwasser (FDC1004)
 
-Stand: 2026-12-10. Vorarbeit, noch keine Hardware und keine Messung. Alle Zahlen stammen aus den unter [Quellen](#quellen) genannten Dokumenten (Kurzzeichen in eckigen Klammern, z. B. [DS]) oder sind als **Rechnung** gekennzeichnet. Unbekannte Werte sind als **TODO** markiert, mit dem Weg, wie man sie ermittelt (meist [Prüfstand](#f-prüfstand-plan)).
+Stand: 2026-12-10. Vorarbeit, noch keine Hardware und keine Messung. **Die Entscheidungen des Nutzers vom 2026-12-10 stehen in [Abschnitt h](#h-entscheidungen-2026-12-10) und gehen den Empfehlungen in a–g vor.** Alle Zahlen stammen aus den unter [Quellen](#quellen) genannten Dokumenten (Kurzzeichen in eckigen Klammern, z. B. [DS]) oder sind als **Rechnung** gekennzeichnet. Unbekannte Werte sind als **TODO** markiert, mit dem Weg, wie man sie ermittelt (meist [Prüfstand](#f-prüfstand-plan)).
 
 **Ziel:** Funk-Füllstandssensor für den Frischwassertank (Kunststoff, Wand 3–5 mm, ca. 60 cm hoch, hinten rechts, von außen gut erreichbar). Grundplatine wie GasBee-nRF (XIAO nRF52840 auf Stiftleiste, LiPo an J3 Molex PicoBlade, SW1, BAT-Lötaugen J2, Antennen-Sperrfläche), statt HX711 ein TI FDC1004 mit Kupferband-Elektroden außen an der Tankwand. Firmware wie GasBee: Akku, Advertising-Burst, eigenes Tank-Format, Empfang am Sensorboard per passivem Scan.
 
@@ -244,7 +244,7 @@ Bestücken an allen nach außen geführten Leitungen: CIN1, CIN2, CIN3, SHLD1, S
 
 ### Elektrodenstecker
 
-Belegung in der Reihenfolge der FDC1004-Pins (kurze, parallele Leiterbahnen): **1 SHLD1, 2 CIN1 (LEVEL), 3 CIN2 (RL), 4 CIN3 (RE), 5 SHLD2, 6 GND**. GND wird nur für die klassische Anordnung mit GND-Gegenelektrode gebraucht, bei OoP bleibt er frei. CIN4 bleibt auf der Platine offen (OoP-Gegenkanal ohne Elektrode).
+Belegung in der Reihenfolge der FDC1004-Pins (kurze, parallele Leiterbahnen): **1 SHLD1, 2 CIN1 (LEVEL unten), 3 CIN2 (RL), 4 CIN3 (LEVEL oben, ursprünglich RE, siehe Abschnitt h), 5 SHLD2, 6 GND**. GND wird nur für die klassische Anordnung mit GND-Gegenelektrode gebraucht, bei OoP bleibt er frei. CIN4 bleibt auf der Platine offen (OoP-Gegenkanal ohne Elektrode).
 
 | Option | LCSC | JLCPCB | Bestand | Bewertung |
 |---|---|---|---|---|
@@ -273,13 +273,13 @@ Basis ist die GasBee-nRF-Platine Rev 0.1 (`hardware/schematics/GasBee/GasBee-nRF
 | +3.3V | XIAO 3V3, U3 (TPS22919) Pin 1 IN, C10 1 µF |
 | GND | XIAO GND, U2 Pin 7, U3 Pin 2, C10/C11/C12, D1–D5 (GND-Seite), J4 Pin 6, Massefläche |
 | FDC_EN | XIAO **D2 (P0.28)** → U3 Pin 3 ON (Smart-Pull-Down intern, kein externer Widerstand nötig; optional Footprint 100 kΩ nach GND als DNP) |
-| FDC_VDD | U3 Pin 6 OUT, U3 Pin 5 QOD (direkt, interne Entladung 24 Ω), U2 Pin 8 VDD, C11 100 nF (direkt an Pin 8), C12 1 µF, R6, R7 |
+| FDC_VDD | U3 Pin 6 OUT, U3 Pin 5 QOD (über JP2, siehe Abschnitt h), JP1 (Brücke zu +3.3V), U2 Pin 8 VDD, C11 100 nF (direkt an Pin 8), C12 1 µF, R6, R7 |
 | I2C_SDA | XIAO **D4 (P0.04)**, U2 Pin 10 SDA, R6 4,7 kΩ nach FDC_VDD |
 | I2C_SCL | XIAO **D5 (P0.05)**, U2 Pin 9 SCL, R7 4,7 kΩ nach FDC_VDD |
 | SHLD1 | U2 Pin 1, J4 Pin 1, D1 |
 | CIN1 (LEVEL) | U2 Pin 2, J4 Pin 2, D2 |
 | CIN2 (RL) | U2 Pin 3, J4 Pin 3, D3 |
-| CIN3 (RE) | U2 Pin 4, J4 Pin 4, D4 |
+| CIN3 (LEVEL oben, siehe Abschnitt h) | U2 Pin 4, J4 Pin 4, D4 |
 | CIN4 | U2 Pin 5, **offen** (OoP-Gegenkanal, keine Elektrode) |
 | SHLD2 | U2 Pin 6, J4 Pin 5, D5 |
 | NC | U3 Pin 4 offen |
@@ -313,12 +313,12 @@ Zusammen 30 von 31 Byte, keine Scan-Response nötig.
 | 0 | uint8 | Format-Version = 1 | – |
 | 1 | uint8 | Tankart: 1 = Frischwasser, 2 = Grauwasser, 0 = nicht eingestellt (in NVS des TankBee) | – |
 | 2–3 | uint16 LE | Füllstand in Promille (0–1000), aus Kalibrierung im TankBee | 0xFFFF |
-| 4–5 | int16 LE | C_LEVEL in 10 fF (0,01 pF), ±327,67 pF | 0x8000 |
+| 4–5 | int16 LE | C_LEVEL unten (CIN1) in 10 fF (0,01 pF), ±327,67 pF | 0x8000 |
 | 6–7 | int16 LE | C_RL in 10 fF | 0x8000 |
-| 8–9 | int16 LE | C_RE in 10 fF | 0x8000 |
+| 8–9 | int16 LE | C_LEVEL oben (CIN3) in 10 fF, ursprünglich C_RE (Abschnitt h) | 0x8000 |
 | 10–11 | uint16 LE | Akkuspannung in mV | 0xFFFF |
 | 12 | uint8 | Sequenzzähler, +1 pro Messzyklus, alle Pakete eines Bursts gleich | – |
-| 13 | uint8 | Flags: Bit 0 FDC1004 ok, Bit 1 Akku lädt (BQ25101 ~CHG), Bit 2 kalibriert (Kalibrierung in NVS), Bit 3 Konfigurationsmodus (USB), Bit 4 Messbereich überschritten (Rohwert nahe ±2^23), Bit 5 RE nicht bestückt, Bit 6–7 = 0 | – |
+| 13 | uint8 | Flags: Bit 0 FDC1004 ok, Bit 1 Akku lädt (BQ25101 ~CHG), Bit 2 kalibriert (Kalibrierung in NVS), Bit 3 Konfigurationsmodus (USB), Bit 4 Messbereich überschritten (Rohwert nahe ±2^23), Bit 5–7 = 0 (Bit 5 „RE nicht bestückt“ entfällt, Abschnitt h) | – |
 
 - **Burst:** alle 5 min messen, danach 10 Pakete im Abstand von 1 s mit derselben `seq` (wie GasBee, `CONFIG_..._MEASURE_INTERVAL_S`, Testmodus 60 s). Konfigurationsmodus an USB: Dauersenden im Sekundentakt, verbindbar, Messung alle 5 s, Bit 3.
 - **Auflösung 10 fF:** TIDA-00317 erreicht 507 fF/cm [TIDA 7.1], 10 fF entsprechen dort 0,2 mm. Bei der dickeren TankBee-Wand ist die Empfindlichkeit kleiner (TODO Prüfstand). Falls 10 fF zu grob sind: 1 fF mit int16 reicht nur bis ±32,767 pF, das ist bei Single-Ended mit CAPDAC zu wenig.
@@ -384,6 +384,49 @@ Ergebnisse in eine Tabelle mit Datum, Aufbau (Elektrodenmaße, Wand) und Firmwar
 12. **Fahrzeug:** Ist die Tankwand eben und frei, gibt es Metall (Halteband, Rahmen) in der Nähe? Wanddicke an der Klebestelle?
 13. **Bezug des ersten Musters:** direkt eigene TankBee-Platine bei JLCPCB oder vorher Prüfstand mit FDC1004 auf Adapter?
 14. **Projektstruktur:** Treiber bleibt unter `firmware/tankbee_nrf/drivers/sensor/fdc1004/`; die spätere Anwendung kommt nach `firmware/tankbee_nrf/` (eigene README/CLAUDE.md wie GasBee).
+
+---
+
+## h) Entscheidungen 2026-12-10
+
+Vom Nutzer festgelegt. Gehen den Empfehlungen in den Abschnitten a–g vor.
+
+| # (aus g) | Thema | Entscheidung |
+|---|---|---|
+| 1 | Messverfahren | **Out-of-Phase (OoP)** |
+| 2 | Elektroden | **Kupferband, LEVEL in zwei Abschnitten:** unten CIN1, oben CIN3, dazu RL unten an CIN2. **RE entfällt**, Formel mit C_RL(0) statt C_RE (Abschnitt b). CIN4 bleibt ohne Elektrode. Daneben/dahinter die SHLD1/SHLD2-Streifen nach Abschnitt b. Grund: erwarteter Hub über 60 cm (ca. 30 pF, Rechnung) liegt über ±15 pF, ohne Prüfstand ist die Teilung die sichere Wahl. Die Platine legt CIN1–CIN3 und beide Schirme auf J4, die Aufteilung lässt sich am Kupferband ohne neue Platine ändern. |
+| 3 | Lastschalter | **TPS22919DCKR**, auf der Platine **überbrückbar** (siehe unten) |
+| 4 | ESD-Schutz | TPD1E05U06 (Empfehlung) |
+| 5 | 1-µF-Kondensator | keine Empfehlung in c, wird bei der Stückliste nach Bestand entschieden |
+| 6 | Stecker | JST XH 6-pol. liegend S6B-XH-A (C157919), Belegung wie Abschnitt c, Pin 4 = CIN3 (LEVEL oben) |
+| 7 | Platzierung | **Platine direkt am Tank**, Kupferband über wenige cm Draht an J4 |
+| 8 | Kalibrierung | **wie GasBee:** leer/voll im NVS des TankBee, geschrieben vom Sensorboard per GATT, nur im Konfigurationsmodus (USB). Bedienung über Assistent am Display. Grund: im Konfigurationsmodus misst der TankBee alle 5 s und sendet jede Sekunde, im Normalbetrieb gäbe es nur alle 5 min neue Werte. Folge: Zum Kalibrieren braucht der TankBee am Tank USB-Versorgung (Powerbank). Kann geändert werden, falls sich das nicht bewährt. |
+| 9 | Funkformat | **wie GasBee**, Entwurf aus Abschnitt e mit Tankart-Byte und Promille-Feld. Bytes 4–5 = C_LEVEL unten, 8–9 = C_LEVEL oben, Flag-Bit 5 entfällt. |
+| 10 | Quellenvorrang | **TankBee vor Stufensonde.** Verhältnis zu Votronic: **TODO Nutzer** |
+| 11 | Frost | kein Thema: Der Tank wird im Winter entleert (sonst nähmen Leitungen Schaden) |
+| 12 | Fahrzeug | **TODO Fahrzeug:** Tankwand eben und frei? Wanddicke an der Klebestelle? Metall (Halteband, Rahmen) in der Nähe? |
+| 13 | Erstes Muster | **direkt die TankBee-Platine** bei JLCPCB, kein Prüfstand mit Adapter. Die Versuche aus Abschnitt f laufen mit dieser Platine (Kanister oder direkt im Fahrzeug). |
+| 14 | Projektstruktur | wie vorgeschlagen |
+
+### Lastschalter überbrückbar (JP1/JP2)
+
+Damit sich mit derselben Platine Betrieb mit und ohne Lastschalter testen lässt:
+
+- **JP1:** Lötbrücke +3.3V (U3 IN) ↔ FDC_VDD (U3 OUT), **im Auslieferungszustand offen**.
+- **JP2:** Lötbrücke U3 QOD ↔ FDC_VDD, **im Auslieferungszustand geschlossen** (Leiterbahn auftrennbar).
+- Ohne Lastschalter testen: **JP2 auftrennen, dann JP1 zulöten.** In der Firmware `power-gpios` im Devicetree weglassen (FDC1004 dauerhaft an).
+- Grund für JP2: Bei ausgeschaltetem TPS22919 zieht QOD den Ausgang über 24 Ω nach GND [TPS22919]. Mit geschlossenem JP1 läge die 3V3-Schiene des XIAO dann über 24 Ω an GND (**Rechnung:** 3,3 V / 24 Ω ≈ 140 mA).
+- **TODO Datenblatt TPS22919:** Darf QOD offen bleiben (Entladung aus), oder braucht der Pin eine definierte Beschaltung? Vor dem Schaltplan prüfen.
+
+### Offene Punkte (TODO)
+
+- Votronic-Vorrang gegenüber TankBee (Nutzer)
+- Tank am Fahrzeug, Punkt 12 (Nutzer, vor Ort)
+- Elektrodenmaße (Breite, Abstände, Höhe der Abschnitte, Isolierschicht): am Kupferband festlegen, Platine hängt nicht davon ab
+- QOD-Beschaltung im TPS22919-Datenblatt prüfen
+- GATT-UUIDs und Ablauf der Kalibrierung (leer, voll, Kalibrierwerte lesen/schreiben) analog GasBee 0x2B11–0x2B13 festlegen
+- Füllstandsrechnung aus zwei LEVEL-Abschnitten in der Firmware festlegen
+- Treiber-Beispiel `samples/fdc1004_beispiel/app.overlay` von RE auf LEVEL oben umstellen (Konfiguration ist dieselbe, nur die Bedeutung von CIN3 ändert sich)
 
 ---
 
