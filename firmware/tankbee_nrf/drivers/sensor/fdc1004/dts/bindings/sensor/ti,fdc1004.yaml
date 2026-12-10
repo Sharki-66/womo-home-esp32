@@ -1,0 +1,87 @@
+# SPDX-FileCopyrightText: 2026 Hajo Harms
+# SPDX-License-Identifier: MIT
+
+description: |
+  TI FDC1004 – 4-Kanal-Kapazitäts-Digital-Wandler (I2C, feste Adresse 0x50).
+  Datenblatt: https://www.ti.com/lit/ds/symlink/fdc1004.pdf (SNOSCY5C)
+
+  Es lassen sich bis zu vier Messungen konfigurieren (MEAS1..MEAS4). Die
+  Anzahl der Einträge in meas-cha bestimmt die Anzahl der Messungen. Die
+  Ergebnisse liefert der Treiber über die privaten Sensor-Kanäle
+  SENSOR_CHAN_FDC1004_MEAS1..4 in pF.
+
+  Konstanten: #include <zephyr/dt-bindings/sensor/fdc1004.h>
+
+  Beispiel Single-Ended (Standard, CINn gegen GND):
+    meas-cha = <FDC1004_CIN1 FDC1004_CIN2 FDC1004_CIN3>;
+
+  Beispiel Out-of-Phase-Technik nach TI SNOA925 / TIDA-00317
+  (CIN4 ohne Elektrode, Differenzmessung gegen CIN4):
+    meas-cha = <FDC1004_CIN1 FDC1004_CIN2 FDC1004_CIN3>;
+    meas-chb = <FDC1004_CIN4 FDC1004_CIN4 FDC1004_CIN4>;
+
+  Beispiel Single-Ended mit CAPDAC-Offset 12,5 pF (4 x 3,125 pF):
+    meas-cha = <FDC1004_CIN1>;
+    meas-chb = <FDC1004_CHB_CAPDAC>;
+    meas-capdac = <4>;
+
+compatible: "ti,fdc1004"
+
+include: [sensor-device.yaml, i2c-device.yaml]
+
+properties:
+  meas-cha:
+    type: array
+    required: true
+    description: |
+      Positiver Eingang je Messung (CHA), 1 bis 4 Einträge.
+      Werte FDC1004_CIN1..FDC1004_CIN4.
+
+  meas-chb:
+    type: array
+    description: |
+      Negativer Eingang je Messung (CHB), gleiche Länge wie meas-cha.
+      FDC1004_CIN1..4 = Differenzmessung (CHA muss kleiner als CHB sein,
+      CAPDAC wirkt nicht), FDC1004_CHB_CAPDAC = Single-Ended mit CAPDAC,
+      FDC1004_CHB_DISABLED = Single-Ended ohne CAPDAC.
+      Fehlt die Eigenschaft, sind alle Messungen Single-Ended ohne CAPDAC.
+
+  meas-capdac:
+    type: array
+    description: |
+      CAPDAC-Startwert je Messung, 0..31 (Offset = Wert x 3,125 pF,
+      max. 96,875 pF). Nur wirksam bei meas-chb = FDC1004_CHB_CAPDAC.
+      Gleiche Länge wie meas-cha. Zur Laufzeit änderbar über das
+      Attribut SENSOR_ATTR_FDC1004_CAPDAC. Fehlt die Eigenschaft, ist
+      der Startwert 0.
+
+  measurement-rate:
+    type: int
+    default: 100
+    enum: [100, 200, 400]
+    description: |
+      Messrate in S/s (Feld RATE in FDC_CONF). Niedrigere Rate = höhere
+      Auflösung (Datenblatt Kapitel 6.5.3.1). Standard 100 S/s.
+
+  power-gpios:
+    type: phandle-array
+    description: |
+      Optional: Enable-Eingang eines Lastschalters in der VDD-Leitung des
+      FDC1004. Aktiv = Versorgung an. Ist die Eigenschaft gesetzt, schaltet
+      der Treiber den Chip nur für die Dauer von sample_fetch ein und
+      konfiguriert ihn danach jedes Mal neu (die Register verlieren ihren
+      Inhalt ohne Versorgung). Die I2C-Pull-ups müssen hinter dem
+      Lastschalter liegen, sonst speisen sie den Chip über SDA/SCL.
+
+  power-on-delay-ms:
+    type: int
+    default: 5
+    description: |
+      Wartezeit nach dem Einschalten über power-gpios, bevor der Treiber
+      den Chip anspricht. Muss die Einschaltzeit des Lastschalters
+      abdecken (TPS22919: typ. 1,75 ms bei 3,6 V laut TI-Produktseite).
+      Eine Anlaufzeit des FDC1004 nennt das Datenblatt nicht. Danach
+      fragt der Treiber zusätzlich die Manufacturer-ID ab, bis der Chip
+      antwortet (CONFIG_FDC1004_POWER_UP_TIMEOUT_MS).
+      TODO: am ersten Platinenmuster mit dem Oszilloskop messen
+      (Enable bis VDD > 3,0 V und erste ACK-Antwort).

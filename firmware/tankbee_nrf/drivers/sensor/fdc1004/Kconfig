@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Hajo Harms
+# SPDX-License-Identifier: MIT
+#
+# TI FDC1004 – 4-Kanal-Kapazitäts-Digital-Wandler (I2C)
+
+config FDC1004
+	bool "TI FDC1004 Kapazitäts-Digital-Wandler"
+	default y
+	depends on DT_HAS_TI_FDC1004_ENABLED
+	depends on SENSOR
+	select I2C
+	select GPIO if $(dt_compat_any_has_prop,$(DT_COMPAT_TI_FDC1004),power-gpios)
+	help
+	  Treiber für den TI FDC1004 (Datenblatt SNOSCY5C). Liefert bis zu
+	  vier konfigurierte Messungen (MEAS1..MEAS4) in pF über die
+	  Zephyr-Sensor-API. Optional schaltet er die Versorgung des
+	  Chips über einen Lastschalter (power-gpios) nur für die Dauer
+	  einer Messung ein.
+
+if FDC1004
+
+config FDC1004_MEAS_TIMEOUT_MS
+	int "Zeitlimit für eine Wandlung in ms"
+	default 50
+	range 5 1000
+	help
+	  So lange wartet der Treiber nach dem Start einer Messung auf das
+	  DONE-Bit in FDC_CONF (0x0C). Das Datenblatt nennt nur die
+	  Messrate (100/200/400 S/s), keine maximale Wandlungszeit.
+	  Bei 100 S/s ergeben sich rechnerisch 10 ms pro Messung.
+
+config FDC1004_POWER_UP_TIMEOUT_MS
+	int "Zeitlimit für die Antwort nach dem Einschalten in ms"
+	default 20
+	range 1 1000
+	help
+	  Nach dem Einschalten über power-gpios und power-on-delay-ms fragt
+	  der Treiber die Manufacturer-ID (0xFE) ab, bis der Chip antwortet
+	  oder dieses Zeitlimit abläuft. Eine Anlaufzeit nennt das
+	  Datenblatt SNOSCY5C nicht.
+
+endif # FDC1004
