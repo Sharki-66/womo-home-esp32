@@ -54,7 +54,11 @@ Die Design-Regeln stammen aus der GasBee. Die Regeln und Netzklassen beider Proj
 - Bestückungsdatei: Drehwinkel aller 17 GasBee-Bauteile identisch zu `GasBee/GasBee-nRF/production/rev_0.1_positions.csv`, nur um die Nutzenlage verschoben.
 - `production/rev_0.1*`: Gerber + Bohrdaten (`rev_0.1.zip`), Stückliste, Bestückungsdatei, IPC-Netzliste.
 
-## Offen vor der Bestellung
+## Bestellung
+
+**Rev 0.1 am 2026-12-13 bei JLCPCB bestellt** (Fertigung mit Bestückung), in Produktion. In der JLCPCB-Vorschau wurden die Stecker gedreht und SW101/SW201 verschoben; die Stecker-Drehung steht inzwischen in den Dateien (siehe unten), der SW1-Versatz nicht.
+
+## Hinweise aus der ersten Bestellung (für Nachbestellungen)
 
 - **JST-Stecker ragen unten über den Nutzen hinaus** (rund 7 mm, beide Platinen). Klären, ob JLCPCB das für die Bestückung akzeptiert. Sonst einen unteren Rand mit genügend Abstand ergänzen (Stecker hängen dann über dem Frässchlitz).
 - Gebühr für „verschiedene Designs“ im Angebot prüfen (2 Designs, laut JLCPCB-Hilfe bei selbst gebautem Nutzen kostenlos, Angaben uneinheitlich).

@@ -2,6 +2,8 @@
 
 Stand: 2026-12-10. Vorarbeit, noch keine Hardware und keine Messung. **Die Entscheidungen des Nutzers vom 2026-12-10 stehen in [Abschnitt h](#h-entscheidungen-2026-12-10) und gehen den Empfehlungen in a–g vor.** Alle Zahlen stammen aus den unter [Quellen](#quellen) genannten Dokumenten (Kurzzeichen in eckigen Klammern, z. B. [DS]) oder sind als **Rechnung** gekennzeichnet. Unbekannte Werte sind als **TODO** markiert, mit dem Weg, wie man sie ermittelt (meist [Prüfstand](#f-prüfstand-plan)).
 
+**Stand 2026-12-13:** Schaltplan und Platine Rev 0.1 fertig (`hardware/schematics/TankBee/TankBee-nRF/`), zusammen mit der GasBee über den Nutzen `hardware/schematics/Nutzen/WoMo-Bees/` bei JLCPCB bestellt.
+
 **Ziel:** Funk-Füllstandssensor für den Frischwassertank (Kunststoff, Wand 3–5 mm, ca. 60 cm hoch, hinten rechts, von außen gut erreichbar). Grundplatine wie GasBee-nRF (XIAO nRF52840 auf Stiftleiste, LiPo an J3 Molex PicoBlade, SW1, BAT-Lötaugen J2, Antennen-Sperrfläche), statt HX711 ein TI FDC1004 mit Kupferband-Elektroden außen an der Tankwand. Firmware wie GasBee: Akku, Advertising-Burst, eigenes Tank-Format, Empfang am Sensorboard per passivem Scan.
 
 ## Kurzfassung und Empfehlungen

@@ -2,7 +2,9 @@
 
 Stand: 2026-12-13
 
-## Rev 0.1 – Schaltplan fertig, Platine offen
+## Rev 0.1 – bestellt am 2026-12-13 (Nutzen WoMo-Bees), in Produktion
+
+Bestellt zusammen mit der GasBee über den Nutzen `hardware/schematics/Nutzen/WoMo-Bees/` (dort heißen die Bauteile +200, z. B. U202). J2 (PicoBlade) und J3 (XH) tragen `FT Rotation Offset = 180`. SW1 wurde nur in der JLCPCB-Vorschau verschoben, der Versatz steht nicht in den Dateien.
 
 Kapazitiver Füllstandssensor für den Frischwassertank. Grundlage: Kopie der GasBee-nRF-Platine Rev 0.1 (Commit 9f256d8), HX711-Teil entfernt, FDC1004-Teil neu. Recherche, Entscheidungen und Soll-Netzliste: `docs/tankbee/recherche.md` (Abschnitte d und h).
 
@@ -26,7 +28,8 @@ Kapazitiver Füllstandssensor für den Frischwassertank. Grundlage: Kopie der Ga
 - Elektrodenleitungen ca. 21–27 mm, überwiegend gerade auf B.Cu zu J3.
 - Flächen per Skript (Claude): GND F.Cu/B.Cu über den ganzen Umriss (Abstand 0,3 mm, Wärmefallen 0,5/0,5, Inseln < 10 mm² entfernt), Antennen-Sperrfläche y 92,5–97,5 beide Lagen wie GasBee (nur Kupferfüllung verboten, Lage nicht gemessen), Sperrfläche „CIN Abstand“ beide Lagen: CIN1–3-Leitungen und -Pads + 1 mm (keine GND-Fläche an/unter den CIN-Leitungen, Recherche Abschnitt d). 16 GND-Vias 0,6/0,3 mm im Raster ca. 4 mm. Die Fläche unten links (neben SW1) hängt über eine kurze GND-Bahn F.Cu 121,35/103,34 → 120,0/103,34 am GND von D4.
 - DRC mit Schaltplanabgleich: 0 Fehler, 0 offene Verbindungen, 2 Warnungen Bestückungsdruck J3 über Platinenkante (wie GasBee J1).
-- Offen: SHLD1-Fläche statt GND unter den CIN-Leitungen nicht umgesetzt (nur Abstand); Fertigungsdaten; LCSC-Bestand prüfen.
+- Nicht umgesetzt: SHLD1-Fläche statt GND unter den CIN-Leitungen (nur Abstand).
+- Offen nach Lieferung: J2-Polarität (PicoBlade) messen, bevor der XIAO dran ist; JP1 (geschlossen) / JP2 (offen) kontrollieren; Ruhestrom messen; SW1-Versatz für Nachbestellungen bestimmen.
 
 ## Arbeitsweise / Stolpersteine
 - Ein erster, per Skript erzeugter Schaltplan (Stichleitung + Label an jedem Pin) war unlesbar; der Nutzer hat ihn in KiCad neu gezeichnet und umnummeriert. Diese Fassung ist maßgeblich. Der Symbolindex des KiCad-MCP kennt `Sensor_Proximity` und `Power_Protection` nicht.
