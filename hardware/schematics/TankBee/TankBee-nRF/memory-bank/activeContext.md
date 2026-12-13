@@ -21,13 +21,17 @@ Kapazitiver Füllstandssensor für den Frischwassertank. Grundlage: Kopie der Ga
 - Akkunetz J2–SW1 heißt im Schaltplan namenlos `Net-(J2-Pin_1)` (+BATT-Label/Symbol entfernt), elektrisch ohne Bedeutung.
 - LCSC-Nummern aus der Recherche übernommen, Bestand/Basic-Status beim Hochladen zu JLCPCB prüfen.
 
-### Nächster Schritt: Platine
-- `TankBee-nRF.kicad_pcb` ist noch die **unveränderte GasBee-Kopie** (HX711-Footprints, Fertigungsdaten fehlen bewusst). Übernommen wegen Umriss, XIAO-Leisten, BAT-Lötaugen-Footprint (jetzt J1) und Antennen-Sperrfläche. Die Referenzen in der Platine sind noch die alten GasBee-Namen; beim Abgleich mit dem Schaltplan auf richtige Zuordnung achten (Abgleich über Symbol-UUID, nicht über Referenz).
-- Vorgehen: „Platine aus Schaltplan aktualisieren“ (F8), HX711-Footprints löschen, neue platzieren. Falls F8 ausgegraut ist wie bei GasBee: Abgleich per pcbnew-Skript, danach DRC mit Schaltplanabgleich.
-- Layout-Regeln aus Recherche Abschnitt d: U2 nahe J3, J3 an die Platinenkante zum Tank, CIN-Leitungen kurz zwischen SHLD1-Leitungen, unter CIN eine SHLD1-Fläche statt GND, GND-Fläche unter den I²C-Pins Pflicht, Antennen-Sperrfläche beibehalten.
+### Platine (Stand 2026-12-13)
+- Platzierung und Routing vom Nutzer: U2 um 90° gedreht unter dem XIAO-Ende (Pins 1–4 unten in J3-Reihenfolge), D1–D5 in einer Reihe direkt vor J3, JP1/JP2 auf der Rückseite unter C3/R1 (jederzeit erreichbar), C1 (100 nF) nahe U2. J2, SW1, J3 liegen fest (wie GasBee).
+- Elektrodenleitungen ca. 21–27 mm, überwiegend gerade auf B.Cu zu J3.
+- Flächen per Skript (Claude): GND F.Cu/B.Cu über den ganzen Umriss (Abstand 0,3 mm, Wärmefallen 0,5/0,5, Inseln < 10 mm² entfernt), Antennen-Sperrfläche y 92,5–97,5 beide Lagen wie GasBee (nur Kupferfüllung verboten, Lage nicht gemessen), Sperrfläche „CIN Abstand“ beide Lagen: CIN1–3-Leitungen und -Pads + 1 mm (keine GND-Fläche an/unter den CIN-Leitungen, Recherche Abschnitt d). 16 GND-Vias 0,6/0,3 mm im Raster ca. 4 mm. Die Fläche unten links (neben SW1) hängt über eine kurze GND-Bahn F.Cu 121,35/103,34 → 120,0/103,34 am GND von D4.
+- DRC mit Schaltplanabgleich: 0 Fehler, 0 offene Verbindungen, 2 Warnungen Bestückungsdruck J3 über Platinenkante (wie GasBee J1).
+- Offen: SHLD1-Fläche statt GND unter den CIN-Leitungen nicht umgesetzt (nur Abstand); Fertigungsdaten; LCSC-Bestand prüfen.
 
 ## Arbeitsweise / Stolpersteine
 - Ein erster, per Skript erzeugter Schaltplan (Stichleitung + Label an jedem Pin) war unlesbar; der Nutzer hat ihn in KiCad neu gezeichnet und umnummeriert. Diese Fassung ist maßgeblich. Der Symbolindex des KiCad-MCP kennt `Sensor_Proximity` und `Power_Protection` nicht.
 - Der MCP-ERC lehnt Pfade außerhalb des geöffneten Projekts ab → `kicad-cli sch erc --severity-all` direkt verwenden.
 - Bei Änderungen in KiCad danach Netzliste erneut gegen Abschnitt d prüfen (ERC 0 reicht nicht).
+- Zonen per pcbnew-Skript: Umriss Punkt für Punkt in `zone.Outline()` kopieren, nicht `SetOutline(poly)` mit temporären Python-Objekten (Umrisse wurden dabei vertauscht).
+- Netznamen der Elektroden in pcbnew: `Net-(D3-I{slash}O)` usw. (Schaltplan ohne Labels CIN1–3/SHLD1–2).
 - Übrige Stolpersteine (Freerouting und Sperrflächen, F8 übernimmt LCSC/DNP nicht, fp-lib-table nur beim Öffnen über .kicad_pro): siehe `hardware/schematics/GasBee/GasBee-nRF/memory-bank/activeContext.md`.

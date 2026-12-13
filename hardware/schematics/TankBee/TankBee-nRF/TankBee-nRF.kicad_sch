@@ -3879,6 +3879,16 @@
 		)
 		(uuid "267beecf-6bb4-48c8-b86d-703ed72a0f57")
 	)
+	(label "I2C_SDA"
+		(at 165.1 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "51fbe8f1-d688-4236-a4ca-8fcb0f8f748e")
+	)
 	(label "FDC_VDD"
 		(at 48.26 114.3 90)
 		(effects
@@ -3889,6 +3899,16 @@
 		)
 		(uuid "5dba97f7-af8a-4232-b512-68f2d4f9a082")
 	)
+	(label "FDC_EN"
+		(at 165.1 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6a11c5ae-7cd7-4f7e-b816-6782f1e52677")
+	)
 	(label "FDC_VDD"
 		(at 58.42 114.3 90)
 		(effects
@@ -3898,6 +3918,16 @@
 			(justify left bottom)
 		)
 		(uuid "9c354097-2c5c-4fbf-bbdf-96df41f2d5fc")
+	)
+	(label "I2C_SCL"
+		(at 165.1 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ab39798a-eeee-407d-aff1-ae4af2c1874b")
 	)
 	(label "FDC_VDD"
 		(at 87.63 82.55 0)
@@ -6993,36 +7023,6 @@
 				)
 			)
 		)
-	)
-	(label "FDC_EN"
-		(at 165.1 71.12 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6a11c5ae-7cd7-4f7e-b816-6782f1e52677")
-	)
-	(label "I2C_SDA"
-		(at 165.1 76.2 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "51fbe8f1-d688-4236-a4ca-8fcb0f8f748e")
-	)
-	(label "I2C_SCL"
-		(at 165.1 78.74 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ab39798a-eeee-407d-aff1-ae4af2c1874b")
 	)
 	(sheet_instances
 		(path "/"
