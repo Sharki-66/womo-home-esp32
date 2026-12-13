@@ -266,7 +266,9 @@ Nicht bei LCSC, Bezug im Elektronikhandel.
 
 ## d) Schaltungsvorschlag (Netzliste in Textform)
 
-Basis ist die GasBee-nRF-Platine Rev 0.1 (`hardware/schematics/GasBee/GasBee-nRF/`): XIAO auf Stiftleisten, Akku J3 (Molex PicoBlade 53261-0271, C177225) → SW1 (C221660) → BAT-Lötaugen J2 → BAT-Pads des XIAO, Antennen-Sperrfläche. **Entfällt:** U1 HX711, Q1, R1–R5, C5/C7 und J1 (Wägezelle). XIAO-Pins laut `seeed_xiao_connector.dtsi` (NCS v3.4.1). Nicht in KiCad umgesetzt, Bauteilnamen (U2 usw.) sind Vorschläge.
+Basis ist die GasBee-nRF-Platine Rev 0.1 (`hardware/schematics/GasBee/GasBee-nRF/`): XIAO auf Stiftleisten, Akku J3 (Molex PicoBlade 53261-0271, C177225) → SW1 (C221660) → BAT-Lötaugen J2 → BAT-Pads des XIAO, Antennen-Sperrfläche. **Entfällt:** U1 HX711, Q1, R1–R5, C1–C7 und J1 (Wägezelle). C1–C7 gehörten alle zur HX711-Beschaltung (Wägezellenfilter, VBG, Abblockung VSUP/DVDD), die Eingangsabblockung übernimmt C10. XIAO-Pins laut `seeed_xiao_connector.dtsi` (NCS v3.4.1).
+
+**Umgesetzt (2026-12-13):** Schaltplan `hardware/schematics/TankBee/TankBee-nRF/TankBee-nRF.kicad_sch`, Bauteilnamen wie in der Tabelle. ERC 0 Verstöße, Netzliste Pin für Pin gegen diese Tabelle geprüft (67 Pins, 0 Abweichungen). Die Platine ist noch die unveränderte GasBee-Kopie (siehe Memory Bank dort).
 
 | Netz | Verbindungen |
 |---|---|
@@ -397,7 +399,7 @@ Vom Nutzer festgelegt. Gehen den Empfehlungen in den Abschnitten a–g vor.
 | 2 | Elektroden | **Kupferband, LEVEL in zwei Abschnitten:** unten CIN1, oben CIN3, dazu RL unten an CIN2. **RE entfällt**, Formel mit C_RL(0) statt C_RE (Abschnitt b). CIN4 bleibt ohne Elektrode. Daneben/dahinter die SHLD1/SHLD2-Streifen nach Abschnitt b. Grund: erwarteter Hub über 60 cm (ca. 30 pF, Rechnung) liegt über ±15 pF, ohne Prüfstand ist die Teilung die sichere Wahl. Die Platine legt CIN1–CIN3 und beide Schirme auf J4, die Aufteilung lässt sich am Kupferband ohne neue Platine ändern. |
 | 3 | Lastschalter | **TPS22919DCKR**, auf der Platine **überbrückbar** (siehe unten) |
 | 4 | ESD-Schutz | TPD1E05U06 (Empfehlung) |
-| 5 | 1-µF-Kondensator | keine Empfehlung in c, wird bei der Stückliste nach Bestand entschieden |
+| 5 | 1-µF-Kondensator | **C15849** (X5R 50 V 0603, Basic) für C10 und C12, entschieden 2026-12-10 |
 | 6 | Stecker | JST XH 6-pol. liegend S6B-XH-A (C157919), Belegung wie Abschnitt c, Pin 4 = CIN3 (LEVEL oben) |
 | 7 | Platzierung | **Platine direkt am Tank**, Kupferband über wenige cm Draht an J4 |
 | 8 | Kalibrierung | **wie GasBee:** leer/voll im NVS des TankBee, geschrieben vom Sensorboard per GATT, nur im Konfigurationsmodus (USB). Bedienung über Assistent am Display. Grund: im Konfigurationsmodus misst der TankBee alle 5 s und sendet jede Sekunde, im Normalbetrieb gäbe es nur alle 5 min neue Werte. Folge: Zum Kalibrieren braucht der TankBee am Tank USB-Versorgung (Powerbank). Kann geändert werden, falls sich das nicht bewährt. |
@@ -416,13 +418,12 @@ Damit sich mit derselben Platine Betrieb mit und ohne Lastschalter testen lässt
 - **JP2:** Lötbrücke U3 QOD ↔ FDC_VDD, **im Auslieferungszustand geschlossen** (Leiterbahn auftrennbar).
 - Ohne Lastschalter testen: **JP2 auftrennen, dann JP1 zulöten.** In der Firmware `power-gpios` im Devicetree weglassen (FDC1004 dauerhaft an).
 - Grund für JP2: Bei ausgeschaltetem TPS22919 zieht QOD den Ausgang über 24 Ω nach GND [TPS22919]. Mit geschlossenem JP1 läge die 3V3-Schiene des XIAO dann über 24 Ω an GND (**Rechnung:** 3,3 V / 24 Ω ≈ 140 mA).
-- **TODO Datenblatt TPS22919:** Darf QOD offen bleiben (Entladung aus), oder braucht der Pin eine definierte Beschaltung? Vor dem Schaltplan prüfen.
+- **QOD offen ist zulässig** (geprüft 2026-12-10, SLVSEN5B Abschnitt 8.3.3: „QOD pin is unused and left floating … no quick output discharge functionality“; Tabelle 2: VOUT bei ON = Low dann „Floating“). JP2 offen + JP1 zu ist also ein gültiger Betrieb ohne Kurzschluss. Pinbelegung SC-70-6: 1 IN, 2 GND, 3 ON (darf nicht offen bleiben), 4 NC, 5 QOD, 6 VOUT.
 
 ### Offene Punkte (TODO)
 
 - Wanddicke an der Klebestelle messen (Nutzer, Punkt 12)
 - Elektrodenmaße (Breite, Abstände, Höhe der Abschnitte, Isolierschicht): am Kupferband festlegen, Platine hängt nicht davon ab
-- QOD-Beschaltung im TPS22919-Datenblatt prüfen
 - GATT-UUIDs und Ablauf der Kalibrierung (leer, voll, Kalibrierwerte lesen/schreiben) analog GasBee 0x2B11–0x2B13 festlegen
 - Füllstandsrechnung aus zwei LEVEL-Abschnitten in der Firmware festlegen
 - Treiber-Beispiel `samples/fdc1004_beispiel/app.overlay` von RE auf LEVEL oben umstellen (Konfiguration ist dieselbe, nur die Bedeutung von CIN3 ändert sich)
