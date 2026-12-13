@@ -302,7 +302,7 @@ import Layout from '../layouts/Layout.astro';
             title: "Display-Halter (Klemmrahmen)",
             chip: "3D-Druck · ersetzt LT 45X",
             img: "/mechanik/display-klemmrahmen.png",
-            img2: null,
+            img2: "/mechanik/display-klemmrahmen-einbau.png",
             desc: "Das 7\"-Display steckt mit dem Modul im erweiterten LT-45X-Ausschnitt des Panelbretts, das Glas liegt direkt auf dem Holz. Ein flacher Klemmrahmen hält es von vorne – die Lippe greift nur 3 mm über das Glas, der schwarze Rand bleibt als Touchfläche frei. Zum Ausbau Rahmen abschrauben und das Glas an zwei Griffmulden herausheben.",
             facts: [
               "Rahmen 218,96 × 136,76 × 3,6 mm, Band 13 mm, Fase 2 × 45° am Fenster",
@@ -381,7 +381,7 @@ import Layout from '../layouts/Layout.astro';
             {m.img2 && (
               <button type="button" class="text-xs text-amber-400 hover:underline -mt-2 self-start"
                       onclick={`document.getElementById('lb').style.display='flex';document.getElementById('lb-img').src='${m.img2}'`}>
-                → Einbauansicht mit Display
+                → Rückansicht: Display-Modul und Sensorboard
               </button>
             )}
             <div>
