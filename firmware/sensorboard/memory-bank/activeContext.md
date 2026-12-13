@@ -122,8 +122,8 @@ Displays vollständig. **Eine zuvor diskutierte Brownout-Theorie (Spannungseinbr
 über die gemeinsame Stromversorgung beim Relais-Puls) ist damit hinfällig** –
 wurde nirgends persistiert, nur zur Doku hier korrigiert.
 
-**Fix (umgesetzt 2026-10-17, nach erneuter Verwechslung):** udev-Regel
-`tools/udev/99-esp32-womo.rules` (installiert in `/etc/udev/rules.d/`) legt per
+**Fix (umgesetzt 2026-10-17, nach erneuter Verwechslung):** lokale udev-Regel
+`99-esp32-womo.rules` (in `/etc/udev/rules.d/`, seit 2026-12-13 nicht mehr im Repo, lokale Kopie `tools/udev/` per `.gitignore` ausgeschlossen) legt per
 USB-Seriennummer feste Symlinks an: `/dev/ttyESP_SENSOR`, `/dev/ttyESP_DISPLAY`
 (GasBee C3 / XIAO nRF: Platzhalter, Seriennummern noch auslesen). Ursache war
 `idf.port` = `/dev/ttyACM0` in **beiden** `firmware/{display,sensorboard}/.vscode/settings.json`
@@ -137,7 +137,7 @@ Sensorboard-Seriennummer in der Regel war noch die der alten Platine
 (nicht in Git) wieder auf `/dev/ttyACM0`, vermutlich durch Portauswahl in der
 Statusleiste der ESP-IDF-Erweiterung, die den Wert in die Ordner-Settings schreibt
 und so die Workspace-Einstellung überschreibt → dort keinen Port auswählen. Neues
-Sensorboard eingetragen (MAC, Werte in `tools/udev/99-esp32-womo.rules`), zusätzlich die UART-Ports (CH343
+Sensorboard eingetragen (MAC, Werte nur in der lokalen udev-Regel), zusätzlich die UART-Ports (CH343
 1a86:55d3, je Board per Seriennummer) auf denselben Symlink; pro
 Board nur einen Anschluss stecken. Board am Port bestimmen: `esptool.py -p … read_mac`.
 GasBee nRF (XIAO, beliebig viele): allgemeine Regel `ttyGASBEE_<Seriennummer>`

@@ -182,16 +182,20 @@ Hinweis: Der Projektpfad darf **keine Leerzeichen** enthalten, sonst bricht der 
 
 **Das Normalbetrieb-Image hat keinen USB-Stack und kein Log**, damit spart es Strom: Gemessen waren ca. 1,9 mA mit USB-Konsole und 6,7 µA ohne. Zum Mitlesen das **Testmodus-Image** (`debug.conf`) flashen.
 
-Im Testmodus läuft das Log über USB-CDC (VID/PID `2fe3:0004`, Zephyr-Standard). Statt wechselnder `/dev/ttyACMx`-Nummern bekommt jede GasBee über die udev-Regel [`tools/udev/99-esp32-womo.rules`](../../tools/udev/99-esp32-womo.rules) automatisch einen festen Port:
+Im Testmodus läuft das Log über USB-CDC (VID/PID `2fe3:0004`, Zephyr-Standard). Statt wechselnder `/dev/ttyACMx`-Nummern bekommt jede GasBee über eine lokale udev-Regel automatisch einen festen Port:
 
 ```
 /dev/ttyGASBEE_<USB-Seriennummer>     (Seriennummer = Chip-ID, je XIAO eindeutig)
 ```
 
-Die Regel ist allgemein gehalten. Für weitere GasBees muss nichts eingetragen werden. Einmalig installieren:
+Die Regel ist allgemein gehalten, für weitere GasBees muss nichts eingetragen werden. Sie gehört zum Entwicklungsrechner und liegt nicht im Repo. Einmalig in eine Datei unter `/etc/udev/rules.d/` schreiben (z. B. `99-gasbee.rules`):
+
+```
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2fe3", ATTRS{idProduct}=="0004", \
+ATTRS{serial}=="?*", SYMLINK+="ttyGASBEE_$attr{serial}"
+```
 
 ```bash
-sudo cp tools/udev/99-esp32-womo.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ls -l /dev/ttyGASBEE_*
 ```
