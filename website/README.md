@@ -30,7 +30,9 @@ Build-Konfiguration: `../netlify.toml` (Basis `website/`, Ausgabe `dist/`).
 
 - Abschnitt „Mechanik & Einbau“ (`#mechanik` in `index.astro`): Renderbilder, Zeichnungs-PDFs
   und Verdrahtungs-Excel liegen in `public/mechanik/`. Nach Änderungen an den FreeCAD-Modellen
-  (`hardware/3D-Druck/*`, `hardware/Gaswaage`) die PDFs von dort neu hineinkopieren.
+  (`hardware/3D-Druck/*`, `hardware/Gaswaage`) die PDFs von dort neu hineinkopieren **und die
+  Renderbilder erneuern** (sonst zeigt die Seite die alte Geometrie, so geschehen beim BME680-Halter).
+  Display-Halter = Klemmrahmen aus `Display-Halter-flach/` (seit 2026-12-13, ersetzt Wandrahmen + Träger).
   STL/STEP werden nicht kopiert, sondern per GitHub-Link auf die Hardware-Ordner verlinkt.
 
 ## Befehle
