@@ -58,5 +58,8 @@ Die Design-Regeln stammen aus der GasBee. Die Regeln und Netzklassen beider Proj
 
 - **JST-Stecker ragen unten über den Nutzen hinaus** (rund 7 mm, beide Platinen). Klären, ob JLCPCB das für die Bestückung akzeptiert. Sonst einen unteren Rand mit genügend Abstand ergänzen (Stecker hängen dann über dem Frässchlitz).
 - Gebühr für „verschiedene Designs“ im Angebot prüfen (2 Designs, laut JLCPCB-Hilfe bei selbst gebautem Nutzen kostenlos, Angaben uneinheitlich).
-- In der JLCPCB-Vorschau Drehung von J101/J203 (XH), J103/J202 (PicoBlade) und SW101/SW201 prüfen (keine automatische Korrektur), bei J101/J203 THT-Bestückung anwählen.
+- **Drehkorrektur der Stecker** (2026-12-13): In GasBee (J1 XH, J3 PicoBlade) und TankBee (J3 XH, J2 PicoBlade) steht im Schaltplan und auf der Platine das versteckte Feld `FT Rotation Offset = 180`. Das Fabrication Toolkit dreht diese Stecker damit in der Bestückungsdatei um 180°, so wie es die JLCPCB-Vorschau verlangt (vorher zeigten die Gehäuse in die Platine).
+- **SW101/SW201:** Das JLCPCB-Modell liegt gegenüber dem KiCad-Footprint versetzt (Nullpunkt auf der Linie der Haltestifte, geschätzt rund 3,4 mm). Bei der ersten Bestellung (2026-12-13) wurde der Versatz in der JLCPCB-Vorschau von Hand korrigiert und **nicht** in die Dateien übernommen. Für eine Nachbestellung den Versatz messen und als `FT Position Offset` eintragen, sonst in der Vorschau erneut korrigieren.
+- Bei J101/J203 THT-Bestückung anwählen.
+- **U101 (HX711):** In der JLCPCB-Vorschau stand C6705483 statt C43656. Laut LCSC sind beide Teile ein HX711 von Avia Semicon im Gehäuse „SOP-16“, die Körperbreite steht auf keiner der beiden Seiten. In der 3D-Vorschau sitzt das Modell auf dem Footprint `SOIC-16_3.9x9.9mm_P1.27mm`.
 - Offene Punkte der Einzelplatinen (BAT-Pad-Lage am XIAO messen, J-Polarität PicoBlade): siehe deren `memory-bank/`.

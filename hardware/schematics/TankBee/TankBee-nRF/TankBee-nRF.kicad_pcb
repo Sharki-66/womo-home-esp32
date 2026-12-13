@@ -2755,6 +2755,17 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "73745985-ed75-4cb3-bc0c-59faceaf2c30")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/b7cc8958-eee3-440f-a6ce-d095010ba8f7")
 		(sheetname "/")
@@ -3975,6 +3986,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a4ae7188-7a7b-46fe-96e3-4d23f07493f1")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
