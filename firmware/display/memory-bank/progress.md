@@ -140,7 +140,7 @@
 - **ESP-NOW Wiederholungsschutz:** Ob CCMP bei ESP-NOW aufgezeichnete Frames abweist, ist nicht dokumentiert. Option: Sensorboard nimmt Kommandos nur mit steigender `seq` an (Display-`seq` müsste dafür einen Neustart überdauern). Noch nicht entschieden.
 
 - **TankBee am Display (2026-12-13 geplant)**: Kalibrier-Assistent leer/voll analog GasBee (`gbw_*`), Quelle „Funk“ am Frischwasser-Widget. Voraussetzung: Sensorboard-Empfang und Tank-Format v1 (`docs/tankbee/recherche.md` Abschnitte e und h). Platine bestellt 2026-12-13.
-- **Montage flach**: Klemmrahmen Rev B drucken (PETG) und einbauen, Touchfläche am schwarzen Rand prüfen (`hardware/3D-Druck/Display-Halter-flach/`).
+- **Montage flach**: Klemmrahmen Rev B drucken (PETG) und einbauen, Touchfläche am schwarzen Rand prüfen (`hardware/3D-Druck/Display-Halter-flach/`). Nach Änderungen am Modell: Zeichnungs-PDF, Kartenbilder und GLB der Website neu erzeugen (`website/README.md`).
 - **Kalibrierungs-UI**: NVS-Layer + Web-UI für HX711/Batterie/Tank-Kalibrierung (heute alles hardcodiert in `sensor_config.h`)
 - **GasBee-Status im Hauptbildschirm**: Akku/Quelle bisher nur im Einstellungs-Tab „Sensoren“ sichtbar (2026-10-17), nicht am Gas-Widget
 - **Drucktrend-Anzeige**: BME280 Drucktrend visuell (aktuell nur Text)

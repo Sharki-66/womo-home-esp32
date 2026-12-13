@@ -5,6 +5,8 @@
 
 Erster Druck (Rev A) war zu weich, Bohrungen saßen außermittig. Rev B: 218,96 × 136,76 × 3,6 mm, Band 13 mm, 8 Senkschrauben Spax 3,0 × 12, PETG. Druck und Einbau stehen aus. Details `hardware/3D-Druck/README.md`, Skript `hardware/3D-Druck/Display-Halter-flach/Klemmrahmen_build.py`. Keine Firmware-Änderung.
 
+Website (2026-12-13): Klemmrahmen ersetzt auf der Website den alten Halter aus Wandrahmen und Träger (Entscheidung Nutzer, obwohl Rev B noch nicht gedruckt ist). Kartenbild nur der Rahmen in Anthrazit, zweites Bild Rückansicht mit Modul und Sensorboard. Neu: 3D-Ansicht je Mechanik-Karte (`@google/model-viewer`, GLB aus `hardware/3D-Druck/export_glb.py`, Druckteile anthrazit, Nachbarteile halbtransparent). Ablauf für Bilder/GLB: `website/README.md`.
+
 ## WLAN-Suche ohne Router schont ESP-NOW (2026-12-08, nicht gebaut)
 
 Anlass: Bei ausgeschaltetem RUTX11 ständig „Gas/Tank/Bat: keine Daten“. Ursache (aus Code, nicht gemessen): Beide Boards versuchten dauernd zu verbinden (Sensorboard 5 × + 30 s Pause, Display Watchdog 15 s + Autoretry 30 s), jeder Versuch sucht alle Kanäle ab → ESP-NOW-Frames verloren, `ctrl` (2 s) hält die Verbindung, die 10-s-Topics fallen 3 × aus. Mit Router an keine Meldungen. Entscheidung Nutzer: Option A (Suche nur auf dem Router-Kanal) + B (Suche über alle Kanäle selten); verworfen: Grenze für „keine Daten“ anheben. Details `CLAUDE.md` (WLAN-Wiederverbindung), Konstanten `WOMO_WIFI_*` in `firmware/shared/womo_config.h`. **Sensorboard + Display zusammen flashen.**
