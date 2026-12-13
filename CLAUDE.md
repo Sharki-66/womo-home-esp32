@@ -40,6 +40,8 @@ Bei jeder Code-Änderung die betroffenen Dateien mitaktualisieren:
 | **Display** | ESP32-S3-Touch-LCD-7 | `firmware/display/` | LVGL-GUI, Visualisierung, Steuerung |
 | **GasBee** | ESP32-C3 | `firmware/gasbee/` | BLE-Gaswaage (Flaschenwägung) |
 | **GasBee nRF** | Seeed XIAO nRF52840 | `firmware/gasbee_nrf/` | Ersatz für GasBee, BLE-Advertising-Format v1 (Spezifikation: `firmware/sensorboard/README.md`), nRF Connect SDK v3.4.1, siehe dortige README |
+| **TankBee nRF** | Seeed XIAO nRF52840 | `firmware/tankbee_nrf/` (bisher nur FDC1004-Treiber) | Kapazitiver Füllstandssensor Frischwasser (TI FDC1004), Platine `hardware/schematics/TankBee/TankBee-nRF/`, Recherche `docs/tankbee/recherche.md` |
+| **Nutzen WoMo-Bees** | – | `hardware/schematics/Nutzen/WoMo-Bees/` | GasBee-nRF + TankBee-nRF als gemeinsame JLCPCB-Bestellung (KiKit-Skript `nutzen.py`) |
 | **Router** | Teltonika RUTX11 | — | WLAN/LTE/GNSS, OpenWRT |
 
 ## Build-System

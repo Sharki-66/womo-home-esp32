@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "GasBee-nRF")(type "KiCad")(uri "${KIPRJMOD}/../../GasBee/GasBee-nRF/GasBee-nRF.pretty")(options "")(descr "Projekteigene Footprints GasBee nRF"))
+  (lib (name "TankBee-nRF")(type "KiCad")(uri "${KIPRJMOD}/../../TankBee/TankBee-nRF/TankBee-nRF.pretty")(options "")(descr "Projekteigene Footprints TankBee nRF"))
+)

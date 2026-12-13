@@ -1118,7 +1118,8 @@
 
 (property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 180.34 133.35 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
 
-(property "LCSC Part #" "C177225" (at 182.88 135.8899 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (pin "2" (uuid "aa49c9e6-4f0a-48ca-98dc-3df6052d3374")) (pin "1" (uuid "967f45b0-4362-4e98-822d-2c9c0a3ee230")) (instances (project "GasBee-nRF" (path "/90d13ff9-e5c8-45ed-ab1b-e343048dd000" (reference "J3") (unit 1))))) 
+(property "LCSC Part #" "C177225" (at 182.88 135.8899 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left)))
+(property "FT Rotation Offset" "180" (at 182.88 135.8899 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (pin "2" (uuid "aa49c9e6-4f0a-48ca-98dc-3df6052d3374")) (pin "1" (uuid "967f45b0-4362-4e98-822d-2c9c0a3ee230")) (instances (project "GasBee-nRF" (path "/90d13ff9-e5c8-45ed-ab1b-e343048dd000" (reference "J3") (unit 1))))) 
 
 (symbol (lib_id "power:GND") (at 81.28 87.63 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "8d548b60-000f-42be-bf34-8c8469cb9771") 
 
@@ -1184,7 +1185,8 @@
 
 (property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 62.23 80.01 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
 
-(property "LCSC Part #" "C157925" (at 59.69 82.5499 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (pin "4" (uuid "93944927-3925-49b3-9e9e-137a45f8fd8e")) (pin "3" (uuid "7d1767d0-be3e-4cb6-83d5-8e5f52af6b75")) (pin "1" (uuid "6d0117c5-e494-47f1-b0e6-75f1de9c5185")) (pin "2" (uuid "2e8fea4c-3d0d-49e8-8af7-45d057946152")) (instances (project "GasBee-nRF" (path "/90d13ff9-e5c8-45ed-ab1b-e343048dd000" (reference "J1") (unit 1))))) 
+(property "LCSC Part #" "C157925" (at 59.69 82.5499 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left)))
+(property "FT Rotation Offset" "180" (at 59.69 82.5499 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (pin "4" (uuid "93944927-3925-49b3-9e9e-137a45f8fd8e")) (pin "3" (uuid "7d1767d0-be3e-4cb6-83d5-8e5f52af6b75")) (pin "1" (uuid "6d0117c5-e494-47f1-b0e6-75f1de9c5185")) (pin "2" (uuid "2e8fea4c-3d0d-49e8-8af7-45d057946152")) (instances (project "GasBee-nRF" (path "/90d13ff9-e5c8-45ed-ab1b-e343048dd000" (reference "J1") (unit 1))))) 
 
 (symbol (lib_id "Device:R") (at 102.87 90.17 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "a98f3190-fa0a-4f10-8739-af2d643ed999") 
 
