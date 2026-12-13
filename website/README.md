@@ -34,6 +34,11 @@ Build-Konfiguration: `../netlify.toml` (Basis `website/`, Ausgabe `dist/`).
   Renderbilder erneuern** (sonst zeigt die Seite die alte Geometrie, so geschehen beim BME680-Halter).
   Display-Halter = Klemmrahmen aus `Display-Halter-flach/` (seit 2026-12-13, ersetzt Wandrahmen + Träger).
   STL/STEP werden nicht kopiert, sondern per GitHub-Link auf die Hardware-Ordner verlinkt.
+- 3D-Ansicht je Mechanik-Karte: `@google/model-viewer` (Apache 2.0), wird erst beim Klick auf
+  „3D-Ansicht“ nachgeladen (eigenes Chunk ~1 MB). Modelle als GLB in `public/mechanik/3d/`, erzeugt mit
+  `hardware/3D-Druck/export_glb.py` (Hauptteil deckend, Nachbarteile halbtransparent, Farben aus der FCStd).
+  Nach Modelländerungen neu exportieren:
+  `/snap/bin/freecad.cmd -c "exec(open('<repo>/hardware/3D-Druck/export_glb.py').read())"`
 
 ## Befehle
 

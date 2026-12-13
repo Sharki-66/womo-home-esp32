@@ -8,6 +8,10 @@
 
 Je Ordner: FreeCAD-Modell (`.FCStd`) mit Zeichnungsblatt, Zeichnung als PDF/SVG, Druckdateien (`.stl`) und STEP.
 
+`export_glb.py` erzeugt die 3D-Ansichten für die Website (`website/public/mechanik/3d/*.glb`, auch die Gaswaage aus
+`hardware/Gaswaage/`). Welche Objekte Haupt- und welche Nachbarteile sind, steht in `MODELLE` im Skript. Aufruf ohne GUI:
+`/snap/bin/freecad.cmd -c "exec(open('/home/hajo/womo-home-esp32/hardware/3D-Druck/export_glb.py').read())"`
+
 ## Lizenz
 
 © 2026 Hajo Harms
