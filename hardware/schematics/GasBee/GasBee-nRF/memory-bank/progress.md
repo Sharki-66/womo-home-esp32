@@ -9,3 +9,6 @@
 - SW1 auf AUS trennt den Akku auch vom Ladechip des XIAO (Laden nur eingeschaltet).
 - Wägezelle hängt hinter R3 (10 Ω) an AVDD → kleiner Steigungsfehler, durch Kalibrierung ausgeglichen.
 - Polarität der Wägezellen-Signale (J1 Pin 3/4) aus Schaltplan nicht prüfbar – Vorzeichen ggf. in Software.
+
+## Bestellung über Nutzen (2026-12-13)
+- Bestellt wird nicht einzeln, sondern über den gemeinsamen Nutzen `hardware/schematics/Nutzen/WoMo-Bees/` (GasBee + TankBee, KiKit, Fertigungsdaten `production/rev_0.1*`). Nach Änderungen an dieser Platine den Nutzen mit `nutzen.py` neu erzeugen (Anleitung in der dortigen README).

@@ -10,3 +10,6 @@
 - Ohne Lastschalter testen: JP1 auftrennen, dann JP2 zulöten (Reihenfolge wichtig, sonst 3V3 über QOD 24 Ω an GND).
 - Nicht im Schaltplan: optionaler 100-kΩ-Pull-Down an FDC_EN (Recherche Abschnitt d nennt ihn als DNP-Option). Der Smart-Pull-Down des TPS22919 reicht laut Datenblatt.
 - Elektrodenmaße und Wanddicke offen (Recherche Abschnitt h), betreffen nur das Kupferband, nicht die Platine.
+
+## Bestellung über Nutzen (2026-12-13)
+- Bestellt wird nicht einzeln, sondern über den gemeinsamen Nutzen `hardware/schematics/Nutzen/WoMo-Bees/` (GasBee + TankBee, KiKit, Fertigungsdaten `production/rev_0.1*`). Nach Änderungen an dieser Platine den Nutzen mit `nutzen.py` neu erzeugen (Anleitung in der dortigen README).
