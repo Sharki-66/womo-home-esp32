@@ -9,7 +9,7 @@
 Je Ordner: FreeCAD-Modell (`.FCStd`) mit Zeichnungsblatt, Zeichnung als PDF/SVG, Druckdateien (`.stl`) und STEP.
 
 `export_glb.py` erzeugt die 3D-Ansichten für die Website (`website/public/mechanik/3d/*.glb`, auch die Gaswaage aus
-`hardware/Gaswaage/`). Welche Objekte Haupt- und welche Nachbarteile sind, steht in `MODELLE` im Skript. Aufruf ohne GUI:
+`hardware/Gaswaage/`). Welche Objekte Haupt- und welche Nachbarteile sind, steht in `MODELLE` im Skript. Druckteile (BME680-Halter, Klemmrahmen) werden einheitlich anthrazit exportiert (`DRUCKTEIL_FARBE`), unabhängig von der Farbe in FreeCAD. Aufruf ohne GUI:
 `/snap/bin/freecad.cmd -c "exec(open('/home/hajo/womo-home-esp32/hardware/3D-Druck/export_glb.py').read())"`
 
 ## Lizenz

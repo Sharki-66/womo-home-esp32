@@ -19,6 +19,9 @@ import MeshPart
 REPO = "/home/hajo/womo-home-esp32"
 OUT = os.path.join(REPO, "website/public/mechanik/3d")
 NACHBAR_ALPHA = 0.35
+# Druckteile (PETG schwarz) einheitlich anthrazit statt FreeCAD-Farbe; glTF-Farben sind linear
+DRUCKTEIL_FARBE = (0.045, 0.045, 0.045)
+DRUCKTEILE = {"bme680-halter", "display-klemmrahmen"}  # Gaswaage: Hauptteil ist Trespa, Farbe bleibt
 # Tessellierung (Sehnenfehler mm, Winkelfehler rad); Nachbarteile groeber (Dateigroesse)
 TOL = (0.05, 0.2)
 TOL_NACHBAR = (0.3, 0.5)
@@ -169,6 +172,8 @@ for name, (fc, haupt, nachbarn) in MODELLE.items():
         for objname in liste:
             for shape, farbname in teile(doc, objname):
                 r, g, b, tr = col.get(farbname, (0.7, 0.7, 0.7, 0.0))
+                if not transp and name in DRUCKTEILE:
+                    r, g, b = DRUCKTEIL_FARBE
                 alpha = NACHBAR_ALPHA if transp else 1.0
                 pos, nor, idx = dreiecke(shape, TOL_NACHBAR if transp else TOL)
                 meshes.append((doc.getObject(farbname).Label, pos, nor, idx, (r, g, b, alpha), transp))
