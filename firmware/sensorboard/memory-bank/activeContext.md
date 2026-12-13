@@ -1,6 +1,12 @@
 # Active Context – WoMoHome Sensorboard
 
-*Stand: 2026-12-08*
+*Stand: 2026-12-13*
+
+
+## Hardware-Stand 2026-12-13 (keine Firmware-Änderung)
+
+- GasBee-nRF Rev 0.1 und TankBee-nRF Rev 0.1 sind als gemeinsamer Nutzen bei JLCPCB bestellt (`hardware/schematics/Nutzen/WoMo-Bees/`).
+- TankBee wird eine neue Quelle für den Frischwassertank: Vorrang Votronic vor TankBee vor Stufensonde, Funkformat wie GasBee (Entwurf `docs/tankbee/recherche.md` Abschnitt e). Empfang im Sensorboard ist noch nicht begonnen (siehe `progress.md`).
 
 ## Aktueller Branch
 `main`
@@ -74,7 +80,7 @@ Zwei GasBees (Flasche A/B, `firmware/gasbee_nrf`) liefern per Advertising-Format
 Kommandos `gasbee_config`/`gasbee_scan_request`, Topic `gasbee_scan`, Felder `src` +
 Akku/Flags in `hx`/`gas`. BLE-Scan jetzt passiv (`SENSOR_BLE_SCAN_ITVL/WINDOW`, jetzt 50/50 ms).
 Display: Tab „RTC / Temp / Gas“ mit GasBee-Zuordnung.
-**Test 2026-10-17:** XIAO-GasBee `F7:8A:BE:C9:83:CB` als Flasche A, ohne HX711-Modul
+**Test 2026-10-17:** XIAO-GasBee (MAC lokal) als Flasche A, ohne HX711-Modul
 → Quelle `ble`, Gewicht/Akku/Flags kommen im Display an. Fix dabei: Veraltungsprüfung
 in `gas_source.c` verglich µs mit ms (Wert galt nach 0,61 s als veraltet).
 **Scan-Fenster (2026-10-17):** Bei 30/50 ms kamen konstant nur 2/10 Pakete pro seq an
@@ -125,14 +131,14 @@ USB-Seriennummer feste Symlinks an: `/dev/ttyESP_SENSOR`, `/dev/ttyESP_DISPLAY`
 Symlink; Root-`.vscode/tasks.json` (Windows-Altlast COM5/6) gelöscht. Fehlt das
 Board, fehlt der Symlink → Flash schlägt fehl statt falsches Board zu treffen.
 Sensorboard-Seriennummer in der Regel war noch die der alten Platine
-(`1C:DB:D4:74:8D:E4`) → korrigiert auf `44:1B:F6:CF:04:1C` (neue Platine, per
+→ korrigiert auf die der neuen Platine (per
 `udevadm` ausgelesen). Bei Platinentausch Regel nachziehen.
 **2026-11-30 erneut verwechselt:** `idf.port` stand in beiden `.vscode/settings.json`
 (nicht in Git) wieder auf `/dev/ttyACM0`, vermutlich durch Portauswahl in der
 Statusleiste der ESP-IDF-Erweiterung, die den Wert in die Ordner-Settings schreibt
 und so die Workspace-Einstellung überschreibt → dort keinen Port auswählen. Neues
-Sensorboard eingetragen (MAC `3C:0F:02:D6:94:40`), zusätzlich die UART-Ports (CH343
-1a86:55d3, Sensor `5B42013838`, Display `5AAF293466`) auf denselben Symlink; pro
+Sensorboard eingetragen (MAC, Werte in `tools/udev/99-esp32-womo.rules`), zusätzlich die UART-Ports (CH343
+1a86:55d3, je Board per Seriennummer) auf denselben Symlink; pro
 Board nur einen Anschluss stecken. Board am Port bestimmen: `esptool.py -p … read_mac`.
 GasBee nRF (XIAO, beliebig viele): allgemeine Regel `ttyGASBEE_<Seriennummer>`
 (VID/PID 2fe3:0004), Monitor mit Auswahl `tools/gasbee-monitor.sh`.
@@ -221,8 +227,8 @@ Nächster Schritt: Neu flashen, prüfen ob jetzt `Scan gestartet` erscheint und
 ob danach `[Scan ]`-Zeilen für den Innensensor auftauchen.
 
 **Race Condition bestätigt behoben (2026-08-25):** Scan läuft seitdem
-zuverlässig, `[Scan ]`-Zeilen für beide Tags (Innen `E4:6B:66:33:35:08`,
-weiterer Tag `CE:F1:47:5C:CC:C9`) erscheinen durchgehend. Zwei Anschluss-
+zuverlässig, `[Scan ]`-Zeilen für beide Tags (Innen-Tag und
+weiterer Tag) erscheinen durchgehend. Zwei Anschluss-
 Befunde beim Testen:
 1. Vereinzelte `ruuvi_scan_request`/`ruuvi_config`-Kommandos gehen auf der
    Funkstrecke Display→Sensor verloren (per Log-Abgleich bestätigt: Anfrage

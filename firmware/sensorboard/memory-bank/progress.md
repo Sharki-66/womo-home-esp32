@@ -1,6 +1,6 @@
 # Progress – WoMoHome Sensorboard
 
-*Stand: 2026-11-22*
+*Stand: 2026-12-13*
 
 ## Fertig (produktiv)
 
@@ -35,6 +35,8 @@
 | GasBee BLE (Advertising v1, Flasche A/B) | Läuft auf Hardware (2026-10-17, Flasche A) | Empfangsquote pro seq beobachten, Quellenwechsel HX711 ↔ GasBee testen, Flasche B, LiPo-Kennlinie verifizieren, GasBee kalibrieren. Alter GATT-Client entfernt (lieferte Werte nur ins Log). |
 | INA226 Shunt-Kalibrierung | `SENSOR_INA226_SHUNT_MOHM` = 10 (Commit `a3daf55`), Vorzeichen-Korrektur (2026-12-01) | Nach Hardware-Umbau (`hardware/schematics/Sensorboard/memory-bank/`) gegen Netzteil prüfen |
 | Original-Tanksonden LT 45x (Edelstahl-Elektroden, J2/J3) | Firmware gebaut 2026-12-04, **Hardware-Test offen** | `SENSOR_TANKx_SRC` = AUTO für beide (Votronic ab 50 mV, sonst Sonde), Quelle als `s1`/`s2` im Topic und am Display „Frisch [V]“/„Grau [S]“, Schwellen `SENSOR_TANKx_STAGE_*_MV` gerechnet (Pin 1–4 = Voll/3/4/1/2/1/4 laut Datenblatt LT 45x). Test: Brücken J2/J3 Pin 4..1 → Pin 5 (erwartet ~1650/800/380/180 mV), dann im Fahrzeug je Stufe mV aus Log `TANK-STUFE` notieren und Schwellen anpassen (Wasserwiderstand in Reihe). Rate/Restzeit bei Stufen = 0. Offen: ADC-Wert bei abgezogenem Votronic (Log `TANK-QUELLE`). Sensorboard + Display zusammen flashen. |
+| GasBee-nRF-Platine Rev 0.1 | **Bestellt 2026-12-13** (JLCPCB, Nutzen `hardware/schematics/Nutzen/WoMo-Bees/`), Firmware `firmware/gasbee_nrf` unverändert | Nach Lieferung: Inbetriebnahme laut `hardware/schematics/GasBee/GasBee-nRF/memory-bank/`, Empfang am Sensorboard wie bisher (Advertising v1) |
+| TankBee (Funk-Füllstand Frischwasser, FDC1004) | Platine Rev 0.1 **bestellt 2026-12-13** (zusammen mit GasBee), FDC1004-Treiber in `firmware/tankbee_nrf/` (gebaut, ungetestet), **Sensorboard-Seite nicht begonnen** | Tank-Advertising-Format v1 (Entwurf `docs/tankbee/recherche.md` Abschnitt e) festlegen, Empfang im Sensorboard (analog `gasbee_ble_scanner`), Quellenvorrang **Votronic vor TankBee vor Stufensonde** (Recherche Abschnitt h, Punkt 10), Kalibrierung leer/voll per GATT im Konfigurationsmodus (Punkt 8) |
 | Licht (GPIO18) + Pumpe (GPIO17) | Zukünftiges Feature — Pins reserviert & sicher initialisiert | Auf Hardware bereits verdrahtet (`SENSOR_LIGHT_GPIO`/`SENSOR_PUMP_GPIO` in `sensor_config.h`). Boot und beide Deep-Sleep-Pfade (`app_main.c`, `deep_sleep.c`) setzen sie bereits sauber auf OUTPUT LOW (analog Multimedia, kein Hold nötig). Noch offen: Kommando-Anbindung (`cmd` z. B. `light_on`/`pump_on`), ESP-NOW-Topic-Integration, Display-UI. |
 | WLAN-Wechsel als Probeverbindung + `ctrl.ssid/rssi/wifi_trial` + `wifi_config` nur mit Passwort ≥ 8 (2026-10-25) | Gebaut, **Hardware-Test offen** | Testliste in `firmware/display/memory-bank/progress.md` („Offene Hardware-Tests“). Mit Display zusammen flashen. |
 | `/api/cmd`-Freigabeliste (H1) + ESP-NOW Kopplung/Verschlüsselung (E0/E1, K1) (2026-10-25) | Gebaut, **Hardware-Test offen** | Testliste in `firmware/display/memory-bank/progress.md`. Offen: Zustellung unverschlüsselter Unicasts mit gefälschter MAC, Wiederholungsschutz (`seq`). |

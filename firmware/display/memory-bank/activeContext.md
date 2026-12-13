@@ -1,5 +1,10 @@
 # Active Context — WoMoHome Display
 
+
+## Displaymontage flach: Klemmrahmen Rev B (2026-12-13, Mechanik)
+
+Erster Druck (Rev A) war zu weich, Bohrungen saßen außermittig. Rev B: 218,96 × 136,76 × 3,6 mm, Band 13 mm, 8 Senkschrauben Spax 3,0 × 12, PETG. Druck und Einbau stehen aus. Details `hardware/3D-Druck/README.md`, Skript `hardware/3D-Druck/Display-Halter-flach/Klemmrahmen_build.py`. Keine Firmware-Änderung.
+
 ## WLAN-Suche ohne Router schont ESP-NOW (2026-12-08, nicht gebaut)
 
 Anlass: Bei ausgeschaltetem RUTX11 ständig „Gas/Tank/Bat: keine Daten“. Ursache (aus Code, nicht gemessen): Beide Boards versuchten dauernd zu verbinden (Sensorboard 5 × + 30 s Pause, Display Watchdog 15 s + Autoretry 30 s), jeder Versuch sucht alle Kanäle ab → ESP-NOW-Frames verloren, `ctrl` (2 s) hält die Verbindung, die 10-s-Topics fallen 3 × aus. Mit Router an keine Meldungen. Entscheidung Nutzer: Option A (Suche nur auf dem Router-Kanal) + B (Suche über alle Kanäle selten); verworfen: Grenze für „keine Daten“ anheben. Details `CLAUDE.md` (WLAN-Wiederverbindung), Konstanten `WOMO_WIFI_*` in `firmware/shared/womo_config.h`. **Sensorboard + Display zusammen flashen.**
@@ -156,7 +161,7 @@ Datenvolumen-Zeile bleibt im Display unsichtbar (kein harter Fehler).
 
 ## RUTX11 Dual-Radio-WLAN-Uplink: 2,4GHz + 5GHz (2026-09-17)
 
-Ausgangsproblem: WLAN-STA-Uplink (Ziel „Solaris-Gast", 5 GHz) konnte am
+Ausgangsproblem: WLAN-STA-Uplink (Ziel: Gastnetz zu Hause, 5 GHz) konnte am
 RUTX11 nicht verbinden ("Verbindung wird gesucht"), obwohl der Router über
 den AP erreichbar war. Root Cause: `default_radio1` (STA-Sektion) war auf
 `device: radio0` konfiguriert — dieselbe physische 2,4-GHz-Funkeinheit wie
@@ -208,17 +213,15 @@ vor einem Reload immer mit gültiger SSID oder `disabled=1` belassen.
 
 **Noch nicht getestet:** Echter Verbindungsaufbau zu einem 2,4-GHz-Netz
 über die neue `sta_radio0`-Kombi-Sektion (AP+STA gleichzeitig auf
-radio0) — nur die 5-GHz-Seite (Solaris-Gast) ist live verifiziert.
+radio0) — nur die 5-GHz-Seite (Gastnetz zu Hause) ist live verifiziert.
 
 ## RUTX11-LAN-Subnetz geändert: 192.168.10.1 → 192.168.55.1 (2026-09-17)
 
 Ursache: Subnetz-Kollision zwischen dem Wohnmobil-RUTX11-LAN (`192.168.10.0/24`)
-und dem Heimnetz „Solaris" (nutzt selbst `192.168.10.0/24`). Sichtbar geworden,
-als über WireGuard-VPN (Laptop → Solaris-Heimnetz, per deSEC-DynDNS, wegen
-E.ON-CGNAT nur über IPv6 erreichbar) bei aktivem Tunnel der Wohnmobil-RUTX11
-nicht mehr erreichbar war — die vom WireGuard-Peer mitgebrachte Route für
-`192.168.10.0/24` (Solaris-Heimnetz-VLAN) gewann gegen die lokale Route zum
-Wohnmobil-Router.
+und dem Heimnetz (nutzt dasselbe Subnetz). Sichtbar geworden, als über ein
+VPN ins Heimnetz bei aktivem Tunnel der Wohnmobil-RUTX11 nicht mehr erreichbar
+war — die vom VPN mitgebrachte Route für das Heimnetz-Subnetz gewann gegen die
+lokale Route zum Wohnmobil-Router.
 
 Fix: RUTX11-LAN-IP am Router selbst auf `192.168.55.1` umgestellt (unüblicher
 Bereich, keine Kollisionsgefahr mit typischen Heim-/Campingplatz-Subnetzen).
@@ -310,10 +313,10 @@ sofort zurückgesetzt statt dauerhaft hängen zu bleiben.
 ## Bugfix: WLAN-Scan hängte Router-Uplink ein (2026-08-30)
 
 Symptom: Scan-Button in der WLAN-Spalte des Konnektivitäts-Modals zeigte
-inkonsistent mal 1 Netz ("Solaris"), mal alle ~9 Netze der Umgebung. Einmal
+inkonsistent mal 1 Netz, mal alle ~9 Netze der Umgebung. Einmal
 führte der Scan sogar dazu, dass die Router-WLAN-Verbindung komplett einfror
 (LuCI-Weboberfläche nicht mehr erreichbar), bis der Nutzer manuell das
-Uplink-Netz wechselte (Solaris → Malibu-622).
+Uplink-Netz wechselte.
 
 Root Cause: `womo_router_wifi_scan()` in `main/network/womo_router_uci.c`
 nahm ungeprüft das erste von `iwinfo devices` gelieferte Interface für den
