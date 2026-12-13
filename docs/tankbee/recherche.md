@@ -43,7 +43,7 @@ Alle Angaben aus [DS] (SNOSCY5C, Rev. C, Oktober 2024), sofern nicht anders ange
 | ESD | HBM ±1000 V, CDM ±250 V | 5.2 |
 | Gehäuse | VSSOP-10 (DGS, 3 × 4,9 mm inkl. Pins) oder WSON-10 (DSC, 3 × 3 mm) | 1, 10 |
 
-**Gehäuse/Footprint:** FDC1004**DGS**R ist VSSOP-10 (DGS). LCSC führt C2865994 als „MSOP-10“. Passender KiCad-Footprint daher `Package_SO:MSOP-10_3x3mm_P0.5mm` (Körper 3 × 3 mm, über die Pins 4,9 mm). TODO: beim Zeichnen gegen die Gehäusezeichnung DGS im Datenblatt (Kapitel 10) prüfen.
+**Gehäuse/Footprint:** FDC1004**DGS**R ist VSSOP-10 (DGS). LCSC führt C2865994 als „MSOP-10“. Im Schaltplan verwendet: `Package_SO:TSSOP-10_3x3mm_P0.5mm` (Standard-Footprint des KiCad-Symbols, verweist in seiner Beschreibung auf die TI-Gehäusezeichnung MPDS035 = DGS). Abgleich der Padmaße mit Datenblatt Kapitel 10 beim Platinenlayout.
 
 ### Pins und Beschaltung
 
@@ -266,31 +266,34 @@ Nicht bei LCSC, Bezug im Elektronikhandel.
 
 ## d) Schaltungsvorschlag (Netzliste in Textform)
 
-Basis ist die GasBee-nRF-Platine Rev 0.1 (`hardware/schematics/GasBee/GasBee-nRF/`): XIAO auf Stiftleisten, Akku J3 (Molex PicoBlade 53261-0271, C177225) → SW1 (C221660) → BAT-Lötaugen J2 → BAT-Pads des XIAO, Antennen-Sperrfläche. **Entfällt:** U1 HX711, Q1, R1–R5, C1–C7 und J1 (Wägezelle). C1–C7 gehörten alle zur HX711-Beschaltung (Wägezellenfilter, VBG, Abblockung VSUP/DVDD), die Eingangsabblockung übernimmt C10. XIAO-Pins laut `seeed_xiao_connector.dtsi` (NCS v3.4.1).
+Basis ist die GasBee-nRF-Platine Rev 0.1 (`hardware/schematics/GasBee/GasBee-nRF/`): XIAO auf Stiftleisten, Akku (Molex PicoBlade 53261-0271, C177225) → SW1 (C221660) → BAT-Lötaugen → BAT-Pads des XIAO, Antennen-Sperrfläche. **Entfällt:** HX711, Q1, R1–R5, C1–C7 und J1 (Wägezelle) der GasBee. C1–C7 gehörten alle zur HX711-Beschaltung (Wägezellenfilter, VBG, Abblockung VSUP/DVDD), die Eingangsabblockung übernimmt C2. XIAO-Pins laut `seeed_xiao_connector.dtsi` (NCS v3.4.1).
 
-**Umgesetzt (2026-12-13):** Schaltplan `hardware/schematics/TankBee/TankBee-nRF/TankBee-nRF.kicad_sch`, Bauteilnamen wie in der Tabelle. ERC 0 Verstöße, Netzliste Pin für Pin gegen diese Tabelle geprüft (67 Pins, 0 Abweichungen). Die Platine ist noch die unveränderte GasBee-Kopie (siehe Memory Bank dort).
+**Umgesetzt (2026-12-13):** Schaltplan `hardware/schematics/TankBee/TankBee-nRF/TankBee-nRF.kicad_sch`, vom Nutzer neu gezeichnet und **umnummeriert**, die Tabelle verwendet die Namen aus dem Schaltplan. ERC 0 Verstöße, Netzliste Pin für Pin gegen diese Tabelle geprüft (67 Pins, 0 Abweichungen). Die Platine ist noch die unveränderte GasBee-Kopie (siehe Memory Bank dort).
 
 | Netz | Verbindungen |
 |---|---|
-| +3.3V | XIAO 3V3, U3 (TPS22919) Pin 1 IN, C10 1 µF |
-| GND | XIAO GND, U2 Pin 7, U3 Pin 2, C10/C11/C12, D1–D5 (GND-Seite), J4 Pin 6, Massefläche |
-| FDC_EN | XIAO **D2 (P0.28)** → U3 Pin 3 ON (Smart-Pull-Down intern, kein externer Widerstand nötig; optional Footprint 100 kΩ nach GND als DNP) |
-| FDC_VDD | U3 Pin 6 OUT, U3 Pin 5 QOD (über JP2, siehe Abschnitt h), JP1 (Brücke zu +3.3V), U2 Pin 8 VDD, C11 100 nF (direkt an Pin 8), C12 1 µF, R6, R7 |
-| I2C_SDA | XIAO **D4 (P0.04)**, U2 Pin 10 SDA, R6 4,7 kΩ nach FDC_VDD |
-| I2C_SCL | XIAO **D5 (P0.05)**, U2 Pin 9 SCL, R7 4,7 kΩ nach FDC_VDD |
-| SHLD1 | U2 Pin 1, J4 Pin 1, D1 |
-| CIN1 (LEVEL) | U2 Pin 2, J4 Pin 2, D2 |
-| CIN2 (RL) | U2 Pin 3, J4 Pin 3, D3 |
-| CIN3 (LEVEL oben, siehe Abschnitt h) | U2 Pin 4, J4 Pin 4, D4 |
+| +3.3V | XIAO 3V3, U1 (TPS22919) Pin 1 IN, C2 1 µF, JP2 (Bypass) |
+| GND | XIAO GND, U2 Pin 7, U1 Pin 2, C1/C2/C3, D1–D5 (GND-Seite), J3 Pin 6, J1 Pin 2, J2 Pin 2, Massefläche |
+| FDC_EN | XIAO **D2 (P0.28)** → U1 Pin 3 ON (Smart-Pull-Down intern, kein externer Widerstand) |
+| FDC_VDD | U1 Pin 6 OUT, JP1 (QOD-Brücke) Pin 2, JP2 (Bypass) Pin 2, U2 Pin 8 VDD, C1 100 nF (direkt an Pin 8), C3 1 µF, R1, R2 |
+| FDC_QOD | U1 Pin 5 QOD, JP1 Pin 1 |
+| I2C_SDA | XIAO **D4 (P0.04)**, U2 Pin 10 SDA, R1 4,7 kΩ nach FDC_VDD |
+| I2C_SCL | XIAO **D5 (P0.05)**, U2 Pin 9 SCL, R2 4,7 kΩ nach FDC_VDD |
+| SHLD1 | U2 Pin 1, J3 Pin 1, D1 |
+| CIN1 (LEVEL unten) | U2 Pin 2, J3 Pin 2, D3 |
+| CIN2 (RL) | U2 Pin 3, J3 Pin 3, D4 |
+| CIN3 (LEVEL oben, siehe Abschnitt h) | U2 Pin 4, J3 Pin 4, D5 |
 | CIN4 | U2 Pin 5, **offen** (OoP-Gegenkanal, keine Elektrode) |
-| SHLD2 | U2 Pin 6, J4 Pin 5, D5 |
-| NC | U3 Pin 4 offen |
+| SHLD2 | U2 Pin 6, J3 Pin 5, D2 |
+| +BATT | J2 Pin 1 (Akku), SW1 Pin 1 |
+| BAT_SW | SW1 Pin 2, J1 Pin 1 (BAT-Lötauge) |
+| NC | U1 Pin 4, SW1 Pin 3 offen |
 
-U2 = FDC1004DGSR (`Sensor_Proximity:FDC1004`, MSOP-10). U3 = TPS22919DCKR (`Power_Management:TPS22919DCK`). D1–D5 = TPD1E05U06DPYR. J4 = S6B-XH-A. Frei bleiben D3 (P0.29), D6/D7 (UART0, in der GasBee-Firmware abgeschaltet), D8–D10.
+U1 = TPS22919DCKR (`Power_Management:TPS22919DCK`). U2 = FDC1004DGSR (`Sensor_Proximity:FDC1004`, TSSOP-10 3 × 3). D1–D5 = TPD1E05U06DPYR. J1 = BAT-Lötaugen (DNP), J2 = Akku PicoBlade, J3 = Elektroden S6B-XH-A. Frei bleiben D3 (P0.29), D6/D7 (UART0, in der GasBee-Firmware abgeschaltet), D8–D10.
 
 Layout-Hinweise:
 - CIN-Leiterbahnen kurz, jeweils zwischen zwei SHLD1-Leiterbahnen, unter den CIN-Leitungen statt GND eine SHLD1-Fläche [DS 7.6.2, Abb. 7-3]. Die GND-Fläche hält Abstand zu den CIN-Leitungen, unter den I²C-Pins ist sie Pflicht [BASICS 7.1].
-- U2 nahe J4, J4 an die Platinenkante zum Tank.
+- U2 nahe J3, J3 an die Platinenkante zum Tank.
 - Antennen-Sperrfläche der GasBee beibehalten.
 - I²C-Bus nur für den FDC1004. Bei ausgeschaltetem Lastschalter hat er keine Pull-ups (siehe Treiber-README).
 
@@ -396,12 +399,12 @@ Vom Nutzer festgelegt. Gehen den Empfehlungen in den Abschnitten a–g vor.
 | # (aus g) | Thema | Entscheidung |
 |---|---|---|
 | 1 | Messverfahren | **Out-of-Phase (OoP)** |
-| 2 | Elektroden | **Kupferband, LEVEL in zwei Abschnitten:** unten CIN1, oben CIN3, dazu RL unten an CIN2. **RE entfällt**, Formel mit C_RL(0) statt C_RE (Abschnitt b). CIN4 bleibt ohne Elektrode. Daneben/dahinter die SHLD1/SHLD2-Streifen nach Abschnitt b. Grund: erwarteter Hub über 60 cm (ca. 30 pF, Rechnung) liegt über ±15 pF, ohne Prüfstand ist die Teilung die sichere Wahl. Die Platine legt CIN1–CIN3 und beide Schirme auf J4, die Aufteilung lässt sich am Kupferband ohne neue Platine ändern. |
+| 2 | Elektroden | **Kupferband, LEVEL in zwei Abschnitten:** unten CIN1, oben CIN3, dazu RL unten an CIN2. **RE entfällt**, Formel mit C_RL(0) statt C_RE (Abschnitt b). CIN4 bleibt ohne Elektrode. Daneben/dahinter die SHLD1/SHLD2-Streifen nach Abschnitt b. Grund: erwarteter Hub über 60 cm (ca. 30 pF, Rechnung) liegt über ±15 pF, ohne Prüfstand ist die Teilung die sichere Wahl. Die Platine legt CIN1–CIN3 und beide Schirme auf J3, die Aufteilung lässt sich am Kupferband ohne neue Platine ändern. |
 | 3 | Lastschalter | **TPS22919DCKR**, auf der Platine **überbrückbar** (siehe unten) |
 | 4 | ESD-Schutz | TPD1E05U06 (Empfehlung) |
-| 5 | 1-µF-Kondensator | **C15849** (X5R 50 V 0603, Basic) für C10 und C12, entschieden 2026-12-10 |
+| 5 | 1-µF-Kondensator | **C15849** (X5R 50 V 0603, Basic) für C2 und C3 (Schaltplannamen ab 2026-12-13), entschieden 2026-12-10 |
 | 6 | Stecker | JST XH 6-pol. liegend S6B-XH-A (C157919), Belegung wie Abschnitt c, Pin 4 = CIN3 (LEVEL oben) |
-| 7 | Platzierung | **Platine direkt am Tank**, Kupferband über wenige cm Draht an J4 |
+| 7 | Platzierung | **Platine direkt am Tank**, Kupferband über wenige cm Draht an J3 (bis 2026-12-13 J4) |
 | 8 | Kalibrierung | **wie GasBee:** leer/voll im NVS des TankBee, geschrieben vom Sensorboard per GATT, nur im Konfigurationsmodus (USB). Bedienung über Assistent am Display. Grund: im Konfigurationsmodus misst der TankBee alle 5 s und sendet jede Sekunde, im Normalbetrieb gäbe es nur alle 5 min neue Werte. Folge: Zum Kalibrieren braucht der TankBee am Tank USB-Versorgung (Powerbank). Kann geändert werden, falls sich das nicht bewährt. |
 | 9 | Funkformat | **wie GasBee**, Entwurf aus Abschnitt e mit Tankart-Byte und Promille-Feld. Bytes 4–5 = C_LEVEL unten, 8–9 = C_LEVEL oben, Flag-Bit 5 entfällt. |
 | 10 | Quellenvorrang | **Votronic vor TankBee vor Stufensonde.** Der TankBee springt nur ein, wenn Votronic fehlt oder ausfällt. |
@@ -414,11 +417,13 @@ Vom Nutzer festgelegt. Gehen den Empfehlungen in den Abschnitten a–g vor.
 
 Damit sich mit derselben Platine Betrieb mit und ohne Lastschalter testen lässt:
 
-- **JP1:** Lötbrücke +3.3V (U3 IN) ↔ FDC_VDD (U3 OUT), **im Auslieferungszustand offen**.
-- **JP2:** Lötbrücke U3 QOD ↔ FDC_VDD, **im Auslieferungszustand geschlossen** (Leiterbahn auftrennbar).
-- Ohne Lastschalter testen: **JP2 auftrennen, dann JP1 zulöten.** In der Firmware `power-gpios` im Devicetree weglassen (FDC1004 dauerhaft an).
-- Grund für JP2: Bei ausgeschaltetem TPS22919 zieht QOD den Ausgang über 24 Ω nach GND [TPS22919]. Mit geschlossenem JP1 läge die 3V3-Schiene des XIAO dann über 24 Ω an GND (**Rechnung:** 3,3 V / 24 Ω ≈ 140 mA).
-- **QOD offen ist zulässig** (geprüft 2026-12-10, SLVSEN5B Abschnitt 8.3.3: „QOD pin is unused and left floating … no quick output discharge functionality“; Tabelle 2: VOUT bei ON = Low dann „Floating“). JP2 offen + JP1 zu ist also ein gültiger Betrieb ohne Kurzschluss. Pinbelegung SC-70-6: 1 IN, 2 GND, 3 ON (darf nicht offen bleiben), 4 NC, 5 QOD, 6 VOUT.
+Bauteilnamen seit dem Umnummerieren im Schaltplan (2026-12-13), **JP1 und JP2 haben dabei die Rollen getauscht:**
+
+- **JP1:** Lötbrücke U1 QOD ↔ FDC_VDD, **im Auslieferungszustand geschlossen** (Leiterbahn auftrennbar).
+- **JP2:** Lötbrücke +3.3V (U1 IN) ↔ FDC_VDD (U1 OUT), Bypass, **im Auslieferungszustand offen**.
+- Ohne Lastschalter testen: **JP1 auftrennen, dann JP2 zulöten.** In der Firmware `power-gpios` im Devicetree weglassen (FDC1004 dauerhaft an).
+- Grund für JP1: Bei ausgeschaltetem TPS22919 zieht QOD den Ausgang über 24 Ω nach GND [TPS22919]. Mit geschlossenem JP2 läge die 3V3-Schiene des XIAO dann über 24 Ω an GND (**Rechnung:** 3,3 V / 24 Ω ≈ 140 mA).
+- **QOD offen ist zulässig** (geprüft 2026-12-10, SLVSEN5B Abschnitt 8.3.3: „QOD pin is unused and left floating … no quick output discharge functionality“; Tabelle 2: VOUT bei ON = Low dann „Floating“). JP1 aufgetrennt + JP2 zu ist also ein gültiger Betrieb ohne Kurzschluss. Pinbelegung SC-70-6: 1 IN, 2 GND, 3 ON (darf nicht offen bleiben), 4 NC, 5 QOD, 6 VOUT.
 
 ### Offene Punkte (TODO)
 

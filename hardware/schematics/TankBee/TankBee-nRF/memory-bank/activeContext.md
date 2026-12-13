@@ -6,28 +6,28 @@ Stand: 2026-12-13
 
 Kapazitiver Füllstandssensor für den Frischwassertank. Grundlage: Kopie der GasBee-nRF-Platine Rev 0.1 (Commit 9f256d8), HX711-Teil entfernt, FDC1004-Teil neu. Recherche, Entscheidungen und Soll-Netzliste: `docs/tankbee/recherche.md` (Abschnitte d und h).
 
-### Schaltung
-- XIAO nRF52840 auf Stiftleisten, Akku J3 (PicoBlade) → SW1 → BAT-Lötaugen J2 wie GasBee (unverändert übernommen).
-- U2 FDC1004DGSR (C2865994, Footprint `Package_SO:TSSOP-10_3x3mm_P0.5mm` = TI DGS laut Footprint-Beschreibung MPDS035): I2C_SDA an XIAO D4 (linke Leiste Pin 5), I2C_SCL an D5 (Pin 6), CIN4 offen.
-- U3 TPS22919DCKR (C2149796): IN +3.3V, ON = FDC_EN an D2 (Pin 3), OUT = FDC_VDD, QOD über JP2 an FDC_VDD, NC offen.
-- JP1 (Lötbrücke offen) +3.3V ↔ FDC_VDD, JP2 (Lötbrücke geschlossen) FDC_QOD ↔ FDC_VDD. Beide nicht in Stückliste/Bestückungsdatei.
-- R6/R7 4k7 (C23162) Pull-ups nach FDC_VDD; C10 1 µF (C15849) an +3.3V, C11 100 nF (C14663) und C12 1 µF (C15849) an FDC_VDD.
-- D1–D5 TPD1E05U06DPYR (C436349) an SHLD1, CIN1, CIN2, CIN3, SHLD2.
-- J4 JST XH 6-pol. liegend (C157919): 1 SHLD1, 2 CIN1 (LEVEL unten), 3 CIN2 (RL), 4 CIN3 (LEVEL oben), 5 SHLD2, 6 GND.
-- Entfernt gegenüber GasBee: U1, Q1, R1–R5, C1–C7, J1 (alle C1–C7 gehörten zum HX711).
+### Schaltung (Namen nach Umnummerierung durch den Nutzer, 2026-12-13)
+- XIAO nRF52840 auf Stiftleisten, Akku J2 (PicoBlade) → SW1 → BAT-Lötaugen J1 (DNP), Funktion wie GasBee.
+- U1 TPS22919DCKR (C2149796): IN +3.3V, ON = XIAO D2 (linke Leiste Pin 3), OUT = FDC_VDD, QOD über JP1 an FDC_VDD, NC offen.
+- U2 FDC1004DGSR (C2865994, `Package_SO:TSSOP-10_3x3mm_P0.5mm` = TI DGS laut Footprint-Beschreibung MPDS035): SDA an D4 (Pin 5), SCL an D5 (Pin 6), CIN4 offen.
+- **JP1** (Lötbrücke, geschlossen) = QOD ↔ FDC_VDD. **JP2** (Lötbrücke, offen) = Bypass +3.3V ↔ FDC_VDD. Notbetrieb ohne U1: JP1 auftrennen, dann JP2 zulöten. Beide nicht in Stückliste/Bestückungsdatei.
+- R1 (SDA) / R2 (SCL) 4k7 (C23162) nach FDC_VDD; C2 1 µF (C15849) an +3.3V; C1 100 nF (C14663) und C3 1 µF (C15849) an FDC_VDD.
+- J3 JST XH 6-pol. (C157919): 1 SHLD1, 2 CIN1 (LEVEL unten), 3 CIN2 (RL), 4 CIN3 (LEVEL oben), 5 SHLD2, 6 GND.
+- D1–D5 TPD1E05U06DPYR (C436349, ESD): D1 SHLD1, D2 SHLD2, D3 CIN1, D4 CIN2, D5 CIN3.
 
-### Prüfung (2026-12-13)
+### Prüfung (2026-12-13, Fassung des Nutzers)
 - ERC (kicad-cli 10.0.8, alle Schweregrade): 0 Verstöße.
-- Netzliste per Skript Pin für Pin gegen Abschnitt d/h geprüft: 67 Pins, 0 Abweichungen.
+- Netzliste Pin für Pin gegen `docs/tankbee/recherche.md` Abschnitt d geprüft: 67 Pins, 0 Abweichungen.
+- Akkunetz J2–SW1 heißt im Schaltplan namenlos `Net-(J2-Pin_1)` (+BATT-Label/Symbol entfernt), elektrisch ohne Bedeutung.
 - LCSC-Nummern aus der Recherche übernommen, Bestand/Basic-Status beim Hochladen zu JLCPCB prüfen.
 
 ### Nächster Schritt: Platine
-- `TankBee-nRF.kicad_pcb` ist noch die **unveränderte GasBee-Kopie** (HX711-Footprints, Fertigungsdaten fehlen bewusst). Übernommen wegen Umriss, XIAO-Leisten, J2-Footprint und Antennen-Sperrfläche.
+- `TankBee-nRF.kicad_pcb` ist noch die **unveränderte GasBee-Kopie** (HX711-Footprints, Fertigungsdaten fehlen bewusst). Übernommen wegen Umriss, XIAO-Leisten, BAT-Lötaugen-Footprint (jetzt J1) und Antennen-Sperrfläche. Die Referenzen in der Platine sind noch die alten GasBee-Namen; beim Abgleich mit dem Schaltplan auf richtige Zuordnung achten (Abgleich über Symbol-UUID, nicht über Referenz).
 - Vorgehen: „Platine aus Schaltplan aktualisieren“ (F8), HX711-Footprints löschen, neue platzieren. Falls F8 ausgegraut ist wie bei GasBee: Abgleich per pcbnew-Skript, danach DRC mit Schaltplanabgleich.
-- Layout-Regeln aus Recherche Abschnitt d: U2 nahe J4, J4 an die Platinenkante zum Tank, CIN-Leitungen kurz zwischen SHLD1-Leitungen, unter CIN eine SHLD1-Fläche statt GND, GND-Fläche unter den I²C-Pins Pflicht, Antennen-Sperrfläche beibehalten.
+- Layout-Regeln aus Recherche Abschnitt d: U2 nahe J3, J3 an die Platinenkante zum Tank, CIN-Leitungen kurz zwischen SHLD1-Leitungen, unter CIN eine SHLD1-Fläche statt GND, GND-Fläche unter den I²C-Pins Pflicht, Antennen-Sperrfläche beibehalten.
 
 ## Arbeitsweise / Stolpersteine
-- Schaltplan wurde per Skript erzeugt (Stichleitung + Netzlabel bzw. Power-Symbol an jedem Pin), weil der Symbolindex des KiCad-MCP `Sensor_Proximity` und `Power_Protection` nicht kannte. Netzlabels statt durchgezogener Leitungen sind gewollt.
+- Ein erster, per Skript erzeugter Schaltplan (Stichleitung + Label an jedem Pin) war unlesbar; der Nutzer hat ihn in KiCad neu gezeichnet und umnummeriert. Diese Fassung ist maßgeblich. Der Symbolindex des KiCad-MCP kennt `Sensor_Proximity` und `Power_Protection` nicht.
 - Der MCP-ERC lehnt Pfade außerhalb des geöffneten Projekts ab → `kicad-cli sch erc --severity-all` direkt verwenden.
 - Bei Änderungen in KiCad danach Netzliste erneut gegen Abschnitt d prüfen (ERC 0 reicht nicht).
 - Übrige Stolpersteine (Freerouting und Sperrflächen, F8 übernimmt LCSC/DNP nicht, fp-lib-table nur beim Öffnen über .kicad_pro): siehe `hardware/schematics/GasBee/GasBee-nRF/memory-bank/activeContext.md`.

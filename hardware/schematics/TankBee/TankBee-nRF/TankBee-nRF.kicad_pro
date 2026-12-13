@@ -243,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "0.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -665,7 +665,7 @@
         "uuid": "90d13ff9-e5c8-45ed-ab1b-e343048dd000"
       }
     ],
-    "used_designators": "#PWR10-11,Q1,U2",
+    "used_designators": "#FLG1-3,#PWR1-15,C1-3,D1-5,J1-3,JP1-2,Q1,R1-2,SW1,U1-2,XIAO\\-nRF52840\\-links1,XIAO\\-nRF52840\\-rechts1",
     "variants": []
   },
   "sheets": [
