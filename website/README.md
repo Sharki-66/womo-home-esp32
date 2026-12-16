@@ -29,7 +29,8 @@ Build-Konfiguration: `../netlify.toml` (Basis `website/`, Ausgabe `dist/`).
   Revision und KiCad-Version in `schaltplan.astro` anpassen.
 
 - Abschnitt „Mechanik & Einbau“ (`#mechanik` in `index.astro`): Renderbilder, Zeichnungs-PDFs
-  und Verdrahtungs-Excel liegen in `public/mechanik/`. Nach Änderungen an den FreeCAD-Modellen
+  und Verdrahtungs-PDF der Gaswaage liegen in `public/mechanik/`. Das Verdrahtungs-PDF ist aus
+  `hardware/Gaswaage/Gaswaage_Verdrahtung.svg` gedruckt (Chromium headless, A4 quer). Nach Änderungen an den FreeCAD-Modellen
   (`hardware/3D-Druck/*`, `hardware/Gaswaage`) die PDFs von dort neu hineinkopieren **und die
   Renderbilder erneuern** (sonst zeigt die Seite die alte Geometrie, so geschehen beim BME680-Halter).
   Kartenbilder BME680-Halter und Klemmrahmen sind Screenshots der GLB per model-viewer in Chromium
