@@ -1,12 +1,13 @@
 # Active Context – WoMoHome Sensorboard
 
-*Stand: 2026-12-13*
+*Stand: 2026-12-16*
 
 
 ## Hardware-Stand 2026-12-13 (keine Firmware-Änderung)
 
 - GasBee-nRF Rev 0.1 und TankBee-nRF Rev 0.1 sind als gemeinsamer Nutzen bei JLCPCB bestellt (`hardware/schematics/Nutzen/WoMo-Bees/`).
 - Website: BME680-Halter (Kammer mit Raster) mit neuem Kartenbild und 3D-Ansicht (Modul und Splint halbtransparent); Gaswaagen-Karte ohne HX711 (gehört zur Elektronik, nicht zur Waage).
+- Gaswaage-Verdrahtung (2026-12-16): Excel ersetzt durch schematischen Plan `hardware/Gaswaage/Gaswaage_Verdrahtung.svg/.pdf` (4 Wägezellen, je 3 Adern, Stecker JST XH Pin 1–4 = E+/E−/A−/A+), auf der Website als „Verdrahtung (PDF)“. Belegung von J8 dazu weiterhin ungeprüft.
 - TankBee wird eine neue Quelle für den Frischwassertank: Vorrang Votronic vor TankBee vor Stufensonde, Funkformat wie GasBee (Entwurf `docs/tankbee/recherche.md` Abschnitt e). Empfang im Sensorboard ist noch nicht begonnen (siehe `progress.md`).
 
 ## Aktueller Branch

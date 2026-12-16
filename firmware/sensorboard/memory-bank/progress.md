@@ -1,6 +1,6 @@
 # Progress – WoMoHome Sensorboard
 
-*Stand: 2026-12-13*
+*Stand: 2026-12-16*
 
 ## Fertig (produktiv)
 
@@ -40,6 +40,7 @@
 | Licht (GPIO18) + Pumpe (GPIO17) | Zukünftiges Feature — Pins reserviert & sicher initialisiert | Auf Hardware bereits verdrahtet (`SENSOR_LIGHT_GPIO`/`SENSOR_PUMP_GPIO` in `sensor_config.h`). Boot und beide Deep-Sleep-Pfade (`app_main.c`, `deep_sleep.c`) setzen sie bereits sauber auf OUTPUT LOW (analog Multimedia, kein Hold nötig). Noch offen: Kommando-Anbindung (`cmd` z. B. `light_on`/`pump_on`), ESP-NOW-Topic-Integration, Display-UI. |
 | WLAN-Wechsel als Probeverbindung + `ctrl.ssid/rssi/wifi_trial` + `wifi_config` nur mit Passwort ≥ 8 (2026-10-25) | Gebaut, **Hardware-Test offen** | Testliste in `firmware/display/memory-bank/progress.md` („Offene Hardware-Tests“). Mit Display zusammen flashen. |
 | `/api/cmd`-Freigabeliste (H1) + ESP-NOW Kopplung/Verschlüsselung (E0/E1, K1) (2026-10-25) | Gebaut, **Hardware-Test offen** | Testliste in `firmware/display/memory-bank/progress.md`. Offen: Zustellung unverschlüsselter Unicasts mit gefälschter MAC, Wiederholungsschutz (`seq`). |
+| Gaswaage-Stecker ↔ J8 | Pinfolge Stecker (E+/E−/A−/A+, `hardware/Gaswaage/Gaswaage_Verdrahtung.pdf`) nicht gegen J8 geprüft | Belegung J8 im Schaltplan `hardware/schematics/Sensorboard/` nachsehen und mit dem Plan abgleichen; A+/A− vertauscht kehrt nur das Vorzeichen um |
 | Platine Rev 0.6 (2026-11-22) | Verbaut, `SENSOR_BOARD_REV` = 6 (2026-12-01). Hardware-Stand: `hardware/schematics/Sensorboard/memory-bank/` | 12V EIN/AUS am EBL testen, Tank-Eingänge neu (J9/J10) prüfen |
 | Display nachts 0–6 Uhr stromlos (GPIO7) | Idee, zurückgestellt (2026-10-26) | Details und offene Punkte (Alarme nachts, Aufwecken, Eco ohne `hb`) in `firmware/display/memory-bank/progress.md`, Backlog. |
 | Kalibrierungs-Web-UI | Konzept | NVS-Layer + Web-Formular für HX711/Bat/Tank |
