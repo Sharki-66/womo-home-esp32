@@ -138,6 +138,13 @@ void womo_wifi_watchdog(void);
 bool womo_wifi_full_scan_due(void);
 
 /**
+ * @brief Ohne Verbindung das Funkteil auf den ESP-NOW-Kanal setzen: Kanal der
+ * letzten Verbindung (NVS wifi_cfg/home_ch), sonst WOMO_ESPNOW_CHANNEL_FALLBACK.
+ * Verbunden oder Verbindungsaufbau läuft: nichts tun. Kein NVS-Zugriff.
+ */
+void womo_wifi_park_channel(void);
+
+/**
  * @brief Get last connection error
  * 
  * @return Error description string

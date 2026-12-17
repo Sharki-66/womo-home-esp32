@@ -336,6 +336,31 @@ typedef enum {
     STR_DISP_WAKE_ALARM,
     STR_DISP_WAKE_ALL,
     STR_DISP_QUIET,
+    // Router-Typ (Einstellungen > AP) und Hinweise ohne RUTX11
+    STR_ROUTER_SECTION,
+    STR_ROUTER_TYPE_RUTX11,
+    STR_ROUTER_TYPE_NONE,
+    STR_ROUTER_NONE_HINT,
+    STR_LTE_NO_ROUTER,
+    // Standort von Hand (Wetter-Modal, Ortssuche Open-Meteo)
+    STR_PLACE_TITLE,
+    STR_PLACE_PLACEHOLDER,
+    STR_PLACE_SEARCH,
+    STR_PLACE_SEARCHING,
+    STR_PLACE_NONE_FOUND,
+    STR_PLACE_ERROR,
+    STR_PLACE_NO_WIFI,
+    STR_PLACE_SELECT,
+    STR_PLACE_CURRENT_FMT,
+    STR_PLACE_CURRENT_NONE,
+    STR_PLACE_CLEAR,
+    STR_PLACE_HINT,
+    // AP-Tab: Rückfrage, wenn das Sensorboard die WLAN-Daten nicht quittiert
+    STR_AP_SB_CONFIRM_TITLE,
+    STR_AP_SB_CONFIRM_TEXT,
+    STR_AP_SB_CONFIRM_SWITCH,
+    STR_AP_SB_CONFIRM_CANCEL,
+    STR_AP_SB_CANCELLED,
     // Max value
     STR_MAX
 } womo_string_id_t;

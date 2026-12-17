@@ -1,5 +1,13 @@
 # Active Context — WoMoHome Display
 
+## Fix: „Sensorboard nicht erreicht“ beim WLAN-Wechsel ohne RUTX11 (2026-12-17, nicht gebaut)
+
+Nutzer meldete nach Wechsel auf „Kein Router“ + neues WLAN: `ESP_ERR_TIMEOUT`, Sensorboard nicht erreicht, danach keine Verbindung mehr. Befund aus Code (Log fehlt, Ursache vermutet): Nutzer-Scan „Netze suchen“ ließ das Funkteil ohne Verbindung auf dem zuletzt gesuchten Kanal; Ersatzkanal 6 wurde auf beiden Boards nie gesetzt; Kanal der letzten Verbindung nur im RAM. Entscheidung Nutzer: A (nach Scan zurück auf ESP-NOW-Kanal) + B (Ersatzkanal setzen, Kanal im NVS, beide Boards) + D (Rückfrage statt Wechsel ohne `cmd_ack`). Zurückgestellt: C (Sensorboard sucht das Display auf allen Kanälen, wenn getrennt) – nötig, wenn beide schon auf verschiedenen gespeicherten Kanälen sitzen. **Sensorboard + Display zusammen flashen.**
+
+## Betrieb ohne RUTX11: Router-Typ + Standort von Hand (2026-12-17, nicht gebaut)
+
+Frage des Nutzers: Geht das System auch mit fremdem Router / nur WLAN? Antwort: ESP-NOW, NTP und Wetter laufen mit jedem WLAN; vom RUTX11 hängen nur WLAN-/LTE-Steuerung, GPS (Standort, Sonnenzeiten) und Tarif ab. Entscheidungen: Router-Typ einstellbar im **AP-Tab** (verworfen: Service-Tab, „Automatisch“ – ein ausgeschalteter RUTX11 sähe aus wie „kein Router“); Ortssuche mit **Open-Meteo Geocoding** (verworfen: Nominatim-Suche, 1 Abfrage/s, größere Antworten); Eingabe im **Wetter-Modal**. API-Test 2026-12-17: Umlaute dürfen fehlen, deutsche PLZ werden nicht gefunden, gleiche Zertifikatskette wie `api.open-meteo.com`. Nebenbei: QWERTZ-Belegung aus beiden Modals nach `gui/womo_keyboard.c` gezogen. Details `CLAUDE.md` (Konnektivitäts-Modal, Wetter), Tests `progress.md`. Nur Display flashen.
+
 
 ## Displaymontage flach: Klemmrahmen Rev B (2026-12-13, Mechanik)
 

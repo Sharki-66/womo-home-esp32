@@ -1,6 +1,10 @@
 # Active Context – WoMoHome Sensorboard
 
-*Stand: 2026-12-16*
+*Stand: 2026-12-17*
+
+## ESP-NOW-Kanal ohne Router (2026-12-17, nicht gebaut)
+
+Anlass: Display meldete beim WLAN-Wechsel ohne RUTX11 „Sensorboard nicht erreicht“, danach getrennt. Sensorboard-Teil: `wifi_park_channel()` setzt ohne bekannten Kanal jetzt wirklich `WOMO_ESPNOW_CHANNEL_FALLBACK` (vorher nur geloggt), Kanal der letzten Verbindung im NVS (`wifi_cfg`/`home_ch`), `espnow_transport_init()` parkt über `sensor_wifi_park_channel()`. Display-Teil und Tests: `firmware/display/memory-bank/`. Offen (zurückgestellt): Sensorboard sucht das Display auf allen Kanälen, wenn beide auf verschiedenen gespeicherten Kanälen sitzen. **Mit Display zusammen flashen.**
 
 
 ## Hardware-Stand 2026-12-13 (keine Firmware-Änderung)
