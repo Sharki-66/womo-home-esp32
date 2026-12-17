@@ -1019,6 +1019,7 @@ static void ap_scan_list_btn_cb(lv_event_t *e)
         lv_obj_clear_flag(s_ap_password_lbl, LV_OBJ_FLAG_HIDDEN);
     if (s_ap_password_area) {
         lv_obj_clear_flag(s_ap_password_area, LV_OBJ_FLAG_HIDDEN);
+        womo_keyboard_pw_toggle_reset(s_ap_password_area);   /* neues Netz: wieder verborgen */
         lv_textarea_set_text(s_ap_password_area, pwd_buf);
     }
     if (s_ap_save_btn)
@@ -1605,6 +1606,7 @@ static void ap_pwchk_show(pwchk_mode_t mode, const char *name)
     lv_obj_set_width(s_ap_pwchk_area, LV_PCT(100));
     lv_obj_set_style_text_font(s_ap_pwchk_area, &lv_font_montserrat_14_german, 0);
     lv_obj_add_event_cb(s_ap_pwchk_area, ap_pwchk_area_event_cb, LV_EVENT_ALL, NULL);
+    if (!svc) womo_keyboard_add_pw_toggle(s_ap_pwchk_area);   /* Auge nur beim Passwort, nicht bei der Service-PIN */
 
     s_ap_pwchk_msg = lv_label_create(s_ap_pwchk_popup);
     lv_label_set_text(s_ap_pwchk_msg, "");
@@ -3549,6 +3551,7 @@ static void build_tab_ap(lv_obj_t *tab)
     lv_obj_set_pos(s_ap_password_area, 0, 156);
     lv_obj_set_style_pad_all(s_ap_password_area, 6, 0);
     lv_obj_add_event_cb(s_ap_password_area, ap_password_event_cb, LV_EVENT_ALL, NULL);
+    womo_keyboard_add_pw_toggle(s_ap_password_area);   /* Auge: Klartext ein/aus */
     lv_obj_add_flag(s_ap_password_area, LV_OBJ_FLAG_HIDDEN);
 
     /* Speichern-Button (initial verborgen) */

@@ -54,6 +54,12 @@
 
 ## Offene Hardware-Tests
 
+**Tastatur + Passwort-Auge (2026-12-17, gebaut).** Nur Display flashen.
+- [ ] Tastatur (AP-Tab, Konnektivität, Ortssuche): „y“ nicht grau, nur eine Leertaste, Buchstaben in Reihe 4 etwa so breit wie in Reihe 2; `_ - . , :` grau; Log ohne `Tastatur … verschoben`
+- [ ] Auge im AP-Passwort: Tippen zeigt Klartext, Tastatur bleibt offen; neues Netz gewählt → wieder verborgen
+- [ ] Sicherheitsabfrage mit Passwort: Auge da; Service-PIN: kein Auge
+- [ ] Konnektivitäts-Modal WLAN-Passwort: Auge da, langer Text läuft nicht unter das Auge
+
 **Kanal ohne Router + Rückfrage beim WLAN-Wechsel (2026-12-17, nicht gebaut, Syntaxprüfung ok).** Sensorboard + Display zusammen flashen.
 - [ ] Beide Logs nach Neustart mit RUTX11 aus: `Kanal der letzten Verbindung aus NVS: N` (bzw. ohne NVS Kanal 6) und `ESP-NOW Init (Kanal N)` auf beiden gleich; Messwerte kommen
 - [ ] RUTX11 aus, AP-Tab „Netze suchen“ → danach weiter Messwerte (kein „keine Daten“)

@@ -16,8 +16,16 @@
 extern "C" {
 #endif
 
-/* Setzt QWERTZ für Klein-/Großschreibung und schaltet auf Kleinbuchstaben */
+/* Setzt QWERTZ für Klein-/Großschreibung und schaltet auf Kleinbuchstaben.
+ * Prüft beim ersten Aufruf, ob Tasten und Steuerwerte zusammenpassen (Log-Fehler). */
 void womo_keyboard_apply_qwertz(lv_obj_t *kb);
+
+/* Augen-Knopf rechts im Passwortfeld: Klartext ein/aus (Start: verborgen).
+ * Der Knopf nimmt keinen Fokus, die Tastatur bleibt offen. */
+void womo_keyboard_add_pw_toggle(lv_obj_t *ta);
+
+/* Passwort wieder verbergen (z. B. wenn das Feld neu gezeigt wird) */
+void womo_keyboard_pw_toggle_reset(lv_obj_t *ta);
 
 #ifdef __cplusplus
 }
