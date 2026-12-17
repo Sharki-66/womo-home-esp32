@@ -1,0 +1,45 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Hajo Harms
+ * SPDX-License-Identifier: MIT
+ *
+ * Vorlage TankBee: FDC1004 am XIAO nRF52840 (Board xiao_ble)
+ *   I2C  = xiao_i2c (i2c1): D4 = P0.04 SDA, D5 = P0.05 SCL
+ *   Lastschalter-Enable = D2 (P0.28), aktiv high (ON-Pin TPS22919/TPS22917)
+ * Die I2C-Pull-ups liegen hinter dem Lastschalter (Schaltungsvorschlag in
+ * docs/tankbee/recherche.md). Die Pinbelegung ist ein Vorschlag, noch kein
+ * Schaltplan.
+ *
+ * Messungen nach der Out-of-Phase-Technik (TI SNOA925, TIDA-00317):
+ *   MEAS1 = CIN1 - CIN4  (Füllstand, LEVEL)
+ *   MEAS2 = CIN2 - CIN4  (Referenz Flüssigkeit, RL)
+ *   MEAS3 = CIN3 - CIN4  (Referenz Umgebung, RE)
+ *   CIN4 bleibt ohne Elektrode.
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/i2c/i2c.h>
+#include <zephyr/dt-bindings/sensor/fdc1004.h>
+
+/ {
+	aliases {
+		tank-cdc = &fdc1004;
+	};
+};
+
+&xiao_i2c {
+	status = "okay";
+	/* 100 kHz: unkritisch für Anstiegszeit und Pull-up-Wert (siehe
+	 * Recherche, Abschnitt Pull-ups). 400 kHz unterstützt der FDC1004 auch. */
+	clock-frequency = <I2C_BITRATE_STANDARD>;
+
+	fdc1004: fdc1004@50 {
+		compatible = "ti,fdc1004";
+		reg = <0x50>;
+		power-gpios = <&xiao_d 2 GPIO_ACTIVE_HIGH>;
+		/* TODO: am Muster messen, siehe Binding */
+		power-on-delay-ms = <5>;
+		measurement-rate = <100>;
+		meas-cha = <FDC1004_CIN1 FDC1004_CIN2 FDC1004_CIN3>;
+		meas-chb = <FDC1004_CIN4 FDC1004_CIN4 FDC1004_CIN4>;
+	};
+};

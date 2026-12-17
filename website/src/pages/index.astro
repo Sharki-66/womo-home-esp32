@@ -238,7 +238,7 @@ import Layout from '../layouts/Layout.astro';
             {[
               { comp: "Display",      desc: "Waveshare ESP32-S3-Touch-LCD-7 (7\", 800×480)", indent: false },
               { comp: "├ Buzzer",    desc: "Akustische Alarme (On-Board)",                  indent: true  },
-              { comp: "└ Halter",    desc: "3D-Druck: Wandrahmen + Träger, ersetzt das LT 45X im Panel", indent: true  },
+              { comp: "└ Halter",    desc: "3D-Druck: Klemmrahmen, Glas liegt auf dem Panel, ersetzt das LT 45X", indent: true  },
               { comp: "Sensorboard",  desc: "Heemol ESP32-S3-DevKitC-1 (N16R8)",            indent: false },
               { comp: "├ Horizont",   desc: "BNO055 (I²C, Pitch/Roll/Heading)",              indent: true  },
               { comp: "├ Klima inn.", desc: "BME680 (Temperatur / Feuchte / IAQ / BSEC) im 3D-Druck-Halter fürs Panel", indent: true  },
@@ -299,26 +299,28 @@ import Layout from '../layouts/Layout.astro';
         {[
           {
             icon: "🖥️",
-            title: "Display-Halter",
+            title: "Display-Halter (Klemmrahmen)",
             chip: "3D-Druck · ersetzt LT 45X",
-            img: "/mechanik/display-halter-teile.png",
-            img2: "/mechanik/display-halter-einbau.png",
-            desc: "Das 7\"-Display sitzt im alten LT-45X-Ausschnitt des Panelbretts. Montage nur von vorne: Wandrahmen anschrauben, Display mit Träger oben einstecken, unten einschwenken und von unten mit zwei Schrauben sichern. Alles verschwindet hinter dem Glas.",
+            img: "/mechanik/display-klemmrahmen.png",
+            img2: "/mechanik/display-klemmrahmen-einbau.png",
+            desc: "Das 7\"-Display steckt mit dem Modul im erweiterten LT-45X-Ausschnitt des Panelbretts, das Glas liegt direkt auf dem Holz. Ein flacher Klemmrahmen hält es von vorne – die Lippe greift nur 3 mm über das Glas, der schwarze Rand bleibt als Touchfläche frei. Zum Ausbau Rahmen abschrauben und das Glas an zwei Griffmulden herausheben.",
             facts: [
-              "Wandrahmen 188 × 106 × 6 mm, Träger 170 × 95 × 8,5 mm",
-              "Ausschnitt LT 45X oben um 5 mm nacharbeiten → 172 × 93 mm",
-              "Sensorboard liegt mit der Lötseite auf 4 angeformten Vierkanten (3 mm), keine Abstandshalter",
-              "Träger oben einstecken, unten einschwenken – die Zungen bleiben 2 mm in den Taschen",
+              "Rahmen 218,96 × 136,76 × 3,6 mm, Band 13 mm, Fase 2 × 45° am Fenster",
+              "Glastasche 0,8 mm (Glas 1,0 mm → 0,2 mm Vorspannung)",
+              "Ausschnitt im 10-mm-Panel 172 × 99,2 mm, Ecken R5, dazu 2 Griffmulden 12 × 5 × 2 mm",
+              "8 Senkbohrungen, je 5 mm neben der Glaskante",
+              "Sensorboard sitzt auf 4 Gewindebolzen M3 × 8 in den Display-Laschen",
+              "Druck: Vorderseite aufs Bett, ohne Stützen",
             ],
             parts: [
               { name: "Waveshare ESP32-S3-Touch-LCD-7", note: "Display-Einheit", href: "https://www.waveshare.com/esp32-s3-touch-lcd-7.htm" },
-              { name: "4× Schraube M3 (Platine + Vierkant + Träger + Lasche ≈ 10,6 mm)", note: "Länge je nach Lasche/Mutter", href: null },
-              { name: "4× Senkkopfschraube 3,0 × 16 (Holz)", note: "Baumarkt", href: null },
-              { name: "2× Schraube M3 × 16 Linsenkopf", note: "Baumarkt / Elektronikversand", href: null },
-              { name: "ASA- oder PETG-Filament, schwarz", note: "kein PLA (Wohnmobil > 50 °C)", href: null },
+              { name: "4× Gewindebolzen M3 × 8", note: "Sensorboard an die Display-Laschen", href: null },
+              { name: "8× Spax 3,0 × 12 Senkkopf", note: "16 mm stünden hinten durch", href: null },
+              { name: "PETG-Filament, schwarz", note: "kein PLA (Wohnmobil > 50 °C)", href: null },
             ],
-            pdf: "/mechanik/display-halter-zeichnung.pdf",
-            cad: "https://github.com/Sharki-66/womo-home-esp32/tree/main/hardware/3D-Druck/Display-Halter",
+            pdf: "/mechanik/display-klemmrahmen-zeichnung.pdf",
+            glb: "/mechanik/3d/display-klemmrahmen.glb",
+            cad: "https://github.com/Sharki-66/womo-home-esp32/tree/main/hardware/3D-Druck/Display-Halter-flach",
             extra: null,
           },
           {
@@ -327,26 +329,28 @@ import Layout from '../layouts/Layout.astro';
             chip: "3D-Druck · Panelmontage",
             img: "/mechanik/bme680-halter.png",
             img2: null,
-            desc: "Hält das BME680-Modul (Innenklima, IAQ) bündig im Panelbrett – Sensor-Nase nach vorne, Elektronik und Kabel dahinter. Das Modul wird von hinten in Führungsnuten geschoben und mit einem Splint aus Filament gesichert.",
+            desc: "Hält das BME680-Modul (Innenklima, IAQ) im Panelbrett. Nur die Sensor-Nase ragt in eine flache Kammer vor dem Panel, die über ein Gitter und Randschlitze offen zum Raum ist – zum Rohr dahinter ist sie geschlossen, damit der Sensor Raumluft misst und nicht den warmen Totraum. Das Modul wird von hinten in Führungsnuten geschoben und mit einem Splint aus Filament gesichert; der Halter rastet mit Sägezahnrippen und Federzungen im Holz.",
             facts: [
-              "Panel ca. 10 mm Holz, Bohrung Forstner Ø22",
+              "Panel ca. 10 mm Holz, Bohrung Forstner Ø20",
               "Platine 16 × 14 mm + Nase 5 × 4,5 mm, Führungsnut 1,9 mm",
               "Querbohrung Ø2,0 für Splint aus 1,75-mm-Filament",
               "Nasenschlitz hinten mit Silikon oder Heißkleber abdichten",
+              "Kopf Ø26 × 7 mm, Druck mit dem Gitter auf dem Bett – ohne Stützen",
             ],
             parts: [
               { name: "BME680-Modul (Platine 16 × 14 mm)", note: "Elektronikversand", href: null },
-              { name: "Forstnerbohrer Ø22", note: "Baumarkt", href: null },
+              { name: "Forstnerbohrer Ø20", note: "Baumarkt", href: null },
               { name: "PETG-Filament", note: "kein ASA (Styrol-Ausgasung verfälscht IAQ/VOC), kein PLA – vor Einbau auslüften", href: null },
             ],
             pdf: "/mechanik/bme680-halter-zeichnung.pdf",
+            glb: "/mechanik/3d/bme680-halter.glb",
             cad: "https://github.com/Sharki-66/womo-home-esp32/tree/main/hardware/3D-Druck/BME680-Halter",
             extra: null,
           },
           {
             icon: "⚖️",
             title: "Gaswaage",
-            chip: "Trespa 6 mm · 4× 50 kg · HX711",
+            chip: "Trespa 6 mm · 4× 50 kg Wägezellen",
             img: "/mechanik/gaswaage-unten.png",
             img2: null,
             desc: "Achteckige Platte für die Gasflasche auf vier Halbbrücken-Wägezellen. Die Adern laufen in gefrästen Nuten auf der Unterseite zu einem flach eingelassenen JST-XH-Stecker an der Kante. Verdrahtung und Steckerbelegung sind auf die Unterseite graviert.",
@@ -357,13 +361,15 @@ import Layout from '../layouts/Layout.astro';
               "Stecker Pin 1–4: E+, E−, A−, A+",
             ],
             parts: [
-              { name: "DIYmalls 4× Wägezelle 50 kg + Halter + HX711", note: "Set, Amazon", href: "https://www.amazon.de/dp/B0DQDGV2QK" },
+              { name: "DIYmalls 4× Wägezelle 50 kg + Halter", note: "Set, Amazon", href: "https://www.amazon.de/dp/B0DQDGV2QK" },
               { name: "Trespa Meteon HPL 6 mm, Zuschnitt", note: "z. B. kunststoffplattenonline.de", href: "https://kunststoffplattenonline.de/trespa-platten-formate-masse/" },
               { name: "JST XH B4B-XH-A, 4-polig", note: "Stiftleiste, z. B. Conrad 741206", href: "https://www.conrad.de/de/p/jst-stiftleiste-standard-xh-polzahl-gesamt-4-rastermass-2-50-mm-800330-1-st-741206.html" },
             ],
             pdf: "/mechanik/gaswaage-zeichnung.pdf",
+            glb: "/mechanik/3d/gaswaage.glb",
+            orbit: "30deg 115deg auto",
             cad: "https://github.com/Sharki-66/womo-home-esp32/tree/main/hardware/Gaswaage",
-            extra: { href: "/mechanik/gaswaage-verdrahtung.xlsx", label: "Verdrahtung (Excel)" },
+            extra: { href: "/mechanik/gaswaage-verdrahtung.pdf", label: "Verdrahtung (PDF)" },
           },
         ].map(m => (
           <div class="rounded-2xl p-6 flex flex-col gap-4" style="background:var(--c-bg-surface);border:1px solid var(--c-border)">
@@ -375,7 +381,7 @@ import Layout from '../layouts/Layout.astro';
             {m.img2 && (
               <button type="button" class="text-xs text-amber-400 hover:underline -mt-2 self-start"
                       onclick={`document.getElementById('lb').style.display='flex';document.getElementById('lb-img').src='${m.img2}'`}>
-                → Einbauansicht mit Display
+                → Rückansicht: Display-Modul und Sensorboard
               </button>
             )}
             <div>
@@ -403,6 +409,8 @@ import Layout from '../layouts/Layout.astro';
               </ul>
             </div>
             <div class="mt-auto pt-2 flex flex-wrap gap-2">
+              <button type="button" data-glb={m.glb} data-title={m.title} data-orbit={m.orbit ?? "30deg 65deg auto"}
+                 class="text-center bg-amber-400 text-gray-950 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-amber-300 transition">🔄 3D-Ansicht</button>
               <a href={m.pdf} target="_blank" rel="noopener"
                  class="text-center bg-amber-400/10 border border-amber-400/30 text-amber-400 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-amber-400/20 transition">📄 Zeichnung (PDF)</a>
               <a href={m.cad} target="_blank" rel="noopener"
@@ -640,5 +648,65 @@ import Layout from '../layouts/Layout.astro';
     <img id="lb-img" src="" alt="" style="max-width:95vw;max-height:90vh;border-radius:1rem;box-shadow:0 0 60px rgba(0,0,0,0.8)" />
   </div>
 
-
+  <!-- 3D-Ansicht (model-viewer, wird erst beim ersten Öffnen geladen) -->
+  <div id="mv-box" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.92);align-items:center;justify-content:center">
+    <div style="position:relative;width:min(95vw,1100px);height:min(85vh,800px);border-radius:1rem;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a3f47,#15171a)">
+      <div id="mv-slot" style="width:100%;height:100%"></div>
+      <div id="mv-title" style="position:absolute;left:1rem;top:0.8rem;color:#fbbf24;font-weight:700"></div>
+      <div style="position:absolute;left:1rem;bottom:0.8rem;color:#9ca3af;font-size:0.75rem">Ziehen = drehen · Scrollen/Pinch = zoomen · Nachbarteile halbtransparent</div>
+      <label style="position:absolute;right:1rem;bottom:0.7rem;color:#e5e7eb;font-size:0.8rem;display:flex;gap:0.4rem;align-items:center;cursor:pointer">
+        <input id="mv-durch" type="checkbox" /> Hauptteil durchsichtig
+      </label>
+      <button id="mv-close" type="button" aria-label="Schließen"
+              style="position:absolute;right:0.8rem;top:0.6rem;color:#e5e7eb;font-size:1.6rem;line-height:1">✕</button>
+    </div>
+  </div>
+  <script>
+    const box = document.getElementById("mv-box")!;
+    const slot = document.getElementById("mv-slot")!;
+    const titel = document.getElementById("mv-title")!;
+    const durch = document.getElementById("mv-durch") as HTMLInputElement;
+    let mv: any = null;
+    let haupt: { m: any; c: number[] }[] = [];
+    const schliessen = () => { box.style.display = "none"; slot.innerHTML = ""; mv = null; };
+    // Hauptteile (beim Laden deckend) ein-/ausblenden, Nachbarteile sind im GLB schon halbtransparent
+    const setzeDurch = () => {
+      for (const h of haupt) {
+        h.m.setAlphaMode(durch.checked ? "BLEND" : "OPAQUE");
+        h.m.setDoubleSided(durch.checked);
+        h.m.pbrMetallicRoughness.setBaseColorFactor([h.c[0], h.c[1], h.c[2], durch.checked ? 0.3 : 1]);
+      }
+    };
+    durch.addEventListener("change", setzeDurch);
+    document.getElementById("mv-close")!.addEventListener("click", schliessen);
+    box.addEventListener("click", (e) => { if (e.target === box) schliessen(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") schliessen(); });
+    document.querySelectorAll<HTMLButtonElement>("button[data-glb]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        titel.textContent = b.dataset.title ?? "";
+        box.style.display = "flex";
+        slot.innerHTML = '<div style="color:#9ca3af;display:flex;height:100%;align-items:center;justify-content:center">3D-Modell wird geladen …</div>';
+        await import("@google/model-viewer");
+        durch.checked = false;
+        haupt = [];
+        mv = document.createElement("model-viewer");
+        mv.addEventListener("load", () => {
+          haupt = mv.model.materials
+            .filter((m: any) => m.getAlphaMode() === "OPAQUE")
+            .map((m: any) => ({ m, c: [...m.pbrMetallicRoughness.baseColorFactor] }));
+        });
+        mv.setAttribute("src", b.dataset.glb!);
+        mv.setAttribute("alt", "3D-Modell " + (b.dataset.title ?? ""));
+        mv.setAttribute("camera-controls", "");
+        mv.setAttribute("touch-action", "pan-y");
+        mv.setAttribute("shadow-intensity", "0.6");
+        mv.setAttribute("exposure", "1.1");
+        mv.setAttribute("camera-orbit", b.dataset.orbit ?? "30deg 65deg auto");
+        mv.setAttribute("interaction-prompt", "none");
+        mv.style.cssText = "width:100%;height:100%;background:transparent";
+        slot.innerHTML = "";
+        slot.appendChild(mv);
+      });
+    });
+  </script>
 </Layout>

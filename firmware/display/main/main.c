@@ -26,6 +26,8 @@
 #include "network/womo_weather_warn.h"
 #include "network/womo_geocode.h"
 #include "network/womo_router_uci.h"
+#include "network/womo_router_cfg.h"
+#include "network/womo_place.h"
 #include "network/womo_http_mutex.h"
 #include "network/womo_ota.h"
 #include "network/womo_buzzer_http.h"
@@ -368,6 +370,9 @@ static void backlight_start_idle_timer(void);
 static void backlight_stop_idle_timer(void);
 static void wifi_autoretry_task(void *arg);
 static void router_poll_task(void *arg);
+static void router_data_clear(void);
+static void update_connectivity_label(void);
+static void place_apply(bool changed);
 #if WOMO_ENABLE_SCREENSHOT
 static void screenshot_task(void *arg);
 static void take_screenshot(void);
@@ -821,6 +826,24 @@ static void on_disp_cfg_changed(void)
     if (backlight_on) backlight_start_idle_timer();
 }
 
+/* Router-Typ geändert (Einstellungen > AP, LVGL-Task). Ohne RUTX11 sofort alle
+ * Router-Daten verwerfen; router_poll_task räumt im nächsten Durchlauf ebenfalls
+ * auf (falls gerade eine Abfrage lief). */
+static void on_router_cfg_changed(void)
+{
+    if (!womo_router_cfg_present()) {
+        router_data_clear();
+        place_apply(true);
+    }
+    update_connectivity_label();
+}
+
+/* Standort von Hand geändert (Dialog im Wetter-Modal, LVGL-Task) */
+static void on_place_changed(void)
+{
+    place_apply(true);
+}
+
 static bool is_quiet_hours(const struct tm *timeinfo)
 {
     if (!timeinfo) {
@@ -890,6 +913,19 @@ static void update_connectivity_label(void)
         rw = s_router_wifi;
         rl = s_router_lte;
         xSemaphoreGive(s_router_mutex);
+    }
+
+    if (lte_icon_img) {
+        if (womo_router_cfg_present()) lv_obj_clear_flag(lte_icon_img, LV_OBJ_FLAG_HIDDEN);
+        else                           lv_obj_add_flag(lte_icon_img, LV_OBJ_FLAG_HIDDEN);
+    }
+    if (!womo_router_cfg_present()) {
+        /* Kein RUTX11: linkes Symbol = eigenes WLAN des Displays */
+        bool own_ok = womo_wifi_is_connected();
+        int8_t rssi = own_ok ? womo_wifi_get_rssi() : -100;
+        unsigned pct = (rssi <= -100) ? 0 : (rssi >= -50) ? 100 : (unsigned)(2 * (rssi + 100));
+        update_connectivity_icons(pct, own_ok, 0, false);
+        return;
     }
 
     bool wifi_ok = womo_wifi_is_connected() && rw.connected;
@@ -1490,6 +1526,16 @@ static void ui_update_timer_cb(lv_timer_t *timer)
         }
     }
     womo_weather_http_flush();   /* GPS-Position fürs Wetter (NVS nur im LVGL-Task) */
+    {
+        /* Standort von Hand: Sonnenzeiten brauchen eine gültige Uhrzeit und
+         * ändern sich täglich → regelmäßig neu anwenden (ohne Live-GPS) */
+        static int64_t s_place_next_us = 0;
+        const int64_t t_us = esp_timer_get_time();
+        if (t_us >= s_place_next_us) {
+            s_place_next_us = t_us + 60LL * 1000 * 1000;
+            place_apply(false);
+        }
+    }
     // Per-Sensor-Quellen-Level für Stapel zurücksetzen (globale States)
     for (int _si = 0; _si < SENSOR_ERR_SRC_MAX; _si++) {
         sensor_err_states[_si].current = WOMO_STATUS_OK;
@@ -1626,10 +1672,7 @@ static void ui_update_timer_cb(lv_timer_t *timer)
             strncpy(last_connectivity_text, combined, sizeof(last_connectivity_text) - 1);
             last_connectivity_text[sizeof(last_connectivity_text) - 1] = '\0';
         }
-        bool wifi_ok = wifi_connected_now && rw.connected;
-        bool lte_ok  = rl.registered;
-        update_connectivity_icons(rw.signal_percent, wifi_ok,
-                                  rl.signal_percent,  lte_ok);
+        update_connectivity_label();
         update_router_btn_overlay(s_router_reachable, womo_wifi_is_connected());
 
         if (modal_open) {
@@ -2434,7 +2477,9 @@ gas_done:
         static womo_tariff_phase_t s_prev_tariff_phase = WOMO_TARIFF_OK;
         struct tm now_tm = {0};
         womo_tariff_state_t ts;
-        const bool tariff_ok = womo_time_get(&now_tm) == ESP_OK &&
+        /* Tarif kommt vom RUTX11 – ohne Router keine Tarif-/Datenmeldungen */
+        const bool tariff_ok = womo_router_cfg_present() &&
+                               womo_time_get(&now_tm) == ESP_OK &&
                                now_tm.tm_year >= (2024 - 1900) &&
                                womo_tariff_evaluate(&now_tm, &ts);
         if (tariff_ok) {
@@ -3231,6 +3276,62 @@ static void wifi_autoretry_task(void *arg)
 }
 
 /* ── Router-Status-Polling (WiFi-Client + LTE vom RUTX11) ── */
+/* Alle Router-Daten verwerfen (Router-Typ „kein Router“). Aus router_poll_task
+ * und dem LVGL-Task, kein NVS. */
+static void router_data_clear(void)
+{
+    if (s_router_mutex) {
+        xSemaphoreTake(s_router_mutex, portMAX_DELAY);
+        memset(&s_router_wifi, 0, sizeof(s_router_wifi));
+        memset(&s_router_lte,  0, sizeof(s_router_lte));
+        memset(&s_router_ap,   0, sizeof(s_router_ap));
+        memset(&s_router_datapass, 0, sizeof(s_router_datapass));
+        xSemaphoreGive(s_router_mutex);
+    }
+    s_router_reachable = false;
+    taskENTER_CRITICAL(&display_data_spinlock);
+    latest_sensor_data.gps.valid = false;
+    taskEXIT_CRITICAL(&display_data_spinlock);
+    womo_weather_http_clear_live();
+}
+
+/* Standort von Hand (womo_place) anwenden – nur LVGL-Task.
+ * Wetter: immer weitergeben (womo_weather_http wählt GPS > Hand > NVS).
+ * Ortsname + Sonnenzeiten: nur ohne Live-GPS vom Router; sonst kommen sie
+ * aus router_poll_task bzw. dem Reverse-Geocoding.
+ * changed = Standort wurde gerade gesetzt/gelöscht (sofort anzeigen). */
+static void place_apply(bool changed)
+{
+    womo_place_t p = {0};
+    const bool have = womo_place_get(&p);
+    womo_weather_http_set_manual_location(have, p.lat, p.lon);
+
+    taskENTER_CRITICAL(&display_data_spinlock);
+    const bool gps_live = latest_sensor_data.gps.valid;
+    taskEXIT_CRITICAL(&display_data_spinlock);
+    if (gps_live) return;
+
+    if (have) {
+        if (strcmp(location_last_text, p.name) != 0) {
+            strlcpy(location_last_text, p.name, sizeof(location_last_text));
+            if (location_label) lv_label_set_text(location_label, location_last_text);
+            /* Kommt später ein GPS-Fix, soll er neu geocodiert werden */
+            geocode_last_lat = NAN;
+            geocode_last_lon = NAN;
+        }
+        womo_time_update_location(p.lat, p.lon);   /* false, solange die Uhrzeit fehlt */
+    } else if (changed) {
+        location_last_text[0] = '\0';
+        if (location_label) lv_label_set_text(location_label, "");
+    } else {
+        return;
+    }
+    const womo_sun_times_t *st = womo_theme_get_sun_times();
+    womo_forecast_modal_set_location(location_last_text,
+                                     st->sunrise_hour, st->sunrise_minute,
+                                     st->sunset_hour,  st->sunset_minute);
+}
+
 static void router_poll_task(void *arg)
 {
     (void)arg;
@@ -3244,6 +3345,21 @@ static void router_poll_task(void *arg)
     for (;;) {
         /* WiFi-Watchdog: Versucht automatisch zu reconnecten wenn Verbindung verloren */
         womo_wifi_watchdog();
+
+        /* Router-Typ „kein Router“ (Einstellungen > AP): keine UCI-Abfragen,
+         * nur der WLAN-Watchdog oben läuft weiter */
+        static bool s_router_was_present = true;
+        if (!womo_router_cfg_present()) {
+            if (s_router_was_present) {
+                router_data_clear();
+                s_router_was_present = false;
+                ESP_LOGI(TAG, "Kein Router eingestellt – Router-Abfragen ausgesetzt");
+            }
+            was_connected = false;   /* nach Umschalten auf RUTX11 wie nach Reconnect pollen */
+            vTaskDelay(interval);
+            continue;
+        }
+        s_router_was_present = true;
 
         bool now_connected = womo_wifi_is_connected();
 
@@ -4547,6 +4663,10 @@ void app_main()
         womo_tariff_init();
         womo_disp_cfg_init();
         womo_disp_cfg_register_change_cb(on_disp_cfg_changed);
+        womo_router_cfg_init();
+        womo_router_cfg_register_change_cb(on_router_cfg_changed);
+        womo_place_init();
+        womo_place_register_change_cb(on_place_changed);
         womo_thresholds_register_change_cb(on_thresholds_changed);
 
     // Create title - höher positioniert

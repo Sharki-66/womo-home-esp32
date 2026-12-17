@@ -12,7 +12,10 @@
  *   nach „Router nicht gefunden“ kein sofortiger Neuversuch, sondern Suche nur
  *   auf dem bekannten Router-Kanal (wifi_reconnect_task); Suche über alle
  *   Kanäle höchstens alle WOMO_WIFI_FULL_SCAN_*_MS. Dazwischen bleibt das
- *   Funkteil auf dem Kanal der letzten Verbindung (wifi_park_channel).
+ *   Funkteil auf dem Kanal der letzten Verbindung (wifi_park_channel), ist
+ *   keiner bekannt auf WOMO_ESPNOW_CHANNEL_FALLBACK. Der Kanal steht im NVS
+ *   (wifi_cfg/home_ch), damit beide Boards sich auch nach einem Neustart ohne
+ *   Router auf demselben Kanal treffen.
  * - mDNS: womo-sensor.local
  */
 
@@ -47,9 +50,10 @@ static int                s_retry_count       = 0;
 static char               s_ip_str[16]        = "";
 // Eco-Modus: Verbindung bewusst getrennt, keine Reconnects. Kanal bleibt für ESP-NOW stehen.
 static volatile bool      s_paused            = false;
-// Kanal der letzten Verbindung (0 = seit dem Start noch keine). Ziel der
+// Kanal der letzten Verbindung (0 = noch nie verbunden, auch aus NVS). Ziel der
 // Kanalsuche und Ruhekanal für ESP-NOW, solange keine Verbindung besteht.
 static volatile uint8_t   s_home_channel      = 0;
+#define WIFI_NVS_KEY_HOME_CH  "home_ch"
 static volatile bool      s_connecting        = false;   // esp_wifi_connect() läuft
 static int64_t            s_last_full_us      = 0;       // letzte Suche über alle Kanäle
 static sensor_wifi_auth_fail_cb_t s_auth_fail_cb = NULL;
@@ -123,13 +127,44 @@ static void wifi_apply_config(const char *ssid, const char *pass)
 
 // ── Verbindungsaufbau ───────────────────────────────────────────────────
 
-// Ohne Verbindung: Funkteil zurück auf den Kanal der letzten Verbindung, auf dem
-// auch die Gegenstelle ESP-NOW erwartet. Kanal unbekannt → nicht anfassen (wie bisher).
+// Ohne Verbindung: Funkteil auf den Kanal der letzten Verbindung, auf dem auch die
+// Gegenstelle ESP-NOW erwartet. Kanal unbekannt → WOMO_ESPNOW_CHANNEL_FALLBACK
+// (vorher blieb der Kanal dann zufällig auf dem zuletzt gesuchten stehen).
 static void wifi_park_channel(void)
 {
-    if (s_home_channel != 0) {
-        esp_wifi_set_channel(s_home_channel, WIFI_SECOND_CHAN_NONE);
+    const uint8_t ch = s_home_channel ? s_home_channel : WOMO_ESPNOW_CHANNEL_FALLBACK;
+    esp_err_t err = esp_wifi_set_channel(ch, WIFI_SECOND_CHAN_NONE);
+    if (err != ESP_OK) {
+        ESP_LOGD(TAG, "Kanal %u nicht gesetzt: %s", ch, esp_err_to_name(err));
     }
+}
+
+static void wifi_home_channel_load(void)
+{
+    nvs_handle_t nvs;
+    if (nvs_open(SENSOR_WIFI_NVS_NAMESPACE, NVS_READONLY, &nvs) != ESP_OK) return;
+    uint8_t ch = 0;
+    if (nvs_get_u8(nvs, WIFI_NVS_KEY_HOME_CH, &ch) == ESP_OK && ch >= 1 && ch <= 14) {
+        s_home_channel = ch;
+        ESP_LOGI(TAG, "Kanal der letzten Verbindung aus NVS: %u", ch);
+    }
+    nvs_close(nvs);
+}
+
+// Nur bei Änderung schreiben (Flash schonen)
+static void wifi_home_channel_save(uint8_t ch)
+{
+    nvs_handle_t nvs;
+    if (nvs_open(SENSOR_WIFI_NVS_NAMESPACE, NVS_READWRITE, &nvs) != ESP_OK) return;
+    nvs_set_u8(nvs, WIFI_NVS_KEY_HOME_CH, ch);
+    nvs_commit(nvs);
+    nvs_close(nvs);
+}
+
+void sensor_wifi_park_channel(void)
+{
+    if (!s_initialized || sensor_wifi_is_connected() || s_connecting) return;
+    wifi_park_channel();
 }
 
 // Verbindungsversuch mit dem Router-Kanal als Hinweis (wird zuerst abgesucht).
@@ -265,7 +300,10 @@ static void wifi_event_handler(void *arg, esp_event_base_t base,
         uint8_t ch = 0;
         wifi_second_chan_t second;
         esp_wifi_get_channel(&ch, &second);   // Router-Kanal für Suche und Eco-Pause merken
-        s_home_channel = ch;
+        if (ch != 0 && ch != s_home_channel) {
+            s_home_channel = ch;
+            wifi_home_channel_save(ch);
+        }
         ESP_LOGI(TAG, "✓ Verbunden! IP: %s (Kanal %u)", s_ip_str, ch);
         if (s_trial_active) {
             char ssid[33], pass[65];
@@ -343,6 +381,8 @@ esp_err_t sensor_wifi_init(void)
                                          &wifi_event_handler, NULL, &inst_wifi);
     esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP,
                                          &wifi_event_handler, NULL, &inst_ip);
+
+    wifi_home_channel_load();
 
     // Credentials laden
     char ssid[33] = {0};

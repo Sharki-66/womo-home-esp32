@@ -9,6 +9,8 @@
 
 #include "gui/womo_locale.h"
 #include "gui/womo_fonts_german.h"
+#include "gui/womo_keyboard.h"
+#include "network/womo_router_cfg.h"
 #include "hardware/lvgl_port.h"
 #include "network/womo_router_uci.h"
 #include "sensorboard/womo_sensorboard.h"
@@ -48,6 +50,9 @@ typedef struct {
     lv_obj_t *panel;
     lv_obj_t *wifi_keyboard;
     lv_obj_t *router_leds_btn;         /**< Blauer WiFi-Icon-Knopf im Header */
+    lv_obj_t *wifi_col;                /**< WLAN-Spalte (nur mit RUTX11 sichtbar) */
+    lv_obj_t *lte_col;                 /**< LTE-Spalte (nur mit RUTX11 sichtbar) */
+    lv_obj_t *no_router_col;           /**< Hinweis „kein Router“ statt WLAN/LTE */
     /* ── Hotspot (ESP32 eigenes WiFi) ── */
     lv_obj_t *ap_led;
     lv_obj_t *ap_status_label;
@@ -102,65 +107,7 @@ static router_wifi_entry_t s_router_known[ROUTER_KNOWN_MAX];
 static size_t s_router_known_count = 0;
 static const char *TAG = "womo_modal";
 
-#define WOMO_KB_BTN(width) (LV_BTNMATRIX_CTRL_POPOVER | (width))
-
-static const char * s_keyboard_map_lc[] = {
-    "1#", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", LV_SYMBOL_BACKSPACE, "\n",
-    "q", "w", "e", "r", "t", "z", "u", "i", "o", "p", "\n",
-    "ABC", "a", "s", "d", "f", "g", "h", "j", "k", "l", LV_SYMBOL_NEW_LINE, "\n",
-    "_", "-", "y", "x", "c", "v", "b", "n", "m", ".", ",", ":", "\n",
-    LV_SYMBOL_KEYBOARD, LV_SYMBOL_LEFT, " ", LV_SYMBOL_RIGHT, LV_SYMBOL_OK, ""
-};
-
-static const lv_btnmatrix_ctrl_t s_keyboard_ctrl_lc[] = {
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 5,
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    LV_BTNMATRIX_CTRL_CHECKED | 7,
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 6,
-    WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3),
-    WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3),
-    LV_BTNMATRIX_CTRL_CHECKED | 7,
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1), LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1),
-    WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1),
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1), LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 2, LV_BTNMATRIX_CTRL_CHECKED | 2, 6,
-    LV_BTNMATRIX_CTRL_CHECKED | 2, LV_KEYBOARD_CTRL_BUTTON_FLAGS | 2
-};
-
-static const char * s_keyboard_map_uc[] = {
-    "1#", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", LV_SYMBOL_BACKSPACE, "\n",
-    "Q", "W", "E", "R", "T", "Z", "U", "I", "O", "P", "\n",
-    "abc", "A", "S", "D", "F", "G", "H", "J", "K", "L", LV_SYMBOL_NEW_LINE, "\n",
-    "_", "-", "Y", "X", "C", "V", "B", "N", "M", ".", ",", ":", "\n",
-    LV_SYMBOL_KEYBOARD, LV_SYMBOL_LEFT, " ", LV_SYMBOL_RIGHT, LV_SYMBOL_OK, ""
-};
-
-static const lv_btnmatrix_ctrl_t s_keyboard_ctrl_uc[] = {
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 5,
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    LV_BTNMATRIX_CTRL_CHECKED | 7,
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 6,
-    WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3),
-    WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3),
-    LV_BTNMATRIX_CTRL_CHECKED | 7,
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1), LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1),
-    WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1),
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1), LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 2, LV_BTNMATRIX_CTRL_CHECKED | 2, 6,
-    LV_BTNMATRIX_CTRL_CHECKED | 2, LV_KEYBOARD_CTRL_BUTTON_FLAGS | 2
-};
-
-#undef WOMO_KB_BTN
+/* QWERTZ-Belegung: gui/womo_keyboard.c */
 
 /* ═══════════════════════ Forward-Deklarationen ══════════ */
 static void build_modal(lv_obj_t *parent);
@@ -179,6 +126,7 @@ static void wifi_connect_btn_event_cb(lv_event_t *e);
 static void wifi_cancel_btn_event_cb(lv_event_t *e);
 /* Status-Aktualisierung */
 static void update_ap_status(void);
+static void apply_router_presence(void);
 static void update_wifi_status_label(void);
 static void update_lte_status_label(void);
 static void set_wifi_activity_text(const char *text);
@@ -345,6 +293,7 @@ void womo_connectivity_modal_show(lv_obj_t *parent, const womo_connectivity_snap
 
     if (s_ctx.overlay) {
         lv_obj_move_foreground(s_ctx.overlay);
+        apply_router_presence();
         update_ap_status();
         update_wifi_status_label();
         update_lte_status_label();
@@ -356,6 +305,7 @@ void womo_connectivity_modal_show(lv_obj_t *parent, const womo_connectivity_snap
     }
 
     build_modal(parent);
+    apply_router_presence();
     update_ap_status();
     update_wifi_status_label();
     update_lte_status_label();
@@ -373,6 +323,7 @@ void womo_connectivity_modal_refresh(const womo_connectivity_snapshot_t *snapsho
         return;
     }
 
+    apply_router_presence();
     update_ap_status();
     update_wifi_status_label();
     update_lte_status_label();
@@ -512,6 +463,7 @@ static void build_modal(lv_obj_t *parent)
 
     /* ════════════════ WLAN-Spalte ═══════════════════════ */
     lv_obj_t *wifi_col = lv_obj_create(cols);
+    s_ctx.wifi_col = wifi_col;
     lv_obj_remove_style_all(wifi_col);
     lv_obj_set_width(wifi_col, 0);
     lv_obj_set_height(wifi_col, LV_PCT(100));
@@ -659,6 +611,7 @@ static void build_modal(lv_obj_t *parent)
 
     /* ════════════════ LTE-Spalte ═══════════════════════ */
     lv_obj_t *lte_col = lv_obj_create(cols);
+    s_ctx.lte_col = lte_col;
     lv_obj_remove_style_all(lte_col);
     lv_obj_set_width(lte_col, 0);
     lv_obj_set_height(lte_col, LV_PCT(100));
@@ -729,6 +682,26 @@ static void build_modal(lv_obj_t *parent)
     lv_obj_add_event_cb(s_ctx.lte_switch, lte_switch_event_cb,
                         LV_EVENT_VALUE_CHANGED, NULL);
 
+    /* ════════ Ohne RUTX11: Hinweis statt WLAN-/LTE-Spalte ════════ */
+    s_ctx.no_router_col = lv_obj_create(cols);
+    lv_obj_remove_style_all(s_ctx.no_router_col);
+    lv_obj_set_width(s_ctx.no_router_col, 0);
+    lv_obj_set_height(s_ctx.no_router_col, LV_PCT(100));
+    lv_obj_set_flex_grow(s_ctx.no_router_col, 2);
+    lv_obj_clear_flag(s_ctx.no_router_col, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_border_side(s_ctx.no_router_col, LV_BORDER_SIDE_LEFT, 0);
+    lv_obj_set_style_border_width(s_ctx.no_router_col, 1, 0);
+    lv_obj_set_style_border_color(s_ctx.no_router_col,
+                                  lv_palette_lighten(LV_PALETTE_GREY, 2), 0);
+    lv_obj_set_style_pad_left(s_ctx.no_router_col, 10, 0);
+    lv_obj_t *no_router_lbl = lv_label_create(s_ctx.no_router_col);
+    lv_label_set_text(no_router_lbl, womo_locale_get_string(STR_ROUTER_NONE_HINT));
+    lv_obj_set_style_text_font(no_router_lbl, WOMO_FONT_SMALL, 0);
+    lv_obj_set_style_text_color(no_router_lbl, lv_color_hex(0x444444), 0);
+    lv_obj_set_width(no_router_lbl, LV_PCT(100));
+    lv_label_set_long_mode(no_router_lbl, LV_LABEL_LONG_WRAP);
+    lv_obj_add_flag(s_ctx.no_router_col, LV_OBJ_FLAG_HIDDEN);
+
     /* ══════════════ Tastatur (auf Overlay) ═════════════ */
     s_ctx.wifi_keyboard = lv_keyboard_create(s_ctx.overlay);
     lv_obj_set_size(s_ctx.wifi_keyboard, LV_PCT(90), 180);
@@ -789,6 +762,26 @@ static void panel_event_cb(lv_event_t *e)
 
     lv_event_stop_bubbling(e);
     lv_event_stop_processing(e);
+}
+
+/* Router-Typ (Einstellungen > AP): ohne RUTX11 WLAN-/LTE-Spalte und
+ * Router-LEDs-Knopf ausblenden, Hinweis zeigen */
+static void apply_router_presence(void)
+{
+    const bool present = womo_router_cfg_present();
+    lv_obj_t *router_objs[] = { s_ctx.wifi_col, s_ctx.lte_col, s_ctx.router_leds_btn };
+    for (size_t i = 0; i < sizeof(router_objs) / sizeof(router_objs[0]); i++) {
+        if (!router_objs[i]) continue;
+        if (present) lv_obj_clear_flag(router_objs[i], LV_OBJ_FLAG_HIDDEN);
+        else         lv_obj_add_flag(router_objs[i], LV_OBJ_FLAG_HIDDEN);
+    }
+    if (s_ctx.no_router_col) {
+        if (present) lv_obj_add_flag(s_ctx.no_router_col, LV_OBJ_FLAG_HIDDEN);
+        else         lv_obj_clear_flag(s_ctx.no_router_col, LV_OBJ_FLAG_HIDDEN);
+    }
+    if (!present && s_ctx.wifi_keyboard) {
+        lv_obj_add_flag(s_ctx.wifi_keyboard, LV_OBJ_FLAG_HIDDEN);
+    }
 }
 
 static void update_ap_status(void)
@@ -1768,14 +1761,6 @@ static void configure_wifi_keyboard(void)
         return;
     }
 
-    lv_keyboard_set_map(s_ctx.wifi_keyboard,
-                        LV_KEYBOARD_MODE_TEXT_LOWER,
-                        s_keyboard_map_lc,
-                        s_keyboard_ctrl_lc);
-    lv_keyboard_set_map(s_ctx.wifi_keyboard,
-                        LV_KEYBOARD_MODE_TEXT_UPPER,
-                        s_keyboard_map_uc,
-                        s_keyboard_ctrl_uc);
-    lv_keyboard_set_mode(s_ctx.wifi_keyboard, LV_KEYBOARD_MODE_TEXT_LOWER);
+    womo_keyboard_apply_qwertz(s_ctx.wifi_keyboard);
 }
 

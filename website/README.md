@@ -29,9 +29,21 @@ Build-Konfiguration: `../netlify.toml` (Basis `website/`, Ausgabe `dist/`).
   Revision und KiCad-Version in `schaltplan.astro` anpassen.
 
 - Abschnitt „Mechanik & Einbau“ (`#mechanik` in `index.astro`): Renderbilder, Zeichnungs-PDFs
-  und Verdrahtungs-Excel liegen in `public/mechanik/`. Nach Änderungen an den FreeCAD-Modellen
-  (`hardware/3D-Druck/*`, `hardware/Gaswaage`) die PDFs von dort neu hineinkopieren.
+  und Verdrahtungs-PDF der Gaswaage liegen in `public/mechanik/`. Das Verdrahtungs-PDF ist aus
+  `hardware/Gaswaage/Gaswaage_Verdrahtung.svg` gedruckt (Chromium headless, A4 quer). Nach Änderungen an den FreeCAD-Modellen
+  (`hardware/3D-Druck/*`, `hardware/Gaswaage`) die PDFs von dort neu hineinkopieren **und die
+  Renderbilder erneuern** (sonst zeigt die Seite die alte Geometrie, so geschehen beim BME680-Halter).
+  Kartenbilder BME680-Halter und Klemmrahmen sind Screenshots der GLB per model-viewer in Chromium
+  headless (`--default-background-color=00000000`): Druckteil allein in Anthrazit (Nachbarteile per
+  Alpha 0 ausgeblendet), Orbit BME `-40deg 60deg`, Rahmen `-25deg 45deg`; Rückansicht
+  `display-klemmrahmen-einbau.png` mit Nachbarteilen, Orbit `155deg 125deg`. Auf Inhalt zugeschnitten.
+  Display-Halter = Klemmrahmen aus `Display-Halter-flach/` (seit 2026-12-13, ersetzt Wandrahmen + Träger).
   STL/STEP werden nicht kopiert, sondern per GitHub-Link auf die Hardware-Ordner verlinkt.
+- 3D-Ansicht je Mechanik-Karte: `@google/model-viewer` (Apache 2.0), wird erst beim Klick auf
+  „3D-Ansicht“ nachgeladen (eigenes Chunk ~1 MB). Modelle als GLB in `public/mechanik/3d/`, erzeugt mit
+  `hardware/3D-Druck/export_glb.py` (Hauptteil deckend, Nachbarteile halbtransparent, Farben aus der FCStd).
+  Nach Modelländerungen neu exportieren:
+  `/snap/bin/freecad.cmd -c "exec(open('<repo>/hardware/3D-Druck/export_glb.py').read())"`
 
 ## Befehle
 

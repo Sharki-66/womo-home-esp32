@@ -20,6 +20,8 @@
 #include "../sensorboard/womo_sensorboard.h"
 #include "../espnow/womo_espnow.h"
 #include "womo_display_cfg.h"
+#include "womo_keyboard.h"
+#include "../network/womo_router_cfg.h"
 #include "../hardware/buzzer.h"
 #include "../hardware/lvgl_port.h"
 #include "../network/womo_wifi.h"
@@ -103,7 +105,17 @@ static struct {
     lv_obj_t *today_btn;
     lv_obj_t *auto_lbl;
     lv_obj_t *next_lbl;
+    lv_obj_t *no_router;   /* Abdeckung mit Hinweis, wenn kein RUTX11 eingestellt */
+    lv_obj_t *no_router_lbl;
 } s_lte;
+
+/* AP-Tab: Router-Typ (womo_router_cfg) */
+static lv_obj_t *s_rtr_title_lbl = NULL;
+static lv_obj_t *s_rtr_btn[WOMO_ROUTER_TYPE_COUNT]     = {NULL};
+static lv_obj_t *s_rtr_btn_lbl[WOMO_ROUTER_TYPE_COUNT] = {NULL};
+static const womo_string_id_t s_rtr_str[WOMO_ROUTER_TYPE_COUNT] = {
+    STR_ROUTER_TYPE_RUTX11, STR_ROUTER_TYPE_NONE,
+};
 
 /* AP-Tab */
 static lv_obj_t *s_ap_keyboard        = NULL;
@@ -144,6 +156,12 @@ static char      s_ap_selected_ssid[33];
 static womo_wifi_scan_result_t s_ap_scan_results[MAX_AP_SCAN];
 static size_t    s_ap_scan_result_count = 0;
 static TaskHandle_t s_ap_connect_task  = NULL;
+/* Rückfrage „Sensorboard nicht erreicht – trotzdem wechseln?“ (ap_confirm_switch) */
+static TaskHandle_t s_ap_confirm_task  = NULL;   /* wartet auf die Antwort */
+static lv_obj_t    *s_ap_confirm_box   = NULL;
+#define AP_CONFIRM_SWITCH      1u
+#define AP_CONFIRM_CANCEL      2u
+#define AP_CONFIRM_TIMEOUT_MS  120000   /* ohne Antwort: abbrechen */
 /* Sicherheitsabfrage: bisheriges Passwort vor dem Netzwechsel */
 static lv_obj_t *s_ap_pwchk_popup     = NULL;
 static lv_obj_t *s_ap_pwchk_area      = NULL;
@@ -253,62 +271,7 @@ typedef struct {
 static thresh_ud_t s_tud[12];
 static int         s_tud_cnt = 0;
 
-/* ── QWERTZ-Tastaturmap (identisch mit connectivity_modal) ─── */
-#define WOMO_KB_BTN(w) (LV_BTNMATRIX_CTRL_POPOVER | (w))
-
-static const char *s_keyboard_map_lc[] = {
-    "1#", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", LV_SYMBOL_BACKSPACE, "\n",
-    "q", "w", "e", "r", "t", "z", "u", "i", "o", "p", "\n",
-    "ABC", "a", "s", "d", "f", "g", "h", "j", "k", "l", LV_SYMBOL_NEW_LINE, "\n",
-    "_", "-", "y", "x", "c", "v", "b", "n", "m", ".", ",", ":", "\n",
-    LV_SYMBOL_KEYBOARD, LV_SYMBOL_LEFT, " ", LV_SYMBOL_RIGHT, LV_SYMBOL_OK, ""
-};
-static const lv_btnmatrix_ctrl_t s_keyboard_ctrl_lc[] = {
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 5,
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    LV_BTNMATRIX_CTRL_CHECKED | 7,
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 6,
-    WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3),
-    WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3),
-    LV_BTNMATRIX_CTRL_CHECKED | 7,
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1), LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1),
-    WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1),
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1), LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 2, LV_BTNMATRIX_CTRL_CHECKED | 2, 6,
-    LV_BTNMATRIX_CTRL_CHECKED | 2, LV_KEYBOARD_CTRL_BUTTON_FLAGS | 2
-};
-static const char *s_keyboard_map_uc[] = {
-    "1#", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", LV_SYMBOL_BACKSPACE, "\n",
-    "Q", "W", "E", "R", "T", "Z", "U", "I", "O", "P", "\n",
-    "abc", "A", "S", "D", "F", "G", "H", "J", "K", "L", LV_SYMBOL_NEW_LINE, "\n",
-    "_", "-", "Y", "X", "C", "V", "B", "N", "M", ".", ",", ":", "\n",
-    LV_SYMBOL_KEYBOARD, LV_SYMBOL_LEFT, " ", LV_SYMBOL_RIGHT, LV_SYMBOL_OK, ""
-};
-static const lv_btnmatrix_ctrl_t s_keyboard_ctrl_uc[] = {
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 5,
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    LV_BTNMATRIX_CTRL_CHECKED | 7,
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4), WOMO_KB_BTN(4),
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 6,
-    WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3),
-    WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3), WOMO_KB_BTN(3),
-    LV_BTNMATRIX_CTRL_CHECKED | 7,
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1), LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1),
-    WOMO_KB_BTN(1), WOMO_KB_BTN(1), WOMO_KB_BTN(1),
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1), LV_BTNMATRIX_CTRL_CHECKED | WOMO_KB_BTN(1),
-    LV_KEYBOARD_CTRL_BUTTON_FLAGS | 2, LV_BTNMATRIX_CTRL_CHECKED | 2, 6,
-    LV_BTNMATRIX_CTRL_CHECKED | 2, LV_KEYBOARD_CTRL_BUTTON_FLAGS | 2
-};
-#undef WOMO_KB_BTN
+/* QWERTZ-Belegung: gui/womo_keyboard.c */
 
 /* ── NVS-Helfer ─────────────────────────────────────────────── */
 
@@ -424,6 +387,31 @@ static void set_btn_str(lv_obj_t *btn, womo_string_id_t id)
 static const womo_string_id_t s_disp_wake_str[WOMO_DISP_WAKE_COUNT] = {
     STR_DISP_WAKE_NEVER, STR_DISP_WAKE_ALARM, STR_DISP_WAKE_ALL,
 };
+
+/* AP-Tab: Router-Typ hervorheben, LTE-Tab ohne RUTX11 abdecken */
+static void router_type_refresh(void)
+{
+    const womo_router_type_t t = womo_router_cfg_get();
+    for (int i = 0; i < WOMO_ROUTER_TYPE_COUNT; i++) {
+        if (!s_rtr_btn[i]) continue;
+        bool sel = ((int)t == i);
+        lv_obj_set_style_bg_color(s_rtr_btn[i], lv_color_hex(sel ? 0x1565C0 : 0xC0C0C0), 0);
+        if (s_rtr_btn_lbl[i]) {
+            lv_label_set_text(s_rtr_btn_lbl[i], womo_locale_get_string(s_rtr_str[i]));
+            lv_obj_set_style_text_color(s_rtr_btn_lbl[i], sel ? lv_color_white() : lv_color_black(), 0);
+        }
+    }
+    if (s_lte.no_router) {
+        if (womo_router_cfg_present()) lv_obj_add_flag(s_lte.no_router, LV_OBJ_FLAG_HIDDEN);
+        else                           lv_obj_clear_flag(s_lte.no_router, LV_OBJ_FLAG_HIDDEN);
+    }
+}
+
+static void router_type_cb(lv_event_t *e)
+{
+    womo_router_cfg_set((womo_router_type_t)(intptr_t)lv_event_get_user_data(e));
+    router_type_refresh();
+}
 
 static void disp_refresh(void)
 {
@@ -555,6 +543,11 @@ static void settings_locale_cb(void)
     if (s_btn_tones) sound_btn_update(s_btn_tones, display_buzzer_is_enabled());
     if (s_btn_touch) sound_btn_update(s_btn_touch, display_buzzer_is_click_enabled());
     system_time_info_refresh();
+
+    /* AP-Tab: Router-Typ */
+    set_label_str(s_rtr_title_lbl, STR_ROUTER_SECTION);
+    set_label_str(s_lte.no_router_lbl, STR_LTE_NO_ROUTER);
+    router_type_refresh();
 
     /* LTE-Tab */
     set_label_str(s_lte.title,   STR_TARIFF_SECTION);
@@ -777,6 +770,10 @@ static void close_modal(void)
         lv_keyboard_set_textarea(s_ap_keyboard, NULL);
     }
 
+    /* Offene Rückfrage „trotzdem wechseln?“ gilt als Abbruch (Box geht mit dem Overlay) */
+    s_ap_confirm_box = NULL;
+    if (s_ap_confirm_task) xTaskNotify(s_ap_confirm_task, AP_CONFIRM_CANCEL, eSetValueWithOverwrite);
+
     lv_obj_del_async(s_overlay);
 
     s_overlay          = NULL;
@@ -832,6 +829,9 @@ static void close_modal(void)
     s_ap_password_lbl  = NULL;
     s_ap_password_area = NULL;
     s_ap_save_btn      = NULL;
+    s_rtr_title_lbl    = NULL;
+    memset(s_rtr_btn, 0, sizeof(s_rtr_btn));
+    memset(s_rtr_btn_lbl, 0, sizeof(s_rtr_btn_lbl));
     s_ap_scan_popup    = NULL;
     s_ap_scan_list     = NULL;
     s_ap_pwchk_popup   = NULL;
@@ -1138,7 +1138,66 @@ static void ap_scan_callback(const womo_wifi_scan_result_t *results,
 typedef struct {
     char ssid[33];
     char password[65];
+    char prev_ssid[33];       /* gespeicherte Daten vor dem Wechsel (Abbruch → zurück) */
+    char prev_password[65];
 } ap_connect_params_t;
+
+/* Antwort aus der Rückfrage (LVGL-Task) an den wartenden Connect-Task */
+static void ap_confirm_btn_cb(lv_event_t *e)
+{
+    uint32_t v = (uint32_t)(uintptr_t)lv_event_get_user_data(e);
+    if (s_ap_confirm_box) {
+        lv_msgbox_close_async(s_ap_confirm_box);
+        s_ap_confirm_box = NULL;
+    }
+    if (s_ap_confirm_task) xTaskNotify(s_ap_confirm_task, v, eSetValueWithOverwrite);
+}
+
+/* Aus ap_connect_task_fn: Sensorboard hat nicht quittiert. Ohne die neuen Daten
+ * bliebe es auf dem alten Kanal, nach dem Wechsel des Displays wären beide
+ * getrennt. Deshalb nachfragen statt einfach zu wechseln. true = trotzdem wechseln. */
+static bool ap_confirm_switch(void)
+{
+    uint32_t v = 0;
+    xTaskNotifyStateClear(NULL);
+    ulTaskNotifyValueClear(NULL, UINT32_MAX);
+    s_ap_confirm_task = xTaskGetCurrentTaskHandle();
+
+    bool shown = false;
+    if (lvgl_port_lock(-1)) {
+        if (s_overlay) {
+            s_ap_confirm_box = lv_msgbox_create(s_overlay);
+            lv_obj_set_style_text_font(s_ap_confirm_box, &lv_font_montserrat_14_german, 0);
+            lv_msgbox_add_title(s_ap_confirm_box, womo_locale_get_string(STR_AP_SB_CONFIRM_TITLE));
+            lv_msgbox_add_text(s_ap_confirm_box, womo_locale_get_string(STR_AP_SB_CONFIRM_TEXT));
+            lv_obj_t *b_sw = lv_msgbox_add_footer_button(s_ap_confirm_box,
+                                 womo_locale_get_string(STR_AP_SB_CONFIRM_SWITCH));
+            lv_obj_t *b_cc = lv_msgbox_add_footer_button(s_ap_confirm_box,
+                                 womo_locale_get_string(STR_AP_SB_CONFIRM_CANCEL));
+            lv_obj_set_style_bg_color(b_sw, lv_color_hex(0xC62828), 0);
+            lv_obj_add_event_cb(b_sw, ap_confirm_btn_cb, LV_EVENT_CLICKED, (void *)(uintptr_t)AP_CONFIRM_SWITCH);
+            lv_obj_add_event_cb(b_cc, ap_confirm_btn_cb, LV_EVENT_CLICKED, (void *)(uintptr_t)AP_CONFIRM_CANCEL);
+            lv_obj_set_width(s_ap_confirm_box, 520);
+            lv_obj_center(s_ap_confirm_box);
+            shown = true;
+        }
+        lvgl_port_unlock();
+    }
+    if (shown) {
+        xTaskNotifyWait(0, UINT32_MAX, &v, pdMS_TO_TICKS(AP_CONFIRM_TIMEOUT_MS));
+    }
+    s_ap_confirm_task = NULL;
+    if (lvgl_port_lock(-1)) {
+        if (s_ap_confirm_box) {               /* Zeit abgelaufen */
+            lv_msgbox_close(s_ap_confirm_box);
+            s_ap_confirm_box = NULL;
+        }
+        lvgl_port_unlock();
+    }
+    ESP_LOGI(TAG, "AP-Connect: Sensorboard nicht erreicht → %s",
+             v == AP_CONFIRM_SWITCH ? "trotzdem wechseln" : "abgebrochen");
+    return v == AP_CONFIRM_SWITCH;
+}
 
 static void ap_connect_task_fn(void *arg)
 {
@@ -1165,6 +1224,22 @@ static void ap_connect_task_fn(void *arg)
         lvgl_port_unlock();
     }
     esp_err_t sb_err = womo_sensorboard_send_wifi_credentials_wait(params.ssid, params.password, 3);
+
+    if (sb_err != ESP_OK && !ap_confirm_switch()) {
+        /* Abgebrochen: gespeicherte AP-Daten zurück (Task hat internen Stack → NVS ok) */
+        ap_cfg_save(params.prev_ssid, params.prev_password);
+        if (lvgl_port_lock(-1)) {
+            if (s_overlay) {
+                ap_update_saved_label();
+                ap_set_status(womo_locale_get_string(STR_AP_SB_CANCELLED));
+                if (s_ap_save_btn) lv_obj_clear_flag(s_ap_save_btn, LV_OBJ_FLAG_HIDDEN);
+            }
+            lvgl_port_unlock();
+        }
+        s_ap_connect_task = NULL;
+        vTaskDelete(NULL);
+        return;
+    }
 
     if (lvgl_port_lock(-1)) {
         if (s_overlay) {
@@ -1266,6 +1341,15 @@ static void ap_scan_btn_cb(lv_event_t *e)
 /* Speichern + Verbinden nach bestandener Prüfung */
 static void ap_start_save(const char *pwd)
 {
+    ap_connect_params_t *params = calloc(1, sizeof(ap_connect_params_t));
+    if (!params) {
+        ap_set_status("Kein Speicher");
+        return;
+    }
+    /* Bisherige Daten merken: bei Abbruch in der Rückfrage wiederherstellen */
+    womo_ap_cfg_load(params->prev_ssid, sizeof(params->prev_ssid),
+                     params->prev_password, sizeof(params->prev_password));
+
     /* 1. Sofort in NVS speichern (auch wenn Verbindung scheitert) */
     esp_err_t nvs_err = ap_cfg_save(s_ap_selected_ssid, pwd);
     if (nvs_err == ESP_OK) {
@@ -1276,11 +1360,6 @@ static void ap_start_save(const char *pwd)
     }
 
     /* 2. Sensorboard umstellen + verbinden (im Task, wartet auf ACK) */
-    ap_connect_params_t *params = calloc(1, sizeof(ap_connect_params_t));
-    if (!params) {
-        ap_set_status("Kein Speicher");
-        return;
-    }
     strncpy(params->ssid, s_ap_selected_ssid, sizeof(params->ssid) - 1);
     strncpy(params->password, pwd, sizeof(params->password) - 1);
 
@@ -3021,7 +3100,21 @@ static void build_tab_lte(lv_obj_t *tab)
     s_lte.next_lbl = lte_make_label(tab, 0, 256, w, 0x222222);
     lv_obj_set_style_text_font(s_lte.next_lbl, &lv_font_montserrat_16_german, 0);
 
+    /* Ohne RUTX11: ganze Tab-Fläche abdecken (Tarif kommt vom Router) */
+    s_lte.no_router = lv_obj_create(tab);
+    lv_obj_remove_style_all(s_lte.no_router);
+    lv_obj_set_size(s_lte.no_router, LV_PCT(100), LV_PCT(100));
+    lv_obj_set_pos(s_lte.no_router, 0, 0);
+    lv_obj_set_style_bg_color(s_lte.no_router, lv_color_hex(0xF5F5F5), 0);
+    lv_obj_set_style_bg_opa(s_lte.no_router, LV_OPA_COVER, 0);
+    lv_obj_add_flag(s_lte.no_router, LV_OBJ_FLAG_CLICKABLE);   /* Bedienelemente darunter sperren */
+    lv_obj_clear_flag(s_lte.no_router, LV_OBJ_FLAG_SCROLLABLE);
+    s_lte.no_router_lbl = lte_make_label(s_lte.no_router, 0, 0, w, 0x444444);
+    lv_label_set_long_mode(s_lte.no_router_lbl, LV_LABEL_LONG_WRAP);
+    lv_label_set_text(s_lte.no_router_lbl, womo_locale_get_string(STR_LTE_NO_ROUTER));
+
     lte_tab_refresh();
+    router_type_refresh();
 }
 
 /* System-Tab, zwei Spalten: links Töne + Sprache, rechts Zeit / RTC */
@@ -3471,6 +3564,27 @@ static void build_tab_ap(lv_obj_t *tab)
     lv_obj_set_style_text_font(save_lbl, &lv_font_montserrat_14, 0);
     lv_obj_center(save_lbl);
     lv_obj_add_flag(s_ap_save_btn, LV_OBJ_FLAG_HIDDEN);
+
+    /* Router-Typ: RUTX11 | Kein Router (womo_router_cfg, wirkt sofort) */
+    make_section_sep(tab, 250, MODAL_W - 2 * PAD);
+    s_rtr_title_lbl = lte_make_label(tab, 0, 266, 110, 0x333333);
+    lv_label_set_text(s_rtr_title_lbl, womo_locale_get_string(STR_ROUTER_SECTION));
+    static const int rtr_w[WOMO_ROUTER_TYPE_COUNT] = { 110, 150 };
+    int x = 120;
+    for (int i = 0; i < WOMO_ROUTER_TYPE_COUNT; i++) {
+        lv_obj_t *btn = lv_btn_create(tab);
+        lv_obj_set_size(btn, rtr_w[i], 32);
+        lv_obj_set_pos(btn, x, 260);
+        lv_obj_set_style_radius(btn, 8, 0);
+        lv_obj_set_style_border_width(btn, 0, 0);
+        lv_obj_add_event_cb(btn, router_type_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+        s_rtr_btn_lbl[i] = lv_label_create(btn);
+        lv_obj_set_style_text_font(s_rtr_btn_lbl[i], &lv_font_montserrat_14_german, 0);
+        lv_obj_center(s_rtr_btn_lbl[i]);
+        s_rtr_btn[i] = btn;
+        x += rtr_w[i] + 8;
+    }
+    router_type_refresh();
 }
 
 /* ── Public API ─────────────────────────────────────────────── */
@@ -3592,15 +3706,7 @@ void womo_settings_modal_show(lv_obj_t *parent)
     lv_obj_align(s_ap_keyboard, LV_ALIGN_BOTTOM_MID, 0, -10);
     lv_keyboard_set_textarea(s_ap_keyboard, NULL);
     lv_obj_add_flag(s_ap_keyboard, LV_OBJ_FLAG_HIDDEN);
-    lv_keyboard_set_map(s_ap_keyboard,
-                        LV_KEYBOARD_MODE_TEXT_LOWER,
-                        s_keyboard_map_lc,
-                        s_keyboard_ctrl_lc);
-    lv_keyboard_set_map(s_ap_keyboard,
-                        LV_KEYBOARD_MODE_TEXT_UPPER,
-                        s_keyboard_map_uc,
-                        s_keyboard_ctrl_uc);
-    lv_keyboard_set_mode(s_ap_keyboard, LV_KEYBOARD_MODE_TEXT_LOWER);
+    womo_keyboard_apply_qwertz(s_ap_keyboard);
 
     /* ── Locale-Callback einmalig registrieren ────────────── */
     if (!s_locale_cb_reg) {

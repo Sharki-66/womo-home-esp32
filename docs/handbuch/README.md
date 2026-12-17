@@ -138,6 +138,16 @@ Tippen auf das Wettersymbol (Nr. 4) öffnet die 5-Tage-Vorhersage für den aktue
 
 Die Warnungen (Sturm, Starkregen, Schnee, Gewitter, Glätte, Frost, Hitze) sind eine **eigene Auswertung der Open-Meteo-Vorhersage, keine amtliche Warnung**. Bei einer neuen Unwetterwarnung erscheint ein Hinweisfenster.
 
+### Standort von Hand
+
+Ohne GPS (kein RUTX11 oder kein GPS-Empfang) kennt das Display den Standort nicht. Dann den Ort von Hand setzen: in der 5-Tage-Vorhersage auf den **Ortsnamen** oder den **Stift** daneben tippen.
+
+1. Ort eingeben, **Umlaute weglassen** („Munchen“, „Koln“ findet München und Köln). Postleitzahlen werden nicht gefunden.
+2. **Suchen** (oder OK auf der Tastatur).
+3. Den richtigen Ort in der Liste antippen. Wetter, Ortsname und Sonnenzeiten wechseln sofort.
+
+**Löschen** entfernt den Ort wieder. Liefert der Router GPS, hat das GPS Vorrang. Der Ort von Hand gilt erst wieder, wenn kein GPS mehr da ist (z. B. „Kein Router“ in den Einstellungen).
+
 ---
 
 ## 7. Konnektivität (Router, WLAN, LTE)
@@ -153,6 +163,8 @@ Tippen auf die Verbindungs-Pille (Nr. 2) öffnet:
 | **LTE** | Mobilfunk des Routers mit Anbieter und Signal | Schalter ein/aus |
 
 Der grüne Punkt hinter jedem Bereich zeigt, ob die Verbindung steht.
+
+Ist unter Einstellungen → AP **Kein Router** gewählt, fehlen WLAN und LTE. Stattdessen steht dort ein Hinweis. In der Verbindungs-Pille zeigt das WLAN-Symbol dann das eigene WLAN des Displays, das LTE-Symbol ist aus.
 **Tippen auf das WLAN-Symbol in der Titelleiste** zeigt die Status-LEDs des Routers (Strom, WLAN, LTE-Balken, SIM):
 
 ![Router-Status](img/router-leds.png)
@@ -197,6 +209,8 @@ Darunter steht das automatisch vom Anbieter gelesene Datum (pass.telekom.de), fa
 ![AP / WLAN-Verbindung](img/einst-ap.png)
 
 WLAN, in das sich **Display und Sensorboard** einwählen (normalerweise der Router-Hotspot). Links das gespeicherte Netz, rechts das Netz und die Signalstärke des Sensorboards. **Netze suchen** wählt ein anderes Netz, siehe [WLAN wechseln](#wlan-wechseln).
+
+**Router:** **RUTX11** (Standard) oder **Kein Router**. „Kein Router“ wählen, wenn statt des RUTX11 ein anderer Router, ein Handy-Hotspot oder ein Campingplatz-WLAN genutzt wird. Dann fragt das Display keinen Router mehr ab. Es gibt keine WLAN-/LTE-Steuerung, kein GPS und keine Tarif-Erinnerung (Reiter LTE gesperrt). Messwerte, Alarme und Schalten laufen unverändert, Display und Sensorboard funken direkt miteinander. Für das Wetter den [Standort von Hand](#standort-von-hand) setzen. Wichtig: Display und Sensorboard ins **selbe WLAN**, sonst finden sie sich nicht.
 
 ### System
 
@@ -266,6 +280,7 @@ Tipp: Den richtigen Tag erkennt man an der Temperatur (kurz in die Hand nehmen) 
 Einstellungen → AP → **Netze suchen**, Netz wählen, Passwort eingeben (mindestens 8 Zeichen; offene Netze ohne Passwort sind nicht erlaubt).
 - Zum Wechseln muss zuerst das **bisherige Passwort** bestätigt werden (Schutz gegen Verstellen). Nach zu vielen Fehlversuchen ist die Eingabe kurz gesperrt.
 - Das Display gibt die Zugangsdaten an das Sensorboard weiter. Das Sensorboard **testet** sie erst: Klappt die Verbindung nicht, kehrt es zum alten Netz zurück. Rechts steht dabei „Sensorboard: wechselt WLAN …“.
+- Antwortet das Sensorboard nicht, fragt das Display: **„Sensorboard nicht erreicht – trotzdem wechseln?“**. Besser **Abbrechen**: Wechselt nur das Display, finden sich Display und Sensorboard danach meist nicht mehr. Erst prüfen, ob Messwerte ankommen (Statuszeile ohne „Sensor“), dann erneut versuchen.
 
 ### Gasflasche wechseln
 
@@ -329,7 +344,7 @@ Im Eco-Modus (Display dunkel, kein Landstrom) ist das Dashboard nicht erreichbar
 | Gasflasche zeigt „nc“ | keine Waage angeschlossen, Gaswaage nicht zugeordnet oder **nicht kalibriert** → [Einrichten](#gaswaage-gasbee-einrichten) |
 | Batterie zeigt „nc“ | Messleitung nicht angeschlossen |
 | Multimedia lässt sich nicht einschalten | 12-V-Bordnetz ist aus → zuerst Ein/Aus-Taste lange drücken |
-| Keine Wetterdaten / kein Ort | Display hat kein Internet: [Konnektivität](#7-konnektivität-router-wlan-lte) prüfen (LTE, Tarif abgelaufen?) |
+| Keine Wetterdaten / kein Ort | Display hat kein Internet: [Konnektivität](#7-konnektivität-router-wlan-lte) prüfen (LTE, Tarif abgelaufen?). Ohne GPS: [Standort von Hand](#standort-von-hand) setzen |
 | Meldung „Tarif“ oder „Daten“ | Prepaid-Guthaben aufladen, danach in [LTE](#lte) **Heute aufgeladen** |
 | Web-Dashboard nicht erreichbar | Eco-Modus: Display antippen; Handy im Router-WLAN? |
 | „Keine Verbindung zum Update-Server“ | Display hat kein Internet → [Konnektivität](#7-konnektivität-router-wlan-lte) prüfen |

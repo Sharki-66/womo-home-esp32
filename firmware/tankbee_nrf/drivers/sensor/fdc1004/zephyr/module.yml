@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Hajo Harms
+# SPDX-License-Identifier: MIT
+#
+# Out-of-tree-Zephyr-Modul: Treiber für den TI FDC1004
+# Einbinden in einer Anwendung (vor find_package(Zephyr)):
+#   list(APPEND EXTRA_ZEPHYR_MODULES <Pfad zu diesem Ordner>)
+name: fdc1004
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .

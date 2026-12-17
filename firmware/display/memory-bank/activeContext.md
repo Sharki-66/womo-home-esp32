@@ -1,11 +1,26 @@
 # Active Context — WoMoHome Display
 
+## Fix: „Sensorboard nicht erreicht“ beim WLAN-Wechsel ohne RUTX11 (2026-12-17, nicht gebaut)
+
+Nutzer meldete nach Wechsel auf „Kein Router“ + neues WLAN: `ESP_ERR_TIMEOUT`, Sensorboard nicht erreicht, danach keine Verbindung mehr. Befund aus Code (Log fehlt, Ursache vermutet): Nutzer-Scan „Netze suchen“ ließ das Funkteil ohne Verbindung auf dem zuletzt gesuchten Kanal; Ersatzkanal 6 wurde auf beiden Boards nie gesetzt; Kanal der letzten Verbindung nur im RAM. Entscheidung Nutzer: A (nach Scan zurück auf ESP-NOW-Kanal) + B (Ersatzkanal setzen, Kanal im NVS, beide Boards) + D (Rückfrage statt Wechsel ohne `cmd_ack`). Zurückgestellt: C (Sensorboard sucht das Display auf allen Kanälen, wenn getrennt) – nötig, wenn beide schon auf verschiedenen gespeicherten Kanälen sitzen. **Sensorboard + Display zusammen flashen.**
+
+## Betrieb ohne RUTX11: Router-Typ + Standort von Hand (2026-12-17, nicht gebaut)
+
+Frage des Nutzers: Geht das System auch mit fremdem Router / nur WLAN? Antwort: ESP-NOW, NTP und Wetter laufen mit jedem WLAN; vom RUTX11 hängen nur WLAN-/LTE-Steuerung, GPS (Standort, Sonnenzeiten) und Tarif ab. Entscheidungen: Router-Typ einstellbar im **AP-Tab** (verworfen: Service-Tab, „Automatisch“ – ein ausgeschalteter RUTX11 sähe aus wie „kein Router“); Ortssuche mit **Open-Meteo Geocoding** (verworfen: Nominatim-Suche, 1 Abfrage/s, größere Antworten); Eingabe im **Wetter-Modal**. API-Test 2026-12-17: Umlaute dürfen fehlen, deutsche PLZ werden nicht gefunden, gleiche Zertifikatskette wie `api.open-meteo.com`. Nebenbei: QWERTZ-Belegung aus beiden Modals nach `gui/womo_keyboard.c` gezogen. Details `CLAUDE.md` (Konnektivitäts-Modal, Wetter), Tests `progress.md`. Nur Display flashen.
+
+
+## Displaymontage flach: Klemmrahmen Rev B (2026-12-13, Mechanik)
+
+Erster Druck (Rev A) war zu weich, Bohrungen saßen außermittig. Rev B: 218,96 × 136,76 × 3,6 mm, Band 13 mm, 8 Senkschrauben Spax 3,0 × 12, PETG. Druck und Einbau stehen aus. Details `hardware/3D-Druck/README.md`, Skript `hardware/3D-Druck/Display-Halter-flach/Klemmrahmen_build.py`. Keine Firmware-Änderung.
+
+Website (2026-12-13): Klemmrahmen ersetzt auf der Website den alten Halter aus Wandrahmen und Träger (Entscheidung Nutzer, obwohl Rev B noch nicht gedruckt ist). Kartenbild nur der Rahmen in Anthrazit, zweites Bild Rückansicht mit Modul und Sensorboard. Neu: 3D-Ansicht je Mechanik-Karte (`@google/model-viewer`, GLB aus `hardware/3D-Druck/export_glb.py`, Druckteile anthrazit, Nachbarteile halbtransparent). Ablauf für Bilder/GLB: `website/README.md`.
+
 ## WLAN-Suche ohne Router schont ESP-NOW (2026-12-08, nicht gebaut)
 
 Anlass: Bei ausgeschaltetem RUTX11 ständig „Gas/Tank/Bat: keine Daten“. Ursache (aus Code, nicht gemessen): Beide Boards versuchten dauernd zu verbinden (Sensorboard 5 × + 30 s Pause, Display Watchdog 15 s + Autoretry 30 s), jeder Versuch sucht alle Kanäle ab → ESP-NOW-Frames verloren, `ctrl` (2 s) hält die Verbindung, die 10-s-Topics fallen 3 × aus. Mit Router an keine Meldungen. Entscheidung Nutzer: Option A (Suche nur auf dem Router-Kanal) + B (Suche über alle Kanäle selten); verworfen: Grenze für „keine Daten“ anheben. Details `CLAUDE.md` (WLAN-Wiederverbindung), Konstanten `WOMO_WIFI_*` in `firmware/shared/womo_config.h`. **Sensorboard + Display zusammen flashen.**
 **Test:** Router aus → über 10 min keine „keine Daten“-Meldung; Log `Router nicht gefunden`, alle 2–5 min `Suche Router auf allen Kanälen`. Router wieder an (gleicher Kanal) → beide verbinden sich innerhalb ~15 s (`Router auf Kanal N gefunden`). Neustart mit Router aus, dann Router an → Verbindung spätestens nach 2 min.
 
-## OTA-Update per GitHub Release (2026-12-06, Branch `feature/ota-update`, gebaut, Hardware-Test offen)
+## OTA-Update per GitHub Release (2026-12-06, laut Nutzer fertig, per PR nach main 2026-12-17)
 
 Nutzerwunsch: Updates im eingebauten Zustand per PULL, Display prüft und zeigt einen Hinweis, jeder darf installieren. Entscheidungen (Empfehlungen freigegeben): GitHub Releases, Webdateien des Sensorboards eingebettet, gemeinsame Version, Flackern beim Flashen vorerst hinnehmen (kein `SPIRAM_XIP_FROM_PSRAM`). Signierte Images ohne Secure Boot: Die OTA-Prüfung vertraut dem Schlüssel der **laufenden** App (`get_secure_boot_key_digests()` in ESP-IDF), daher signiert jeder Build, privater Schlüssel in `firmware/shared/keys/` (ignoriert). Tab „Software“ statt System-Tab (dort seit Nachtruhe kein Platz). TLS über PEM-Liste `womo_ota_ca_pem.h` (Bundle-Pfad scheitert hier bei knappem SRAM). Code: `network/womo_ota.c`, `sw_*` in `womo_settings_modal.c`, `settings_update_dot` in `main.c`. Release: `tools/release.sh`. Tests: `progress.md`.
 
@@ -168,7 +183,7 @@ Datenvolumen-Zeile bleibt im Display unsichtbar (kein harter Fehler).
 
 ## RUTX11 Dual-Radio-WLAN-Uplink: 2,4GHz + 5GHz (2026-09-17)
 
-Ausgangsproblem: WLAN-STA-Uplink (Ziel „Solaris-Gast", 5 GHz) konnte am
+Ausgangsproblem: WLAN-STA-Uplink (Ziel: Gastnetz zu Hause, 5 GHz) konnte am
 RUTX11 nicht verbinden ("Verbindung wird gesucht"), obwohl der Router über
 den AP erreichbar war. Root Cause: `default_radio1` (STA-Sektion) war auf
 `device: radio0` konfiguriert — dieselbe physische 2,4-GHz-Funkeinheit wie
@@ -220,17 +235,15 @@ vor einem Reload immer mit gültiger SSID oder `disabled=1` belassen.
 
 **Noch nicht getestet:** Echter Verbindungsaufbau zu einem 2,4-GHz-Netz
 über die neue `sta_radio0`-Kombi-Sektion (AP+STA gleichzeitig auf
-radio0) — nur die 5-GHz-Seite (Solaris-Gast) ist live verifiziert.
+radio0) — nur die 5-GHz-Seite (Gastnetz zu Hause) ist live verifiziert.
 
 ## RUTX11-LAN-Subnetz geändert: 192.168.10.1 → 192.168.55.1 (2026-09-17)
 
 Ursache: Subnetz-Kollision zwischen dem Wohnmobil-RUTX11-LAN (`192.168.10.0/24`)
-und dem Heimnetz „Solaris" (nutzt selbst `192.168.10.0/24`). Sichtbar geworden,
-als über WireGuard-VPN (Laptop → Solaris-Heimnetz, per deSEC-DynDNS, wegen
-E.ON-CGNAT nur über IPv6 erreichbar) bei aktivem Tunnel der Wohnmobil-RUTX11
-nicht mehr erreichbar war — die vom WireGuard-Peer mitgebrachte Route für
-`192.168.10.0/24` (Solaris-Heimnetz-VLAN) gewann gegen die lokale Route zum
-Wohnmobil-Router.
+und dem Heimnetz (nutzt dasselbe Subnetz). Sichtbar geworden, als über ein
+VPN ins Heimnetz bei aktivem Tunnel der Wohnmobil-RUTX11 nicht mehr erreichbar
+war — die vom VPN mitgebrachte Route für das Heimnetz-Subnetz gewann gegen die
+lokale Route zum Wohnmobil-Router.
 
 Fix: RUTX11-LAN-IP am Router selbst auf `192.168.55.1` umgestellt (unüblicher
 Bereich, keine Kollisionsgefahr mit typischen Heim-/Campingplatz-Subnetzen).
@@ -322,10 +335,10 @@ sofort zurückgesetzt statt dauerhaft hängen zu bleiben.
 ## Bugfix: WLAN-Scan hängte Router-Uplink ein (2026-08-30)
 
 Symptom: Scan-Button in der WLAN-Spalte des Konnektivitäts-Modals zeigte
-inkonsistent mal 1 Netz ("Solaris"), mal alle ~9 Netze der Umgebung. Einmal
+inkonsistent mal 1 Netz, mal alle ~9 Netze der Umgebung. Einmal
 führte der Scan sogar dazu, dass die Router-WLAN-Verbindung komplett einfror
 (LuCI-Weboberfläche nicht mehr erreichbar), bis der Nutzer manuell das
-Uplink-Netz wechselte (Solaris → Malibu-622).
+Uplink-Netz wechselte.
 
 Root Cause: `womo_router_wifi_scan()` in `main/network/womo_router_uci.c`
 nahm ungeprüft das erste von `iwinfo devices` gelieferte Interface für den

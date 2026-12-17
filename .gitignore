@@ -67,6 +67,9 @@ hardware/schematics/ruuvitag_hw/
 # Datenblätter unter tools/ (lokal, nicht im Repo)
 tools/*.pdf
 
+# udev-Regeln des Entwicklungsrechners (MAC-Adressen/Seriennummern, lokal)
+tools/udev/
+
 # FreeCAD-Sicherungsdateien
 *.FCBak
 

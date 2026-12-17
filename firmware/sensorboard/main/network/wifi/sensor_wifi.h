@@ -42,6 +42,10 @@ esp_err_t sensor_wifi_set_credentials(const char *ssid, const char *pass);
 /// true, solange neue Credentials getestet werden (noch nicht im NVS).
 bool sensor_wifi_is_trial_active(void);
 
+/// Ohne WLAN-Verbindung: Funkteil auf den ESP-NOW-Kanal setzen (Kanal der letzten
+/// Verbindung aus NVS, sonst WOMO_ESPNOW_CHANNEL_FALLBACK). Verbunden: nichts tun.
+void sensor_wifi_park_channel(void);
+
 /// Eco-Modus: Verbindung zum Router trennen (true) bzw. wieder aufbauen (false).
 /// Während der Pause keine Reconnects; der Kanal bleibt für ESP-NOW stehen.
 void sensor_wifi_set_paused(bool paused);

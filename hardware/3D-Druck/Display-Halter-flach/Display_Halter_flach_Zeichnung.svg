@@ -1,0 +1,1267 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<svg baseProfile="tiny" height="297mm" version="1.2" viewBox="0 0 4200 2970" width="420mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:freecad="https://www.freecad.org/wiki/index.php?title=Svg_Namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <title>FreeCAD SVG Export</title>
+ <desc>Drawing page: Zeichnung exported from FreeCAD document: Display_Halter_flach</desc>
+ <defs/>
+ <g id="Zeichnung" inkscape:groupmode="layer" inkscape:label="TechDraw">
+  <g id="A3_Landscape_ISO7200_DE.svg" style="stroke: none;" transform="scale(10.000000, 10.000000)">
+   <defs id="defs52"/>
+   <g id="frame" style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1">
+    <rect height="277" id="rect1" style="stroke-width:0.7" width="390" x="20" y="10"/>
+    <rect height="287" id="rect2" width="400" x="15" y="5"/>
+    <path d="m 68.75,5.00 v 5" id="path2"/>
+    <path d="m 68.75,287.00 v 5" id="path3"/>
+    <path d="m 117.50,5.00 v 5" id="path4"/>
+    <path d="m 117.50,287.00 v 5" id="path5"/>
+    <path d="m 166.25,5.00 v 5" id="path6"/>
+    <path d="m 166.25,287.00 v 5" id="path7"/>
+    <path d="m 215.00,5.00 v 5" id="path8"/>
+    <path d="m 215.00,287.00 v 5" id="path9"/>
+    <path d="m 263.75,5.00 v 5" id="path10"/>
+    <path d="m 263.75,287.00 v 5" id="path11"/>
+    <path d="m 312.50,5.00 v 5" id="path12"/>
+    <path d="m 312.50,287.00 v 5" id="path13"/>
+    <path d="m 361.25,5.00 v 5" id="path14"/>
+    <path d="m 361.25,287.00 v 5" id="path15"/>
+    <path d="m 15.00,56.17 h 5" id="path16"/>
+    <path d="m 410.00,56.17 h 5" id="path17"/>
+    <path d="m 15.00,102.33 h 5" id="path18"/>
+    <path d="m 410.00,102.33 h 5" id="path19"/>
+    <path d="m 15.00,148.50 h 5" id="path20"/>
+    <path d="m 410.00,148.50 h 5" id="path21"/>
+    <path d="m 15.00,194.67 h 5" id="path22"/>
+    <path d="m 410.00,194.67 h 5" id="path23"/>
+    <path d="m 15.00,240.83 h 5" id="path24"/>
+    <path d="m 410.00,240.83 h 5" id="path25"/>
+   </g>
+   <g id="coords" style="font-size:3.52778px;font-family:Open Sans;font-weight:bold;text-anchor:middle">
+    <text id="text25" x="44.38" y="9.00">1</text>
+    <text id="text26" x="44.38" y="291.00">1</text>
+    <text id="text27" x="93.12" y="9.00">2</text>
+    <text id="text28" x="93.12" y="291.00">2</text>
+    <text id="text29" x="141.88" y="9.00">3</text>
+    <text id="text30" x="141.88" y="291.00">3</text>
+    <text id="text31" x="190.62" y="9.00">4</text>
+    <text id="text32" x="190.62" y="291.00">4</text>
+    <text id="text33" x="239.38" y="9.00">5</text>
+    <text id="text34" x="239.38" y="291.00">5</text>
+    <text id="text35" x="288.12" y="9.00">6</text>
+    <text id="text36" x="288.12" y="291.00">6</text>
+    <text id="text37" x="336.88" y="9.00">7</text>
+    <text id="text38" x="336.88" y="291.00">7</text>
+    <text id="text39" x="385.62" y="9.00">8</text>
+    <text id="text40" x="385.62" y="291.00">8</text>
+    <text id="text41" x="17.50" y="33.08">A</text>
+    <text id="text42" x="412.50" y="33.08">A</text>
+    <text id="text43" x="17.50" y="79.25">B</text>
+    <text id="text44" x="412.50" y="79.25">B</text>
+    <text id="text45" x="17.50" y="125.42">C</text>
+    <text id="text46" x="412.50" y="125.42">C</text>
+    <text id="text47" x="17.50" y="171.58">D</text>
+    <text id="text48" x="412.50" y="171.58">D</text>
+    <text id="text49" x="17.50" y="217.75">E</text>
+    <text id="text50" x="412.50" y="217.75">E</text>
+    <text id="text51" x="17.50" y="263.92">F</text>
+    <text id="text52" x="412.50" y="263.92">F</text>
+   </g>
+   <g id="fieldframes" transform="translate(410, 287)">
+    <path d="M -135,-3e-5 V -40" id="path1277" style="fill:none;stroke:#000000;stroke-width:0.699999;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"/>
+    <path d="M -70.00001,-3e-5 -70,-30" id="path1279" style="fill:none;stroke:#000000;stroke-width:0.699999;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"/>
+    <path d="M -70,-10 H 0" id="path1279-7" style="fill:none;stroke:#000000;stroke-width:0.699999;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"/>
+    <path d="M -70,-20 H 0" id="path2330" style="fill:none;stroke:#000000;stroke-width:0.699999;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"/>
+    <path d="M -135,-30 H 0" id="path1279-7-6" style="fill:none;stroke:#000000;stroke-width:0.699999;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"/>
+    <path d="M -12.00001,-3e-5 -12,-10" id="path1390" style="fill:none;stroke:#000000;stroke-width:0.699999;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"/>
+    <path d="M -20,-30 V -40" id="path1390-4" style="fill:none;stroke:#000000;stroke-width:0.699999;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"/>
+    <path d="M -27,-3e-5 V -10" id="path1392" style="fill:none;stroke:#000000;stroke-width:0.699999;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"/>
+    <path d="m -56,0 1e-5,-10" id="path1279-3" style="fill:none;stroke:#000000;stroke-width:0.699999;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"/>
+    <path d="m -95,-30 v -9.99998" id="path1279-3-8" style="fill:none;stroke:#000000;stroke-width:0.699999;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"/>
+    <path d="M -55,-30.00002 V -40" id="path1279-3-8-3" style="fill:none;stroke:#000000;stroke-width:0.699999;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"/>
+    <rect height="40" id="rect5692" style="fill:none;stroke:#000000;stroke-width:0.699567;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1" width="180" x="-180" y="-40"/>
+    <text id="text1398" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-11" y="-7">
+     <tspan id="tspan1396" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-11" y="-7">Blatt</tspan>
+    </text>
+    <text id="text1398-4-4" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-25" y="-2">
+     <tspan id="tspan1396-7-5" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-25" y="-2">A3</tspan>
+    </text>
+    <text id="text1571" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-26" y="-7">
+     <tspan id="tspan1569" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-26" y="-7">Blattgröße</tspan>
+    </text>
+    <text id="text1575" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-55" y="-7">
+     <tspan id="tspan1573" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-55" y="-7">Ausgabedatum</tspan>
+    </text>
+    <text id="text1398-9" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-69.000015" y="-7">
+     <tspan id="tspan1396-3" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-69.000015" y="-7">Maßstab</tspan>
+    </text>
+    <text id="text2403" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-69" y="-17">
+     <tspan id="tspan2401" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-69" y="-17">Sachnummer</tspan>
+    </text>
+    <text id="text1398-9-3" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-69" y="-27">
+     <tspan id="tspan1396-3-1" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-69" y="-27">Projekt</tspan>
+    </text>
+    <text id="text2602" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-134" y="-27">
+     <tspan id="tspan2600" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-134" y="-27">Titel</tspan>
+    </text>
+    <text id="text2602-5" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-179" y="-37">
+     <tspan id="tspan2600-7" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-179" y="-37">Eigentümer</tspan>
+    </text>
+    <text id="text1398-9-3-6" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-134" y="-37">
+     <tspan id="tspan1396-3-1-2" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-134" y="-37">Erstellt durch</tspan>
+    </text>
+    <text id="text1398-9-3-6-1" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-94" y="-37">
+     <tspan id="tspan1396-3-1-2-7" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-94" y="-37">Genehmigt von</tspan>
+    </text>
+    <text id="text1398-9-3-5" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="-54" y="-37">
+     <tspan id="tspan1396-3-1-9" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.46944px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-54" y="-37">Dokumentenart</tspan>
+    </text>
+    <text id="text1915" style="font-size:4.23333px;line-height:1.25;font-family:'Latin Modern Mono';-inkscape-font-specification:'Latin Modern Mono';text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;stroke-width:0.264583" x="163.99998" y="285">
+     <tspan id="tspan1913" style="stroke-width:0.264583" x="163.99998" y="285"/>
+    </text>
+    <g id="g2904" style="fill:none;stroke-linecap:round;stroke-linejoin:round" transform="matrix(0.56375738,0,0,0.56375738,-4.99981,-35)">
+     <g id="g2882">
+      <!-- Circle -->
+      <circle cx="0" cy="0" id="circle2856" r="5" style="stroke:#000000;stroke-width:0.3"/>
+      <!-- Line -->
+      <path d="M 0,5.7483 V 1.7145 m 0,-1.143 v -1.143 m 0,-1.143 v -4.0338" id="path2858" style="stroke:#000000;stroke-width:0.18"/>
+      <!-- Line -->
+      <path d="M -12.5,5 V -5" id="path2860" style="stroke:#000000;stroke-width:0.3"/>
+      <!-- Line -->
+      <path d="m -22.5,2.3205 v -4.641" id="path2862" style="stroke:#000000;stroke-width:0.3"/>
+      <!-- Line -->
+      <path d="m -23.5,0 h 0.6 m 0.54,0 v 0 m 0.54,0 h 2.16 m 0.54,0 v 0 m 0.54,0 h 2.16 m 0.54,0 v 0 m 0.54,0 h 2.16 m 0.54,0 v 0 m 0.54,0 h 0.6" id="path2864" style="stroke:#000000;stroke-width:0.18"/>
+      <!-- Line -->
+      <path d="m -12.5,5 -10,-2.6795" id="path2866" style="stroke:#000000;stroke-width:0.3"/>
+      <!-- Line -->
+      <path d="m -12.5,-5 -10,2.6795" id="path2868" style="stroke:#000000;stroke-width:0.3"/>
+      <!-- Line -->
+      <path d="m -5.7483,0 h 4.0338 m 1.143,0 h 1.143 m 1.143,0 h 4.0338" id="path2870" style="stroke:#000000;stroke-width:0.18"/>
+      <!-- Circle -->
+      <circle cx="0" cy="0" id="circle2872" r="2.320508" style="stroke:#000000;stroke-width:0.3"/>
+      <!-- Line -->
+      <path d="m -15.9438,0 h 0.1091" id="path2874" style="stroke:#000000;stroke-width:0.18"/>
+      <!-- Line -->
+      <path d="m -12.6961,0 h 0.1091" id="path2876" style="stroke:#000000;stroke-width:0.18"/>
+      <!-- Line -->
+      <path d="m -19.1721,0 h 0.1091" id="path2878" style="stroke:#000000;stroke-width:0.18"/>
+      <!-- Line -->
+      <path d="m -22.4247,0 h 0.1091" id="path2880" style="stroke:#000000;stroke-width:0.18"/>
+     </g>
+    </g>
+   </g>
+   <g id="editables">
+    <text freecad:autofill="sheet" freecad:editable="page_number" id="text1398-4" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="400.0" y="285.0">
+     <tspan id="tspan1396-7" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="400.0" xml:space="preserve" y="285.0">1 / 1</tspan>
+    </text>
+    <text freecad:autofill="date" freecad:editable="fc-date" id="text1398-4-4-9" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="356.0" y="285.0">
+     <tspan id="tspan1396-7-5-8" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="356.0" xml:space="preserve" y="285.0">13.12.26</tspan>
+    </text>
+    <text freecad:editable="Sachnummer" id="text2977" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="342.0" y="275.0">
+     <tspan id="tspan2975" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="342.0" xml:space="preserve" y="275.0">WOMO-DISP-HALTER-02</tspan>
+    </text>
+    <text freecad:editable="projekt" id="text2981" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="342.0" y="265.0">
+     <tspan id="tspan2979" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="342.0" xml:space="preserve" y="265.0">womo-home-esp32</tspan>
+    </text>
+    <text freecad:editable="document_type" id="text2985" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="357.0" y="255.0">
+     <tspan id="tspan2983" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="357.0" xml:space="preserve" y="255.0">Fertigungszeichnung</tspan>
+    </text>
+    <text freecad:editable="Genehmiger" id="text2989" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="317.0" y="255.0">
+     <tspan id="tspan2987" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="317.0" xml:space="preserve" y="255.0">-</tspan>
+    </text>
+    <text freecad:autofill="author" freecad:editable="author_name" id="text2993" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="277.0" y="255.0">
+     <tspan id="tspan2991" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="277.0" xml:space="preserve" y="255.0">Hajo</tspan>
+    </text>
+    <text freecad:autofill="organization" freecad:editable="owner_1" id="text2993-7" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="232.0" y="258.0">
+     <tspan id="tspan2991-6" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="232.0" xml:space="preserve" y="258.0">Hajo Harms</tspan>
+    </text>
+    <text id="text3985" index:editable="owner_2" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="232.0" y="264.0">
+     <tspan id="tspan939" x="232.0" y="264.0"/>
+    </text>
+    <text id="text3989" index:editable="owner_3" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="232.0" y="270.0">
+     <tspan id="tspan937" x="232.0" y="270.0"/>
+    </text>
+    <text id="text3993" index:editable="owner_4" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="232.0" y="276.0">
+     <tspan id="tspan935" x="232.0" y="276.0"/>
+    </text>
+    <text id="text3997" index:editable="owner5" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="232.0" y="282.0">
+     <tspan id="tspan933" x="232.0" y="282.0"/>
+    </text>
+    <text freecad:autofill="title" freecad:editable="drawing_title" id="text1398-4-4-9-0-1" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="277.0" y="265.0">
+     <tspan id="tspan3120" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="277.0" xml:space="preserve" y="265.0">Displayhalter flach (Glas auf Holz)</tspan>
+     <tspan id="tspan3118" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="-133" y="-15.826385"/>
+    </text>
+    <text id="text1398-4-4-9-0-1-7" index:editable="drawing_title_2" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="277.0" y="271.0">
+     <tspan id="tspan941" x="277.0" y="271.0"/>
+    </text>
+    <text id="text1398-4-4-9-0-1-5" index:editable="drawing_subtitle" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52778px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="277.0" y="276.0">
+     <tspan id="tspan943" x="277.0" y="276.0"/>
+    </text>
+    <text id="text1398-4-4-9-0-1-5-1" index:editable="drawing_subtitle_2" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52778px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="277.0" y="280.0">
+     <tspan id="tspan945" x="277.0" y="280.0"/>
+    </text>
+    <text id="text1398-4-4-9-0-1-5-5" index:editable="drawing_subtitle_3" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52778px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="277.0" y="284.0">
+     <tspan id="tspan947" x="277.0" y="284.0"/>
+    </text>
+    <text freecad:autofill="scale" freecad:editable="fc-sc" id="text1398-4-4-9-4" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;stroke-width:0.264583" x="341.999985" y="285.0">
+     <tspan id="tspan1396-7-5-8-44" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:osifont;-inkscape-font-specification:'osifont, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583" x="341.999985" xml:space="preserve" y="285.0">1:1</tspan>
+    </text>
+   </g>
+  </g>
+  <g fill="none" fill-rule="evenodd" id="DrawingContent" stroke="black" stroke-linecap="square" stroke-linejoin="bevel" stroke-width="1">
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-1094.8,643.8 L-1094.8,-643.8 C-1094.8,-665.891 -1076.89,-683.8 -1054.8,-683.8 L1054.8,-683.8 C1076.89,-683.8 1094.8,-665.891 1094.8,-643.8 L1094.8,643.8 C1094.8,665.891 1076.89,683.8 1054.8,683.8 L-1054.8,683.8 C-1076.89,683.8 -1094.8,665.891 -1094.8,643.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-954.8,508.8 C-954.8,528.13 -939.13,543.8 -919.8,543.8 L919.8,543.8 C939.13,543.8 954.8,528.13 954.8,508.8 L954.8,-508.8 C954.8,-528.13 939.13,-543.8 919.8,-543.8 L-919.8,-543.8 C-939.13,-543.8 -954.8,-528.13 -954.8,-508.8 L-954.8,508.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-934.8,508.8 C-934.8,517.084 -928.084,523.8 -919.8,523.8 L919.8,523.8 C928.084,523.8 934.8,517.084 934.8,508.8 L934.8,-508.8 C934.8,-517.084 928.084,-523.8 919.8,-523.8 L-919.8,-523.8 C-928.084,-523.8 -934.8,-517.084 -934.8,-508.8 L-934.8,508.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-919.8,543.8 L919.8,543.8 L919.8,523.8 L-919.8,523.8 L-919.8,543.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M919.8,-543.8 L-919.8,-543.8 L-919.8,-523.8 L919.8,-523.8 L919.8,-543.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-954.8,-508.8 L-954.8,508.8 L-934.8,508.8 L-934.8,-508.8 L-954.8,-508.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M954.8,508.8 L954.8,-508.8 L934.8,-508.8 L934.8,508.8 L954.8,508.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-982.8,603.8 C-982.8,621.473 -997.127,635.8 -1014.8,635.8 C-1032.47,635.8 -1046.8,621.473 -1046.8,603.8 C-1046.8,586.127 -1032.47,571.8 -1014.8,571.8 C-997.127,571.8 -982.8,586.127 -982.8,603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-982.8,-7.4607e-14 C-982.8,17.6731 -997.127,32 -1014.8,32 C-1032.47,32 -1046.8,17.6731 -1046.8,-7.4607e-14 C-1046.8,-17.6731 -1032.47,-32 -1014.8,-32 C-997.127,-32 -982.8,-17.6731 -982.8,-7.4607e-14 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M32,-603.8 C32,-586.127 17.6731,-571.8 0,-571.8 C-17.6731,-571.8 -32,-586.127 -32,-603.8 C-32,-621.473 -17.6731,-635.8 0,-635.8 C17.6731,-635.8 32,-621.473 32,-603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1046.8,603.8 C1046.8,621.473 1032.47,635.8 1014.8,635.8 C997.127,635.8 982.8,621.473 982.8,603.8 C982.8,586.127 997.127,571.8 1014.8,571.8 C1032.47,571.8 1046.8,586.127 1046.8,603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-982.8,-603.8 C-982.8,-586.127 -997.127,-571.8 -1014.8,-571.8 C-1032.47,-571.8 -1046.8,-586.127 -1046.8,-603.8 C-1046.8,-621.473 -1032.47,-635.8 -1014.8,-635.8 C-997.127,-635.8 -982.8,-621.473 -982.8,-603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M32,603.8 C32,621.473 17.6731,635.8 0,635.8 C-17.6731,635.8 -32,621.473 -32,603.8 C-32,586.127 -17.6731,571.8 0,571.8 C17.6731,571.8 32,586.127 32,603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1046.8,-7.4607e-14 C1046.8,17.6731 1032.47,32 1014.8,32 C997.127,32 982.8,17.6731 982.8,-7.4607e-14 C982.8,-17.6731 997.127,-32 1014.8,-32 C1032.47,-32 1046.8,-17.6731 1046.8,-7.4607e-14 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1046.8,-603.8 C1046.8,-586.127 1032.47,-571.8 1014.8,-571.8 C997.127,-571.8 982.8,-586.127 982.8,-603.8 C982.8,-621.473 997.127,-635.8 1014.8,-635.8 C1032.47,-635.8 1046.8,-621.473 1046.8,-603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1031.8,-603.8 C1031.8,-594.411 1024.19,-586.8 1014.8,-586.8 C1005.41,-586.8 997.8,-594.411 997.8,-603.8 C997.8,-613.189 1005.41,-620.8 1014.8,-620.8 C1024.19,-620.8 1031.8,-613.189 1031.8,-603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M17,-603.8 C17,-594.411 9.38884,-586.8 0,-586.8 C-9.38884,-586.8 -17,-594.411 -17,-603.8 C-17,-613.189 -9.38884,-620.8 0,-620.8 C9.38884,-620.8 17,-613.189 17,-603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M17,603.8 C17,613.189 9.38884,620.8 0,620.8 C-9.38884,620.8 -17,613.189 -17,603.8 C-17,594.411 -9.38884,586.8 0,586.8 C9.38884,586.8 17,594.411 17,603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-997.8,-7.10543e-14 C-997.8,9.38884 -1005.41,17 -1014.8,17 C-1024.19,17 -1031.8,9.38884 -1031.8,-7.10543e-14 C-1031.8,-9.38884 -1024.19,-17 -1014.8,-17 C-1005.41,-17 -997.8,-9.38884 -997.8,-7.10543e-14 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1031.8,-7.10543e-14 C1031.8,9.38884 1024.19,17 1014.8,17 C1005.41,17 997.8,9.38884 997.8,-7.10543e-14 C997.8,-9.38884 1005.41,-17 1014.8,-17 C1024.19,-17 1031.8,-9.38884 1031.8,-7.10543e-14 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-997.8,-603.8 C-997.8,-594.411 -1005.41,-586.8 -1014.8,-586.8 C-1024.19,-586.8 -1031.8,-594.411 -1031.8,-603.8 C-1031.8,-613.189 -1024.19,-620.8 -1014.8,-620.8 C-1005.41,-620.8 -997.8,-613.189 -997.8,-603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1031.8,603.8 C1031.8,613.189 1024.19,620.8 1014.8,620.8 C1005.41,620.8 997.8,613.189 997.8,603.8 C997.8,594.411 1005.41,586.8 1014.8,586.8 C1024.19,586.8 1031.8,594.411 1031.8,603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-997.8,603.8 C-997.8,613.189 -1005.41,620.8 -1014.8,620.8 C-1024.19,620.8 -1031.8,613.189 -1031.8,603.8 C-1031.8,594.411 -1024.19,586.8 -1014.8,586.8 C-1005.41,586.8 -997.8,594.411 -997.8,603.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M954.8,-508.8 C954.8,-528.13 939.13,-543.8 919.8,-543.8 L919.8,-523.8 C928.084,-523.8 934.8,-517.084 934.8,-508.8 L954.8,-508.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-919.8,-543.8 C-939.13,-543.8 -954.8,-528.13 -954.8,-508.8 L-934.8,-508.8 C-934.8,-517.084 -928.084,-523.8 -919.8,-523.8 L-919.8,-543.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-954.8,508.8 C-954.8,528.13 -939.13,543.8 -919.8,543.8 L-919.8,523.8 C-928.084,523.8 -934.8,517.084 -934.8,508.8 L-954.8,508.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M919.8,543.8 C939.13,543.8 954.8,528.13 954.8,508.8 L934.8,508.8 C934.8,517.084 928.084,523.8 919.8,523.8 L919.8,543.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-1094.8,643.8 L-1094.8,-643.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-1094.8,643.8 C-1094.8,665.891 -1076.89,683.8 -1054.8,683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-1094.8,-643.8 C-1094.8,-665.891 -1076.89,-683.8 -1054.8,-683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-1054.8,683.8 L1054.8,683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-1054.8,-683.8 L1054.8,-683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1094.8,643.8 C1094.8,665.891 1076.89,683.8 1054.8,683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1094.8,-643.8 C1094.8,-665.891 1076.89,-683.8 1054.8,-683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1094.8,643.8 L1094.8,-643.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-982.8,603.8 C-982.8,621.473 -997.127,635.8 -1014.8,635.8 C-1032.47,635.8 -1046.8,621.473 -1046.8,603.8 C-1046.8,586.127 -1032.47,571.8 -1014.8,571.8 C-997.127,571.8 -982.8,586.127 -982.8,603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M32,603.8 C32,621.473 17.6731,635.8 0,635.8 C-17.6731,635.8 -32,621.473 -32,603.8 C-32,586.127 -17.6731,571.8 0,571.8 C17.6731,571.8 32,586.127 32,603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1046.8,603.8 C1046.8,621.473 1032.47,635.8 1014.8,635.8 C997.127,635.8 982.8,621.473 982.8,603.8 C982.8,586.127 997.127,571.8 1014.8,571.8 C1032.47,571.8 1046.8,586.127 1046.8,603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-982.8,-7.4607e-14 C-982.8,17.6731 -997.127,32 -1014.8,32 C-1032.47,32 -1046.8,17.6731 -1046.8,-7.4607e-14 C-1046.8,-17.6731 -1032.47,-32 -1014.8,-32 C-997.127,-32 -982.8,-17.6731 -982.8,-7.4607e-14 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-982.8,-603.8 C-982.8,-586.127 -997.127,-571.8 -1014.8,-571.8 C-1032.47,-571.8 -1046.8,-586.127 -1046.8,-603.8 C-1046.8,-621.473 -1032.47,-635.8 -1014.8,-635.8 C-997.127,-635.8 -982.8,-621.473 -982.8,-603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-954.8,508.8 C-954.8,528.13 -939.13,543.8 -919.8,543.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-954.8,-508.8 L-954.8,508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-919.8,543.8 L919.8,543.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-919.8,-543.8 C-939.13,-543.8 -954.8,-528.13 -954.8,-508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M919.8,543.8 C939.13,543.8 954.8,528.13 954.8,508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M919.8,-543.8 L-919.8,-543.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M954.8,508.8 L954.8,-508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M954.8,-508.8 C954.8,-528.13 939.13,-543.8 919.8,-543.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1046.8,-7.4607e-14 C1046.8,17.6731 1032.47,32 1014.8,32 C997.127,32 982.8,17.6731 982.8,-7.4607e-14 C982.8,-17.6731 997.127,-32 1014.8,-32 C1032.47,-32 1046.8,-17.6731 1046.8,-7.4607e-14 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M32,-603.8 C32,-586.127 17.6731,-571.8 0,-571.8 C-17.6731,-571.8 -32,-586.127 -32,-603.8 C-32,-621.473 -17.6731,-635.8 0,-635.8 C17.6731,-635.8 32,-621.473 32,-603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1046.8,-603.8 C1046.8,-586.127 1032.47,-571.8 1014.8,-571.8 C997.127,-571.8 982.8,-586.127 982.8,-603.8 C982.8,-621.473 997.127,-635.8 1014.8,-635.8 C1032.47,-635.8 1046.8,-621.473 1046.8,-603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-997.8,603.8 C-997.8,613.189 -1005.41,620.8 -1014.8,620.8 C-1024.19,620.8 -1031.8,613.189 -1031.8,603.8 C-1031.8,594.411 -1024.19,586.8 -1014.8,586.8 C-1005.41,586.8 -997.8,594.411 -997.8,603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M17,603.8 C17,613.189 9.38884,620.8 0,620.8 C-9.38884,620.8 -17,613.189 -17,603.8 C-17,594.411 -9.38884,586.8 0,586.8 C9.38884,586.8 17,594.411 17,603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1031.8,603.8 C1031.8,613.189 1024.19,620.8 1014.8,620.8 C1005.41,620.8 997.8,613.189 997.8,603.8 C997.8,594.411 1005.41,586.8 1014.8,586.8 C1024.19,586.8 1031.8,594.411 1031.8,603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-997.8,-7.10543e-14 C-997.8,9.38884 -1005.41,17 -1014.8,17 C-1024.19,17 -1031.8,9.38884 -1031.8,-7.10543e-14 C-1031.8,-9.38884 -1024.19,-17 -1014.8,-17 C-1005.41,-17 -997.8,-9.38884 -997.8,-7.10543e-14 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-997.8,-603.8 C-997.8,-594.411 -1005.41,-586.8 -1014.8,-586.8 C-1024.19,-586.8 -1031.8,-594.411 -1031.8,-603.8 C-1031.8,-613.189 -1024.19,-620.8 -1014.8,-620.8 C-1005.41,-620.8 -997.8,-613.189 -997.8,-603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-934.8,508.8 C-934.8,517.084 -928.084,523.8 -919.8,523.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-934.8,-508.8 L-934.8,508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-919.8,523.8 L919.8,523.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-919.8,-523.8 C-928.084,-523.8 -934.8,-517.084 -934.8,-508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M919.8,523.8 C928.084,523.8 934.8,517.084 934.8,508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M919.8,-523.8 L-919.8,-523.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M934.8,508.8 L934.8,-508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M934.8,-508.8 C934.8,-517.084 928.084,-523.8 919.8,-523.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1031.8,-7.10543e-14 C1031.8,9.38884 1024.19,17 1014.8,17 C1005.41,17 997.8,9.38884 997.8,-7.10543e-14 C997.8,-9.38884 1005.41,-17 1014.8,-17 C1024.19,-17 1031.8,-9.38884 1031.8,-7.10543e-14 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M17,-603.8 C17,-594.411 9.38884,-586.8 0,-586.8 C-9.38884,-586.8 -17,-594.411 -17,-603.8 C-17,-613.189 -9.38884,-620.8 0,-620.8 C9.38884,-620.8 17,-613.189 17,-603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M1031.8,-603.8 C1031.8,-594.411 1024.19,-586.8 1014.8,-586.8 C1005.41,-586.8 997.8,-594.411 997.8,-603.8 C997.8,-613.189 1005.41,-620.8 1014.8,-620.8 C1024.19,-620.8 1031.8,-613.189 1031.8,-603.8 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-954.8,508.8 L-934.8,508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-919.8,543.8 L-919.8,523.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-954.8,-508.8 L-934.8,-508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M919.8,543.8 L919.8,523.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-919.8,-543.8 L-919.8,-523.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M954.8,508.8 L934.8,508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M919.8,-543.8 L919.8,-523.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M954.8,-508.8 L934.8,-508.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,325.2,1533.8)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,325.2,246.2)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2434.8,1533.8)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2434.8,246.2)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,365.2,1493.8)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1380,1493.8)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2394.8,1493.8)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,365.2,890)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,365.2,286.2)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,460.2,1398.8)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,460.2,381.2)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2299.8,1398.8)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2299.8,381.2)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2394.8,890)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1380,286.2)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2394.8,286.2)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,1293.8,136.344)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">218,96</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-1094.8,-685.406 L1094.8,-685.406 M1094.8,643.8 L1094.8,-713.406 M-1094.8,643.8 L-1094.8,-713.406 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2474.8,204.594)">
+    <path d="M0,0 L-8,-1.33333 L-8,1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,285.2,204.594)">
+    <path d="M0,0 L8,1.33333 L8,-1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(0,-1,1,0,216.344,976.195)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">136,76</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-1095.41,683.8 L-1095.41,-683.8 M-1054.8,-683.8 L-1123.41,-683.8 M-1054.8,683.8 L-1123.41,683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,284.594,206.2)">
+    <path d="M0,0 L-1.33333,8 L1.33333,8 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,284.594,1573.8)">
+    <path d="M0,0 L1.33333,-8 L-1.33333,-8 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,1199.2,1256.34)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">Fenster 186,96</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-934.8,434.594 L934.8,434.594 M934.8,508.8 L934.8,406.594 M-934.8,508.8 L-934.8,406.594 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2314.8,1324.59)">
+    <path d="M0,0 L-8,-1.33333 L-8,1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,445.2,1324.59)">
+    <path d="M0,0 L8,1.33333 L8,-1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(0,-1,1,0,546.344,976.195)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">104,76</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-765.406,523.8 L-765.406,-523.8 M-919.8,-523.8 L-737.406,-523.8 M-919.8,523.8 L-737.406,523.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,614.594,366.2)">
+    <path d="M0,0 L-1.33333,8 L1.33333,8 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,614.594,1413.8)">
+    <path d="M0,0 L1.33333,-8 L-1.33333,-8 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,1293.8,376.344)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">202,96</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M-982.8,-445.406 L1046.8,-445.406 M1046.8,-603.8 L1046.8,-417.406 M-982.8,-603.8 L-982.8,-417.406 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2426.8,444.594)">
+    <path d="M0,0 L-8,-1.33333 L-8,1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,397.2,444.594)">
+    <path d="M0,0 L8,1.33333 L8,-1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(0,-1,1,0,2146.34,976.195)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">120,76</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1380,890)">
+    <path d="M834.594,-603.8 L834.594,603.8 M1046.8,603.8 L806.594,603.8 M1046.8,-603.8 L806.594,-603.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2214.59,1493.8)">
+    <path d="M0,0 L1.33333,-8 L-1.33333,-8 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2214.59,286.2)">
+    <path d="M0,0 L-1.33333,8 L1.33333,8 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M18,-643.8 L18,-683.8 L-18,-683.8 L-18,-643.8 L-18,643.8 L-18,683.8 L18,683.8 L18,643.8 L18,-643.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M-18,-643.8 L18,-643.8 L18,643.8 L-18,643.8 L-18,-643.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M-18,643.8 L18,643.8 L18,683.8 L-18,683.8 L-18,643.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M-18,-643.8 L18,-643.8 L18,-683.8 L-18,-683.8 L-18,-643.8 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M18,-643.8 L18,-683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M18,643.8 L18,683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M18,-643.8 L18,643.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M-18,-683.8 L18,-683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M-18,683.8 L18,683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M-18,-643.8 L-18,-683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M-18,643.8 L-18,683.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M-18,-643.8 L-18,643.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M-18,-643.8 L18,-643.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M-18,643.8 L18,643.8 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2628.64,856.344)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">3,6</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2550,890)">
+    <path d="M-34,34.5938 L170.43,34.5938 M18,-643.8 L18,62.5937 M-18,-643.8 L-18,62.5937 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2568,924.594)">
+    <path d="M0,0 L8,1.33333 L8,-1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2532,924.594)">
+    <path d="M0,0 L-8,-1.33333 L-8,1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,2850,1050)">
+    <path d="M-10,-400 L90,-300 L90,400 L-90,400 L-90,-240 L-50,-240 L-50,-400 L-10,-400 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2850,1050)">
+    <path d="M90,-300 L90,400 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2850,1050)">
+    <path d="M90,400 L-90,400 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2850,1050)">
+    <path d="M-90,-240 L-90,400 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2850,1050)">
+    <path d="M-50,-240 L-90,-240 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2850,1050)">
+    <path d="M-50,-400 L-50,-240 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2850,1050)">
+    <path d="M-10,-400 L-50,-400 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,2850,1050)">
+    <path d="M-10,-400 L90,-300 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2808.64,1086.34)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">3,6</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2850,1050)">
+    <path d="M-90,104.594 L90,104.594 M90,400 L90,76.5938 M-90,400 L-90,76.5938 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2940,1154.59)">
+    <path d="M0,0 L-8,-1.33333 L-8,1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2760,1154.59)">
+    <path d="M0,0 L8,1.33333 L8,-1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2763.64,981.344)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">0,8</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2850,1050)">
+    <path d="M-106,-0.40625 L5.42969,-0.40625 M-50,-240 L-50,27.5938 M-90,-240 L-90,27.5938 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2800,1049.59)">
+    <path d="M0,0 L8,1.33333 L8,-1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2760,1049.59)">
+    <path d="M0,0 L-8,-1.33333 L-8,1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(0,-1,1,0,2841.34,1057.36)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">3,2</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2850,1050)">
+    <path d="M59.5938,-416 L59.5937,16.1797 M-50,-240 L87.5938,-240 M-50,-400 L87.5938,-400 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2909.59,810)">
+    <path d="M0,0 L-1.33333,8 L1.33333,8 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,2909.59,650)">
+    <path d="M0,0 L1.33333,-8 L-1.33333,-8 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-650,450 L-650,-450 L650,-450 L650,450 L-650,450 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-430,225.9 C-430,239.707 -418.807,250.9 -405,250.9 L405,250.9 C418.807,250.9 430,239.707 430,225.9 L430,-220 C430,-233.807 418.807,-245 405,-245 L-405,-245 C-418.807,-245 -430,-233.807 -430,-220 L-430,225.9 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-492.4,25.5 L-467.4,25.5 L-467.4,-34.5 L-492.4,-34.5 L-492.4,25.5 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M467.4,25.5 L492.4,25.5 L492.4,-34.5 L467.4,-34.5 L467.4,25.5 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-650,450 L-650,-450 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-650,450 L650,450 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-650,-450 L650,-450 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M650,450 L650,-450 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-492.4,25.5 L-467.4,25.5 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-492.4,25.5 L-492.4,-34.5 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-467.4,25.5 L-467.4,-34.5 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-492.4,-34.5 L-467.4,-34.5 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-430,225.9 C-430,239.707 -418.807,250.9 -405,250.9 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-430,225.9 L-430,-220 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M405,250.9 L-405,250.9 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-405,-245 C-418.807,-245 -430,-233.807 -430,-220 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M405,250.9 C418.807,250.9 430,239.707 430,225.9 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M405,-245 L-405,-245 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M430,225.9 L430,-220 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M430,-220 C430,-233.807 418.807,-245 405,-245 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M467.4,25.5 L492.4,25.5 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M492.4,25.5 L492.4,-34.5 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M467.4,-34.5 L492.4,-34.5 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M467.4,25.5 L467.4,-34.5 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,595,2495.9)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,595,2050)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1405,2495.9)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#ffffff" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1405,2050)">
+    <path d="M0,17.5 L0,-17.5 M17.5,0 L-17.5,0 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,820.609,1835.97)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">Ausschnitt 172</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-430,-366.781 L430,-366.781 M430,-220 L430,-394.781 M-430,-220 L-430,-394.781 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1430,1903.22)">
+    <path d="M0,0 L-8,-1.33333 L-8,1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,570,1903.22)">
+    <path d="M0,0 L8,1.33333 L8,-1.33333 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(0,-1,1,0,346.344,2329.25)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">99,2</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,1000,2270)">
+    <path d="M-585.406,250.9 L-585.406,-245 M-405,-245 L-613.406,-245 M-405,250.9 L-613.406,250.9 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,414.594,2025)">
+    <path d="M0,0 L-1.33333,8 L1.33333,8 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#212529" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="3.5" transform="matrix(1,0,0,1,414.594,2520.9)">
+    <path d="M0,0 L1.33333,-8 L-1.33333,-8 L0,0 Z " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-492.96,235.113 L-507.249,210.364 L-250.052,-235.113 L492.96,-235.113 L507.249,-210.364 L250.052,235.113 L-492.96,235.113 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-507.249,210.364 L-250.052,-235.113 L492.96,-235.113 L235.763,210.364 L-507.249,210.364 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-415.858,135.821 L-231.877,-182.844 C-228.72,-188.311 -221.044,-192.743 -214.73,-192.743 L388.138,-192.743 C391.17,-192.743 393.475,-191.7 394.547,-189.844 L399.691,-180.934 C400.763,-179.078 400.513,-176.56 398.997,-173.934 L215.016,144.731 C211.86,150.198 204.183,154.63 197.87,154.63 L-404.999,154.63 C-408.03,154.63 -410.336,153.587 -411.408,151.731 L-416.551,142.821 C-417.623,140.965 -417.374,138.447 -415.858,135.821 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-415.858,135.821 L-231.877,-182.844 C-228.72,-188.311 -221.044,-192.743 -214.73,-192.743 L388.138,-192.743 C391.17,-192.743 393.475,-191.7 394.547,-189.844 C395.619,-187.987 395.369,-185.469 393.853,-182.844 L209.872,135.821 C206.716,141.288 199.039,145.721 192.726,145.721 L-410.143,145.721 C-413.174,145.721 -415.48,144.678 -416.551,142.821 C-417.623,140.965 -417.374,138.447 -415.858,135.821 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-356.56,102.41 C-359.322,107.194 -357.083,111.072 -351.559,111.072 L-345.843,111.072 L174.151,111.072 C179.675,111.072 186.392,107.194 189.154,102.41 L331.698,-144.483 L334.555,-149.433 C337.317,-154.217 335.078,-158.095 329.554,-158.095 L-196.155,-158.095 C-201.679,-158.095 -208.396,-154.217 -211.158,-149.433 L-356.56,102.41 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-345.843,111.072 L174.151,111.072 C179.675,111.072 186.392,107.194 189.154,102.41 L331.698,-144.483 C332.266,-145.468 332.36,-146.412 331.958,-147.108 C331.556,-147.804 330.691,-148.195 329.554,-148.195 L-196.155,-148.195 C-198.523,-148.195 -201.401,-146.533 -202.585,-144.483 L-347.987,107.36 C-348.555,108.345 -348.649,109.289 -348.247,109.985 C-347.845,110.681 -346.98,111.072 -345.843,111.072 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-492.96,235.113 L-507.249,210.364 L235.763,210.364 L250.052,235.113 L-492.96,235.113 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M250.052,235.113 L235.763,210.364 L492.96,-235.113 L507.249,-210.364 L250.052,235.113 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-404.999,154.63 L-410.143,145.721 L192.726,145.721 L197.87,154.63 L-404.999,154.63 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M329.554,-158.095 L-196.155,-158.095 L-196.155,-148.195 L329.554,-148.195 L329.554,-158.095 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M215.016,144.731 L209.872,135.821 L393.853,-182.844 L398.997,-173.934 L215.016,144.731 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-211.158,-149.433 L-356.56,102.41 L-347.987,107.36 L-202.585,-144.483 L-211.158,-149.433 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M374.421,-172.944 C376.946,-177.318 374.899,-180.864 369.848,-180.864 C364.798,-180.864 358.657,-177.318 356.131,-172.944 C353.606,-168.57 355.653,-165.025 360.704,-165.025 C361.545,-165.025 362.44,-165.125 363.365,-165.323 C366.854,-166.072 370.438,-168.141 372.832,-170.789 C373.465,-171.49 374,-172.216 374.421,-172.944 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-88.1326,125.922 C-85.6074,121.548 -87.6545,118.002 -92.705,118.002 C-97.7555,118.002 -103.897,121.548 -106.422,125.922 C-108.947,130.295 -106.9,133.841 -101.85,133.841 C-101.008,133.841 -100.113,133.741 -99.1889,133.542 C-95.6993,132.794 -92.1151,130.724 -89.7219,128.077 C-89.0881,127.375 -88.5533,126.65 -88.1326,125.922 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M201.871,125.922 C204.396,121.548 202.349,118.002 197.298,118.002 C192.248,118.002 186.106,121.548 183.581,125.922 C181.056,130.295 183.103,133.841 188.153,133.841 C188.995,133.841 189.89,133.741 190.814,133.542 C194.304,132.794 197.888,130.724 200.281,128.077 C200.915,127.375 201.45,126.65 201.871,125.922 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-291.861,-23.5113 C-289.336,-27.8852 -291.383,-31.4309 -296.433,-31.4309 C-301.484,-31.4309 -307.625,-27.8852 -310.15,-23.5113 C-312.676,-19.1374 -310.628,-15.5917 -305.578,-15.5917 C-304.737,-15.5917 -303.841,-15.6923 -302.917,-15.8905 C-299.427,-16.6393 -295.843,-18.7086 -293.45,-21.3563 C-292.816,-22.0575 -292.281,-22.7826 -291.861,-23.5113 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-205.586,-172.944 C-203.06,-177.318 -205.108,-180.864 -210.158,-180.864 C-215.209,-180.864 -221.35,-177.318 -223.875,-172.944 C-226.4,-168.57 -224.353,-165.025 -219.303,-165.025 C-218.461,-165.025 -217.566,-165.125 -216.642,-165.323 C-213.152,-166.072 -209.568,-168.141 -207.175,-170.789 C-206.541,-171.49 -206.006,-172.216 -205.586,-172.944 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M288.146,-23.5113 C290.671,-27.8852 288.624,-31.4309 283.573,-31.4309 C278.523,-31.4309 272.381,-27.8852 269.856,-23.5113 C267.331,-19.1374 269.378,-15.5917 274.429,-15.5917 C275.27,-15.5917 276.165,-15.6923 277.089,-15.8905 C280.579,-16.6393 284.163,-18.7086 286.556,-21.3563 C287.19,-22.0575 287.725,-22.7826 288.146,-23.5113 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M84.4176,-172.944 C86.9428,-177.318 84.8957,-180.864 79.8452,-180.864 C74.7947,-180.864 68.6533,-177.318 66.1281,-172.944 C63.6028,-168.57 65.6499,-165.025 70.7004,-165.025 C71.5418,-165.025 72.4372,-165.125 73.3613,-165.323 C76.8509,-166.072 80.4351,-168.141 82.8283,-170.789 C83.4621,-171.49 83.9969,-172.216 84.4176,-172.944 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-378.136,125.922 C-375.611,121.548 -377.658,118.002 -382.708,118.002 C-387.759,118.002 -393.9,121.548 -396.425,125.922 C-398.951,130.295 -396.904,133.841 -391.853,133.841 C-391.012,133.841 -390.116,133.741 -389.192,133.542 C-385.703,132.794 -382.118,130.724 -379.725,128.077 C-379.091,127.375 -378.557,126.65 -378.136,125.922 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M215.016,144.731 L209.872,135.821 C206.716,141.288 199.039,145.721 192.726,145.721 L197.87,154.63 C204.183,154.63 211.86,150.198 215.016,144.731 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M372.832,-170.789 C373.465,-171.49 374,-172.216 374.421,-172.944 C376.946,-177.318 374.899,-180.864 369.848,-180.864 C364.798,-180.864 358.657,-177.318 356.131,-172.944 C353.606,-168.57 355.653,-165.025 360.704,-165.025 C361.545,-165.025 362.44,-165.125 363.365,-165.323 C362.874,-165.535 362.5,-165.853 362.267,-166.257 C361.318,-167.9 362.856,-170.564 365.702,-172.207 C368.548,-173.85 371.624,-173.85 372.572,-172.207 C372.806,-171.803 372.894,-171.32 372.832,-170.789 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M200.281,128.077 C200.915,127.375 201.45,126.65 201.871,125.922 C204.396,121.548 202.349,118.002 197.298,118.002 C192.248,118.002 186.106,121.548 183.581,125.922 C181.056,130.295 183.103,133.841 188.153,133.841 C188.995,133.841 189.89,133.741 190.814,133.542 C190.323,133.331 189.95,133.013 189.716,132.609 C188.768,130.966 190.306,128.302 193.152,126.659 C195.997,125.016 199.073,125.016 200.022,126.659 C200.255,127.063 200.344,127.545 200.281,128.077 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-379.725,128.077 C-379.091,127.375 -378.557,126.65 -378.136,125.922 C-375.611,121.548 -377.658,118.002 -382.708,118.002 C-387.759,118.002 -393.9,121.548 -396.425,125.922 C-398.951,130.295 -396.904,133.841 -391.853,133.841 C-391.012,133.841 -390.116,133.741 -389.192,133.542 C-389.683,133.331 -390.057,133.013 -390.29,132.609 C-391.239,130.966 -389.701,128.302 -386.855,126.659 C-384.009,125.016 -380.933,125.016 -379.985,126.659 C-379.751,127.063 -379.663,127.545 -379.725,128.077 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-293.45,-21.3563 C-292.816,-22.0575 -292.281,-22.7826 -291.861,-23.5113 C-289.336,-27.8852 -291.383,-31.4309 -296.433,-31.4309 C-301.484,-31.4309 -307.625,-27.8852 -310.15,-23.5113 C-312.676,-19.1374 -310.628,-15.5917 -305.578,-15.5917 C-304.737,-15.5917 -303.841,-15.6923 -302.917,-15.8905 C-303.408,-16.1021 -303.782,-16.4198 -304.015,-16.824 C-304.964,-18.467 -303.426,-21.1309 -300.58,-22.774 C-297.734,-24.417 -294.658,-24.417 -293.709,-22.774 C-293.476,-22.3698 -293.388,-21.8874 -293.45,-21.3563 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-89.7219,128.077 C-89.0881,127.375 -88.5533,126.65 -88.1326,125.922 C-85.6074,121.548 -87.6545,118.002 -92.705,118.002 C-97.7555,118.002 -103.897,121.548 -106.422,125.922 C-108.947,130.295 -106.9,133.841 -101.85,133.841 C-101.008,133.841 -100.113,133.741 -99.1889,133.542 C-99.6799,133.331 -100.054,133.013 -100.287,132.609 C-101.236,130.966 -99.6976,128.302 -96.8517,126.659 C-94.0059,125.016 -90.9299,125.016 -89.9812,126.659 C-89.7479,127.063 -89.6596,127.545 -89.7219,128.077 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M82.8283,-170.789 C83.4621,-171.49 83.9969,-172.216 84.4176,-172.944 C86.9428,-177.318 84.8957,-180.864 79.8452,-180.864 C74.7947,-180.864 68.6533,-177.318 66.1281,-172.944 C63.6028,-168.57 65.6499,-165.025 70.7004,-165.025 C71.5418,-165.025 72.4372,-165.125 73.3613,-165.323 C72.8703,-165.535 72.4967,-165.853 72.2633,-166.257 C71.3147,-167.9 72.8527,-170.564 75.6985,-172.207 C78.5443,-173.85 81.6204,-173.85 82.569,-172.207 C82.8024,-171.803 82.8906,-171.32 82.8283,-170.789 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M286.556,-21.3563 C287.19,-22.0575 287.725,-22.7826 288.146,-23.5113 C290.671,-27.8852 288.624,-31.4309 283.573,-31.4309 C278.523,-31.4309 272.381,-27.8852 269.856,-23.5113 C267.331,-19.1374 269.378,-15.5917 274.429,-15.5917 C275.27,-15.5917 276.165,-15.6923 277.089,-15.8905 C276.598,-16.1021 276.225,-16.4198 275.991,-16.824 C275.043,-18.467 276.581,-21.1309 279.427,-22.774 C282.272,-24.417 285.349,-24.417 286.297,-22.774 C286.531,-22.3698 286.619,-21.8874 286.556,-21.3563 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-207.175,-170.789 C-206.541,-171.49 -206.006,-172.216 -205.586,-172.944 C-203.06,-177.318 -205.108,-180.864 -210.158,-180.864 C-215.209,-180.864 -221.35,-177.318 -223.875,-172.944 C-226.4,-168.57 -224.353,-165.025 -219.303,-165.025 C-218.461,-165.025 -217.566,-165.125 -216.642,-165.323 C-217.133,-165.535 -217.507,-165.853 -217.74,-166.257 C-218.689,-167.9 -217.151,-170.564 -214.305,-172.207 C-211.459,-173.85 -208.383,-173.85 -207.434,-172.207 C-207.201,-171.803 -207.113,-171.32 -207.175,-170.789 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-196.155,-158.095 C-201.679,-158.095 -208.396,-154.217 -211.158,-149.433 L-202.585,-144.483 C-201.401,-146.533 -198.523,-148.195 -196.155,-148.195 L-196.155,-158.095 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M331.698,-144.483 L334.555,-149.433 C337.317,-154.217 335.078,-158.095 329.554,-158.095 L329.554,-148.195 C330.691,-148.195 331.556,-147.804 331.958,-147.108 C332.36,-146.412 332.266,-145.468 331.698,-144.483 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-356.56,102.41 C-359.322,107.194 -357.083,111.072 -351.559,111.072 L-345.843,111.072 C-346.98,111.072 -347.845,110.681 -348.247,109.985 C-348.649,109.289 -348.555,108.345 -347.987,107.36 L-356.56,102.41 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-99.1889,133.542 C-95.6993,132.794 -92.1151,130.724 -89.7219,128.077 C-89.6596,127.545 -89.7479,127.063 -89.9812,126.659 C-90.9299,125.016 -94.0059,125.016 -96.8517,126.659 C-99.6976,128.302 -101.236,130.966 -100.287,132.609 C-100.054,133.013 -99.6799,133.331 -99.1889,133.542 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-216.642,-165.323 C-213.152,-166.072 -209.568,-168.141 -207.175,-170.789 C-207.113,-171.32 -207.201,-171.803 -207.434,-172.207 C-208.383,-173.85 -211.459,-173.85 -214.305,-172.207 C-217.151,-170.564 -218.689,-167.9 -217.74,-166.257 C-217.507,-165.853 -217.133,-165.535 -216.642,-165.323 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M277.089,-15.8905 C280.579,-16.6393 284.163,-18.7086 286.556,-21.3563 C286.619,-21.8874 286.531,-22.3698 286.297,-22.774 C285.349,-24.417 282.272,-24.417 279.427,-22.774 C276.581,-21.1309 275.043,-18.467 275.991,-16.824 C276.225,-16.4198 276.598,-16.1021 277.089,-15.8905 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M363.365,-165.323 C366.854,-166.072 370.438,-168.141 372.832,-170.789 C372.894,-171.32 372.806,-171.803 372.572,-172.207 C371.624,-173.85 368.548,-173.85 365.702,-172.207 C362.856,-170.564 361.318,-167.9 362.267,-166.257 C362.5,-165.853 362.874,-165.535 363.365,-165.323 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-302.917,-15.8905 C-299.427,-16.6393 -295.843,-18.7086 -293.45,-21.3563 C-293.388,-21.8874 -293.476,-22.3698 -293.709,-22.774 C-294.658,-24.417 -297.734,-24.417 -300.58,-22.774 C-303.426,-21.1309 -304.964,-18.467 -304.015,-16.824 C-303.782,-16.4198 -303.408,-16.1021 -302.917,-15.8905 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M73.3613,-165.323 C76.8509,-166.072 80.4351,-168.141 82.8283,-170.789 C82.8906,-171.32 82.8024,-171.803 82.569,-172.207 C81.6204,-173.85 78.5443,-173.85 75.6985,-172.207 C72.8527,-170.564 71.3147,-167.9 72.2633,-166.257 C72.4967,-165.853 72.8703,-165.535 73.3613,-165.323 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M190.814,133.542 C194.304,132.794 197.888,130.724 200.281,128.077 C200.344,127.545 200.255,127.063 200.022,126.659 C199.073,125.016 195.997,125.016 193.152,126.659 C190.306,128.302 188.768,130.966 189.716,132.609 C189.95,133.013 190.323,133.331 190.814,133.542 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-389.192,133.542 C-385.703,132.794 -382.118,130.724 -379.725,128.077 C-379.663,127.545 -379.751,127.063 -379.985,126.659 C-380.933,125.016 -384.009,125.016 -386.855,126.659 C-389.701,128.302 -391.239,130.966 -390.29,132.609 C-390.057,133.013 -389.683,133.331 -389.192,133.542 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-411.408,151.731 L-416.551,142.821 C-415.48,144.678 -413.174,145.721 -410.143,145.721 L-404.999,154.63 C-408.03,154.63 -410.336,153.587 -411.408,151.731 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="#f1f3f5" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M398.997,-173.934 L393.853,-182.844 C395.369,-185.469 395.619,-187.987 394.547,-189.844 L399.691,-180.934 C400.763,-179.078 400.513,-176.56 398.997,-173.934 Z " fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-492.96,235.113 L-507.249,210.364 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-507.249,210.364 L-250.052,-235.113 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-492.96,235.113 L250.052,235.113 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M250.052,235.113 L235.763,210.364 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-507.249,210.364 L235.763,210.364 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-250.052,-235.113 L492.96,-235.113 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M235.763,210.364 L492.96,-235.113 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M507.249,-210.364 L492.96,-235.113 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M250.052,235.113 L507.249,-210.364 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-415.858,135.821 L-231.877,-182.844 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-415.858,135.821 C-417.374,138.447 -417.623,140.965 -416.551,142.821 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-416.551,142.821 C-415.48,144.678 -413.174,145.721 -410.143,145.721 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-231.877,-182.844 C-228.72,-188.311 -221.044,-192.743 -214.73,-192.743 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-410.143,145.721 L192.726,145.721 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-214.73,-192.743 L388.138,-192.743 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M209.872,135.821 C206.716,141.288 199.039,145.721 192.726,145.721 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M393.853,-182.844 C395.369,-185.469 395.619,-187.987 394.547,-189.844 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M394.547,-189.844 C393.475,-191.7 391.17,-192.743 388.138,-192.743 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M209.872,135.821 L393.853,-182.844 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-378.136,125.922 C-375.611,121.548 -377.658,118.002 -382.708,118.002 C-387.759,118.002 -393.9,121.548 -396.425,125.922 C-398.951,130.295 -396.904,133.841 -391.853,133.841 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-391.853,133.841 C-386.803,133.841 -380.661,130.295 -378.136,125.922 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-88.1326,125.922 C-85.6074,121.548 -87.6545,118.002 -92.705,118.002 C-97.7555,118.002 -103.897,121.548 -106.422,125.922 C-108.947,130.295 -106.9,133.841 -101.85,133.841 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-101.85,133.841 C-96.7993,133.841 -90.6579,130.295 -88.1326,125.922 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M201.871,125.922 C204.396,121.548 202.349,118.002 197.298,118.002 C192.248,118.002 186.106,121.548 183.581,125.922 C181.056,130.295 183.103,133.841 188.153,133.841 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M188.153,133.841 C193.204,133.841 199.345,130.295 201.871,125.922 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-291.861,-23.5113 C-289.336,-27.8852 -291.383,-31.4309 -296.433,-31.4309 C-301.484,-31.4309 -307.625,-27.8852 -310.15,-23.5113 C-312.676,-19.1374 -310.628,-15.5917 -305.578,-15.5917 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-305.578,-15.5917 C-300.527,-15.5917 -294.386,-19.1374 -291.861,-23.5113 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-205.586,-172.944 C-203.06,-177.318 -205.108,-180.864 -210.158,-180.864 C-215.209,-180.864 -221.35,-177.318 -223.875,-172.944 C-226.4,-168.57 -224.353,-165.025 -219.303,-165.025 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-219.303,-165.025 C-214.252,-165.025 -208.111,-168.57 -205.586,-172.944 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-356.56,102.41 C-359.322,107.194 -357.083,111.072 -351.559,111.072 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-211.158,-149.433 L-356.56,102.41 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-351.559,111.072 L174.151,111.072 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-196.155,-158.095 C-201.679,-158.095 -208.396,-154.217 -211.158,-149.433 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M174.151,111.072 C179.675,111.072 186.392,107.194 189.154,102.41 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M329.554,-158.095 L-196.155,-158.095 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M189.154,102.41 L334.555,-149.433 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M334.555,-149.433 C337.317,-154.217 335.078,-158.095 329.554,-158.095 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M288.146,-23.5113 C290.671,-27.8852 288.624,-31.4309 283.573,-31.4309 C278.523,-31.4309 272.381,-27.8852 269.856,-23.5113 C267.331,-19.1374 269.378,-15.5917 274.429,-15.5917 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M274.429,-15.5917 C279.479,-15.5917 285.62,-19.1374 288.146,-23.5113 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M84.4176,-172.944 C86.9428,-177.318 84.8957,-180.864 79.8452,-180.864 C74.7947,-180.864 68.6533,-177.318 66.1281,-172.944 C63.6028,-168.57 65.6499,-165.025 70.7004,-165.025 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M70.7004,-165.025 C75.751,-165.025 81.8923,-168.57 84.4176,-172.944 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M374.421,-172.944 C376.946,-177.318 374.899,-180.864 369.848,-180.864 C364.798,-180.864 358.657,-177.318 356.131,-172.944 C353.606,-168.57 355.653,-165.025 360.704,-165.025 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M360.704,-165.025 C365.754,-165.025 371.896,-168.57 374.421,-172.944 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-411.408,151.731 C-410.336,153.587 -408.03,154.63 -404.999,154.63 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-404.999,154.63 L197.87,154.63 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M215.016,144.731 C211.86,150.198 204.183,154.63 197.87,154.63 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M398.997,-173.934 C400.513,-176.56 400.763,-179.078 399.691,-180.934 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M215.016,144.731 L398.997,-173.934 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-379.725,128.077 C-379.663,127.545 -379.751,127.063 -379.985,126.659 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-379.985,126.659 C-380.933,125.016 -384.009,125.016 -386.855,126.659 C-389.701,128.302 -391.239,130.966 -390.29,132.609 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-390.29,132.609 C-390.057,133.013 -389.683,133.331 -389.192,133.542 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-89.7219,128.077 C-89.6596,127.545 -89.7479,127.063 -89.9812,126.659 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-89.9812,126.659 C-90.9299,125.016 -94.0059,125.016 -96.8517,126.659 C-99.6976,128.302 -101.236,130.966 -100.287,132.609 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-100.287,132.609 C-100.054,133.013 -99.6799,133.331 -99.1889,133.542 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M200.281,128.077 C200.344,127.545 200.255,127.063 200.022,126.659 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M200.022,126.659 C199.073,125.016 195.997,125.016 193.152,126.659 C190.306,128.302 188.768,130.966 189.716,132.609 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M189.716,132.609 C189.95,133.013 190.323,133.331 190.814,133.542 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-293.45,-21.3563 C-293.388,-21.8874 -293.476,-22.3698 -293.709,-22.774 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-293.709,-22.774 C-294.658,-24.417 -297.734,-24.417 -300.58,-22.774 C-303.426,-21.1309 -304.964,-18.467 -304.015,-16.824 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-304.015,-16.824 C-303.782,-16.4198 -303.408,-16.1021 -302.917,-15.8905 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-207.175,-170.789 C-207.113,-171.32 -207.201,-171.803 -207.434,-172.207 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-207.434,-172.207 C-208.383,-173.85 -211.459,-173.85 -214.305,-172.207 C-217.151,-170.564 -218.689,-167.9 -217.74,-166.257 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-217.74,-166.257 C-217.507,-165.853 -217.133,-165.535 -216.642,-165.323 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-347.987,107.36 C-348.555,108.345 -348.649,109.289 -348.247,109.985 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-348.247,109.985 C-347.845,110.681 -346.98,111.072 -345.843,111.072 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-202.585,-144.483 L-347.987,107.36 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-196.155,-148.195 C-198.523,-148.195 -201.401,-146.533 -202.585,-144.483 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M329.554,-148.195 L-196.155,-148.195 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M331.698,-144.483 C332.266,-145.468 332.36,-146.412 331.958,-147.108 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M331.958,-147.108 C331.556,-147.804 330.691,-148.195 329.554,-148.195 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M286.556,-21.3563 C286.619,-21.8874 286.531,-22.3698 286.297,-22.774 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M286.297,-22.774 C285.349,-24.417 282.272,-24.417 279.427,-22.774 C276.581,-21.1309 275.043,-18.467 275.991,-16.824 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M275.991,-16.824 C276.225,-16.4198 276.598,-16.1021 277.089,-15.8905 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M82.8283,-170.789 C82.8906,-171.32 82.8024,-171.803 82.569,-172.207 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M82.569,-172.207 C81.6204,-173.85 78.5443,-173.85 75.6985,-172.207 C72.8527,-170.564 71.3147,-167.9 72.2633,-166.257 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M72.2633,-166.257 C72.4967,-165.853 72.8703,-165.535 73.3613,-165.323 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M372.832,-170.789 C372.894,-171.32 372.806,-171.803 372.572,-172.207 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M372.572,-172.207 C371.624,-173.85 368.548,-173.85 365.702,-172.207 C362.856,-170.564 361.318,-167.9 362.267,-166.257 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M362.267,-166.257 C362.5,-165.853 362.874,-165.535 363.365,-165.323 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-411.408,151.731 L-416.551,142.821 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M399.691,-180.934 L394.547,-189.844 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-404.999,154.63 L-410.143,145.721 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M197.87,154.63 L192.726,145.721 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M215.016,144.731 L209.872,135.821 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M398.997,-173.934 L393.853,-182.844 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-356.56,102.41 L-347.987,107.36 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-211.158,-149.433 L-202.585,-144.483 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-196.155,-158.095 L-196.155,-148.195 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M329.554,-158.095 L329.554,-148.195 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-346.844,109.34 L-347.987,107.36 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-201.442,-142.503 L-202.585,-144.483 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M-195.012,-146.216 L-196.155,-148.195 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="round" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="7" transform="matrix(1,0,0,1,3500,920)">
+    <path d="M330.697,-146.216 L329.554,-148.195 " fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,495.672,108.5)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">Klemmrahmen 1:1</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#000000" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,495.672,108.5)">
+    <text fill="#000000" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" x="441.234" xml:space="preserve" y="47.625"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2652.71,386)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="34" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="35.5469">Profil Lippe 5:1</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2652.71,386)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="34" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="75.5469">Tasche 0,8 (Glas 1,0 -> 0,2 Vorspannung)</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2652.71,386)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="34" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="115.547">Lippe 2,8 / Fase 2x45° / Überdeckung Glas 3 mm / Band 13 mm</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#000000" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2652.71,386)">
+    <text fill="#000000" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" x="1087.16" xml:space="preserve" y="115.547"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,297.664,1658.5)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="47" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="47.625">Panelbrett-Ausschnitt 1:2</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#000000" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,297.664,1658.5)">
+    <text fill="#000000" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" x="597.25" xml:space="preserve" y="47.625"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="34.625">HINWEISE / DRUCK + MONTAGE (Rev B 13.12.26)</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="73.625">Material: PETG schwarz (nicht PLA, Wohnmobil >50 °C), 100 % Füllung</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="112.625">Schichthöhe 0,2 mm, 4 Perimeter, Vorderseite aufs Bett, ohne Stützen</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="190.625">Panelbrett 10 mm: bisherigen Ausschnitt 172 x 93 unten um</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="229.625">6,2 mm erweitern -> 172 x 99,2, Ecken R5</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="268.625">2 Griffmulden 12 x 5 x 2 tief links/rechts, 3 mm unter Glaskante</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="346.625">Sensorboard auf 4 Gewindebolzen M3 x 8 in den Display-Laschen</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="385.625">Kabel vor dem Einsetzen anstecken (Reserve 15-20 cm)</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="424.625">Display einsetzen, Glas liegt auf dem Holz</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="463.625">Rahmen auflegen, 8 Löcher vorbohren, 8x Spax 3,0 x 12 Senkkopf</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="502.625">(3,6 Rahmen + 10 Holz: 16 mm würden hinten durchstehen)</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="541.625">Ausbau: Rahmen ab, Glas an den Griffmulden herausheben</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="580.625">Schwarzer Glasrand (>11 mm) bleibt als Touchfläche frei</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="33" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="619.625">Allgemeintoleranz ISO 2768-m</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#000000" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2712.05,1474)">
+    <text fill="#000000" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" x="508.766" xml:space="preserve" y="619.625"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2858.69,2331)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="30" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="31.8438">© 2026 Hajo Harms · Lizenz: CERN-OHL-P v2</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2858.69,2331)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="30" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="66.8438">https://ohwr.org/cern_ohl_p_v2.txt</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#000000" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2858.69,2331)">
+    <text fill="#000000" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" x="514.734" xml:space="preserve" y="66.8438"/>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#212529" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2328.2,2626)">
+    <text fill="#212529" fill-opacity="1" font-family="DejaVu Sans" font-size="34" font-style="normal" font-weight="400" stroke="none" x="4" xml:space="preserve" y="35.5469">Lizenz: CERN-OHL-P v2</text>
+   </g>
+   <g fill="none" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="#000000" stroke-linecap="square" stroke-linejoin="bevel" stroke-opacity="1" stroke-width="1" transform="matrix(1,0,0,1,2328.2,2626)">
+    <text fill="#000000" fill-opacity="1" font-family="Ubuntu Sans" font-size="38.8056" font-style="normal" font-weight="400" stroke="none" x="396.172" xml:space="preserve" y="35.5469"/>
+   </g>
+  </g>
+ </g>
+</svg>

@@ -8,7 +8,7 @@ Kabelnuten 3 × 3 mm auf der Unterseite, JST-XH-Stecker (B4B-XH-A) bündig an de
 | `Gaswaage.FCStd` | FreeCAD-Modell mit Zeichnungsblatt |
 | `Gaswaage_Zeichnung.pdf/.svg` | Fertigungszeichnung A3 |
 | `Gaswaage_Trespaplatte.step` | Platte für die CNC-Fräse |
-| `Gaswaage_Verdrahtung.xlsx` | Verdrahtung, Steckerbelegung, Adern pro Nut |
+| `Gaswaage_Verdrahtung.pdf/.svg` | Verdrahtungsplan A4 (schematisch): Wägezellen, Adern, Steckerbelegung |
 
 ## Lizenz
 
