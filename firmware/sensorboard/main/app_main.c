@@ -6,6 +6,8 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <inttypes.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_log.h"
@@ -23,6 +25,8 @@
 #include "network/espnow_modem.h"
 #include "network/wifi/sensor_wifi.h"
 #include "network/wifi/sensor_http.h"
+#include "network/ota_update.h"
+#include "esp_core_dump.h"
 #include "network/ble_manager.h"
 #include "network/gasbee_ble_scanner.h"
 #include "network/gasbee_gatt_cal.h"
@@ -126,16 +130,37 @@ static void pwr_12v_on_early(void)
              SENSOR_PWR_12V_ON_GPIO, SENSOR_PWR_12V_PULSE_MS);
 }
 
+/* Gibt es einen Core Dump vom letzten Absturz? Kurzfassung ins Log (WARN, also immer
+ * sichtbar). Das Abbild bleibt stehen, damit es per idf.py coredump-info vollständig
+ * gelesen werden kann; der nächste Absturz überschreibt es. */
+static void coredump_report(void)
+{
+    if (esp_core_dump_image_check() != ESP_OK) return;
+    esp_core_dump_summary_t *sum = calloc(1, sizeof(*sum));
+    if (!sum) return;
+    if (esp_core_dump_get_summary(sum) == ESP_OK) {
+        char bt[16 * 11 + 1] = "";
+        size_t n = 0;
+        for (uint32_t i = 0; i < sum->exc_bt_info.depth && i < 16 && n < sizeof(bt) - 12; i++) {
+            n += snprintf(bt + n, sizeof(bt) - n, " 0x%08" PRIx32, sum->exc_bt_info.bt[i]);
+        }
+        ESP_LOGW(TAG, "Core Dump vom letzten Absturz: Task '%s' PC 0x%08" PRIx32 " Backtrace:%s%s",
+                 sum->exc_task, sum->exc_pc, bt, sum->exc_bt_info.corrupted ? " (unvollständig)" : "");
+    }
+    free(sum);
+}
+
 void app_main(void)
 {
     sensor_log_init();
     ESP_LOGI(TAG, "Platine Rev %d (12V EIN=GPIO%d, AUS=GPIO%d)",
              SENSOR_BOARD_REV, SENSOR_PWR_12V_ON_GPIO, SENSOR_PWR_12V_OFF_GPIO);
 
-    /* Display 5V sperren – GPIO7 OUTPUT LOW: Q5 (2N7002) sperrt → Q4 (AO3401A) sperrt.
-     * Nach Deep Sleep: RTC-Hold aufheben, dann normalen GPIO-Modus zurücksetzen. */
-    rtc_gpio_hold_dis(SENSOR_DISPLAY_PWR_GPIO);
-    rtc_gpio_deinit(SENSOR_DISPLAY_PWR_GPIO);
+    /* Software-Neustart (esp_restart, nur im OTA-Update: neues Image oder Rollback,
+     * network/ota_update.c): Display-5V über den Reset halten (s. u.). Ob das Board
+     * wach bleibt, entscheidet deep_sleep_is_cold_boot(): nur Einschalten, Unterspannung
+     * und Deep-Sleep ohne Touch gehen in den Kaltstart-Schlaf. */
+    const bool sw_restart = (esp_reset_reason() == ESP_RST_SW);
 
     /* GPIO11/12 (12V EIN/AUS) werden in deep_sleep.c per gpio_hold_en() ein-
      * gefroren (sowohl beim Touch- als auch beim Cold-Sleep-Pfad).
@@ -150,6 +175,7 @@ void app_main(void)
      * Freigabe mehr. */
     gpio_hold_dis(SENSOR_PWR_12V_ON_GPIO);
     gpio_hold_dis(SENSOR_PWR_12V_OFF_GPIO);
+
     gpio_config_t disp_cfg = {
         .pin_bit_mask = BIT64(SENSOR_DISPLAY_PWR_GPIO),
         .mode         = GPIO_MODE_OUTPUT,
@@ -157,8 +183,22 @@ void app_main(void)
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
         .intr_type    = GPIO_INTR_DISABLE,
     };
-    gpio_config(&disp_cfg);
-    gpio_set_level(SENSOR_DISPLAY_PWR_GPIO, 0);  /* LOW → Q5 aus → Display AUS */
+    if (sw_restart) {
+        /* ota_update.c hält GPIO7 per gpio_hold_en() auf HIGH, damit das Display
+         * (es führt das Update gerade durch) über den Neustart Strom behält.
+         * Pegel erst auf HIGH vorbereiten, dann den Hold lösen – kein Aus-Puls. */
+        gpio_config(&disp_cfg);
+        gpio_set_level(SENSOR_DISPLAY_PWR_GPIO, 1);
+        gpio_hold_dis(SENSOR_DISPLAY_PWR_GPIO);
+        ESP_LOGI(TAG, "Software-Neustart (OTA): Display bleibt an, kein Kaltstart-Schlaf");
+    } else {
+        /* Display 5V sperren – GPIO7 OUTPUT LOW: Q5 (2N7002) sperrt → Q4 (AO3401A) sperrt.
+         * Nach Deep Sleep: RTC-Hold aufheben, dann normalen GPIO-Modus zurücksetzen. */
+        rtc_gpio_hold_dis(SENSOR_DISPLAY_PWR_GPIO);
+        rtc_gpio_deinit(SENSOR_DISPLAY_PWR_GPIO);
+        gpio_config(&disp_cfg);
+        gpio_set_level(SENSOR_DISPLAY_PWR_GPIO, 0);  /* LOW → Q5 aus → Display AUS */
+    }
     /* GPIO13 (N-Kanal MOSFET Radio): OUTPUT LOW = sicher aus (kein passiver Pulldown in Hardware) */
     gpio_config_t mm_cfg = {
         .pin_bit_mask = BIT64(SENSOR_MULTIMEDIA_PWR_GPIO),
@@ -187,9 +227,13 @@ void app_main(void)
     deep_sleep_init();
 
     // ── Wakeup-Behandlung ────────────────────────────────────────────
-    bool is_touch_wakeup = deep_sleep_wakeup_by_touch();
-    if (is_touch_wakeup) {
+    ESP_LOGW(TAG, "Startgrund: %s (esp_reset_reason %d)",
+             deep_sleep_reset_reason_code(), (int)esp_reset_reason());
+    coredump_report();
+    if (deep_sleep_wakeup_by_touch()) {
         ESP_LOGI(TAG, "Touch-Wakeup erkannt");
+    } else if (!deep_sleep_is_cold_boot()) {
+        ESP_LOGW(TAG, "Kein Kaltstart (%s) → wach bleiben wie nach Touch", deep_sleep_reset_reason_code());
     } else {
         deep_sleep_enter_cold();
         /* Kehrt nicht zurück */
@@ -213,6 +257,9 @@ void app_main(void)
 
     // Dynamische Taktanpassung (Eco-Modus selbst steuert espnow_modem über power_mode_tick)
     power_mode_init();
+
+    // Frisch per OTA installiert? → Bestätigung durch ersten Display-Frame abwarten (sonst Rollback)
+    ota_update_boot_check();
 
     // WiFi-Verbindung zum RUTX11 herstellen (im Eco-Modus getrennt, s. power_mode.c)
     esp_err_t wifi_err = sensor_wifi_init();
@@ -291,6 +338,9 @@ void app_main(void)
     if (bno_err != ESP_OK) {
         ESP_LOGW(TAG, "BNO055 nicht aktiv (err=%s)", esp_err_to_name(bno_err));
     }
+
+    // Alles eingerichtet → Topics frei, OTA-Bestätigung erst jetzt möglich (beim ersten Display-Frame)
+    espnow_modem_set_sensors_ready();
 
     // Touch-Debug-Monitor (nur Log-Ausgabe, keine Aktion)
     deep_sleep_start_monitor();

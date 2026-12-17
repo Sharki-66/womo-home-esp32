@@ -15,7 +15,7 @@ Das Sensorboard ist das sensorische Herzstück des digitalen Wohnmobil-Cockpits.
 | Sensordaten erfassen (Klima, IMU, Gas, Batterie, Tank, Strom) | ✅ |
 | ESP-NOW → Display (JSON Topic-basiert, ersetzt RS485 seit 2026-06) | ✅ |
 | Steuerung 12V Bordnetz + Multimedia-Relais | ✅ |
-| Web-Dashboard (HTTP, SPIFFS, mDNS) | ✅ |
+| Web-Dashboard (HTTP, eingebettete Dateien, mDNS) | ✅ |
 | GasBee BLE (passiver Scan Advertising v1, GATT nur zur Kalibrierung) | ✅ |
 | Deep-Sleep + Touch-Wakeup | ✅ |
 | NTP + RTC-Sync (PCF8523) | ✅ |

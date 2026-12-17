@@ -96,6 +96,21 @@ bool womo_weather_http_is_running(void);
 void womo_weather_http_set_location(double lat, double lon);
 
 /**
+ * @brief Standort von Hand (womo_place) setzen oder löschen (valid=false).
+ *
+ * Rangfolge der Position: Live-GPS (womo_weather_http_set_location) >
+ * Standort von Hand > letzte GPS-Position aus NVS. Ändert sich die genutzte
+ * Position, wird sofort neu abgerufen. Thread-safe.
+ */
+void womo_weather_http_set_manual_location(bool valid, double lat, double lon);
+
+/**
+ * @brief Live-GPS verwerfen (Router-Typ „kein Router“): ab jetzt gilt der
+ * Standort von Hand bzw. die NVS-Position.
+ */
+void womo_weather_http_clear_live(void);
+
+/**
  * @brief Vorgemerkte Position ins NVS schreiben (nur bei Bewegung > ~550 m).
  * Nur aus Task mit internem Stack aufrufen (LVGL-Task, ui_update_timer_cb).
  */

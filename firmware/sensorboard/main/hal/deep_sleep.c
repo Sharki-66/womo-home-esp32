@@ -7,6 +7,7 @@
 #include "deep_sleep.h"
 #include "sensor_config.h"
 #include "esp_sleep.h"
+#include "esp_system.h"
 #include "esp_log.h"
 #include "driver/gpio.h"
 #include "driver/rtc_io.h"
@@ -100,6 +101,37 @@ void deep_sleep_start_monitor(void)
 bool deep_sleep_wakeup_by_touch(void)
 {
     return esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_TOUCHPAD;
+}
+
+bool deep_sleep_is_cold_boot(void)
+{
+    switch (esp_reset_reason()) {
+    case ESP_RST_POWERON:
+    case ESP_RST_BROWNOUT:      /* wach weiterlaufen würde bei schwacher Versorgung in eine Schleife führen */
+    case ESP_RST_UNKNOWN:
+        return true;
+    case ESP_RST_DEEPSLEEP:
+        return !deep_sleep_wakeup_by_touch();
+    default:                    /* SW (OTA), PANIC, *_WDT, EXT, USB, JTAG, SDIO, CPU_LOCKUP … */
+        return false;
+    }
+}
+
+const char *deep_sleep_reset_reason_code(void)
+{
+    switch (esp_reset_reason()) {
+    case ESP_RST_POWERON:   return "poweron";
+    case ESP_RST_EXT:       return "ext";
+    case ESP_RST_SW:        return "sw";
+    case ESP_RST_PANIC:     return "panic";
+    case ESP_RST_INT_WDT:
+    case ESP_RST_TASK_WDT:
+    case ESP_RST_WDT:       return "wdt";
+    case ESP_RST_DEEPSLEEP: return "sleep";
+    case ESP_RST_BROWNOUT:  return "brownout";
+    case ESP_RST_USB:       return "usb";
+    default:                return "other";
+    }
 }
 
 void deep_sleep_enter_cold(void)

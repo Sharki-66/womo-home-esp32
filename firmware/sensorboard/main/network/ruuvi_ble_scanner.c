@@ -56,6 +56,13 @@ static ruuvi_snapshot_t  s_indoor  = {0};
 static ruuvi_snapshot_t  s_outdoor = {0};
 static SemaphoreHandle_t s_mutex   = NULL;
 
+/* Mutex nehmen; vor scanner_init() (Mutex noch NULL) einfach „nicht bekommen“ statt Assert.
+ * Abfragen können vor der Initialisierung kommen (ESP-NOW startet früher, OTA-Neustart 2026-12). */
+static BaseType_t mutex_take(TickType_t ticks)
+{
+    return s_mutex ? xSemaphoreTake(s_mutex, ticks) : pdFALSE;
+}
+
 // ── MAC-Filter ────────────────────────────────────────────────────────────
 
 typedef struct {
@@ -136,7 +143,7 @@ static size_t             s_scan_list_count = 0;
 
 static void scan_list_update(const uint8_t mac[6], int8_t rssi, float temp_c, bool has_pressure)
 {
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) != pdTRUE) return;
+    if (mutex_take(pdMS_TO_TICKS(10)) != pdTRUE) return;
 
     int64_t now = esp_timer_get_time();
 
@@ -178,7 +185,7 @@ static void update_slot(ruuvi_snapshot_t *slot, float temp_c, float hum_pct,
                         uint16_t battery_mv, bool battery_valid,
                         int8_t rssi, const uint8_t mac[6])
 {
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) != pdTRUE) return;
+    if (mutex_take(pdMS_TO_TICKS(10)) != pdTRUE) return;
     slot->temp_c        = temp_c;
     slot->humidity_pct  = hum_pct;
     slot->pressure_hpa  = press_hpa;
@@ -243,7 +250,7 @@ static void ruuvi_on_adv(const struct ble_gap_disc_desc *disc)
 
     // Routing ausschließlich per MAC – leerer Slot = deaktiviert
     mac_filter_t filt_indoor, filt_outdoor;
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) != pdTRUE) return;
+    if (mutex_take(pdMS_TO_TICKS(10)) != pdTRUE) return;
     filt_indoor  = s_filter_indoor;
     filt_outdoor = s_filter_outdoor;
     xSemaphoreGive(s_mutex);
@@ -279,7 +286,7 @@ static void ruuvi_on_adv(const struct ble_gap_disc_desc *disc)
 void ruuvi_ble_scanner_get_indoor(ruuvi_snapshot_t *out)
 {
     if (!out) return;
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+    if (mutex_take(pdMS_TO_TICKS(10)) == pdTRUE) {
         *out = s_indoor;
         xSemaphoreGive(s_mutex);
     } else {
@@ -290,7 +297,7 @@ void ruuvi_ble_scanner_get_indoor(ruuvi_snapshot_t *out)
 void ruuvi_ble_scanner_get_outdoor(ruuvi_snapshot_t *out)
 {
     if (!out) return;
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+    if (mutex_take(pdMS_TO_TICKS(10)) == pdTRUE) {
         *out = s_outdoor;
         xSemaphoreGive(s_mutex);
     } else {
@@ -302,7 +309,7 @@ bool ruuvi_ble_scanner_all_seen_since(int64_t since_us)
 {
     if (!s_mutex) return true;
     bool all = true;
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+    if (mutex_take(pdMS_TO_TICKS(10)) == pdTRUE) {
         if (s_filter_indoor.active  && (!s_indoor.valid  || s_indoor.timestamp_us  < since_us)) all = false;
         if (s_filter_outdoor.active && (!s_outdoor.valid || s_outdoor.timestamp_us < since_us)) all = false;
         xSemaphoreGive(s_mutex);
@@ -316,7 +323,7 @@ bool ruuvi_ble_scanner_get_filter(bool outdoor, uint8_t mac[6])
 {
     if (!s_mutex) return false;
     bool active = false;
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+    if (mutex_take(pdMS_TO_TICKS(10)) == pdTRUE) {
         const mac_filter_t *f = outdoor ? &s_filter_outdoor : &s_filter_indoor;
         active = f->active;
         if (active) memcpy(mac, f->mac, 6);
@@ -337,7 +344,7 @@ esp_err_t ruuvi_ble_scanner_set_macs(const char *indoor_mac, const char *outdoor
     parse_mac_filter(indoor, &new_indoor);
     parse_mac_filter(outdoor, &new_outdoor);
 
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
+    if (mutex_take(pdMS_TO_TICKS(50)) == pdTRUE) {
         // Bei Filteränderung alten Snapshot verwerfen – sonst bleibt "valid"
         // dauerhaft gesetzt und veraltete Werte werden weiter gemeldet, auch
         // wenn der Slot gerade deaktiviert oder auf einen anderen Tag
@@ -367,7 +374,7 @@ size_t ruuvi_ble_scanner_get_scan_list(ruuvi_scan_entry_t *out, size_t max_entri
     int64_t now = esp_timer_get_time();
     int64_t max_age_us = (int64_t)SENSOR_RUUVI_SCAN_MAX_AGE_S * 1000000LL;
 
-    if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(20)) == pdTRUE) {
+    if (mutex_take(pdMS_TO_TICKS(20)) == pdTRUE) {
         for (size_t i = 0; i < s_scan_list_count && n < max_entries; i++) {
             if ((now - s_scan_list[i].last_seen_us) <= max_age_us) {
                 out[n++] = s_scan_list[i];

@@ -19,6 +19,7 @@
 #include "network/ruuvi_ble_scanner.h"
 #include "network/gasbee_ble_scanner.h"
 #include "network/gasbee_gatt_cal.h"
+#include "network/ota_update.h"
 #include "sensors/bno055_sensor.h"
 #include "network/wifi/sensor_wifi.h"
 
@@ -387,6 +388,7 @@ static void modem_handle_display_ready(void)
     s_display_ready = true;
     s_display_ready_seen++;
     ESP_LOGI(TAG, "Display bereit (count=%u)", (unsigned)s_display_ready_seen);
+    ota_update_confirm();   // frisch per OTA installiert → Image gilt als gut (kein Rollback)
     modem_publish_all();
 }
 
@@ -703,6 +705,10 @@ static esp_err_t modem_set_radio(bool enable)
 // ── Topic Publishers ────────────────────────────────────────────────────
 
 static volatile bool s_ctrl_immediate = false;
+/* Erst nach dem Einrichten aller Sensoren (Ende app_main) Topics senden. Nach dem OTA-Neustart
+ * läuft das Display schon und sein hb kommt sofort – vorher stürzte modem_publish_all() ab,
+ * weil der Ruuvi-Scanner noch keinen Mutex hatte (Core Dump 1.1.6, 2026-12-08). */
+static volatile bool s_sensors_ready = false;
 static volatile bool s_ruuvi_scan_requested = false;
 static volatile bool s_gasbee_scan_requested = false;
 static volatile bool s_gasbee_scan_cfg_only = false;   // nur GasBees im Konfigurationsmodus (Einrichten)
@@ -795,6 +801,8 @@ static void modem_publish_cfg(void)
     if (!root) return;
     cJSON_AddStringToObject(root, "type", "cfg");
     cJSON_AddNumberToObject(root, "crc", (double)womo_cfg_crc(slots));
+    cJSON_AddStringToObject(root, "fw", ota_update_running_version());   // OTA-Vergleich im Display
+    cJSON_AddStringToObject(root, "rst", deep_sleep_reset_reason_code()); // Startgrund (Diagnose im Display)
     modem_send_frame("cfg", root, false);
     cJSON_Delete(root);
 }
@@ -1504,6 +1512,23 @@ static void modem_publish_gasbee_cal_result(gasbee_cal_step_t step, int result)
     cJSON_Delete(root);
 }
 
+// Stand des Firmware-Updates (nur bei Änderung, Fortschritt in 1-%-Schritten)
+static bool modem_publish_ota(void)
+{
+    ota_upd_status_t st;
+    if (!ota_update_poll(&st)) return false;
+    static const char *const names[] = { "idle", "run", "done", "error" };
+    cJSON *root = cJSON_CreateObject();
+    if (!root) return false;
+    cJSON_AddStringToObject(root, "type", "ota");
+    cJSON_AddStringToObject(root, "state", names[st.state]);
+    cJSON_AddNumberToObject(root, "pct", st.pct);
+    if (st.err[0]) cJSON_AddStringToObject(root, "err", st.err);
+    modem_send_frame("ota", root, false);
+    cJSON_Delete(root);
+    return true;
+}
+
 // Höchstens einen Scan-Frame senden. true = gesendet (Round-Robin dann aussetzen).
 static bool modem_scan_tx_step(void)
 {
@@ -1652,6 +1677,11 @@ static bool modem_execute_command(const cJSON *root, const char *cmd_str, esp_er
         s_ctrl_immediate = true;
     } else if (strcmp(cmd_str, "imu_zero") == 0) {
         cmd_err = bno055_app_zero_pitch_roll();
+    } else if (strcmp(cmd_str, "ota_start") == 0) {
+        // Ergebnis/Fortschritt kommt als Topic "ota" (auch Fehler wie no_wifi)
+        const cJSON *j_ver = cJSON_GetObjectItem(root, "version");
+        cmd_err = ota_update_start(cJSON_IsString(j_ver) ? j_ver->valuestring : NULL);
+        if (cmd_err == ESP_ERR_INVALID_STATE) cmd_err = ESP_OK;   // läuft schon / kein WLAN → Topic meldet
     } else {
         handled = false;
         cmd_err = ESP_ERR_INVALID_ARG;
@@ -1783,6 +1813,12 @@ static void modem_process_rx_line(const char *line)
     }
 }
 
+void espnow_modem_set_sensors_ready(void)
+{
+    s_sensors_ready = true;
+    ESP_LOGW(TAG, "Sensoren eingerichtet – Topics frei");
+}
+
 // ── TX Task ─────────────────────────────────────────────────────────────
 // RX läuft im espnow_transport: espnow_rx_task → modem_process_rx_line()
 
@@ -1803,7 +1839,7 @@ static void modem_tx_task(void *arg)
         TickType_t now = xTaskGetTickCount();
 
         // Display-Peer über ESP-NOW bekannt? → Topics einmalig freischalten + Initial-Burst
-        if (!s_display_ready && espnow_transport_peer_known()) {
+        if (!s_display_ready && s_sensors_ready && espnow_transport_peer_known()) {
             modem_handle_display_ready();
         }
 
@@ -1830,7 +1866,7 @@ static void modem_tx_task(void *arg)
             s_gasbee_scan_requested = false;
             gasbee_scan_start(s_gasbee_scan_cfg_only);
         }
-        bool scan_sent = s_display_ready && modem_scan_tx_step();
+        bool scan_sent = s_display_ready && (modem_publish_ota() || modem_scan_tx_step());
 
         // Ergebnis eines Kalibrierschritts (aus NimBLE-/Timer-Kontext gemeldet)
         if (!scan_sent && s_display_ready) {

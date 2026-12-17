@@ -54,6 +54,24 @@
 
 ## Offene Hardware-Tests
 
+**Kanal ohne Router + Rückfrage beim WLAN-Wechsel (2026-12-17, nicht gebaut, Syntaxprüfung ok).** Sensorboard + Display zusammen flashen.
+- [ ] Beide Logs nach Neustart mit RUTX11 aus: `Kanal der letzten Verbindung aus NVS: N` (bzw. ohne NVS Kanal 6) und `ESP-NOW Init (Kanal N)` auf beiden gleich; Messwerte kommen
+- [ ] RUTX11 aus, AP-Tab „Netze suchen“ → danach weiter Messwerte (kein „keine Daten“)
+- [ ] Sensorboard aus, im AP-Tab speichern → nach ~9 s Rückfrage; „Abbrechen“ → „Abgebrochen …“, gespeichertes Netz unverändert; „Trotzdem wechseln“ → Display wechselt
+- [ ] Rückfrage offen, Modal schließen → gilt als Abbruch, kein Absturz; Log `ap_cfg_conn: Stack-Reserve` > 1 KB (Popup wird im Task gebaut)
+- [ ] Wechsel ins Handy-Hotspot mit laufendem Sensorboard: beide im neuen Netz, Messwerte laufen
+
+**Router-Typ + Standort von Hand (2026-12-17, nicht gebaut, Syntaxprüfung ok).** Nur Display flashen.
+- [ ] Einstellungen > AP > Router „Kein Router“: Log `Kein Router eingestellt – Router-Abfragen ausgesetzt`, keine UCI-Logs mehr; LTE-Symbol aus, WLAN-Symbol = eigenes WLAN; Konnektivitäts-Modal zeigt Hinweis statt WLAN/LTE, kein Router-LEDs-Knopf; LTE-Tab abgedeckt; keine „Tarif“/„Daten“-Meldung
+- [ ] Mit Handy-Hotspot (Display + Sensorboard im selben Netz): Messwerte laufen weiter
+- [ ] Wetter-Modal: Ortsname/Stift → Dialog; „Munchen“ suchen → München in der Liste; antippen → Wetter lädt sofort (Log `weather_http`), Ortsname unten links + im Modal, Sonnenzeiten passend
+- [ ] Ohne WLAN suchen → „Kein WLAN verbunden“; Unsinn suchen → „Kein Ort gefunden“
+- [ ] Löschen → Ortsname leer, Wetter nutzt wieder letzte GPS-Position (NVS)
+- [ ] Neustart: Router-Typ und Standort bleiben
+- [ ] Zurück auf RUTX11: Router-Daten nach ≤ 15 s wieder da; mit GPS-Fix gewinnt GPS (Ortsname aus Reverse-Geocoding)
+- [ ] Tastaturen im Konnektivitäts-Modal und AP-Tab unverändert QWERTZ (gemeinsames `womo_keyboard`)
+- [ ] Handbuch-Screenshots neu: `einst-ap.png` (Router-Zeile), Dialog „Standort“, Konnektivität ohne Router
+
 **WLAN-Suche ohne Router (2026-12-08, nicht gebaut).** Sensorboard + Display gemeinsam flashen.
 - [ ] Router aus: über 10 min keine „keine Daten“-Meldung für Gas/Tank/Bat
 - [ ] Router wieder an: beide Boards verbinden sich innerhalb ~15 s
@@ -91,6 +109,16 @@
 - [ ] **Offene Frage klären:** Wird ein *unverschlüsselter* Unicast mit gefälschter Absender-MAC der Gegenstelle zugestellt? Test mit drittem ESP32 (MAC per `esp_wifi_set_mac` setzen, Frame `{"cmd":"radio_on","seq":1}` ohne LMK senden) – wenn Sensorboard schaltet: zusätzliche Prüfung nötig
 - [ ] Web-Dashboard: 12V-Button nur Anzeige, kein WLAN-Formular in den Einstellungen; Radio/Gas/IMU funktionieren weiter
 - [ ] `curl -X POST http://womo-sensor.local/api/cmd -d '{"cmd":"pwr_12v_off"}'` → HTTP 403, Log `über HTTP gesperrt`
+
+**OTA-Update (2026-12-06, Branch `feature/ota-update`, gebaut).** Erst beide Boards einmal per USB flashen (neue Partitionstabelle, Version 1.1.0).
+- [x] Nach USB-Flash: Kopplung erhalten, Boards laufen (2026-12-06); Web-Dashboard (eingebettete Dateien) noch nicht ausdrücklich geprüft
+- [x] Tab Software: Versionen, Suche, oranger Hinweis (2026-12-06)
+- [x] Komplettes Update 1.1.3 → 1.1.4 Sensorboard + Display über GitHub-Release (2026-12-07)
+- [ ] Freier Heap Sensorboard während des Downloads (TLS ohne PSRAM) – lief durch, Wert nicht gemessen
+- [x] Bildstörungen beim Display-Download: stark → Licht aus während des Downloads (2026-12-08, `19aaff1`)
+- [ ] Display-Download dunkel: Hinweis 4 s, dann Licht aus, nach Neustart an; Download-Dauer wie vorher (CPU-Sperre); bei Fehler Licht wieder an
+- [ ] Rollback: Image ohne Bestätigung (z. B. Display während der ersten 30 s neu starten) → alte Version
+- [ ] Unsigniertes/fremd signiertes Image wird abgelehnt („Update ungültig (Signatur)“)
 
 **Nachtruhe abschaltbar (2026-12-06, gebaut).** Anlass: „deaktiviert“ ließ das Display trotzdem ab 22 Uhr nach 5 min ausgehen (Ruhezeit war fest).
 - [ ] System-Tab: drei Zeilen im Abschnitt Display passen, nichts abgeschnitten (DE/EN)

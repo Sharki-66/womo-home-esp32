@@ -33,8 +33,13 @@
 
 /* Live-GPS-Koordinaten (Thread-safe via Spinlock) */
 static portMUX_TYPE s_gps_lock = portMUX_INITIALIZER_UNLOCKED;
-static char s_gps_lat[16] = "";   // leer = kein Live-Fix
+static char s_gps_lat[16] = "";   // leer = keine Position (Live oder NVS)
 static char s_gps_lon[16] = "";
+static bool s_gps_live = false;   // true = s_gps_* stammt vom Router-GPS (seit Boot)
+
+/* Standort von Hand (womo_place), Rang zwischen Live-GPS und NVS */
+static char s_man_lat[16] = "";   // leer = keiner gesetzt
+static char s_man_lon[16] = "";
 
 /* NVS-Cache: letzte gespeicherte Position (für Delta-Check) */
 static double s_nvs_lat = 0.0;
@@ -194,7 +199,10 @@ static void weather_http_task(void *arg)
 
     /* Nach WiFi-Reconnect kurz Luft holen lassen: DHCP/TLS/WiFi interner Heap
      * beruhigt sich meist innerhalb weniger Sekunden. */
-    if (ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(WEATHER_HTTP_INITIAL_DELAY_MS)) > 0) {
+    /* Notify kommt auch bei neuem Standort (womo_weather_http_set_manual_location),
+     * beenden nur bei Stop */
+    if (ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(WEATHER_HTTP_INITIAL_DELAY_MS)) > 0 &&
+        s_ctx.stop_requested) {
         s_ctx.task_handle = NULL;
         s_ctx.stop_requested = false;
         vTaskDelete(NULL);
@@ -449,24 +457,62 @@ static void weather_nvs_save(double lat, double lon)
 static char s_lat_copy[16];
 static char s_lon_copy[16];
 
-static const char* weather_http_get_latitude(void)
+/* Rangfolge: Live-GPS > Standort von Hand > letzte GPS-Position aus NVS */
+static const char* weather_http_pick(bool lat, char *copy)
 {
     weather_nvs_load();   /* Lazy-Init beim ersten Aufruf */
     taskENTER_CRITICAL(&s_gps_lock);
-    bool have = (s_gps_lat[0] != '\0');
-    if (have) memcpy(s_lat_copy, s_gps_lat, sizeof(s_lat_copy));
+    const char *src;
+    if (s_gps_live || s_man_lat[0] == '\0') {
+        src = lat ? s_gps_lat : s_gps_lon;
+    } else {
+        src = lat ? s_man_lat : s_man_lon;
+    }
+    bool have = (src[0] != '\0');
+    if (have) memcpy(copy, src, 16);
     taskEXIT_CRITICAL(&s_gps_lock);
-    return have ? s_lat_copy : NULL;
+    return have ? copy : NULL;
+}
+
+static const char* weather_http_get_latitude(void)
+{
+    return weather_http_pick(true, s_lat_copy);
 }
 
 static const char* weather_http_get_longitude(void)
 {
-    weather_nvs_load();
+    return weather_http_pick(false, s_lon_copy);
+}
+
+void womo_weather_http_set_manual_location(bool valid, double lat, double lon)
+{
+    char lat_buf[16] = "", lon_buf[16] = "";
+    if (valid) {
+        snprintf(lat_buf, sizeof(lat_buf), "%.6f", lat);
+        snprintf(lon_buf, sizeof(lon_buf), "%.6f", lon);
+    }
     taskENTER_CRITICAL(&s_gps_lock);
-    bool have = (s_gps_lon[0] != '\0');
-    if (have) memcpy(s_lon_copy, s_gps_lon, sizeof(s_lon_copy));
+    bool changed = strcmp(lat_buf, s_man_lat) != 0 || strcmp(lon_buf, s_man_lon) != 0;
+    memcpy(s_man_lat, lat_buf, sizeof(s_man_lat));
+    memcpy(s_man_lon, lon_buf, sizeof(s_man_lon));
+    bool live = s_gps_live;
     taskEXIT_CRITICAL(&s_gps_lock);
-    return have ? s_lon_copy : NULL;
+
+    /* Neuer Standort wirkt sofort (nicht erst nach dem 5-min-Intervall) */
+    if (changed && !live && s_ctx.task_handle) {
+        xTaskNotifyGive(s_ctx.task_handle);
+    }
+}
+
+void womo_weather_http_clear_live(void)
+{
+    taskENTER_CRITICAL(&s_gps_lock);
+    bool was_live = s_gps_live;
+    s_gps_live = false;
+    taskEXIT_CRITICAL(&s_gps_lock);
+    if (was_live && s_man_lat[0] && s_ctx.task_handle) {
+        xTaskNotifyGive(s_ctx.task_handle);
+    }
 }
 
 void womo_weather_http_set_forecast_callback(womo_weather_forecast_callback_t cb, void *user_data)
@@ -490,6 +536,7 @@ void womo_weather_http_set_location(double lat, double lon)
     taskENTER_CRITICAL(&s_gps_lock);
     memcpy(s_gps_lat, lat_buf, sizeof(s_gps_lat));
     memcpy(s_gps_lon, lon_buf, sizeof(s_gps_lon));
+    s_gps_live = true;
     taskEXIT_CRITICAL(&s_gps_lock);
 
     /* Kein NVS-Schreiben hier: Aufruf aus router_poll_task, dessen Stack im

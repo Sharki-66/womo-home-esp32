@@ -16,6 +16,10 @@ extern "C" {
 // Initialisiert ESP-NOW-Verbindung und startet TX/RX-Tasks
 esp_err_t espnow_modem_init(void);
 
+/* Am Ende der Initialisierung in app_main(): erst danach „Display bereit“ auswerten,
+ * Topics senden und ein frisches OTA-Image bestätigen. */
+void espnow_modem_set_sensors_ready(void);
+
 // Sendet WiFi-Passwort-Anfrage ans Display (wird bei Auth-Failure aufgerufen)
 esp_err_t espnow_modem_request_wifi_pass(void);
 

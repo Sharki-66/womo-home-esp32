@@ -1,6 +1,10 @@
 # Active Context – WoMoHome Sensorboard
 
-*Stand: 2026-12-16*
+*Stand: 2026-12-17*
+
+## ESP-NOW-Kanal ohne Router (2026-12-17, nicht gebaut)
+
+Anlass: Display meldete beim WLAN-Wechsel ohne RUTX11 „Sensorboard nicht erreicht“, danach getrennt. Sensorboard-Teil: `wifi_park_channel()` setzt ohne bekannten Kanal jetzt wirklich `WOMO_ESPNOW_CHANNEL_FALLBACK` (vorher nur geloggt), Kanal der letzten Verbindung im NVS (`wifi_cfg`/`home_ch`), `espnow_transport_init()` parkt über `sensor_wifi_park_channel()`. Display-Teil und Tests: `firmware/display/memory-bank/`. Offen (zurückgestellt): Sensorboard sucht das Display auf allen Kanälen, wenn beide auf verschiedenen gespeicherten Kanälen sitzen. **Mit Display zusammen flashen.**
 
 
 ## Hardware-Stand 2026-12-13 (keine Firmware-Änderung)
@@ -11,7 +15,7 @@
 - TankBee wird eine neue Quelle für den Frischwassertank: Vorrang Votronic vor TankBee vor Stufensonde, Funkformat wie GasBee (Entwurf `docs/tankbee/recherche.md` Abschnitt e). Empfang im Sensorboard ist noch nicht begonnen (siehe `progress.md`).
 
 ## Aktueller Branch
-`main`
+`feature/ota-update` (OTA-Update, PR nach `main` folgt)
 
 ## Laufende Arbeiten
 
@@ -21,6 +25,12 @@ Anlass: Bei ausgeschaltetem RUTX11 ständig „Gas/Tank/Bat: keine Daten“. Urs
 **Test:** Router aus → über 10 min keine „keine Daten“-Meldung; Log `Router nicht gefunden`, alle 2–5 min `Suche Router auf allen Kanälen`. Router wieder an (gleicher Kanal) → beide verbinden sich innerhalb ~15 s (`Router auf Kanal N gefunden`). Neustart mit Router aus, dann Router an → Verbindung spätestens nach 2 min.
 
 Sensorboard zusätzlich: `vTaskDelay(30 s)` im WLAN-Event-Handler (blockierte die Default-Event-Loop) ersetzt durch `wifi_reconnect_task`; Passwort-Anfrage ans Display nur noch, wenn der Router gefunden wurde.
+
+### OTA-Update per GitHub Release (2026-12-06, laut Nutzer fertig, per PR nach main 2026-12-17)
+Nutzerwunsch: Updates im eingebauten Zustand per PULL, Display prüft und installiert, jeder darf installieren. Entscheidungen: GitHub Releases als Quelle, gemeinsame Version (`firmware/VERSION`), Webdateien per `EMBED_FILES` statt SPIFFS (`spiffs/` → `web/`, keine `storage`-Partition mehr), signierte Images ohne Secure Boot (RSA-3072, keine eFuses), Rollback. Kommando `ota_start` trägt nur `version` (250-Byte-Grenze), URL aus `WOMO_OTA_IMAGE_URL_FMT`. Code: `network/ota_update.c`, Topic `ota`, `fw` im `cfg`-Topic und `/api/status`. Bestätigung in `modem_handle_display_ready()`, sonst nach 5 min Neustart → Rollback. Offen: TLS-Speicher ohne PSRAM (freier Heap beim Download im Log prüfen). Gesamtablauf: `firmware/shared/OTA.md`. **Einmal per USB flashen** (neue Partitionstabelle).
+Nachträge 2026-12-07: OTA-Neustart bleibt wach + hält Display-5V (`ota_restart()`); Kaltstart-Schlaf nur nach Einschalten/Unterspannung/Deep-Sleep ohne Touch (`deep_sleep_is_cold_boot()`, Option 1 freigegeben), Startgrund im Log + `cfg.rst`; `espnow_modem`-Log auf WARN (Nutzerwunsch, `LOG_LEVEL_SENSORBOARD`, damit auch die `Heap:`-Zeile aus `ctrl` weg).
+2026-12-08: Absturz kurz nach dem Update-Neustart auf 1.1.5 (Ursache offen, Details `firmware/display/memory-bank/activeContext.md`) → Core Dump in Partition `coredump` (128 KB), Kurzfassung beim Start (`coredump_report()`), Auslesen siehe README. Neue Partitionstabelle: einmal per USB flashen.
+Core Dump 1.1.6 → Ursache: Start-Wettlauf (Initial-Burst vor `ruuvi_ble_scanner_init()`), Fix `espnow_modem_set_sensors_ready()` + `mutex_take()`.
 
 ### Original-Tanksonden J2/J3 (2026-12-04, gebaut, Hardware-Test offen)
 Sonden = Edelstahl-Elektroden (Nutzer). Pinbelegung aus Datenblatt LT 45x Anhang A: 1 Voll, 2 3/4, 3 1/2, 4 1/4, 5 Basis (passt zu 1k/2k2/4k7/10k). Entscheidungen: `SENSOR_TANKx_SRC` = AUTO (Nutzer: Votronic hat Vorrang, Fallback auf alte Sonde). Votronic gilt ab 50 mV (Messung Nutzer: leerer 10-l-Kanister 7 mV); „nicht gesteckt“ vs. „leer“ nicht unterscheidbar, für den Fallback egal. Quellwechsel setzt Rate-Basis zurück, Rate/Restzeit bei Sonde = 0. Topic `tank` + `s1`/`s2` ("V"/"S", Frame max. ~225 Byte), Display zeigt „Frisch [V]“ / „Grau [S]“ (Nutzerwunsch). Code: `tank_read_percent()`/`tank_read_stage()` in `espnow_modem.c`, `tank_captions_update()` in `display/main/main.c`. **Sensorboard + Display zusammen flashen.**

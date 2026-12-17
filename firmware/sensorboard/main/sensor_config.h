@@ -406,9 +406,13 @@
 
 // HTTP Server (Parkhilfe / Horizont)
 #define SENSOR_HTTP_PORT            80
-#define SENSOR_SPIFFS_BASE_PATH     "/spiffs"
-#define SENSOR_SPIFFS_PARTITION     "storage"
-#define SENSOR_SPIFFS_MAX_FILES     5
+// Webdateien (web/) sind in die App eingebettet (EMBED_FILES), damit ein OTA-Update sie mitbringt
+
+// OTA-Update (network/ota_update.c, firmware/shared/OTA.md)
+#define SENSOR_OTA_TASK_STACK       8192
+#define SENSOR_OTA_TASK_PRIO        3
+#define SENSOR_OTA_RESTART_DELAY_MS 1500        // Topic "ota" (done) vor dem Neustart noch senden
+#define SENSOR_OTA_CONFIRM_TIMEOUT_MS (5 * 60 * 1000)  // neues Image ohne Display-Frame → Neustart → Rollback
 
 // NTP Zeit-Synchronisation (setzt RTC nach WiFi-Verbindung)
 #define SENSOR_NTP_SERVER           "pool.ntp.org"
@@ -515,7 +519,7 @@
 // ====================================================================================
 #define LOG_LEVEL_SENSOR_MAIN    ESP_LOG_INFO
 #define LOG_LEVEL_DEEP_SLEEP     ESP_LOG_WARN
-#define LOG_LEVEL_SENSORBOARD    ESP_LOG_INFO    // temporär INFO für ESP-NOW-ACK-Fehlersuche
+#define LOG_LEVEL_SENSORBOARD    ESP_LOG_WARN    // espnow_modem; für Fehlersuche vorübergehend ESP_LOG_INFO
 #define LOG_LEVEL_ANALOG         ESP_LOG_WARN
 #define LOG_LEVEL_BNO055         ESP_LOG_WARN    // bno055_app + BNO055-Komponente
 #define LOG_LEVEL_BME680         ESP_LOG_WARN    // bme680_app + bme680-Komponente
@@ -526,7 +530,7 @@
 #define LOG_LEVEL_GASBEE_BLE     ESP_LOG_INFO    // temporär INFO: Erkennung GasBee nRF (XIAO) prüfen
 #define LOG_LEVEL_GASBEE_CAL     ESP_LOG_INFO    // Kalibrierung per GATT (selten, immer protokollieren)
 #define LOG_LEVEL_GAS_SOURCE     ESP_LOG_INFO    // Wechsel der Gas-Quelle (HX711/GasBee) – selten
-#define LOG_LEVEL_RUUVI_BLE      ESP_LOG_INFO    // temporär INFO für Außensensor-Fehlersuche
+#define LOG_LEVEL_RUUVI_BLE      ESP_LOG_WARN    // für Außensensor-Fehlersuche vorübergehend ESP_LOG_INFO
 #define LOG_LEVEL_I2C_BUS        ESP_LOG_INFO    // temporär INFO für I2C-Scan Diagnose
 #define LOG_LEVEL_PCF8523        ESP_LOG_WARN
 #define LOG_LEVEL_TIME_SYNC      ESP_LOG_WARN

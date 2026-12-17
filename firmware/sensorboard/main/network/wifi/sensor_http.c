@@ -7,58 +7,54 @@
 /**
  * HTTP-Server für Parkhilfe (Künstlicher Horizont).
  *
- * - SPIFFS mounten (Partition "storage" → /spiffs)
  * - /api/imu  → JSON mit IMU-Snapshot
- * - /         → horizon.html
- * - /...       → statische Dateien aus SPIFFS
+ * - /         → dashboard.html
+ * - /...      → statische Dateien aus sensorboard/web/, in die App eingebettet
+ *               (EMBED_FILES), damit ein OTA-Update sie mitbringt
  */
 
 #include "network/wifi/sensor_http.h"
 
 #include "esp_http_server.h"
 #include "esp_log.h"
-#include "esp_spiffs.h"
 #include "sensor_config.h"
 #include "sensors/bno055_sensor.h"
 #include "network/espnow_modem.h"
 #include "network/wifi/sensor_wifi.h"
+#include "network/ota_update.h"
 #include "cJSON.h"
 
 #include <stdio.h>
 #include <string.h>
-#include <sys/stat.h>
 
 #define TAG "sensor_http"
 
 static httpd_handle_t s_server   = NULL;
-static bool           s_spiffs_mounted = false;
 
-// ── SPIFFS ──────────────────────────────────────────────────────────────
+// ── Eingebettete Webdateien (main/CMakeLists.txt, EMBED_FILES) ──────────
 
-static esp_err_t spiffs_mount(void)
-{
-    if (s_spiffs_mounted) {
-        return ESP_OK;
-    }
+#define WEB_FILE(sym) \
+    extern const uint8_t _binary_##sym##_start[]; \
+    extern const uint8_t _binary_##sym##_end[];
+WEB_FILE(dashboard_html)
+WEB_FILE(horizon_html)
+WEB_FILE(favicon_ico)
+WEB_FILE(Ducato_grau_png)
+WEB_FILE(Ducato_weiss_png)
 
-    esp_vfs_spiffs_conf_t conf = {
-        .base_path              = SENSOR_SPIFFS_BASE_PATH,
-        .partition_label        = SENSOR_SPIFFS_PARTITION,
-        .max_files              = SENSOR_SPIFFS_MAX_FILES,
-        .format_if_mount_failed = false,
-    };
-    esp_err_t err = esp_vfs_spiffs_register(&conf);
-    if (err != ESP_OK) {
-        ESP_LOGE(TAG, "SPIFFS mount fehlgeschlagen: %s", esp_err_to_name(err));
-        return err;
-    }
+typedef struct {
+    const char    *uri;
+    const uint8_t *start;
+    const uint8_t *end;
+} web_file_t;
 
-    size_t total = 0, used = 0;
-    esp_spiffs_info(SENSOR_SPIFFS_PARTITION, &total, &used);
-    ESP_LOGI(TAG, "SPIFFS gemountet: %u/%u Bytes belegt", (unsigned)used, (unsigned)total);
-    s_spiffs_mounted = true;
-    return ESP_OK;
-}
+static const web_file_t s_web_files[] = {
+    { "/dashboard.html",  _binary_dashboard_html_start,   _binary_dashboard_html_end   },
+    { "/horizon.html",    _binary_horizon_html_start,     _binary_horizon_html_end     },
+    { "/favicon.ico",     _binary_favicon_ico_start,      _binary_favicon_ico_end      },
+    { "/Ducato-grau.png", _binary_Ducato_grau_png_start,  _binary_Ducato_grau_png_end  },
+    { "/Ducato-weiss.png",_binary_Ducato_weiss_png_start, _binary_Ducato_weiss_png_end },
+};
 
 // ── Content-Type Erkennung ──────────────────────────────────────────────
 
@@ -136,9 +132,9 @@ static esp_err_t status_get_handler(httpd_req_t *req)
 
     char buf[192];
     int len = snprintf(buf, sizeof(buf),
-        "{\"connected\":%s,\"ssid\":\"%s\",\"ip\":\"%s\",\"rssi\":%d}",
+        "{\"connected\":%s,\"ssid\":\"%s\",\"ip\":\"%s\",\"rssi\":%d,\"fw\":\"%s\"}",
         connected ? "true" : "false",
-        ssid, ip ? ip : "", (int)rssi);
+        ssid, ip ? ip : "", (int)rssi, ota_update_running_version());
 
     httpd_resp_set_type(req, "application/json");
     httpd_resp_set_hdr(req, "Cache-Control", "no-store");
@@ -211,21 +207,16 @@ static esp_err_t static_file_handler(httpd_req_t *req)
     char *q = strchr(clean_uri, '?');
     if (q) *q = '\0';
 
-    // SPIFFS-Pfad zusammenbauen
-    char filepath[160];
-    snprintf(filepath, sizeof(filepath), "%s%s", SENSOR_SPIFFS_BASE_PATH, clean_uri);
-
-    struct stat st;
-    if (stat(filepath, &st) != 0) {
-        ESP_LOGW(TAG, "404: %s", filepath);
-        httpd_resp_send_err(req, HTTPD_404_NOT_FOUND, "File not found");
-        return ESP_FAIL;
+    const web_file_t *file = NULL;
+    for (size_t i = 0; i < sizeof(s_web_files) / sizeof(s_web_files[0]); i++) {
+        if (strcmp(clean_uri, s_web_files[i].uri) == 0) {
+            file = &s_web_files[i];
+            break;
+        }
     }
-
-    FILE *f = fopen(filepath, "r");
-    if (!f) {
-        ESP_LOGE(TAG, "Kann Datei nicht öffnen: %s", filepath);
-        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Read error");
+    if (!file) {
+        ESP_LOGW(TAG, "404: %s", clean_uri);
+        httpd_resp_send_err(req, HTTPD_404_NOT_FOUND, "File not found");
         return ESP_FAIL;
     }
 
@@ -236,18 +227,8 @@ static esp_err_t static_file_handler(httpd_req_t *req)
         httpd_resp_set_hdr(req, "Pragma", "no-cache");
     }
 
-    char chunk[512];
-    size_t n;
-    while ((n = fread(chunk, 1, sizeof(chunk), f)) > 0) {
-        if (httpd_resp_send_chunk(req, chunk, n) != ESP_OK) {
-            fclose(f);
-            httpd_resp_send_chunk(req, NULL, 0);
-            return ESP_FAIL;
-        }
-    }
-    fclose(f);
-    httpd_resp_send_chunk(req, NULL, 0);   // Chunked-Ende
-    return ESP_OK;
+    /* EMBED_FILES hängt kein '\0' an (anders als EMBED_TXTFILES) → Länge = end - start */
+    return httpd_resp_send(req, (const char *)file->start, file->end - file->start);
 }
 
 // ── Public API ──────────────────────────────────────────────────────────
@@ -259,12 +240,6 @@ esp_err_t sensor_http_start(void)
         return ESP_OK;
     }
 
-    // SPIFFS mounten
-    esp_err_t err = spiffs_mount();
-    if (err != ESP_OK) {
-        return err;
-    }
-
     // HTTP-Server konfigurieren
     httpd_config_t config = HTTPD_DEFAULT_CONFIG();
     config.server_port      = SENSOR_HTTP_PORT;
@@ -272,7 +247,7 @@ esp_err_t sensor_http_start(void)
     config.max_open_sockets = 4;
     config.lru_purge_enable = true;
 
-    err = httpd_start(&s_server, &config);
+    esp_err_t err = httpd_start(&s_server, &config);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "httpd_start fehlgeschlagen: %s", esp_err_to_name(err));
         return err;

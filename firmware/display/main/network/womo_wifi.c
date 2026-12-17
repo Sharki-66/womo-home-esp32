@@ -38,10 +38,13 @@ static bool auto_reconnect_enabled = true;
 static char last_error[64] = "No error";
 static esp_netif_t *sta_netif = NULL;
 static TaskHandle_t s_wifi_scan_task = NULL;
-// Kanal der letzten Verbindung (0 = seit dem Start noch keine): Ziel der Suche im
-// Watchdog und Ruhekanal für ESP-NOW, solange keine Verbindung besteht.
+// Kanal der letzten Verbindung (0 = noch nie verbunden, auch aus NVS): Ziel der
+// Suche im Watchdog und Ruhekanal für ESP-NOW, solange keine Verbindung besteht.
+// Steht im NVS (wifi_cfg/home_ch), damit Display und Sensorboard sich auch nach
+// einem Neustart ohne Router auf demselben Kanal treffen.
 // Hintergrund siehe WOMO_WIFI_* in womo_config.h.
 static volatile uint8_t s_home_channel = 0;
+#define WIFI_NVS_KEY_HOME_CH "home_ch"
 static int64_t s_last_full_us = 0;   // letzter Verbindungsversuch über alle Kanäle
 static womo_wifi_scan_callback_t s_wifi_scan_callback = NULL;
 static void *s_wifi_scan_user_data = NULL;
@@ -152,13 +155,45 @@ static void wifi_known_ensure_loaded(void)
 
 static void wifi_scan_task(void *arg);
 
-// Ohne Verbindung: Funkteil zurück auf den Kanal der letzten Verbindung, auf dem
-// auch die Gegenstelle ESP-NOW erwartet. Kanal unbekannt → nicht anfassen (wie bisher).
+// Ohne Verbindung: Funkteil auf den Kanal der letzten Verbindung, auf dem auch die
+// Gegenstelle ESP-NOW erwartet. Kanal unbekannt → WOMO_ESPNOW_CHANNEL_FALLBACK
+// (vorher blieb der Kanal dann zufällig auf dem zuletzt gesuchten stehen).
 static void wifi_park_channel(void)
 {
-    if (s_home_channel != 0) {
-        esp_wifi_set_channel(s_home_channel, WIFI_SECOND_CHAN_NONE);
+    const uint8_t ch = s_home_channel ? s_home_channel : WOMO_ESPNOW_CHANNEL_FALLBACK;
+    esp_err_t err = esp_wifi_set_channel(ch, WIFI_SECOND_CHAN_NONE);
+    if (err != ESP_OK) {
+        ESP_LOGD(TAG, "Kanal %u nicht gesetzt: %s", ch, esp_err_to_name(err));
     }
+}
+
+/* NVS nur aus Tasks mit internem Stack: womo_wifi_init (app_main) und
+ * Event-Handler (sys_evt) */
+static void wifi_home_channel_load(void)
+{
+    nvs_handle_t h;
+    if (nvs_open("wifi_cfg", NVS_READONLY, &h) != ESP_OK) return;
+    uint8_t ch = 0;
+    if (nvs_get_u8(h, WIFI_NVS_KEY_HOME_CH, &ch) == ESP_OK && ch >= 1 && ch <= 14) {
+        s_home_channel = ch;
+        ESP_LOGI(TAG, "Kanal der letzten Verbindung aus NVS: %u", ch);
+    }
+    nvs_close(h);
+}
+
+static void wifi_home_channel_save(uint8_t ch)
+{
+    nvs_handle_t h;
+    if (nvs_open("wifi_cfg", NVS_READWRITE, &h) != ESP_OK) return;
+    nvs_set_u8(h, WIFI_NVS_KEY_HOME_CH, ch);
+    nvs_commit(h);
+    nvs_close(h);
+}
+
+void womo_wifi_park_channel(void)
+{
+    if (womo_wifi_is_connected() || current_status == WOMO_WIFI_CONNECTING) return;
+    wifi_park_channel();
 }
 
 static bool wifi_reason_no_ap(uint8_t reason)
@@ -244,7 +279,10 @@ static void wifi_event_handler(void* arg, esp_event_base_t event_base,
         uint8_t ch = 0;
         wifi_second_chan_t second;
         esp_wifi_get_channel(&ch, &second);
-        s_home_channel = ch;
+        if (ch != 0 && ch != s_home_channel) {
+            s_home_channel = ch;
+            wifi_home_channel_save(ch);   /* nur bei Änderung (Flash schonen) */
+        }
         ESP_LOGI(TAG, "Got IP: " IPSTR " (Kanal %u)", IP2STR(&event->ip_info.ip), ch);
         retry_count = 0;
         current_status = WOMO_WIFI_CONNECTED;
@@ -266,6 +304,7 @@ esp_err_t womo_wifi_init(void)
     }
     ESP_ERROR_CHECK(ret);
     ESP_LOGI(TAG, "NVS initialized");
+    wifi_home_channel_load();
     
     // Create event group
     s_wifi_event_group = xEventGroupCreate();
@@ -675,6 +714,13 @@ static void wifi_scan_task(void *arg)
                 err = ESP_ERR_NO_MEM;
             }
         }
+    }
+
+    /* Die Suche geht über alle Kanäle. Ohne Verbindung bleibt das Funkteil sonst
+     * auf dem zuletzt gesuchten Kanal stehen → ESP-NOW zum Sensorboard tot
+     * (z. B. „Sensorboard nicht erreicht“ beim WLAN-Wechsel ohne RUTX11) */
+    if (!womo_wifi_is_connected()) {
+        wifi_park_channel();
     }
 
     if (s_wifi_scan_callback) {

@@ -21,6 +21,7 @@
 
 #include "espnow/womo_espnow.h"
 #include "womo_config.h"
+#include "network/womo_wifi.h"
 
 #include "esp_now.h"
 #include "esp_wifi.h"
@@ -231,11 +232,13 @@ static void espnow_rx_task(void *arg)
 
 esp_err_t womo_espnow_init(void)
 {
-    // Kanal aus aktiver WiFi-Verbindung lesen, Fallback wenn nicht verbunden
-    uint8_t channel = WOMO_ESPNOW_CHANNEL_FALLBACK;
+    // Ohne WLAN-Verbindung auf den ESP-NOW-Kanal setzen (letzte Verbindung aus
+    // NVS, sonst WOMO_ESPNOW_CHANNEL_FALLBACK). Läuft gerade ein Verbindungs-
+    // versuch, parkt womo_wifi nach dessen Ende. Kein NVS hier (PSRAM-Stack).
+    womo_wifi_park_channel();
+    uint8_t channel = 0;
     wifi_second_chan_t second = WIFI_SECOND_CHAN_NONE;
     esp_wifi_get_channel(&channel, &second);
-    if (channel == 0) channel = WOMO_ESPNOW_CHANNEL_FALLBACK;
     ESP_LOGI(TAG, "ESP-NOW Init (Kanal %u)", channel);
 
     esp_err_t err = esp_now_init();

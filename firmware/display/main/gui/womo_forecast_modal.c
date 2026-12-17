@@ -15,6 +15,7 @@
 
 #include "womo_forecast_modal.h"
 #include "womo_locale.h"
+#include "womo_place_dialog.h"
 #include "storage/womo_sd.h"
 #include "network/womo_weather_warn.h"
 #include "misc/cache/instance/lv_image_cache.h"
@@ -313,6 +314,7 @@ static void fill_columns(const womo_weather_forecast_t *forecast)
 static void close_modal(void)
 {
     if (!s_overlay) return;
+    womo_place_dialog_close();
     free_icons();
     lv_obj_del_async(s_overlay);
     s_overlay      = NULL;
@@ -340,6 +342,8 @@ static void close_modal(void)
 }
 
 static void close_btn_cb(lv_event_t *e)   { (void)e; close_modal(); }
+/* Ortsname oder Stift-Knopf → Dialog „Standort“ (Ortssuche) */
+static void place_btn_cb(lv_event_t *e)   { (void)e; womo_place_dialog_show(lv_screen_active()); }
 
 /* Farben nach DWD-Stufen: 1 gelb, 2 orange, 3 rot, 4 violett */
 static uint32_t warn_level_color(uint8_t sev)
@@ -526,8 +530,9 @@ void womo_forecast_modal_set_location(const char *location,
                                       uint8_t sr_h, uint8_t sr_m,
                                       uint8_t ss_h, uint8_t ss_m)
 {
-    /* Werte immer speichern (auch wenn Modal noch nicht offen) */
-    if (location && location[0]) {
+    /* Werte immer speichern (auch wenn Modal noch nicht offen).
+     * NULL = Ortsname behalten, "" = Ortsname löschen */
+    if (location) {
         strlcpy(s_location, location, sizeof(s_location));
     }
     s_sr_h = sr_h; s_sr_m = sr_m;
@@ -535,7 +540,7 @@ void womo_forecast_modal_set_location(const char *location,
 
     if (!s_overlay) return;
 
-    if (s_loc_lbl && s_location[0]) {
+    if (s_loc_lbl) {
         lv_label_set_text(s_loc_lbl, s_location);
     }
     /* Zeitlabels im Header aktualisieren */
@@ -610,6 +615,25 @@ void womo_forecast_modal_show(lv_obj_t *parent, const womo_weather_forecast_t *f
     lv_obj_set_size(s_loc_lbl, 220, 24);
     lv_obj_set_style_text_align(s_loc_lbl, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_set_pos(s_loc_lbl, (MODAL_W - 220) / 2 - 20, (HDR_H - 24) / 2);
+    lv_label_set_long_mode(s_loc_lbl, LV_LABEL_LONG_DOT);
+    lv_obj_add_flag(s_loc_lbl, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(s_loc_lbl, place_btn_cb, LV_EVENT_CLICKED, NULL);
+
+    /* Stift-Knopf rechts neben dem Ortsnamen (endet vor dem Sonnen-Symbol bei x=448) */
+    lv_obj_t *place_btn = lv_btn_create(header);
+    lv_obj_set_size(place_btn, 30, 30);
+    lv_obj_set_pos(place_btn, (MODAL_W - 220) / 2 - 20 + 220 + 2, (HDR_H - 30) / 2);
+    lv_obj_set_style_bg_color(place_btn, lv_color_hex(0x0D47A1), 0);
+    lv_obj_set_style_radius(place_btn, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_border_width(place_btn, 0, 0);
+    lv_obj_set_style_shadow_width(place_btn, 0, 0);
+    lv_obj_set_style_pad_all(place_btn, 0, 0);
+    lv_obj_add_event_cb(place_btn, place_btn_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *place_lbl = lv_label_create(place_btn);
+    lv_label_set_text(place_lbl, LV_SYMBOL_EDIT);
+    lv_obj_set_style_text_font(place_lbl, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(place_lbl, lv_color_white(), 0);
+    lv_obj_center(place_lbl);
 
     /* Sonnenzeiten rechts im Header: [☀] [↑] [SR] [↓] [SS]
      * Layout von rechts (Close-Btn endet bei x=632):

@@ -4,18 +4,19 @@
 
 ```
 1. sensor_log_init()          – Log-Level aus sensor_config.h setzen
-2. rtc_gpio_hold_dis(GPIO7)   – Display-MOSFET Hold nach Deep-Sleep aufheben
-3. GPIO7 = OUTPUT LOW         – Display 5V aus (Q5 sperrt → Q4 sperrt)
-4. GPIO13 = OUTPUT LOW        – Multimedia AUS (kein Hardware-Pulldown!)
+2. sw_restart = esp_reset_reason() == ESP_RST_SW (nur OTA-Neustart/Rollback, ota_update.c)
+3. GPIO7: sw_restart → HIGH vorbereiten, Hold lösen (Display bleibt an);
+          sonst Hold nach Deep-Sleep aufheben, OUTPUT LOW (Display 5V aus)
+4. GPIO13 = OUTPUT LOW        – Multimedia AUS (kein Hardware-Pulldown!, auch nach OTA-Neustart)
 5. deep_sleep_init()          – Touch immer zuerst initialisieren
-6. deep_sleep_wakeup_by_touch() prüfen
+6. deep_sleep_is_cold_boot() (Einschalten, Unterspannung, Deep-Sleep ohne Touch) → deep_sleep_enter_cold(), sonst weiter
 7. pwr_12v_on_early()         – Display 5V EIN + 12V-Relais-Puls
 8. rgb_led_off()              – WS2812 GPIO48 ausschalten
 9. nvs_flash_init()
 10. time_sync_init()          – RTC + I2C-Bus
 11. power_mode_init()        – Takt 80–240 MHz (esp_pm, ohne Light Sleep)
     sensor_wifi_init()        – STA zum RUTX11
-12. sensor_http_start()       – HTTP-Server (Port 80, SPIFFS)
+12. sensor_http_start()       – HTTP-Server (Port 80, eingebettete Dateien)
 13. time_sync_start_ntp()     – NTP → setzt RTC nach Connect
 14. analog_init()             – ADC (Batterien + Tanks)
 15. bme680_app_start()        – BME680 + BME280 + BSEC
@@ -24,7 +25,7 @@
 18. ble_manager_init() + gasbee_ble_scanner_init() + gasbee_gatt_cal_init() + ruuvi_ble_scanner_init() – passiver BLE-Scan, GATT nur zur GasBee-Kalibrierung
 19. vTaskDelay(1000ms)        – BNO055 braucht kurze Pause
 20. bno055_app_start()        – IMU
-21. espnow_modem_init()       – ESP-NOW-Transport + Topic-Scheduler starten
+21. espnow_modem_set_sensors_ready() – Topics frei (espnow_modem_init() läuft schon direkt nach sensor_wifi_init(), Schritt 11)
 22. deep_sleep_start_monitor() – Touch-Debug-Log
 23. while(1) vTaskDelay(1s)   – Idle
 ```
@@ -35,7 +36,7 @@ Seit 2026-06 (Commit `e1eae83`) ESP-NOW statt RS485. Interne Funktionen in `espn
 
 **Transport (`espnow_transport.c`):** Ein JSON-Frame pro ESP-NOW-Paket, max. `WOMO_ESPNOW_MAX_PAYLOAD` (250 Byte), Voll-Duplex (keine TX-Sperren mehr). Display-MAC im NVS, nur verschlüsselter Unicast von/zu ihr; Kopplung per Beacon (Details `firmware/sensorboard/CLAUDE.md`). Empfang über Queue + RX-Task (Stack 8192 Byte).
 
-**Scheduler-Task:** Round-Robin über alle Topics (100 ms-Zyklus, max. 1 Topic pro Zyklus). Sobald `espnow_transport_peer_known()` → `s_display_ready = true` + Initial-Burst. Scan-Listen und `gasbee_cal_result` haben Vorrang vor dem Round-Robin.
+**Scheduler-Task:** Round-Robin über alle Topics (100 ms-Zyklus, max. 1 Topic pro Zyklus). Sobald `espnow_transport_peer_known()` **und** `espnow_modem_set_sensors_ready()` (Ende `app_main`) → `s_display_ready = true` + Initial-Burst + OTA-Bestätigung. Vorher keine Topics: nach dem OTA-Neustart kommt der hb des laufenden Displays sofort, `modem_publish_all()` griff auf den noch nicht angelegten Ruuvi-Mutex zu (Absturz, Core Dump 1.1.6). Ruuvi-/GasBee-Scanner nehmen ihren Mutex über `mutex_take()` (NULL-sicher). Scan-Listen und `gasbee_cal_result` haben Vorrang vor dem Round-Robin.
 
 **RX:** ACK (`ack`/`cmd_ack`) → `s_pending[]` aufräumen; `hb` vom Display ohne ACK (Peer-Erkennung, Feld `eco` → `power_mode_set_requested()`); Commands (`pwr_12v_on/off`, `radio_on/off`, `tare_a/b`, `wifi_config`, ...) direkt ausführen und mit `cmd_ack` quittieren.
 
@@ -66,7 +67,8 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
 | `ruuvi_scan` | nur auf Anfrage | ein Frame pro Tag: `sid`, `idx`, `cnt` (0 = keiner) + `mac`, `rssi`, `temp_c`, `has_pressure`, `age_s` – alle gesehenen Ruuvi-Tags (ungefiltert), Antwort auf `cmd:"ruuvi_scan_request"` |
 | `gasbee_scan` | nur auf Anfrage | ein Frame pro GasBee: `sid`, `idx`, `cnt` (0 = keine) + `mac`, `rssi`, `weight_kg`, `batt_mv`, `batt_pct`, `chg`, `cal`, `cfg`, `bee_seq`, `age_s` – alle gesehenen GasBees (ungefiltert), Antwort auf `cmd:"gasbee_scan_request"` |
 | `gasbee_cal_result` | nach `gasbee_cal` | `step` (`zero`/`ref`), `ok`, `err` (0 ok, > 0 ATT-Fehler der GasBee, < 0 Sensorboard-Fehler, s. `gasbee_gatt_cal.h`), `msg` |
-| `cfg` | 10 s (Eco 60 s) | `crc` – CRC-32 über die genutzte Gerätezuordnung (GasBee A/B, Ruuvi innen/außen, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config` + `ruuvi_config` neu (höchstens alle `WOMO_CFG_SYNC_RETRY_MS`) |
+| `cfg` | 10 s (Eco 60 s) | `crc` – CRC-32 über die genutzte Gerätezuordnung (GasBee A/B, Ruuvi innen/außen, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config` + `ruuvi_config` neu (höchstens alle `WOMO_CFG_SYNC_RETRY_MS`); `fw` = eigene Firmware-Version (OTA-Vergleich im Display); `rst` = Startgrund (`poweron`, `sleep`, `sw`, `panic`, `wdt`, `brownout`, `ext`, `usb`, `other`) |
+| `ota` | bei Änderung | Stand des Firmware-Updates nach `cmd:"ota_start"`: `state` (`run`/`done`/`error`), `pct` (0–100, -1 = Größe unbekannt), `err` (`no_wifi`, `http`, `version`, `verify`, `flash`, `no_mem`) – `done` = geprüft, Neustart folgt |
 
 ## Energiesparen (hal/power_mode.c)
 

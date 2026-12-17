@@ -57,12 +57,19 @@ CONFIG_LV_DEMO_MUSIC_AUTO_PLAY=y
 # mbedTLS muss PSRAM nutzen – internes SRAM reicht nicht (~39 KB frei)
 CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
 CONFIG_MBEDTLS_ASYMMETRIC_CONTENT_LEN=y
-# IN 8192: GEANT-Intermediate (~1.6 KB) + Leaf-Cert (~2.5 KB) + TLS-Overhead > 4096 Bytes
-# → MBEDTLS_ERR_SSL_BAD_INPUT_DATA bei 4096. Mit DYNAMIC_BUFFER+EXTERNAL_MEM kommt aus PSRAM.
-CONFIG_MBEDTLS_SSL_IN_CONTENT_LEN=8192
+# IN 16384 = maximale TLS-Record-Größe. Ein Record größer als der Puffer endet mit
+# MBEDTLS_ERR_SSL_BAD_INPUT_DATA (-0x7100, „requesting more data than fits“). GitHub-
+# Umleitung (~5,5 KB Header) und CDN-Download (OTA) kommen in Records bis 16 KB.
+# Puffer liegt im PSRAM (MBEDTLS_EXTERNAL_MEM_ALLOC), Sitzungen laufen nacheinander (womo_http_mutex).
+# Hinweis: MBEDTLS_DYNAMIC_BUFFER unten ist in der erzeugten sdkconfig nicht aktiv.
+CONFIG_MBEDTLS_SSL_IN_CONTENT_LEN=16384
 CONFIG_MBEDTLS_SSL_OUT_CONTENT_LEN=4096
 CONFIG_MBEDTLS_DYNAMIC_BUFFER=y
-CONFIG_MBEDTLS_SSL_VARIABLE_BUFFER_LENGTH=y
+# VARIABLE_BUFFER_LENGTH AUS: verkleinert nach dem Handshake den Empfangspuffer auf
+# MBEDTLS_TLS_EXT_ADV_CONTENT_LEN = min(IN, OUT) = 4096 (ssl_tls.c
+# mbedtls_ssl_get_input_max_frag_len, Client ohne MFL) → jeder Record > 4 KB brach mit
+# -0x7100 ab, OTA-Suche/-Download scheiterten trotz IN 16384 (2026-12-07). Spart nur PSRAM.
+# CONFIG_MBEDTLS_SSL_VARIABLE_BUFFER_LENGTH is not set
 # AES-Hardwarepfad nutzt auf ESP32-S3 interne DMA-/GDMA-Ressourcen und faellt
 # hier mit "esp-aes: Failed to allocate memory" auf. Fuer kleine HTTPS-JSON-
 # Requests ist Software-AES langsamer, aber deutlich robuster.
@@ -96,3 +103,18 @@ CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
 CONFIG_BOOTLOADER_LOG_LEVEL=2
 # Power-Management für DFS bei dunklem Hintergrundlicht (hardware/womo_power.c)
 CONFIG_PM_ENABLE=y
+
+#
+# OTA-Update (firmware/shared/OTA.md): zwei App-Slots, Rollback, signierte Images
+# ohne Hardware-Secure-Boot (keine eFuses). Die OTA-Prüfung vertraut dem Schlüssel
+# der laufenden App → jeder Build muss signiert sein, auch der per USB.
+#
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT=y
+CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME=y
+CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
+CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
+CONFIG_SECURE_BOOT_SIGNING_KEY="../shared/keys/ota_signing_key.pem"
