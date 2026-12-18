@@ -97,6 +97,20 @@ static void kb_check(const char *name, const char *const map[], size_t ctrl_cnt)
     }
 }
 
+/* Einmal-Shift: Nach „ABC“ gilt Großschreibung nur für den nächsten Buchstaben,
+ * danach automatisch zurück auf Kleinbuchstaben (wie bei Handy-Tastaturen).
+ * Läuft nach lv_keyboard_def_event_cb (dort wurde das Zeichen schon eingefügt). */
+static void kb_one_shot_shift_cb(lv_event_t *e)
+{
+    lv_obj_t *kb = lv_event_get_target(e);
+    if (lv_keyboard_get_mode(kb) != LV_KEYBOARD_MODE_TEXT_UPPER) return;
+    uint32_t id = lv_buttonmatrix_get_selected_button(kb);
+    if (id == LV_BUTTONMATRIX_BUTTON_NONE) return;
+    const char *txt = lv_buttonmatrix_get_button_text(kb, id);
+    if (!txt || txt[0] < 'A' || txt[0] > 'Z' || txt[1] != '\0') return;   /* nur Buchstaben */
+    lv_keyboard_set_mode(kb, LV_KEYBOARD_MODE_TEXT_LOWER);
+}
+
 void womo_keyboard_apply_qwertz(lv_obj_t *kb)
 {
     if (!kb) return;
@@ -109,6 +123,7 @@ void womo_keyboard_apply_qwertz(lv_obj_t *kb)
     lv_keyboard_set_map(kb, LV_KEYBOARD_MODE_TEXT_LOWER, s_keyboard_map_lc, s_keyboard_ctrl_lc);
     lv_keyboard_set_map(kb, LV_KEYBOARD_MODE_TEXT_UPPER, s_keyboard_map_uc, s_keyboard_ctrl_uc);
     lv_keyboard_set_mode(kb, LV_KEYBOARD_MODE_TEXT_LOWER);
+    lv_obj_add_event_cb(kb, kb_one_shot_shift_cb, LV_EVENT_VALUE_CHANGED, NULL);
 }
 
 /* ── Passwort anzeigen (Auge) ─────────────────────────────────── */
