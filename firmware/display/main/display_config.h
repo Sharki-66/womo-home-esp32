@@ -112,7 +112,7 @@
 //          schreibt ihn ohne Zwischenpuffer als BMP. Kein lv_snapshot, kein lodepng.
 // 1 = aktiv, 0 = vollständig auskompiliert
 // ====================================================================================
-#define WOMO_ENABLE_SCREENSHOT        1
+#define WOMO_ENABLE_SCREENSHOT        0
 #define WOMO_SCREENSHOT_DIR           "/sdcard/screenshots"
 #define WOMO_SCREENSHOT_STACK_SIZE    (32768)
 #define WOMO_SCREENSHOT_TASK_PRIORITY (3)
