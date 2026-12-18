@@ -124,6 +124,9 @@ static lv_obj_t *s_ap_sb_lbl          = NULL;  /* WLAN-Verbindung des Sensorboar
 static lv_obj_t *s_disp_title_lbl     = NULL;  /* System-Tab: Abschnitt Display */
 static lv_obj_t *s_disp_auto_lbl      = NULL;
 static lv_obj_t *s_disp_auto_val_lbl  = NULL;
+static lv_obj_t *s_disp_auto_btn      = NULL;   /* EIN/AUS */
+static lv_obj_t *s_disp_auto_minus    = NULL;   /* − / Wert / + nur bei EIN */
+static lv_obj_t *s_disp_auto_plus     = NULL;
 static lv_obj_t *s_disp_wake_lbl      = NULL;
 static lv_obj_t *s_disp_wake_btn[WOMO_DISP_WAKE_COUNT];
 static lv_obj_t *s_disp_wake_btn_lbl[WOMO_DISP_WAKE_COUNT];
@@ -419,12 +422,15 @@ static void disp_refresh(void)
     womo_disp_cfg_get(&cfg);
     if (s_disp_auto_val_lbl) {
         char buf[32];
-        if (cfg.auto_off_min == 0) {
-            snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_DISP_AUTO_OFF_DISABLED));
-        } else {
-            snprintf(buf, sizeof(buf), womo_locale_get_string(STR_DISP_AUTO_OFF_FMT), (int)cfg.auto_off_min);
-        }
+        snprintf(buf, sizeof(buf), womo_locale_get_string(STR_DISP_AUTO_OFF_FMT), (int)cfg.auto_off_min);
         lv_label_set_text(s_disp_auto_val_lbl, buf);
+    }
+    if (s_disp_auto_btn) sound_btn_update(s_disp_auto_btn, cfg.auto_off_on);
+    lv_obj_t *auto_objs[] = { s_disp_auto_minus, s_disp_auto_val_lbl, s_disp_auto_plus };
+    for (size_t i = 0; i < sizeof(auto_objs) / sizeof(auto_objs[0]); i++) {
+        if (!auto_objs[i]) continue;
+        if (cfg.auto_off_on) lv_obj_clear_flag(auto_objs[i], LV_OBJ_FLAG_HIDDEN);
+        else                 lv_obj_add_flag(auto_objs[i], LV_OBJ_FLAG_HIDDEN);
     }
     for (int i = 0; i < WOMO_DISP_WAKE_COUNT; i++) {
         if (!s_disp_wake_btn[i]) continue;
@@ -444,8 +450,18 @@ static void disp_auto_step_cb(lv_event_t *e)
     womo_disp_cfg_t cfg;
     womo_disp_cfg_get(&cfg);
     int v = (int)cfg.auto_off_min + dir;
-    if (v < 0 || v > WOMO_DISP_AUTO_OFF_MAX_MIN) return;
+    if (v < WOMO_DISP_AUTO_OFF_MIN_MIN || v > WOMO_DISP_AUTO_OFF_MAX_MIN) return;
     cfg.auto_off_min = (uint8_t)v;
+    womo_disp_cfg_set(&cfg);
+    disp_refresh();
+}
+
+static void disp_auto_toggle_cb(lv_event_t *e)
+{
+    (void)e;
+    womo_disp_cfg_t cfg;
+    womo_disp_cfg_get(&cfg);
+    cfg.auto_off_on = !cfg.auto_off_on;
     womo_disp_cfg_set(&cfg);
     disp_refresh();
 }
@@ -809,6 +825,9 @@ static void close_modal(void)
     s_disp_title_lbl   = NULL;
     s_disp_auto_lbl    = NULL;
     s_disp_auto_val_lbl = NULL;
+    s_disp_auto_btn     = NULL;
+    s_disp_auto_minus   = NULL;
+    s_disp_auto_plus    = NULL;
     s_disp_wake_lbl    = NULL;
     memset(s_disp_wake_btn, 0, sizeof(s_disp_wake_btn));
     memset(s_disp_wake_btn_lbl, 0, sizeof(s_disp_wake_btn_lbl));
@@ -3198,10 +3217,23 @@ static void build_tab_system(lv_obj_t *tab)
 
     s_disp_auto_lbl = lte_make_label(tab, 0, y0 + 40, xc - 10, 0x333333);
     lv_label_set_text(s_disp_auto_lbl, womo_locale_get_string(STR_DISP_AUTO_OFF));
-    lte_make_sym_btn(tab, xc, y0 + 36, 0x1565C0, LV_SYMBOL_MINUS, disp_auto_step_cb, (void *)(intptr_t)-1);
-    s_disp_auto_val_lbl = lte_make_label(tab, xc + 34, y0 + 40, 110, 0x333333);
+    /* EIN/AUS wie bei der Nachtruhe, dahinter nur bei EIN die Minuten */
+    s_disp_auto_btn = lv_btn_create(tab);
+    lv_obj_set_size(s_disp_auto_btn, 64, 30);
+    lv_obj_set_pos(s_disp_auto_btn, xc, y0 + 34);
+    lv_obj_set_style_radius(s_disp_auto_btn, 6, 0);
+    lv_obj_set_style_border_width(s_disp_auto_btn, 0, 0);
+    lv_obj_set_style_pad_all(s_disp_auto_btn, 0, 0);
+    lv_obj_t *auto_lbl = lv_label_create(s_disp_auto_btn);
+    lv_obj_set_style_text_font(auto_lbl, &lv_font_montserrat_14, 0);
+    lv_obj_center(auto_lbl);
+    lv_obj_add_event_cb(s_disp_auto_btn, disp_auto_toggle_cb, LV_EVENT_CLICKED, NULL);
+    s_disp_auto_minus = lte_make_sym_btn(tab, xc + 76, y0 + 36, 0x1565C0, LV_SYMBOL_MINUS,
+                                         disp_auto_step_cb, (void *)(intptr_t)-1);
+    s_disp_auto_val_lbl = lte_make_label(tab, xc + 110, y0 + 40, 110, 0x333333);
     lv_obj_set_style_text_align(s_disp_auto_val_lbl, LV_TEXT_ALIGN_CENTER, 0);
-    lte_make_sym_btn(tab, xc + 152, y0 + 36, 0x1565C0, LV_SYMBOL_PLUS, disp_auto_step_cb, (void *)(intptr_t)1);
+    s_disp_auto_plus = lte_make_sym_btn(tab, xc + 228, y0 + 36, 0x1565C0, LV_SYMBOL_PLUS,
+                                        disp_auto_step_cb, (void *)(intptr_t)1);
 
     /* Nachtruhe: EIN/AUS wie bei den Tönen */
     s_disp_quiet_lbl = lte_make_label(tab, 0, y0 + 74, xc - 10, 0x333333);

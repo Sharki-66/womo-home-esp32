@@ -17,7 +17,9 @@
 extern "C" {
 #endif
 
-#define WOMO_DISP_AUTO_OFF_MAX_MIN  5   /* Display-Aus-Automatik: 0 = deaktiviert, 1–5 min */
+#define WOMO_DISP_AUTO_OFF_MIN_MIN      1   /* Display-Aus-Automatik: 1–5 min (EIN/AUS extra) */
+#define WOMO_DISP_AUTO_OFF_MAX_MIN      5
+#define WOMO_DISP_AUTO_OFF_DEFAULT_MIN  3   /* Startwert beim ersten Einschalten */
 
 /* Bei neuer Meldung im Fehler-Stapel einschalten */
 typedef enum {
@@ -28,7 +30,8 @@ typedef enum {
 } womo_disp_wake_t;
 
 typedef struct {
-    uint8_t auto_off_min;       /* 0 = deaktiviert */
+    bool    auto_off_on;        /* Display-Aus-Automatik EIN/AUS */
+    uint8_t auto_off_min;       /* 1–5 min, bleibt beim Ausschalten erhalten */
     uint8_t wake;               /* womo_disp_wake_t */
     bool    quiet;              /* Nachtruhe 22–8 Uhr (Licht nach 5 min aus, nur Alarm weckt) */
 } womo_disp_cfg_t;

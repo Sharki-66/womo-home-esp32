@@ -66,6 +66,7 @@
 - [ ] OTA-Update des Sensorboards: keine Kanalsuche während des Downloads
 
 **Tastatur + Passwort-Auge (2026-12-17, gebaut).** Nur Display flashen.
+- [ ] Display-Aus-Automatik EIN/AUS (2026-12-18): AUS → − / Wert / + ausgeblendet, Display bleibt tagsüber an; EIN → Start 3 min, −/+ 1–5; Neustart behält Schalter und Minuten; bisher eingestellte 1–5 min stehen nach dem Update auf EIN
 - [ ] Einmal-Shift: „ABC“, ein Buchstabe groß, danach wieder klein (Wunsch Nutzer 2026-12-18)
 - [ ] Tastatur (AP-Tab, Konnektivität, Ortssuche): „y“ nicht grau, nur eine Leertaste, Buchstaben in Reihe 4 etwa so breit wie in Reihe 2; `_ - . , :` grau; Log ohne `Tastatur … verschoben`
 - [ ] Auge im AP-Passwort: Tippen zeigt Klartext, Tastatur bleibt offen; neues Netz gewählt → wieder verborgen

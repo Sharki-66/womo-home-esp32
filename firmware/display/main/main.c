@@ -765,7 +765,7 @@ static uint32_t backlight_idle_timeout_ms(void)
 {
     womo_disp_cfg_t cfg;
     womo_disp_cfg_get(&cfg);
-    uint32_t cfg_ms = (uint32_t)cfg.auto_off_min * 60U * 1000U;
+    uint32_t cfg_ms = cfg.auto_off_on ? (uint32_t)cfg.auto_off_min * 60U * 1000U : 0;
     if (quiet_hours_active) {
         return (cfg_ms != 0 && cfg_ms < QUIET_TOUCH_TIMEOUT_MS) ? cfg_ms : QUIET_TOUCH_TIMEOUT_MS;
     }

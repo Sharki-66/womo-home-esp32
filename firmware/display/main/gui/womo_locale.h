@@ -330,7 +330,6 @@ typedef enum {
     // Einstellungen > System: Display
     STR_DISP_SECTION,
     STR_DISP_AUTO_OFF,
-    STR_DISP_AUTO_OFF_DISABLED,
     STR_DISP_AUTO_OFF_FMT,
     STR_DISP_WAKE,
     STR_DISP_WAKE_NEVER,
