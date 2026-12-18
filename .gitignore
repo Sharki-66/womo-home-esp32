@@ -75,3 +75,6 @@ tools/udev/
 
 # Release-Ausgabe (tools/release.sh)
 dist/
+
+# Obsidian-Vault-Einstellungen (lokal)
+.obsidian/

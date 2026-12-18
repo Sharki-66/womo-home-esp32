@@ -20,6 +20,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/event_groups.h"
+#include "freertos/semphr.h"
 #include <string.h>
 #include <stdlib.h>
 
@@ -29,6 +30,14 @@ static const char *TAG = "womo_wifi";
 static EventGroupHandle_t s_wifi_event_group = NULL;
 #define WIFI_CONNECTED_BIT BIT0
 #define WIFI_FAIL_BIT      BIT1
+#define WIFI_DISC_BIT      BIT2   // gewollte Trennung vor einem Netzwechsel abgeschlossen
+
+// Netzwechsel (wifi_begin_connect): bestehende Verbindung wird bewusst getrennt,
+// der Event-Handler startet dann keinen Neuversuch und parkt den Kanal nicht.
+static volatile bool s_switching = false;
+static bool s_sta_started = false;          // WIFI_EVENT_STA_START gesehen (STA läuft)
+static SemaphoreHandle_t s_conn_lock = NULL; // nur ein Verbindungsaufbau gleichzeitig
+#define WIFI_SWITCH_DISC_TIMEOUT_MS  3000
 
 // WiFi state
 static womo_wifi_status_t current_status = WOMO_WIFI_DISCONNECTED;
@@ -155,6 +164,29 @@ static void wifi_known_ensure_loaded(void)
 
 static void wifi_scan_task(void *arg);
 
+/* Zugangsdaten des gerade verbundenen Netzes in der Known-Liste merken (nur bei
+ * Änderung ins NVS). Aus GOT_IP (Event-Task, interner Stack): Sonst fehlte das
+ * Passwort, wenn die Verbindung beim Start länger als womo_wifi_wait_connected()
+ * brauchte – und das Display konnte dem Sensorboard auf wifi_pass_request nicht
+ * antworten (Sensorboard folgt dem Display ins Netz). */
+static void wifi_known_remember_current(void)
+{
+    wifi_config_t cur;
+    if (esp_wifi_get_config(WIFI_IF_STA, &cur) != ESP_OK) return;
+    const char *ssid = (const char *)cur.sta.ssid;
+    const char *pwd  = (const char *)cur.sta.password;
+    if (ssid[0] == '\0' || pwd[0] == '\0') return;
+    wifi_known_ensure_loaded();
+    if (s_known_count > 0 &&
+        strncmp(s_known_list[0].ssid, ssid, sizeof(s_known_list[0].ssid)) == 0 &&
+        strncmp(s_known_list[0].pwd, pwd, sizeof(s_known_list[0].pwd)) == 0) {
+        return;   // schon vorne in der Liste
+    }
+    wifi_known_promote(s_known_list, &s_known_count, ssid, pwd);
+    wifi_nvs_save_known(s_known_list, s_known_count);
+    ESP_LOGI(TAG, "Zugangsdaten für '%s' gemerkt", ssid);
+}
+
 // Ohne Verbindung: Funkteil auf den Kanal der letzten Verbindung, auf dem auch die
 // Gegenstelle ESP-NOW erwartet. Kanal unbekannt → WOMO_ESPNOW_CHANNEL_FALLBACK
 // (vorher blieb der Kanal dann zufällig auf dem zuletzt gesuchten stehen).
@@ -241,8 +273,17 @@ static void wifi_event_handler(void* arg, esp_event_base_t event_base,
 {
     if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_START) {
         ESP_LOGI(TAG, "WiFi station started, connecting...");
+        s_sta_started = true;
         esp_wifi_connect();
         current_status = WOMO_WIFI_CONNECTING;
+    }
+    else if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_STOP) {
+        s_sta_started = false;
+    }
+    else if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_DISCONNECTED && s_switching) {
+        // Gewollte Trennung für einen Netzwechsel: kein Neuversuch, kein Parken
+        current_status = WOMO_WIFI_DISCONNECTED;
+        xEventGroupSetBits(s_wifi_event_group, WIFI_DISC_BIT);
     }
     else if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_DISCONNECTED) {
         wifi_event_sta_disconnected_t* disconnected = (wifi_event_sta_disconnected_t*) event_data;
@@ -284,11 +325,86 @@ static void wifi_event_handler(void* arg, esp_event_base_t event_base,
             wifi_home_channel_save(ch);   /* nur bei Änderung (Flash schonen) */
         }
         ESP_LOGI(TAG, "Got IP: " IPSTR " (Kanal %u)", IP2STR(&event->ip_info.ip), ch);
+        wifi_known_remember_current();
         retry_count = 0;
         current_status = WOMO_WIFI_CONNECTED;
         xEventGroupSetBits(s_wifi_event_group, WIFI_CONNECTED_BIT);
         snprintf(last_error, sizeof(last_error), "Connected successfully");
     }
+}
+
+/* Zentraler Verbindungsaufbau für womo_wifi_connect und womo_wifi_connect_async.
+ *
+ * Vorher setzten beide nur die neue Konfiguration und riefen esp_wifi_start() auf.
+ * Bei laufendem WLAN liefert das ESP_OK, esp_wifi_connect() kam nie → kein
+ * Netzwechsel (Display blieb im alten Netz, Sensorboard war schon im neuen) und
+ * auch der Neuversuch aus wifi_autoretry_task verpuffte. Jetzt:
+ * - schon mit genau diesem Netz verbunden → fertig (CONNECTED-Bit gesetzt)
+ * - bestehende Verbindung bzw. laufenden Versuch erst trennen (s_switching)
+ * - stärksten AP über alle Kanäle wählen: in Netzen aus mehreren APs gleichen
+ *   Namens (z. B. TP-Link + Slate) landen Display und Sensorboard so eher am
+ *   selben AP; den Kanal gibt ohnehin das Display vor, das Sensorboard folgt.
+ * - immer esp_wifi_connect() (bzw. esp_wifi_start(), dessen STA_START verbindet) */
+static esp_err_t wifi_begin_connect(const char *ssid, const char *password, bool password_provided)
+{
+    wifi_ap_record_t ap;
+    if (womo_wifi_is_connected() && esp_wifi_sta_get_ap_info(&ap) == ESP_OK &&
+        strncmp((const char *)ap.ssid, ssid, sizeof(ap.ssid)) == 0) {
+        wifi_config_t cur;
+        bool same_pwd = !password_provided ||
+            (esp_wifi_get_config(WIFI_IF_STA, &cur) == ESP_OK &&
+             strncmp((const char *)cur.sta.password, password, sizeof(cur.sta.password)) == 0);
+        if (same_pwd) {
+            ESP_LOGI(TAG, "Bereits mit '%s' verbunden", ssid);
+            xEventGroupSetBits(s_wifi_event_group, WIFI_CONNECTED_BIT);
+            return ESP_OK;
+        }
+    }
+
+    if (s_sta_started && (womo_wifi_is_connected() || current_status == WOMO_WIFI_CONNECTING)) {
+        ESP_LOGI(TAG, "Trenne bestehende Verbindung für Wechsel nach '%s'", ssid);
+        s_switching = true;
+        xEventGroupClearBits(s_wifi_event_group, WIFI_DISC_BIT);
+        if (esp_wifi_disconnect() == ESP_OK) {
+            xEventGroupWaitBits(s_wifi_event_group, WIFI_DISC_BIT, pdTRUE, pdFALSE,
+                                pdMS_TO_TICKS(WIFI_SWITCH_DISC_TIMEOUT_MS));
+        }
+        s_switching = false;
+        current_status = WOMO_WIFI_DISCONNECTED;
+    }
+
+    xEventGroupClearBits(s_wifi_event_group, WIFI_CONNECTED_BIT | WIFI_FAIL_BIT);
+    wifi_config_t wifi_config = {0};
+    strncpy((char *)wifi_config.sta.ssid, ssid, sizeof(wifi_config.sta.ssid) - 1);
+    if (password_provided && password != NULL) {
+        strncpy((char *)wifi_config.sta.password, password, sizeof(wifi_config.sta.password) - 1);
+    }
+    wifi_config.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
+    wifi_config.sta.pmf_cfg.capable = true;
+    wifi_config.sta.pmf_cfg.required = false;
+    wifi_config.sta.scan_method = WIFI_ALL_CHANNEL_SCAN;
+    wifi_config.sta.sort_method = WIFI_CONNECT_AP_BY_SIGNAL;
+    wifi_config.sta.channel = 0;
+    s_last_full_us = esp_timer_get_time();
+
+    esp_err_t err = esp_wifi_set_config(WIFI_IF_STA, &wifi_config);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "esp_wifi_set_config fehlgeschlagen (%s)", esp_err_to_name(err));
+        return err;
+    }
+    retry_count = 0;
+    current_status = WOMO_WIFI_CONNECTING;
+    if (!s_sta_started) {
+        err = esp_wifi_start();   // STA_START → esp_wifi_connect() im Event-Handler
+        if (err == ESP_ERR_WIFI_CONN || err == ESP_ERR_INVALID_STATE) err = ESP_OK;
+    } else {
+        err = esp_wifi_connect();
+    }
+    if (err != ESP_OK) {
+        current_status = WOMO_WIFI_DISCONNECTED;
+        ESP_LOGE(TAG, "Verbindungsstart nach '%s' fehlgeschlagen: %s", ssid, esp_err_to_name(err));
+    }
+    return err;
 }
 
 esp_err_t womo_wifi_init(void)
@@ -306,6 +422,8 @@ esp_err_t womo_wifi_init(void)
     ESP_LOGI(TAG, "NVS initialized");
     wifi_home_channel_load();
     
+    s_conn_lock = xSemaphoreCreateMutex();
+
     // Create event group
     s_wifi_event_group = xEventGroupCreate();
     if (s_wifi_event_group == NULL) {
@@ -332,6 +450,10 @@ esp_err_t womo_wifi_init(void)
     // Initialize WiFi with default config
     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));
+    /* Zugangsdaten liegen im eigenen NVS (wifi_cfg). Ohne das schreibt der Treiber
+     * bei jedem esp_wifi_set_config in den Flash – auch aus router_poll_task
+     * (Watchdog, PSRAM-Stack → Assert bei abgeschaltetem Flash-Cache). */
+    esp_wifi_set_storage(WIFI_STORAGE_RAM);
     
     // Register event handlers
     ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &wifi_event_handler, NULL));
@@ -356,10 +478,15 @@ esp_err_t womo_wifi_connect(const char *ssid, const char *password, uint8_t max_
         return ESP_ERR_INVALID_STATE;
     }
 
+    /* Nur ein Verbindungsaufbau gleichzeitig (AP-Tab, Autoretry, Konnektivität) */
+    if (xSemaphoreTake(s_conn_lock, pdMS_TO_TICKS(20000)) != pdTRUE) {
+        ESP_LOGW(TAG, "Verbindungsaufbau läuft bereits – '%s' übersprungen", ssid);
+        return ESP_ERR_TIMEOUT;
+    }
+
     max_retry_count = max_retry;
     retry_count = 0;
     auto_reconnect_enabled = true;
-    xEventGroupClearBits(s_wifi_event_group, WIFI_CONNECTED_BIT | WIFI_FAIL_BIT);
     
     ESP_LOGI(TAG, "Connecting to WiFi SSID='%s' auth=WPA2_PSK max_retry=%d", ssid, max_retry);
 
@@ -378,38 +505,11 @@ esp_err_t womo_wifi_connect(const char *ssid, const char *password, uint8_t max_
             }
         }
     }
-    
-    // Configure WiFi
-    wifi_config_t wifi_config = {0};
-    strncpy((char*)wifi_config.sta.ssid, ssid, sizeof(wifi_config.sta.ssid) - 1);
-    if (password_provided && password != NULL) {
-        strncpy((char*)wifi_config.sta.password, password, sizeof(wifi_config.sta.password) - 1);
-    }
-    wifi_config.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
-    wifi_config.sta.pmf_cfg.capable = true;
-    wifi_config.sta.pmf_cfg.required = false;
-    wifi_config.sta.channel = s_home_channel;   // Hinweis: diesen Kanal zuerst absuchen
-    s_last_full_us = esp_timer_get_time();
 
-    esp_err_t cfg_err = esp_wifi_set_config(WIFI_IF_STA, &wifi_config);
-    if (cfg_err != ESP_OK) {
-        ESP_LOGW(TAG, "esp_wifi_set_config fehlgeschlagen (%s) – Verbindungsversuch abgebrochen",
-                 esp_err_to_name(cfg_err));
-        return cfg_err;
-    }
-
-    // esp_wifi_start() bei bereits gestartetem WiFi (Reconnect-Versuch) tolerieren
-    esp_err_t start_err = esp_wifi_start();
-    if (start_err != ESP_OK && start_err != ESP_ERR_WIFI_CONN && start_err != ESP_ERR_INVALID_STATE) {
-        ESP_LOGE(TAG, "esp_wifi_start failed: %s", esp_err_to_name(start_err));
+    esp_err_t start_err = wifi_begin_connect(ssid, password, password_provided);
+    if (start_err != ESP_OK) {
+        xSemaphoreGive(s_conn_lock);
         return start_err;
-    }
-    if (start_err == ESP_ERR_WIFI_CONN || start_err == ESP_ERR_INVALID_STATE) {
-        // WiFi bereits gestartet, nur neu verbinden
-        ESP_LOGI(TAG, "WiFi already started, calling esp_wifi_connect()");
-        retry_count = 0;
-        esp_wifi_connect();
-        current_status = WOMO_WIFI_CONNECTING;
     }
     
     // Auf Verbindungsergebnis warten (max. 15s)
@@ -427,9 +527,11 @@ esp_err_t womo_wifi_connect(const char *ssid, const char *password, uint8_t max_
             wifi_known_promote(s_known_list, &s_known_count, ssid, password);
             wifi_nvs_save_known(s_known_list, s_known_count);
         }
+        xSemaphoreGive(s_conn_lock);
         return ESP_OK;
     } else if (bits & WIFI_FAIL_BIT) {
         ESP_LOGE(TAG, "WiFi FAIL_BIT gesetzt - Verbindung fehlgeschlagen");
+        xSemaphoreGive(s_conn_lock);
         return ESP_FAIL;
     } else {
         // Timeout nach 15s – Status zurücksetzen damit autoretry nicht skippt.
@@ -438,6 +540,7 @@ esp_err_t womo_wifi_connect(const char *ssid, const char *password, uint8_t max_
             current_status = WOMO_WIFI_DISCONNECTED;
         }
         ESP_LOGE(TAG, "WiFi Timeout (15s) - kein CONNECTED oder FAIL bit");
+        xSemaphoreGive(s_conn_lock);
         return ESP_ERR_TIMEOUT;
     }
 }
@@ -554,13 +657,20 @@ void womo_wifi_watchdog(void)
         current_status == WOMO_WIFI_CONNECTING) {
         return;
     }
+    if (xSemaphoreTake(s_conn_lock, 0) != pdTRUE) {
+        return;   // AP-Tab/Autoretry verbindet gerade
+    }
     if (!wifi_probe_home_channel()) {
+        xSemaphoreGive(s_conn_lock);
         return;
     }
     ESP_LOGI(TAG, "WiFi watchdog: Router auf Kanal %u gefunden, verbinde", s_home_channel);
     wifi_config_t cfg;
-    if (esp_wifi_get_config(WIFI_IF_STA, &cfg) == ESP_OK && cfg.sta.channel != s_home_channel) {
+    if (esp_wifi_get_config(WIFI_IF_STA, &cfg) == ESP_OK) {
+        /* AP auf dem bekannten Kanal gerade gesehen → direkt dort verbinden,
+         * ohne Suche über alle Kanäle (schont ESP-NOW) */
         cfg.sta.channel = s_home_channel;
+        cfg.sta.scan_method = WIFI_FAST_SCAN;
         esp_wifi_set_config(WIFI_IF_STA, &cfg);
     }
     retry_count = 0;
@@ -571,6 +681,7 @@ void womo_wifi_watchdog(void)
         current_status = WOMO_WIFI_DISCONNECTED;
         ESP_LOGE(TAG, "WiFi watchdog connect failed: %s", esp_err_to_name(err));
     }
+    xSemaphoreGive(s_conn_lock);
 }
 
 bool womo_wifi_is_connected(void)
@@ -798,7 +909,6 @@ esp_err_t womo_wifi_connect_async(const char *ssid, const char *password, uint8_
     max_retry_count = max_retry;
     retry_count = 0;
     auto_reconnect_enabled = true;
-    xEventGroupClearBits(s_wifi_event_group, WIFI_CONNECTED_BIT | WIFI_FAIL_BIT);
 
     strncpy(s_async_ssid, ssid, sizeof(s_async_ssid) - 1);
     s_async_ssid[sizeof(s_async_ssid) - 1] = '\0';
@@ -822,35 +932,15 @@ esp_err_t womo_wifi_connect_async(const char *ssid, const char *password, uint8_
         s_async_pwd_provided = true;
     }
 
-    wifi_config_t wifi_config = {0};
-    strncpy((char*)wifi_config.sta.ssid, ssid, sizeof(wifi_config.sta.ssid) - 1);
-    if (password_provided && password) {
-        strncpy((char*)wifi_config.sta.password, password, sizeof(wifi_config.sta.password) - 1);
+    if (xSemaphoreTake(s_conn_lock, pdMS_TO_TICKS(20000)) != pdTRUE) {
+        ESP_LOGW(TAG, "Verbindungsaufbau läuft bereits – async '%s' übersprungen", ssid);
+        return ESP_ERR_TIMEOUT;
     }
-    wifi_config.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
-    wifi_config.sta.pmf_cfg.capable  = true;
-    wifi_config.sta.pmf_cfg.required = false;
-    wifi_config.sta.channel = s_home_channel;
-    s_last_full_us = esp_timer_get_time();
-    esp_err_t cfg_err2 = esp_wifi_set_config(WIFI_IF_STA, &wifi_config);
-    if (cfg_err2 != ESP_OK) {
-        ESP_LOGW(TAG, "esp_wifi_set_config (async) fehlgeschlagen (%s)",
-                 esp_err_to_name(cfg_err2));
-        return cfg_err2;
-    }
-
-    esp_err_t start_err = esp_wifi_start();
-    if (start_err != ESP_OK && start_err != ESP_ERR_WIFI_CONN && start_err != ESP_ERR_INVALID_STATE) {
-        ESP_LOGE(TAG, "esp_wifi_start failed: %s", esp_err_to_name(start_err));
+    esp_err_t start_err = wifi_begin_connect(ssid, password, password_provided);
+    xSemaphoreGive(s_conn_lock);
+    if (start_err != ESP_OK) {
         return start_err;
     }
-    if (start_err == ESP_ERR_WIFI_CONN || start_err == ESP_ERR_INVALID_STATE) {
-        retry_count = 0;
-        esp_wifi_connect();
-    }
-    /* In beiden Pfaden (Erststart + bereits gestartet) auf CONNECTING setzen,
-     * damit wifi_autoretry_task und watchdog wissen dass ein Verbindungsversuch läuft. */
-    current_status = WOMO_WIFI_CONNECTING;
     ESP_LOGI(TAG, "WiFi async connect gestartet (SSID='%s')", ssid);
     return ESP_OK;
 }

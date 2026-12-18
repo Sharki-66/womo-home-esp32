@@ -313,6 +313,22 @@ esp_err_t espnow_transport_send(const char *data, size_t len)
     return err;
 }
 
+bool espnow_transport_is_paired(void)
+{
+    taskENTER_CRITICAL(&s_peer_lock);
+    bool known = s_peer_known;
+    taskEXIT_CRITICAL(&s_peer_lock);
+    return known;
+}
+
+int64_t espnow_transport_last_peer_rx_us(void)
+{
+    taskENTER_CRITICAL(&s_peer_lock);
+    int64_t t = s_last_peer_rx_us;
+    taskEXIT_CRITICAL(&s_peer_lock);
+    return t;
+}
+
 bool espnow_transport_peer_known(void)
 {
     taskENTER_CRITICAL(&s_peer_lock);

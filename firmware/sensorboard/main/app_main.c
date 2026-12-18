@@ -61,6 +61,7 @@ static void sensor_log_init(void)
     esp_log_level_set("pcf8523_app",  LOG_LEVEL_PCF8523);
     esp_log_level_set("time_sync",    LOG_LEVEL_TIME_SYNC);
     esp_log_level_set("wifi",         LOG_LEVEL_WIFI);
+    esp_log_level_set("sensor_wifi",  LOG_LEVEL_SENSOR_WIFI);
     esp_log_level_set("esp_netif_lwip", LOG_LEVEL_WIFI);
     esp_log_level_set("esp_netif_handlers", LOG_LEVEL_WIFI);
 }

@@ -578,6 +578,7 @@ static void build_modal(lv_obj_t *parent)
     lv_obj_set_width(s_ctx.wifi_password_area, LV_PCT(100));
     lv_obj_set_height(s_ctx.wifi_password_area, 36);
     lv_obj_set_style_pad_all(s_ctx.wifi_password_area, 4, 0);
+    womo_keyboard_add_pw_toggle(s_ctx.wifi_password_area);   /* Auge: Klartext ein/aus */
     lv_obj_add_event_cb(s_ctx.wifi_password_area, wifi_password_event_cb,
                         LV_EVENT_ALL, NULL);
     lv_obj_add_flag(s_ctx.wifi_password_area, LV_OBJ_FLAG_HIDDEN);
@@ -1082,6 +1083,7 @@ static void scan_list_btn_event_cb(lv_event_t *e)
     }
     if (s_ctx.wifi_password_area) {
         lv_obj_clear_flag(s_ctx.wifi_password_area, LV_OBJ_FLAG_HIDDEN);
+        womo_keyboard_pw_toggle_reset(s_ctx.wifi_password_area);   /* neues Netz: wieder verborgen */
 
         /* Gespeichertes Passwort vorausfüllen */
         int known_idx = router_wifi_find(s_ctx.selected_ssid);

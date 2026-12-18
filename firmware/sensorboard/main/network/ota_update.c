@@ -51,6 +51,14 @@ static void set_status(ota_upd_state_t st, int pct, const char *err)
     taskEXIT_CRITICAL(&s_lock);
 }
 
+bool ota_update_is_busy(void)
+{
+    taskENTER_CRITICAL(&s_lock);
+    bool busy = (s_status.state == OTA_UPD_RUNNING || s_status.state == OTA_UPD_DONE);
+    taskEXIT_CRITICAL(&s_lock);
+    return busy;
+}
+
 const char *ota_update_running_version(void)
 {
     return esp_app_get_description()->version;

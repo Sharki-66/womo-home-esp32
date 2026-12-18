@@ -110,6 +110,36 @@
 /** WiFi-Kanal wenn kein Router verbunden. MUSS auf beiden Boards identisch sein. */
 #define WOMO_ESPNOW_CHANNEL_FALLBACK        6
 
+/* ── Sensorboard folgt dem Display (seit 2026-12-18) ──────────────────────
+ * ESP-NOW geht nur, wenn beide Boards auf demselben Funkkanal sind. Das Display
+ * bestimmt Netz und Kanal: Es schickt im hb "ssid" (leer = kein WLAN) und "ch".
+ * Das Sensorboard (network/wifi/sensor_wifi.c)
+ *  - verbindet sich mit seinem WLAN nur auf dem Kanal des Displays (Netze aus
+ *    mehreren APs gleichen Namens: sonst landen die Boards an verschiedenen APs),
+ *  - fragt per wifi_pass_request nach den Zugangsdaten, wenn das Display in einem
+ *    anderen Netz ist (z. B. verlorene Quittung beim WLAN-Wechsel),
+ *  - sucht das Display auf allen Kanälen, wenn es länger nichts von ihm hört. */
+
+/** Ohne Frame vom Display so lange → Kanalsuche nach dem Display (ms). */
+#define WOMO_ESPNOW_SEARCH_AFTER_MS         30000
+
+/** Verweildauer je Kanal bei der Suche (ms); > hb-Takt (2 s), damit ein hb ankommt. */
+#define WOMO_ESPNOW_SEARCH_DWELL_MS         2600
+
+/** Pause nach erfolgloser Suche, verdoppelt sich bis zum Maximum (ms). Ohne Display
+ *  bleibt das WLAN dazwischen normal verbunden (Web-Dashboard). */
+#define WOMO_ESPNOW_SEARCH_BACKOFF_MIN_MS   60000
+#define WOMO_ESPNOW_SEARCH_BACKOFF_MAX_MS   (10 * 60 * 1000)
+
+/** Mindestabstand der Zugangsdaten-Anfrage, wenn das Display in einem anderen Netz ist (ms). */
+#define WOMO_WIFI_CRED_REQ_INTERVAL_MS      30000
+
+/** Dto. nach wiederholt gescheiterter Anmeldung im eigenen Netz (ms). */
+#define WOMO_WIFI_AUTHFAIL_REQ_INTERVAL_MS  (5 * 60 * 1000)
+
+/** Probebetrieb neuer Zugangsdaten: spätestens nach dieser Zeit zurück auf die alten (ms). */
+#define WOMO_WIFI_TRIAL_TIMEOUT_MS          45000
+
 /** Hardware-Limit ESP-NOW Payload (Byte). Frames müssen darunter bleiben. */
 #define WOMO_ESPNOW_MAX_PAYLOAD             250
 

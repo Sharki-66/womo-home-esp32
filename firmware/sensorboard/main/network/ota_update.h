@@ -41,5 +41,9 @@ esp_err_t ota_update_start(const char *version);
 /* Aktueller Stand; true, wenn sich seit dem letzten Aufruf etwas geändert hat. */
 bool ota_update_poll(ota_upd_status_t *out);
 
+/* true, solange ein Update läuft oder der Neustart danach aussteht
+ * (sensor_wifi: dann keine Kanalsuche, die die WLAN-Verbindung trennt). */
+bool ota_update_is_busy(void);
+
 /* Eigene Firmware-Version (PROJECT_VER). */
 const char *ota_update_running_version(void);
