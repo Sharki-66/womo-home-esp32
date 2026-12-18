@@ -23,6 +23,7 @@
 #include <math.h>
 #include <sys/time.h>
 #include "network/womo_wifi.h"
+#include "esp_wifi.h"
 #include "time/womo_time.h"
 #include "hardware/buzzer.h"
 
@@ -343,6 +344,20 @@ static esp_err_t sb_send_heartbeat(void)
     cJSON_AddNumberToObject(hb, "uptime", (double)esp_timer_get_time() / 1000000.0);
     if (s_last_rx_seq != 0) {
         cJSON_AddNumberToObject(hb, "rx_seq", (double)s_last_rx_seq);
+    }
+    /* Netz + Funkkanal des Displays: Das Sensorboard folgt dem Display (gleicher
+     * Kanal für ESP-NOW, gleiches Netz). ssid "" = Display ohne WLAN. */
+    {
+        uint8_t ch = 0;
+        wifi_second_chan_t second;
+        if (esp_wifi_get_channel(&ch, &second) == ESP_OK && ch != 0) {
+            cJSON_AddNumberToObject(hb, "ch", ch);
+        }
+        char ssid[33] = "";
+        if (womo_wifi_is_connected()) {
+            womo_wifi_get_ssid(ssid, sizeof(ssid));
+        }
+        cJSON_AddStringToObject(hb, "ssid", ssid);
     }
 
     esp_err_t err = sb_send_frame(hb, NULL);

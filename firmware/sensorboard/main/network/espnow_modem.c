@@ -1782,6 +1782,13 @@ static void modem_process_rx_line(const char *line)
         /* Display-Heartbeat: kein ACK nötig, Peer-Erkennung läuft via espnow_transport.
          * Feld "eco" = Hintergrundlicht aus → Energiesparwunsch (fehlt = normal) */
         power_mode_set_requested(cJSON_IsTrue(cJSON_GetObjectItem(root, "eco")));
+        /* Netz + Kanal des Displays: das Sensorboard folgt (sensor_wifi). Fehlt bei
+         * älterer Display-Firmware → nichts tun. */
+        const cJSON *j_ch = cJSON_GetObjectItem(root, "ch");
+        const cJSON *j_ssid = cJSON_GetObjectItem(root, "ssid");
+        if (cJSON_IsNumber(j_ch) && cJSON_IsString(j_ssid)) {
+            sensor_wifi_display_info((uint8_t)j_ch->valueint, j_ssid->valuestring);
+        }
         ack_success = true;
         need_ack = false;
     } else if (cmd_str) {
@@ -1927,6 +1934,8 @@ esp_err_t espnow_modem_init(void)
     }
 
     sensor_wifi_set_auth_fail_cb(modem_wifi_auth_fail_cb);
+    sensor_wifi_set_link_fns(espnow_transport_last_peer_rx_us, espnow_transport_is_paired,
+                             ota_update_is_busy);
 
     ESP_LOGI(TAG, "ESP-NOW sensor link bereit");
     return ESP_OK;

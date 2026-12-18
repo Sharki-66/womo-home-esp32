@@ -280,7 +280,9 @@ Tipp: Den richtigen Tag erkennt man an der Temperatur (kurz in die Hand nehmen) 
 Einstellungen → AP → **Netze suchen**, Netz wählen, Passwort eingeben (mindestens 8 Zeichen; offene Netze ohne Passwort sind nicht erlaubt). Das **Auge** rechts im Feld zeigt das Passwort im Klartext an und verbirgt es wieder (geschlossenes Auge = verborgen). Das gilt auch für das WLAN-Passwort in der Konnektivität und die Abfrage des bisherigen Passworts, nicht für die Service-PIN.
 - Zum Wechseln muss zuerst das **bisherige Passwort** bestätigt werden (Schutz gegen Verstellen). Nach zu vielen Fehlversuchen ist die Eingabe kurz gesperrt.
 - Das Display gibt die Zugangsdaten an das Sensorboard weiter. Das Sensorboard **testet** sie erst: Klappt die Verbindung nicht, kehrt es zum alten Netz zurück. Rechts steht dabei „Sensorboard: wechselt WLAN …“.
-- Antwortet das Sensorboard nicht, fragt das Display: **„Sensorboard nicht erreicht – trotzdem wechseln?“**. Besser **Abbrechen**: Wechselt nur das Display, finden sich Display und Sensorboard danach meist nicht mehr. Erst prüfen, ob Messwerte ankommen (Statuszeile ohne „Sensor“), dann erneut versuchen.
+- Antwortet das Sensorboard nicht, fragt das Display: **„Sensorboard nicht erreicht – trotzdem wechseln?“**. Wechselst du trotzdem, sucht das Sensorboard das Display danach selbst und holt sich die Zugangsdaten. Das dauert bis etwa 2 Minuten, solange fehlen die Messwerte.
+- Klappt die Verbindung des Displays mit dem neuen Netz nicht (z. B. falsches Passwort), geht es von selbst ins bisherige Netz zurück. Die Statuszeile zeigt dann „– zurück zu …“.
+- **Netze aus mehreren Access Points** mit gleichem Namen (z. B. Campingplatz, eigenes Mesh): Das Sensorboard verbindet sich immer mit dem Access Point auf dem Funkkanal des Displays. Display und Sensorboard brauchen denselben Kanal, sonst bekommt das Display keine Messwerte.
 
 ### Gasflasche wechseln
 

@@ -1,6 +1,10 @@
 # Active Context – WoMoHome Sensorboard
 
-*Stand: 2026-12-17*
+*Stand: 2026-12-18*
+
+## WLAN folgt dem Display (2026-12-18, Branch `feature/wlan-folgt-display`, auf Hardware getestet)
+
+`sensor_wifi.c` neu: ein Steuer-Task `wifi_ctl_task` für alle Treiberaufrufe, Display meldet im `hb` Kanal + Netz, Sensorboard verbindet nur auf dem Display-Kanal, sucht das Display nach 30 s Stille auf allen Kanälen, holt Zugangsdaten per `wifi_pass_request`, ACK zu `wifi_config` vor dem Wechsel. Anlass und Tests: `firmware/display/memory-bank/`. Ersetzt den Abschnitt „ESP-NOW-Kanal ohne Router (2026-12-17)“ darunter. **Mit Display zusammen flashen.**
 
 ## ESP-NOW-Kanal ohne Router (2026-12-17, nicht gebaut)
 

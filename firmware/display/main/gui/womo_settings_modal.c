@@ -1251,16 +1251,25 @@ static void ap_connect_task_fn(void *arg)
         lvgl_port_unlock();
     }
 
-    /* 2. Laufenden Verbindungsversuch sauber abbrechen */
-    if (womo_wifi_get_status() == WOMO_WIFI_CONNECTING) {
-        womo_wifi_disconnect();
-        vTaskDelay(pdMS_TO_TICKS(800));
-    }
+    /* 2. (Bestehende Verbindung trennt womo_wifi_connect selbst, ohne das WLAN zu
+     *    stoppen – womo_wifi_disconnect() hätte auch ESP-NOW stillgelegt.) */
 
     /* 3. Display selbst verbinden */
     esp_err_t err = womo_wifi_connect(params.ssid,
                                        params.password[0] ? params.password : NULL,
                                        3);
+
+    /* 4. Gescheitert → zurück ins bisherige Netz (wie das Sensorboard bei seinem Test).
+     *    Hat das Sensorboard schon gewechselt, findet es das Display über die Kanalsuche
+     *    wieder und holt sich die Zugangsdaten per wifi_pass_request. */
+    bool fell_back = false;
+    if (err != ESP_OK && params.prev_ssid[0] != '\0' && strcmp(params.prev_ssid, params.ssid) != 0) {
+        ESP_LOGW(TAG, "AP-Verbindung zu '%s' fehlgeschlagen (%s) – zurück zu '%s'",
+                 params.ssid, esp_err_to_name(err), params.prev_ssid);
+        ap_cfg_save(params.prev_ssid, params.prev_password);
+        womo_wifi_connect(params.prev_ssid, params.prev_password[0] ? params.prev_password : NULL, 3);
+        fell_back = true;
+    }
 
     if (lvgl_port_lock(-1)) {
         if (s_overlay) {
@@ -1271,6 +1280,12 @@ static void ap_connect_task_fn(void *arg)
             } else {
                 snprintf(buf, sizeof(buf), womo_locale_get_string(STR_AP_CONNECT_FAIL_FMT),
                          esp_err_to_name(err));
+                if (fell_back) {
+                    char fb[64];
+                    snprintf(fb, sizeof(fb), womo_locale_get_string(STR_AP_FALLBACK_FMT), params.prev_ssid);
+                    strlcat(buf, fb, sizeof(buf));
+                    ap_update_saved_label();
+                }
                 if (s_ap_save_btn) lv_obj_clear_flag(s_ap_save_btn, LV_OBJ_FLAG_HIDDEN);
             }
             if (sb_err != ESP_OK) {

@@ -535,3 +535,4 @@
 #define LOG_LEVEL_PCF8523        ESP_LOG_WARN
 #define LOG_LEVEL_TIME_SYNC      ESP_LOG_WARN
 #define LOG_LEVEL_WIFI           ESP_LOG_WARN    // wifi, mdns, esp_netif, dhcpc
+#define LOG_LEVEL_SENSOR_WIFI    ESP_LOG_INFO    // sensor_wifi: Verbinden, Kanal des Displays, Suche (selten)

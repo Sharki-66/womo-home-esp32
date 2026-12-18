@@ -363,10 +363,11 @@ static const char* s_strings[WOMO_LOCALE_MAX][STR_MAX] = {
         [STR_PLACE_CURRENT_NONE]      = "Kein Standort von Hand gesetzt",
         [STR_PLACE_CLEAR]             = "Löschen",
         [STR_AP_SB_CONFIRM_TITLE]     = "Sensorboard nicht erreicht",
-        [STR_AP_SB_CONFIRM_TEXT]      = "Das Sensorboard hat die neuen WLAN-Daten nicht bestätigt. Wechselt das Display trotzdem, finden sich Display und Sensorboard danach wahrscheinlich nicht mehr.\n\nTrotzdem wechseln?",
+        [STR_AP_SB_CONFIRM_TEXT]      = "Das Sensorboard hat die neuen WLAN-Daten nicht bestätigt. Wechselt das Display trotzdem, sucht das Sensorboard das Display danach selbst und holt sich die Zugangsdaten (dauert bis ca. 2 min).\n\nTrotzdem wechseln?",
         [STR_AP_SB_CONFIRM_SWITCH]    = "Trotzdem wechseln",
         [STR_AP_SB_CONFIRM_CANCEL]    = "Abbrechen",
         [STR_AP_SB_CANCELLED]         = "Abgebrochen: Sensorboard nicht erreicht, WLAN unverändert",
+        [STR_AP_FALLBACK_FMT]         = " – zurück zu %s",
         [STR_PLACE_HINT]              = "Umlaute weglassen (Munchen, Koln). Nur Ortsnamen, keine Postleitzahl. GPS vom Router hat Vorrang.",
     },
     // English strings
@@ -715,10 +716,11 @@ static const char* s_strings[WOMO_LOCALE_MAX][STR_MAX] = {
         [STR_PLACE_CURRENT_NONE]      = "No manual location set",
         [STR_PLACE_CLEAR]             = "Clear",
         [STR_AP_SB_CONFIRM_TITLE]     = "Sensor board not reached",
-        [STR_AP_SB_CONFIRM_TEXT]      = "The sensor board did not confirm the new WiFi settings. If the display switches anyway, display and sensor board will probably lose each other.\n\nSwitch anyway?",
+        [STR_AP_SB_CONFIRM_TEXT]      = "The sensor board did not confirm the new WiFi settings. If the display switches anyway, the sensor board will search for the display and fetch the credentials itself (takes up to about 2 min).\n\nSwitch anyway?",
         [STR_AP_SB_CONFIRM_SWITCH]    = "Switch anyway",
         [STR_AP_SB_CONFIRM_CANCEL]    = "Cancel",
         [STR_AP_SB_CANCELLED]         = "Cancelled: sensor board not reached, WiFi unchanged",
+        [STR_AP_FALLBACK_FMT]         = " – back to %s",
         [STR_PLACE_HINT]              = "Town names only, no postcode. GPS from the router takes priority.",
     }
 };

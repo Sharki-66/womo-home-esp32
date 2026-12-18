@@ -9,6 +9,7 @@
 #include "esp_err.h"
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -41,6 +42,15 @@ esp_err_t sensor_wifi_set_credentials(const char *ssid, const char *pass);
 
 /// true, solange neue Credentials getestet werden (noch nicht im NVS).
 bool sensor_wifi_is_trial_active(void);
+
+/// Netz und Funkkanal des Displays aus dessen hb (ssid "" = Display ohne WLAN).
+/// Das Sensorboard folgt: verbindet nur auf diesem Kanal, holt bei anderem Netz
+/// die Zugangsdaten (wifi_pass_request). Aus dem ESP-NOW-RX-Task, setzt nur Merker.
+void sensor_wifi_display_info(uint8_t ch, const char *ssid);
+
+/// Verbindung zum Display für die Kanalsuche: Zeitpunkt des letzten Frames
+/// (esp_timer, us; 0 = nie), Display gekoppelt?, „beschäftigt“ (z. B. OTA → keine Suche).
+void sensor_wifi_set_link_fns(int64_t (*last_rx_us)(void), bool (*peer_known)(void), bool (*busy)(void));
 
 /// Ohne WLAN-Verbindung: Funkteil auf den ESP-NOW-Kanal setzen (Kanal der letzten
 /// Verbindung aus NVS, sonst WOMO_ESPNOW_CHANNEL_FALLBACK). Verbunden: nichts tun.

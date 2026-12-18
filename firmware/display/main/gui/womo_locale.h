@@ -398,6 +398,7 @@ typedef enum {
     STR_AP_SB_CONFIRM_SWITCH,
     STR_AP_SB_CONFIRM_CANCEL,
     STR_AP_SB_CANCELLED,
+    STR_AP_FALLBACK_FMT,
     // Max value
     STR_MAX
 } womo_string_id_t;

@@ -9,6 +9,7 @@
 #include "esp_err.h"
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -48,6 +49,15 @@ esp_err_t espnow_transport_send(const char *data, size_t len);
  * espnow_transport_send() liefert dann ESP_ERR_INVALID_STATE.
  */
 bool espnow_transport_peer_known(void);
+
+/**
+ * @brief Zeitpunkt des letzten Frames vom gekoppelten Display (esp_timer, us; 0 = nie).
+ * Für die Kanalsuche in sensor_wifi.
+ */
+int64_t espnow_transport_last_peer_rx_us(void);
+
+/** @brief true, wenn eine Display-MAC gespeichert ist (gekoppelt), auch ohne Frame seit Boot. */
+bool espnow_transport_is_paired(void);
 
 #ifdef __cplusplus
 }

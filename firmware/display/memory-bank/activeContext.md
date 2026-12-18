@@ -1,5 +1,9 @@
 # Active Context — WoMoHome Display
 
+## WLAN: Sensorboard folgt dem Display (2026-12-18, Branch `feature/wlan-folgt-display`, auf Hardware getestet)
+
+Auslöser: Nach einem WLAN-Wechsel waren Display und Sensorboard stundenlang getrennt. Ursachen (Befund + Prüf-Agent): (1) `womo_wifi_connect` rief bei laufendem WLAN nie `esp_wifi_connect` auf → Display blieb im alten Netz, Autoretry verpuffte; (2) Sensorboard wechselte vor dem Senden des `cmd_ack` → Quittung verloren; (3) „Solaris-Gast“ besteht aus zwei APs (TP-Link, Slate) auf verschiedenen Kanälen → Boards an verschiedenen APs, ESP-NOW tot; (4) Probebetrieb/Event-Wettläufe am Sensorboard. Nutzer gab die Lösung frei („finde eine ordentliche Lösung“, Build/Flash/Monitor erlaubt solange abwesend). Lösung: Display bestimmt Netz und Kanal (`hb` mit `ch`, `ssid`), Sensorboard folgt (Kanalsuche, `wifi_pass_request`, WLAN nur auf dem Display-Kanal, ein WLAN-Task). Display: zentraler `wifi_begin_connect`, Rückkehr ins alte Netz bei gescheitertem Wechsel, `WIFI_STORAGE_RAM`, Zugangsdaten bei `GOT_IP` merken. Details `CLAUDE.md` beider Boards. Tests: `progress.md`.
+
 ## Fix: „Sensorboard nicht erreicht“ beim WLAN-Wechsel ohne RUTX11 (2026-12-17, nicht gebaut)
 
 Nutzer meldete nach Wechsel auf „Kein Router“ + neues WLAN: `ESP_ERR_TIMEOUT`, Sensorboard nicht erreicht, danach keine Verbindung mehr. Befund aus Code (Log fehlt, Ursache vermutet): Nutzer-Scan „Netze suchen“ ließ das Funkteil ohne Verbindung auf dem zuletzt gesuchten Kanal; Ersatzkanal 6 wurde auf beiden Boards nie gesetzt; Kanal der letzten Verbindung nur im RAM. Entscheidung Nutzer: A (nach Scan zurück auf ESP-NOW-Kanal) + B (Ersatzkanal setzen, Kanal im NVS, beide Boards) + D (Rückfrage statt Wechsel ohne `cmd_ack`). Zurückgestellt: C (Sensorboard sucht das Display auf allen Kanälen, wenn getrennt) – nötig, wenn beide schon auf verschiedenen gespeicherten Kanälen sitzen. **Sensorboard + Display zusammen flashen.**

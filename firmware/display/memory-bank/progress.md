@@ -54,6 +54,17 @@
 
 ## Offene Hardware-Tests
 
+**WLAN: Sensorboard folgt dem Display (2026-12-18).** Beide Boards per USB geflasht, Display-Log über `esp_idf_monitor` (pyserial zeigt nur die ersten Zeilen der zweiten Konsole).
+- [x] Mehrfach-AP-Netz Solaris-Gast: Sensorboard startet am AP auf Kanal 11, Display auf 3 → nach 30 s Suche, Display auf Kanal 3 gefunden, dort verbunden, Daten fließen
+- [x] Start mit gespeichertem Display-Kanal: Sensorboard verbindet direkt auf Kanal 3 (3,5 s), Display gehört nach 10 s
+- [x] Neustart Display: erster Frame vom Sensorboard nach 6 s
+- [x] Display meldet anderes Netz (Testschalter, wieder entfernt): Sensorboard fragt alle 30 s, Display antwortet mit Zugangsdaten, „unverändert“
+- [ ] Am Gerät mit UI: AP-Tab Malibu ↔ Solaris-Gast ohne Neustart, beide wechseln
+- [ ] Falsches Passwort im AP-Tab: Display „– zurück zu …“, Sensorboard folgt
+- [ ] RUTX11 aus (Display ohne WLAN): Sensorboard findet das Display auf dessen Kanal, Daten fließen
+- [ ] Eco (Display dunkel, kein Landstrom): keine Suche/Trennung, nach dem Aufwachen WLAN zurück
+- [ ] OTA-Update des Sensorboards: keine Kanalsuche während des Downloads
+
 **Tastatur + Passwort-Auge (2026-12-17, gebaut).** Nur Display flashen.
 - [ ] Tastatur (AP-Tab, Konnektivität, Ortssuche): „y“ nicht grau, nur eine Leertaste, Buchstaben in Reihe 4 etwa so breit wie in Reihe 2; `_ - . , :` grau; Log ohne `Tastatur … verschoben`
 - [ ] Auge im AP-Passwort: Tippen zeigt Klartext, Tastatur bleibt offen; neues Netz gewählt → wieder verborgen
