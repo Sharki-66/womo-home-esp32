@@ -29,11 +29,20 @@ typedef enum {
     WOMO_DISP_WAKE_COUNT
 } womo_disp_wake_t;
 
+/* Ansicht des Innenluft-Blocks (langer Druck schaltet reihum) */
+typedef enum {
+    WOMO_AIR_VIEW_FULL = 0,     /* Feuchte | Temp, bVOC, CO2, IAQ als Zahl */
+    WOMO_AIR_VIEW_TEXT,         /* Feuchte, Temp, „Luft: gut“ (IAQ als Text) */
+    WOMO_AIR_VIEW_SIMPLE,       /* nur Feuchte, Temp */
+    WOMO_AIR_VIEW_COUNT
+} womo_air_view_t;
+
 typedef struct {
     bool    auto_off_on;        /* Display-Aus-Automatik EIN/AUS */
     uint8_t auto_off_min;       /* 1–5 min, bleibt beim Ausschalten erhalten */
     uint8_t wake;               /* womo_disp_wake_t */
     bool    quiet;              /* Nachtruhe 22–8 Uhr (Licht nach 5 min aus, nur Alarm weckt) */
+    uint8_t air_view;           /* womo_air_view_t, Ansicht Innenluft */
 } womo_disp_cfg_t;
 
 typedef void (*womo_disp_cfg_change_cb_t)(void);

@@ -131,7 +131,8 @@ static lv_obj_t *gas_label_in = NULL;    // Indoor IAQ display
 static lv_obj_t *voc_label_in = NULL;    // Indoor bVOC display
 static lv_obj_t *air_title_label_in = NULL; // Air value heading indoor
 static lv_obj_t *air_title_label = NULL; // Air value heading
-static bool s_indoor_simple_view = false; // true = nur Temp+Feuchte Innen
+static uint8_t s_indoor_view = WOMO_AIR_VIEW_FULL; // womo_air_view_t, im NVS (womo_disp)
+static lv_obj_t *air_text_label_in = NULL;           // „Luft: gut“ (Ansicht TEXT)
 static lv_obj_t *imu_pitch_label = NULL;
 static lv_obj_t *imu_roll_label = NULL;
 static lv_obj_t *imu_heading_label = NULL;
@@ -1470,6 +1471,45 @@ static void tank_captions_update(void)
     tank_caption_set(grey_water_caption_label, grey_water_tank, STR_TANK_GREY, s_tank2_src_shown);
 }
 
+/* Innenluft als Text: IAQ-Stufe (Bosch-BSEC-Skala, Grenzen passend zu Warnung 150 /
+ * Alarm 250 im Fehler-Stapel), grau während der Kalibrierung, "--" ohne IAQ (Ruuvi) */
+static void air_text_update(const womo_sensor_data_t *snap)
+{
+    if (!air_text_label_in) return;
+    static char last_text[48] = "";
+    static uint32_t last_color = 0xFFFFFFFFu;
+
+    womo_string_id_t q = STR_AIR_Q_NONE;
+    lv_color_t c = womo_theme_is_daytime() ? lv_color_black() : lv_color_white();
+    if (snap->bme680_indoor.valid && snap->bme680_indoor.iaq_valid) {
+        uint16_t iaq = snap->bme680_indoor.iaq;
+        if (snap->bme680_indoor.iaq_accuracy == 0) {
+            q = STR_AIR_Q_CALIB;              c = lv_color_hex(0x888888);
+        } else if (iaq <= 50) {
+            q = STR_AIR_Q_VERY_GOOD;          c = lv_color_make(0, 160, 0);     /* grün */
+        } else if (iaq <= 100) {
+            q = STR_AIR_Q_GOOD;               c = lv_color_make(120, 180, 0);   /* gelbgrün */
+        } else if (iaq < THRESH_IAQ_WARN_DEFAULT) {
+            q = STR_AIR_Q_MODERATE;           c = lv_color_make(210, 170, 0);   /* gelb (lesbar auf hell) */
+        } else if (iaq < THRESH_IAQ_CRIT_DEFAULT) {
+            q = STR_AIR_Q_POOR;               c = lv_color_make(255, 140, 0);   /* orange */
+        } else {
+            q = STR_AIR_Q_VERY_POOR;          c = lv_color_make(192, 0, 0);     /* rot */
+        }
+    }
+    char buf[48];
+    snprintf(buf, sizeof(buf), womo_locale_get_string(STR_AIR_TEXT_FMT), womo_locale_get_string(q));
+    if (strcmp(buf, last_text) != 0) {
+        lv_label_set_text(air_text_label_in, buf);
+        strlcpy(last_text, buf, sizeof(last_text));
+    }
+    uint32_t c32 = lv_color_to_u32(c);
+    if (c32 != last_color) {
+        lv_obj_set_style_text_color(air_text_label_in, c, 0);
+        last_color = c32;
+    }
+}
+
 static void ui_update_timer_cb(lv_timer_t *timer)
 {
     (void)timer;
@@ -1846,6 +1886,9 @@ static void ui_update_timer_cb(lv_timer_t *timer)
             bme_has_data = false;
         }
     }
+
+    // Innenluft als Text (dritte Ansicht), jeden Tick: Stufe, Farbe, Tag/Nacht, Sprache
+    air_text_update(&snapshot);
 
     // BME680 indoor labels (0x76) mit Farb-Ampel
     if (gas_label_in || press_label_in || voc_label_in || humid_label_in || temp_label_in) {
@@ -3723,18 +3766,26 @@ static void imu_zero_area_cb(lv_event_t *event)
     imu_zero_show_modal();
 }
 
-static void indoor_air_long_press_cb(lv_event_t *event)
+static void obj_show(lv_obj_t *o, bool show)
 {
-    if (!event || lv_event_get_code(event) != LV_EVENT_LONG_PRESSED) return;
-    s_indoor_simple_view = !s_indoor_simple_view;
-    if (gas_label_in)   { if (s_indoor_simple_view) lv_obj_add_flag(gas_label_in,   LV_OBJ_FLAG_HIDDEN); else lv_obj_clear_flag(gas_label_in,   LV_OBJ_FLAG_HIDDEN); }
-    if (press_label_in) { if (s_indoor_simple_view) lv_obj_add_flag(press_label_in, LV_OBJ_FLAG_HIDDEN); else lv_obj_clear_flag(press_label_in, LV_OBJ_FLAG_HIDDEN); }
-    if (voc_label_in)   { if (s_indoor_simple_view) lv_obj_add_flag(voc_label_in,   LV_OBJ_FLAG_HIDDEN); else lv_obj_clear_flag(voc_label_in,   LV_OBJ_FLAG_HIDDEN); }
-    /* Feuchte + Temp: nebeneinander (Vollansicht) oder untereinander (Einfachansicht) */
+    if (!o) return;
+    if (show) lv_obj_clear_flag(o, LV_OBJ_FLAG_HIDDEN);
+    else      lv_obj_add_flag(o, LV_OBJ_FLAG_HIDDEN);
+}
+
+/* Ansicht des Innenluft-Blocks anwenden (womo_air_view_t) */
+static void indoor_air_apply_view(void)
+{
+    const bool full = (s_indoor_view == WOMO_AIR_VIEW_FULL);
+    obj_show(gas_label_in,   full);
+    obj_show(press_label_in, full);
+    obj_show(voc_label_in,   full);
+    obj_show(air_text_label_in, s_indoor_view == WOMO_AIR_VIEW_TEXT);
+    /* Feuchte + Temp: nebeneinander (Vollansicht) oder untereinander (Text/Einfach) */
     if (humid_label_in && temp_label_in && air_title_label_in) {
         lv_coord_t bx = lv_obj_get_x(air_title_label_in);
         lv_coord_t by = lv_obj_get_y(air_title_label_in);
-        if (s_indoor_simple_view) {
+        if (!full) {
             lv_obj_set_style_text_align(humid_label_in, LV_TEXT_ALIGN_RIGHT, 0);
             lv_obj_set_width(humid_label_in, 160);
             lv_obj_set_pos(humid_label_in, bx, by + 22);
@@ -3748,6 +3799,18 @@ static void indoor_air_long_press_cb(lv_event_t *event)
             lv_obj_set_pos(temp_label_in,  bx + 85, by + 25);
         }
     }
+}
+
+/* Langer Druck: Voll → Luft als Text → Einfach → Voll, Auswahl im NVS */
+static void indoor_air_long_press_cb(lv_event_t *event)
+{
+    if (!event || lv_event_get_code(event) != LV_EVENT_LONG_PRESSED) return;
+    s_indoor_view = (uint8_t)((s_indoor_view + 1) % WOMO_AIR_VIEW_COUNT);
+    indoor_air_apply_view();
+    womo_disp_cfg_t cfg;
+    womo_disp_cfg_get(&cfg);
+    cfg.air_view = s_indoor_view;
+    womo_disp_cfg_set(&cfg);
 }
 
 static void wifi_label_event_cb(lv_event_t *event)
@@ -4984,7 +5047,16 @@ void app_main()
     lv_obj_set_style_text_align(voc_label_in, LV_TEXT_ALIGN_RIGHT, 0);
     lv_obj_set_pos(voc_label_in, air_x, air_y + 50);    // bVOC oben
 
-    /* Unsichtbarer Touch-Bereich über dem Innen-Luftblock: Long-Press → Einfachansicht toggle */
+    /* „Luft: gut“ – dritte Zeile der Textansicht (unter Feuchte/Temp) */
+    air_text_label_in = lv_label_create(screen);
+    lv_label_set_text(air_text_label_in, "");
+    lv_obj_set_style_text_font(air_text_label_in, &lv_font_montserrat_16_german, 0);
+    lv_obj_set_width(air_text_label_in, 160);
+    lv_obj_set_style_text_align(air_text_label_in, LV_TEXT_ALIGN_RIGHT, 0);
+    lv_obj_set_pos(air_text_label_in, air_x, air_y + 66);
+    lv_obj_add_flag(air_text_label_in, LV_OBJ_FLAG_HIDDEN);
+
+    /* Unsichtbarer Touch-Bereich über dem Innen-Luftblock: Long-Press → nächste Ansicht */
     {
         lv_obj_t *air_in_touch = lv_btn_create(screen);
         lv_obj_set_size(air_in_touch, 163, 85);
@@ -4998,6 +5070,13 @@ void app_main()
 
     // Farben an aktuelles Theme anpassen (Tag/Nacht)
     apply_text_theme_colors();
+
+    {   /* gespeicherte Ansicht des Innenluft-Blocks */
+        womo_disp_cfg_t dcfg;
+        womo_disp_cfg_get(&dcfg);
+        s_indoor_view = dcfg.air_view;
+        indoor_air_apply_view();
+    }
 
     // IMU jetzt an Indoor-Position (links/Mitte) + 250px nach rechts, 20px tiefer
     imu_pitch_label = lv_label_create(screen);

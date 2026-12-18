@@ -398,6 +398,15 @@ typedef enum {
     STR_AP_SB_CONFIRM_CANCEL,
     STR_AP_SB_CANCELLED,
     STR_AP_FALLBACK_FMT,
+    // Innenluft als Text (IAQ-Stufen)
+    STR_AIR_TEXT_FMT,
+    STR_AIR_Q_VERY_GOOD,
+    STR_AIR_Q_GOOD,
+    STR_AIR_Q_MODERATE,
+    STR_AIR_Q_POOR,
+    STR_AIR_Q_VERY_POOR,
+    STR_AIR_Q_CALIB,
+    STR_AIR_Q_NONE,
     // Max value
     STR_MAX
 } womo_string_id_t;
