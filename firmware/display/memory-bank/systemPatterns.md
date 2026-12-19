@@ -10,7 +10,7 @@ ESP-NOW  ──►  espnow_rx (womo_sensorboard)  ──►  s_latest_data (Mute
                           ┌────────────────────┼────────────────────┐
                           ▼                    ▼                    ▼
                     Widget-Update        Error-Stack          Router-Overlay
-                    (bat/tank/gas…)      (8 Quellen)          (WiFi-Pill)
+                    (bat/tank/gas…)      (9 Quellen)          (WiFi-Pill)
 
 router_poll_task (15 s)  ──►  s_router_ap / s_router_wifi / s_router_lte
                          ──►  womo_tariff (Termin/Volumen, alle 30 min, nur RAM)
@@ -22,7 +22,7 @@ router_poll_task (15 s)  ──►  s_router_ap / s_router_wifi / s_router_lte
 
 | Verzeichnis | Inhalt |
 |---|---|
-| `main/main.c` | Zentrales Orchestrierung (~3500 Zeilen): Tasks, Timer, UI-Build, Callbacks |
+| `main/main.c` | Zentrale Orchestrierung (~5700 Zeilen): Tasks, Timer, UI-Build, Callbacks |
 | `main/gui/` | LVGL-Modale und Widgets: `womo_connectivity_modal`, `womo_settings_modal`, `womo_weather`, `womo_thresholds`, `womo_tariff` (Mobilfunk-Tarif), `womo_display_cfg` (Hintergrundbeleuchtung), `womo_theme` |
 | `main/network/` | HTTP-Clients: `womo_wifi` (ESP32-STA), `womo_router_uci` (RUTX11), `womo_buzzer_http` |
 | `main/espnow/` | ESP-NOW-Transport (`womo_espnow`: Init, Kopplung + Verschlüsselung, Senden/Empfangen) |
@@ -43,7 +43,7 @@ router_poll_task (15 s)  ──►  s_router_ap / s_router_wifi / s_router_lte
 - WiFi/LTE-Pill-Button: zeigt AP-Status (grüne Mittelsektion = ESP32 mit WLAN verbunden), WiFi-Icon links, LTE-Icon rechts
 - `update_router_btn_overlay()`: färbt `wifi_ap_section` grün/grau, wird in `ui_update_timer_cb` aufgerufen
 
-## Error-Stack (8 Quellen)
+## Error-Stack (9 Quellen)
 
 Quellen: Gas, Frischwasser, Grauwasser, Batterie, Sensorboard-Timeout, IAQ (Luftqualität), Tarif (Ablauf), Daten (Restvolumen), GasBee (Akku < 10 % / Laden < 0 °C). Tarif/Daten/GasBee nur WARNING, Quellennamen über `STR_ERR_SRC_*`, Text dynamisch über `sensor_err_src_label()`. Die Auswertung läuft nur bei gültigen Sensordaten und geschlossenem Konnektivitäts-Modal (frühes `return` in `ui_update_timer_cb`).
 
@@ -76,3 +76,20 @@ sensor_err_state_t:
 - LVGL-Symbole (`LV_SYMBOL_*`) nicht mit `*_german`-Fonts – die enthalten sie nicht; Symbol-Tasten ohne eigene Schrift (wie `make_thresh_row`)
 - Keine blockierenden HTTP-Calls im LVGL-Task
 - Kein Polling in Busy-Loops — immer Tasks mit `vTaskDelay` oder Event-Groups
+
+## Entscheidungen (Kurzfassung, Details im Git-Verlauf)
+
+| Thema | Entscheidung | Verworfen / Grund |
+|---|---|---|
+| Unwetter (2026-10-20) | Eigene Auswertung der Open-Meteo-Stundenwerte nach DWD-Kriterien (`womo_weather_warn.c`) | Meteoalarm (Endpunkt 404), MeteoGate-EDR (nur ganze Länder, bis ~850 KB) |
+| Sicherheit ESP-NOW (2026-10-25) | Gegenstelle fest im NVS, CCMP-Verschlüsselung (PMK/LMK), Kopplung beim ersten Kontakt bzw. „Neu koppeln“; HTTP `/api/cmd` nur `radio_*`, `gas_bottle_replace`, `imu_zero` | HMAC (keine Vertraulichkeit, Frame-Größe), HTTPS (Aufwand/RAM). Lücke: Koppelt sich in einem offenen Sensorboard-Fenster ein Fremdgerät, bleibt es gekoppelt bis „Neu koppeln“ (ohne Schlüssel kann es nichts lesen/senden) |
+| Service vs. Kunde (2026-10-25) | Kopplung im Service-Tab (Geste + PIN), AP-Tab bleibt Kundenfunktion mit Abfrage des alten Passworts, Service-PIN als Ausweg | – |
+| WLAN-Wechsel (2026-10-25/12-18) | Sensorboard bekommt `wifi_config` vor dem Display-Wechsel und testet selbst; seit 12-18 bestimmt das Display Netz und Kanal, das Sensorboard folgt | Display zuerst wechseln (scheitert bei Kanalwechsel) |
+| Router-Scan (2026-08-30) | `womo_router_wifi_scan()` nie auf dem aktiven STA-Interface (`device_is_sta()`) | Scan auf dem Uplink fror die Verbindung ein |
+| `s_router_reachable` | Nur über WiFi-UCI | LTE/AP-Abfragen liefern `ESP_OK` auch ohne Router |
+| Betrieb ohne RUTX11 (2026-12-17) | Router-Typ im AP-Tab, Ortssuche Open-Meteo Geocoding im Wetter-Modal | „Automatisch“ (ausgeschalteter RUTX11 = kein Router), Nominatim-Suche (1 Abfrage/s) |
+| Nachtruhe (2026-12-06) | Eigener Schalter „Nachtruhe 22-8 Uhr“, Standard EIN | Uhrzeiten einstellbar (später möglich) |
+| Strom sparen Display (2026-10-26) | Pixeltakt 8 MHz + DFS bei dunklem Licht (1,8 → 1,5 W) | WLAN-Stromsparen/ESP-NOW-Fenster (Datenverlust, ~0,1 W). Display nachts stromlos: zurückgestellt (Backlog) |
+| OTA (2026-12-06) | GitHub Releases, gemeinsame Version, signierte Images ohne Secure Boot, Rollback, Display-Download bei dunklem Bildschirm | `SPIRAM_XIP_FROM_PSRAM` + `LCD_RGB_ISR_IRAM_SAFE` (~2 MB PSRAM, Bandbreite) |
+| GasBee-Kältewarnung (2026-10-24) | Außentemperatur `bme_out` < 0 °C beim Laden | Chiptemperatur nRF52840: ±5 °C laut Product Specification (docs.nordicsemi.com/r/bundle/ps_nrf52840/page/temp.html), beim Laden Eigenerwärmung |
+| Git (2026-10-21) | Direkt auf `main`, Branch + PR nur bei grundlegenden Design-/Systementscheidungen | – |

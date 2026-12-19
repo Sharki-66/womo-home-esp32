@@ -12,7 +12,7 @@
 - Router: Teltonika RUTX11 (OpenWRT-basiert) für WLAN/Netz/Hotspot/LTE/GNSS. Anschluss ans Wohnmobil über 2 Relais mit Freilaufdiode und Nachlaufzeit gemäß RUTX11-Doku. Dachantenne (Teltonika) mit 2× WLAN, 2× LTE, 1× GNSS.
 - Display: ESP32-S3-Touch-LCD-7, übernimmt Visualisierung aller Sensor- und Statusdaten im Wohnmobil.
 - Sensorboard: Heemol ESP32 S3 N16R8 DevKitC-1 (ESP32-S3-DevKitC-1), erfasst analoge/digitale Sensoren und bedient E/A Richtung EBL/Anzeigepanel.
-- Sensorik: BNO055, BME680 (innen), BME280 (außen), HX711 (Gasfüllstände), 2× Batterien (Board/Kfz), 2× Tanksensoren Votronic (Frisch/Grau, kapazitiv), Steuerung Ein-/Ausgänge EBL/Panel.
+- Sensorik: BNO055, BME680 (innen), BME280 (außen), wahlweise Ruuvi-Tags statt BME (BLE), HX711 am Kabel oder GasBee-nRF-Waagen (BLE, Flasche A/B), INA226 (Eigenverbrauch Sensorboard/Display), 2× Batterien (Board/Kfz), 2× Tanksensoren Votronic (Frisch/Grau, kapazitiv) bzw. Original-Stufensonden LT 45x, Steuerung Ein-/Ausgänge EBL/Panel.
 
 ## ESP-NOW-Schnittstelle (Sensorboard ↔ Display) – Topic-basiertes JSON-Protokoll
 - Seit 2026-06 (Commit `e1eae83`) ESP-NOW statt RS485, der RS485-Transceiver ist aus dem Schaltplan entfernt.
@@ -32,9 +32,9 @@
 - `gas` (10 s): `{ type:"gas", src, active, net, rate1h, rate2h, rest_h, net_a, net_b, cap_kg, pct, pct_a, pct_b }` – Gaslogik
 - `bme_in` (10 s): `{ type:"bme_in", temp_c, rh_pct, press_hpa, gas_kohm?, iaq?, iaq_acc?, eco2_ppm?, bvoc_ppm?, press_trend_state?, press_trend_hpa_h?, chip?, batt_mv? }` – Innensensor. Entweder verkabeltes BME680 (mit IAQ) **oder** Ruuvi-BLE-Tag als Ersatz, je nachdem was verbaut ist – nie beides gleichzeitig. Bei Ruuvi: `chip:"ruuvi"` und `batt_mv` (Batteriespannung in mV) gesetzt, IAQ-Felder entfallen.
 - `bme_out` (10 s): `{ type:"bme_out", temp_c, rh_pct, press_hpa, gas_kohm?, press_trend_state?, press_trend_hpa_h?, chip?, batt_mv? }` – Außensensor. Analog: verkabeltes BME280 **oder** Ruuvi-BLE-Tag (`chip:"ruuvi"`, `batt_mv`).
-- `elec` (1 s): `{ type:"elec", nc:bool, v_bus, i_a, p_w, v_shunt_mv }` – INA226 Strom-/Leistungsmessung Hauptleitung. `nc:true` wenn Sensor nicht eingebaut. Display zeigt Spannung/Strom(mA)/Leistung als graues Panel rechts mitte (Long Press zum Ein-/Ausblenden).
+- `elec` (1 s): `{ type:"elec", nc:bool, v_bus, i_a, p_w, v_shunt_mv }` – INA226 Strom-/Leistungsmessung (Eigenverbrauch Sensorboard/Display, nicht die Batterien). `nc:true` wenn Sensor nicht eingebaut. Display zeigt Spannung/Strom(mA)/Leistung als graues Panel rechts mitte (Long Press zum Ein-/Ausblenden).
 - Sofort-Ctrl: Nach Ausführung von `pwr_12v_on/off` oder `radio_on/off` wird `ctrl`-Topic sofort gesendet (`s_ctrl_immediate`-Flag), damit Display den neuen Zustand schnell anzeigt.
-- GPS/LTE: Werden **nicht** über ESP-NOW übertragen. Display pollt den Router direkt (HTTP/SSH).
+- GPS/LTE: Werden **nicht** über ESP-NOW übertragen. Display pollt den Router direkt (HTTP/UCI, nur mit Router-Typ RUTX11).
 - Display → Sensorboard (Kommandos): `cmd` Feld mit JSON-Objekt. Unterstützt: `tare_a|tare_b`, `imu_zero` (Pitch/Roll nullen), `wifi_config` (`ssid`, `pass` mit ≥ `WOMO_WIFI_PASS_MIN_LEN` Zeichen, sonst Fehler-ACK – Sensorboard testet die Daten: erst nach erfolgreicher Verbindung ins NVS, nach `SENSOR_WIFI_RETRY_MAX` Fehlversuchen zurück auf die alten; `cmd_ack` heißt nur „empfangen“, Ergebnis über `ssid`/`wifi_trial` im `ctrl`), `gas_bottle_replace` (optional `slot`, `channel`), `pwr_12v_on|pwr_12v_off` (12V Bordnetz), `radio_on|radio_off` (Multimedia, nur wenn 12V aktiv), `ruuvi_config` (`indoor_mac`, `outdoor_mac` – MAC-Filter für den Ruuvi-BLE-Scanner, in Sensorboard-NVS persistiert, leer = Slot deaktiviert), `ruuvi_scan_request` (fordert einmalig das `ruuvi_scan`-Antwort-Topic an), `gasbee_config` (`bottle_a_mac`, `bottle_b_mac` – Zuordnung GasBee → Flasche, Sensorboard-NVS), `gasbee_scan_request` (fordert `gasbee_scan` an, mit `cfg_only:true` nur GasBees an USB), `gasbee_cal_start`/`gasbee_cal_end` (`slot`), `gasbee_cal` (`mac`, `step` `zero`/`ref`, `g`; Ergebnis kommt als Frame `gasbee_cal_result` `{step, ok, err, msg}`). `ota_start` (`version` – Sensorboard lädt `sensorboard.bin` des GitHub-Releases `v<version>` selbst, Fortschritt per Topic `ota`). Sensorboard quittiert per `cmd_ack`. Umgekehrt fragt das Sensorboard bei WLAN-Authentifizierungsfehler per `wifi_pass_request` (`need_ack:true`) nach den Zugangsdaten, Display antwortet mit `wifi_config` aus seiner Known-List.
 - `ruuvi_scan` (nur auf Anfrage, kein periodisches Topic): ein Frame pro Tag `{ type:"ruuvi_scan", sid, idx, cnt, mac, rssi, temp_c, has_pressure, age_s }` (`cnt:0` ohne Eintrag = nichts gefunden) – alle zuletzt gesehenen Ruuvi-Tags (unabhängig vom konfigurierten Filter), für die Auswahlliste im Display (Einstellungen > Sensoren).
 - `gasbee_scan` (nur auf Anfrage): ein Frame pro GasBee `{ type:"gasbee_scan", sid, idx, cnt, mac, rssi, weight_kg?, batt_mv?, batt_pct?, chg, cal, cfg, bee_seq, age_s }` – alle zuletzt gesehenen GasBees. GasBee sendet nur alle 5 min (10 s lang) → Liste kann kurz nach Boot leer sein. Zusammengesetzt in `womo_sensorboard.c` (`scan_asm_*`): Auslieferung an die GUI, sobald alle `cnt` Einträge einer `sid` da sind, spätestens 1 s nach dem letzten Frame mit dem Empfangenen.
@@ -98,7 +98,7 @@
   - „Laden <0°C“: `charging` und Außentemperatur (`bme680.temperature_c`, also `bme_out`: BME280 oder Ruuvi außen) `< THRESH_GASBEE_CHARGE_MIN_C` (0 °C). Grund: Der GasBee-Lader BQ25101 hat keine Temperaturüberwachung (`firmware/gasbee_nrf/README.md`). Ohne Außensensor kein Kälte-Hinweis.
   - Neuer Grund (andere Flasche oder Laden bei Kälte) setzt die Quittierung zurück.
 - Konstanten fest in `gui/womo_thresholds.h` (nicht im Tab Grenzwerte). Einrichten-Assistent zeigt beim Schritt „USB anstecken“ den Hinweis `STR_GBW_COLD_HINT`.
-- Chiptemperatur der GasBee (nRF52840 TEMP) als Alternative geprüft und verworfen: Genauigkeit laut Datenblatt ±5 °C, beim Laden zusätzlich Eigenerwärmung (Details: `memory-bank/activeContext.md`).
+- Chiptemperatur der GasBee (nRF52840 TEMP) als Alternative geprüft und verworfen: Genauigkeit laut Datenblatt ±5 °C, beim Laden zusätzlich Eigenerwärmung (Details: `memory-bank/systemPatterns.md`, Entscheidungen).
 
 ## Wetter / Unwetter (Display)
 
@@ -123,55 +123,6 @@
 - LVGL-Task auf Core 1, Stack 16 KB intern (`MALLOC_CAP_INTERNAL`, `lvgl_port.c`), Priorität 4
 - Touch: GT911 via `esp_lcd_touch_gt911`, eigener Read-Callback in `lvgl_port.c`
 
-# Plan / Act Arbeitsablauf (Cursor-Stil)
+## Arbeitsweise
 
-Sofern der Nutzer nicht explizit darauf verzichtet (z. B. **„Plan überspringen, direkt umsetzen"** oder **„einfach fixen"** ohne Mehrdeutigkeit), werden **zwei Modi** verwendet. Dies entspricht dem Cursor-Workflow: PLAN → freigeben → ACT.
-
-## Plan-Modus (Standard)
-
-- **Erste Zeile jeder Plan-Modus-Antwort muss exakt lauten:** `# Mode: PLAN`
-- **Das Repository darf in keiner Weise verändert werden**, einschließlich:
-  - Keine Dateien anlegen, bearbeiten oder löschen (Quellcode, Konfiguration, Docs, **einschließlich `./memory-bank/**`-Dateien**).
-  - Keine Multi-Datei-Edits, Schnellkorrekturen oder Patch-Änderungen.
-  - Keine Terminal-Befehle, die den Workspace verändern (Installationen, Builds mit zu übernehmenden Ausgaben, `git`-Schreibbefehle usw.).
-- **Erlaubt im Plan-Modus:** Dateien lesen/durchsuchen, Fragen beantworten, Schritte auflisten, Risiken benennen und einen **schriftlichen Plan** (Markdown) erstellen.
-- **Plan-Modus-Antworten enden** mit einem Hinweis zum weiteren Vorgehen, z. B. **`ACT` eingeben, wenn der Plan freigegeben wird** (oder den Plan zuerst verfeinern).
-
-## Act-Modus
-
-- **Nur betreten**, wenn die Nutzernachricht die Umsetzung **klar freigibt**, z. B. **`ACT`**, **`act`** oder Formulierungen wie **„mach das"**, **„Plan umsetzen"**, **„freigegeben"** direkt nach einem Plan – oder wenn explizit auf die Planungsphase verzichtet wurde.
-- **Erste Zeile jeder Act-Modus-Antwort muss exakt lauten:** `# Mode: ACT`
-- **Danach** dürfen Dateien bearbeitet, Befehle ausgeführt und **`./memory-bank/`** bei Bedarf aktualisiert werden.
-- Nach dem Ende eines Act-Modus-Durchgangs wird die nächste Nutzernachricht wieder im **Plan-Modus** behandelt, es sei denn, der Nutzer gibt erneut mit **`ACT`** (oder gleichwertig) frei.
-
-## Wenn der Nutzer Code-Änderungen im Plan-Modus anfordert
-
-- **Nicht umsetzen.** Mit `# Mode: PLAN` antworten, den Plan kurz wiederholen oder anpassen und den Nutzer bitten, **`ACT`** einzugeben, wenn die Änderungen angewendet werden sollen.
-
----
-
-# Memory Bank (persistenter Kontext)
-
-Dieses Repository nutzt eine **Memory Bank** unter `./memory-bank/` – strukturiertes Markdown, das Sessions überlebt, ähnlich dem Cursor-Workflow.
-
-Kontextebenen (tiefere Dateien nach den Grundlagen lesen): **projectbrief** → **productContext** / **systemPatterns** / **techContext** → **activeContext** → **progress**.
-
-## Was Claude tun soll
-
-1. **Vor substanzieller Arbeit** alle folgenden Dateien unter `./memory-bank/` lesen, wenn die Aufgabe vom Projektstand abhängt (bei nicht-trivialer Arbeit keine Option). Im **Plan-Modus** ist Lesen für die Planung erlaubt; **Dateien erst im Act-Modus bearbeiten**, es sei denn, der Nutzer bat ausdrücklich nur um ein Dokumentations-/Memory-Update ohne Code-Änderung.
-   - `projectbrief.md` – Umfang und Ziele
-   - `productContext.md` – Produktabsicht und UX
-   - `systemPatterns.md` – Architektur und Konventionen
-   - `techContext.md` – Stack und Einschränkungen
-   - `progress.md` – Erledigt / Ausstehend / Bekannte Probleme
-   - `activeContext.md` – Aktuelle Aufgabe und Entscheidungen
-
-2. **Während der Act-Modus-Arbeit** `activeContext.md` mit der aktuellen Aufgabe synchron halten (aktualisieren, wenn sich der Fokus verschiebt).
-
-3. **Nach bedeutenden Meilensteinen** (im Act-Modus) `progress.md` und betroffene Docs in `./memory-bank/` aktualisieren.
-
-4. Wenn der Nutzer die **Memory Bank aktualisieren** (oder ähnliches) möchte, **jede** Datei in `./memory-bank/` öffnen und prüfen, dann das Geänderte aktualisieren – insbesondere `activeContext.md` und `progress.md`, auch wenn andere Dateien unverändert bleiben. Umfangreiche Memory-Bank-Schreibvorgänge bevorzugt im **Act-Modus** durchführen, es sei denn, der Nutzer bat nur um ein Dokumentations-Update.
-
-5. **Kurze, sachliche Updates** gegenüber langen Texten bevorzugen. Dateien, Symbole und Tickets referenzieren statt Code zu duplizieren.
-
-Diese Dateien nicht löschen; sie mit dem Projekt weiterentwickeln.
+Plan/Act-Ablauf und Memory Bank (`./memory-bank/`) wie in der globalen CLAUDE.md beschrieben.

@@ -1,0 +1,13 @@
+---
+tags: [uebersicht, tankbee]
+---
+# TankBee
+
+Kapazitiver Füllstandssensor Frischwasser (TI FDC1004) auf Seeed XIAO nRF52840, soll per BLE an das [[Sensorboard]] senden.
+
+- [[docs/tankbee/recherche|Recherche]] – Datenblatt, Elektroden, Schaltung, Advertising-Format, Prüfstand
+- Firmware: bisher nur der Treiber, [[firmware/tankbee_nrf/drivers/sensor/fdc1004/README|FDC1004-Treiber]]
+- Platine Rev 0.1 (KiCad): `hardware/schematics/TankBee/TankBee-nRF/`
+- [[hardware/schematics/TankBee/TankBee-nRF/memory-bank/activeContext|Platine activeContext]]
+- [[hardware/schematics/TankBee/TankBee-nRF/memory-bank/progress|Platine progress]]
+- Bestellung gemeinsam mit [[GasBee]]: [[hardware/schematics/Nutzen/WoMo-Bees/README|Nutzen WoMo-Bees]]

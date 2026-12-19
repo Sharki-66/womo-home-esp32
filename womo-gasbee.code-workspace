@@ -3,10 +3,6 @@
     {
       "name": "GasBee nRF (XIAO nRF52840) - MAIN",
       "path": "firmware/gasbee_nrf"
-    },
-    {
-      "name": "GasBee (ESP32-C3) - REF",
-      "path": "firmware/gasbee"
     }
   ],
   "settings": {

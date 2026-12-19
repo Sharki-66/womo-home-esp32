@@ -52,8 +52,8 @@ Flash und Monitor: VS Code Tasks „Flash Display" / „Monitor Display".
 
 ## ESP-NOW-Protokoll (Display-Seite)
 
-- **Transport**: `main/espnow/womo_espnow.c`, ein JSON-Frame pro Paket, max. 250 Byte (`WOMO_ESPNOW_MAX_PAYLOAD`), Kanal = WLAN-Kanal, sonst `WOMO_ESPNOW_CHANNEL_FALLBACK`; Sensorboard-MAC wird beim ersten Paket gelernt
-- **Heartbeat**: Display sendet alle 2 s `hb`, damit das Sensorboard den Peer findet (ersetzt `display_ready`)
+- **Transport**: `main/espnow/womo_espnow.c`, ein JSON-Frame pro Paket, max. 250 Byte (`WOMO_ESPNOW_MAX_PAYLOAD`), Kanal = WLAN-Kanal des Displays (das Sensorboard folgt), sonst Kanal der letzten Verbindung bzw. `WOMO_ESPNOW_CHANNEL_FALLBACK`; Sensorboard-MAC per Kopplung im NVS (`espnow_peer`), nur verschlüsselter Unicast
+- **Heartbeat**: Display sendet alle 2 s `hb` mit `eco`, `ch`, `ssid`
 - **Empfang**: Topic-basiert, Display merged Teilupdates in `s_latest_data`
 - **Senden**: Display schickt `cmd`-Objekte (z. B. `pwr_12v_on`, `radio_on`, `wifi_config`) mit `need_ack:true`
 - **ACK**: Sensorboard antwortet mit `cmd_ack` (`ack_seq`), Display quittiert per `{ "type":"ack", "ack_seq":<seq>, "status":"ok"|"err" }`

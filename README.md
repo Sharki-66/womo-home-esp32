@@ -27,7 +27,7 @@ Wer mit dem Wohnmobil unterwegs ist, kennt das Problem: Wie viel Gas ist noch in
 ### Klima & Umgebung
 - **Innenraumklima** – Temperatur, Luftfeuchte, Luftqualität (IAQ)
 - **Außenklima** – Temperatur, Luftfeuchte, Luftdrucktrend
-- **Wettervorhersage** – (todo) Aktuelles Wetter und 3-Tage-Prognose vom Internet
+- **Wettervorhersage** – Aktuelles Wetter und 5-Tage-Prognose (Open-Meteo), Standort per GPS oder von Hand
 - **Unwetterwarnungen** – Eigene Auswertung der Open-Meteo-Vorhersage nach den Warnkriterien des DWD (Wind, Starkregen, Dauerregen, Schnee, Gewitter, Glatteis, Frost, Hitze), weltweit, keine amtliche Warnung
 
 ### Navigation & Lage
@@ -68,11 +68,18 @@ Sensorboard und Display kommunizieren drahtlos per ESP-NOW (direkt zwischen den 
 womo-home-esp32/
 ├── firmware/
 │   ├── display/            ← Firmware für das Touchdisplay
-│   └── sensorboard/        ← Firmware für das Sensorboard
+│   ├── sensorboard/        ← Firmware für das Sensorboard
+│   ├── gasbee_nrf/         ← Funk-Gaswaage (Seeed XIAO nRF52840)
+│   ├── tankbee_nrf/        ← Funk-Füllstand Frischwasser (bisher nur Treiber)
+│   └── shared/             ← Gemeinsame Konfiguration, OTA
 ├── hardware/
-│   ├── schematics/          ← Schaltpläne
-│   └── datasheets/          ← Datenblätter der Komponenten
-├── docs/                    ← Ausführliche Dokumentation
+│   ├── schematics/          ← Schaltpläne und Platinen (KiCad)
+│   ├── 3D-Druck/            ← Halter und Rahmen (FreeCAD)
+│   └── Gaswaage/            ← Mechanik der Gaswaage
+├── docs/                    ← Handbuch und Dokumentation (Übersicht: docs/uebersicht/Start.md)
+├── website/                 ← Projekt-Website (Astro, Netlify)
+├── tools/                   ← Hilfsskripte (Release, Router-WebUI, Monitor)
+├── archive/                 ← Alte Firmware-Stände
 └── tests/                   ← Einzelne Hardware-Tests
 ```
 
@@ -80,10 +87,12 @@ Technische Details (Pinbelegungen, Protokoll, Build-Anleitung) finden sich in de
 
 ## 🔧 Entwicklung
 
-Das Projekt nutzt das [Espressif ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/) Framework. Für jeden Firmware-Teil gibt es einen eigenen VS Code Workspace mit vorkonfigurierten Build/Flash/Monitor-Tasks:
+Sensorboard und Display nutzen das [Espressif ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/) Framework. Für jeden Firmware-Teil gibt es einen eigenen VS Code Workspace mit vorkonfigurierten Build/Flash/Monitor-Tasks:
 
 - `womo-sensor.code-workspace` – Sensorboard-Entwicklung
 - `womo-display.code-workspace` – Display-Entwicklung
+- `womo-gasbee.code-workspace` – GasBee nRF (nRF Connect SDK)
+- `womo-website.code-workspace` – Website
 
 **!!! Der gesammte Code wurde im Vibe Coding erzeugt !!!**
 

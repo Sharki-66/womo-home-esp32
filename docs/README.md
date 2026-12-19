@@ -1,5 +1,7 @@
 # Dokumentation – WoMo Home ESP32
 
+Gesamtübersicht mit allen Teilprojekten und Memory Banks (für Obsidian): [uebersicht/Start.md](uebersicht/Start.md)
+
 ## Bedienung
 
 | Dokument | Beschreibung |
@@ -19,8 +21,18 @@
 
 | Dokument | Beschreibung |
 |----------|-------------|
-| [Sensorboard README](../firmware/sensorboard/README.md) | Hardware, Pins, ESP-NOW-Protokoll, NVS, Projektstruktur |
+| [Sensorboard README](../firmware/sensorboard/README.md) | Hardware, Pins, ESP-NOW-Protokoll, BLE-Formate, NVS, Projektstruktur |
 | [Display README](../firmware/display/README.md) | Hardware, Funktionen, Externe APIs, Projektstruktur |
+| [GasBee nRF README](../firmware/gasbee_nrf/README.md) | Funk-Gaswaage: Hardware, BLE-Protokoll, Build, Kalibrierung |
+| [Firmware-Update (OTA)](../firmware/shared/OTA.md) | Partitionen, Schlüssel, Release-Ablauf |
+
+## Hardware und Mechanik
+
+| Dokument | Beschreibung |
+|----------|-------------|
+| [3D-Druckteile](../hardware/3D-Druck/README.md) | Display-Halter, Klemmrahmen, BME680-Halter |
+| [Gaswaage](../hardware/Gaswaage/README.md) | Mechanik und Verdrahtung |
+| [Nutzen WoMo-Bees](../hardware/schematics/Nutzen/WoMo-Bees/README.md) | GasBee + TankBee als gemeinsame Leiterplattenbestellung |
 
 ## Planung
 
@@ -33,7 +45,9 @@
 | Komponente | Hardware | Funktion |
 |---|---|---|
 | **Display** | Waveshare ESP32-S3-Touch-LCD-7 | LVGL-GUI, Touch, ESP-NOW-Empfang, Router-Anbindung |
-| **Sensorboard** | Heemol ESP32-S3 N16R8 DevKitC-1 | Sensoren (BME680, BNO055, HX711, ADC), ESP-NOW-Sender |
+| **Sensorboard** | Heemol ESP32-S3 N16R8 DevKitC-1 auf eigener Trägerplatine | Sensoren (BME680/BME280, BNO055, HX711, INA226, ADC), BLE-Empfang GasBee/Ruuvi, ESP-NOW-Sender |
+| **GasBee nRF** | Seeed XIAO nRF52840 | Funk-Gaswaage je Flasche (BLE-Advertising) |
+| **TankBee nRF** | Seeed XIAO nRF52840 | Funk-Füllstand Frischwasser (in Arbeit) |
 | **Router** | Teltonika RUTX11 | WLAN, LTE, GNSS, Hotspot |
 
 Kommunikation: Display ↔ Sensorboard per ESP-NOW (JSON, max. 250 Byte pro Frame).

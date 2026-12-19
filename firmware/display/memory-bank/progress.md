@@ -1,5 +1,7 @@
 # Progress — WoMoHome Display
 
+*Stand: 2026-12-19, Firmware 1.1.7 auf Display und Sensorboard.*
+
 ## Fertig / funktioniert
 
 ### ESP-NOW-Protokoll (Display-Empfänger, seit 2026-06 statt RS485)
@@ -7,7 +9,7 @@
 - ACK-Mechanismus (Display quittiert Sensorboard-Pakete mit `need_ack=true`)
 - Merge-Logik: jedes Topic aktualisiert nur seinen Teil in `s_latest_data`
 - Peer-Discovery per `hb` alle 2 s (ersetzt `display_ready`)
-- Abgleich Gerätezuordnung per Topic `cfg` (CRC, 2026-11-30, nicht auf Hardware getestet)
+- Abgleich Gerätezuordnung per Topic `cfg` (CRC, 2026-11-30, in 1.1.7; Test „Zuordnung löschen“ offen)
 
 ### GUI-Widgets (Hauptscreen)
 - **Batterie**: 2 Widgets (Board/Kfz), Volt-Anzeige, farbkodiert per Schwellwert
@@ -15,7 +17,7 @@
 - **Gas**: HX711-Gewicht + Gaslogik (Restlaufzeit, Verbrauchsrate), aktive Flasche
 - **Strom (elec)**: INA226 — Spannung, Strom, Leistung zwischen Batterie-Widgets
 - **IMU**: BNO055 Neigungswinkel (Pitch/Roll), Kalibrierungsanzeige
-- **Wetter/Klima**: BME680 (innen, IAQ) + BME280 (außen, Drucktrend)
+- **Wetter/Klima**: BME680 (innen, IAQ) + BME280 (außen, Drucktrend), wahlweise Ruuvi-Tags; Innenluft in drei Ansichten (Voll | Text | Einfach)
 - **Online-Wetter**: Open-Meteo (aktuell, 5 Tage, 24 h Stundenwerte); Unwetter als eigene Auswertung nach DWD-Kriterien (`womo_weather_warn`), Meteoalarm entfernt (2026-10-20, auf Hardware getestet)
 - **GPS**: Koordinaten + GNSS-Status vom RUTX11 (HTTP-Poll)
 - **Systemstatus-Label**: 2-Stufen (MANUAL, SENSOR), Acknowledge per Touch
@@ -36,12 +38,14 @@
 - Mobilfunk-Tarif: Warnung vor Ablauf + bei wenig Restvolumen (Fehler-Stack, Tab LTE, `womo_tariff`), automatisch über pass.telekom.de oder manueller Termin (2026-10-21, auf Hardware getestet)
 - Router-WebUI (`tools/router-webui/`): Modem-Schutz gegen gestapelte `gsmctl`-Aufrufe, Log-Schnappschuss bei Modem-Ausfall (2026-10-20, auf Router geprüft)
 
-### Settings-Modal (5 Tabs: AP | Sensoren | Grenzwerte | LTE | System)
-- AP-Konfiguration: ESP32-eigene WiFi-Credentials (NVS `womo_ap_cfg`)
+### Settings-Modal (6 Tabs: Grenzwerte | Sensoren | LTE | AP | System | Software, dazu Service nach PIN)
+- AP-Konfiguration: ESP32-eigene WiFi-Credentials (NVS `womo_ap_cfg`), Router-Typ RUTX11 / Kein Router
 - Sensoren: Ruuvi-Tags, GasBee-Einrichten-Assistent
 - Grenzwerte (Schwellwerte für Tanks/Gas, NVS `womo_thr`)
 - LTE: Mobilfunk-Tarif (Vorlauf, Volumenschwelle, manueller Termin, Rhythmus; NVS `womo_tariff`)
-- System: Töne, Sprache (DE/EN), Zeit / RTC
+- System: Töne, Sprache (DE/EN), Zeit / RTC, Display (Display-Aus-Automatik, Nachtruhe, Einschalten bei Meldung)
+- Software: Firmware-Update per GitHub Release (OTA, seit 1.1.x produktiv)
+- Service: Sensorboard-Kopplung
 
 ### Boot-Verhalten
 - WiFi-Autoretry bevorzugt gespeicherte AP-Konfiguration aus NVS
@@ -54,34 +58,34 @@
 
 ## Offene Hardware-Tests
 
-**WLAN: Sensorboard folgt dem Display (2026-12-18).** Beide Boards per USB geflasht, Display-Log über `esp_idf_monitor` (pyserial zeigt nur die ersten Zeilen der zweiten Konsole).
-- [x] Mehrfach-AP-Netz Solaris-Gast: Sensorboard startet am AP auf Kanal 11, Display auf 3 → nach 30 s Suche, Display auf Kanal 3 gefunden, dort verbunden, Daten fließen
+**WLAN: Sensorboard folgt dem Display (2026-12-18).** In 1.1.7.
+- [x] Mehrfach-AP-Netz (Gästenetz aus zwei APs): Sensorboard startet am AP auf Kanal 11, Display auf 3 → nach 30 s Suche, Display auf Kanal 3 gefunden, dort verbunden, Daten fließen
 - [x] Start mit gespeichertem Display-Kanal: Sensorboard verbindet direkt auf Kanal 3 (3,5 s), Display gehört nach 10 s
 - [x] Neustart Display: erster Frame vom Sensorboard nach 6 s
 - [x] Display meldet anderes Netz (Testschalter, wieder entfernt): Sensorboard fragt alle 30 s, Display antwortet mit Zugangsdaten, „unverändert“
-- [ ] Am Gerät mit UI: AP-Tab Malibu ↔ Solaris-Gast ohne Neustart, beide wechseln
+- [ ] Am Gerät mit UI: im AP-Tab zwischen zwei bekannten Netzen wechseln ohne Neustart, beide Boards wechseln
 - [ ] Falsches Passwort im AP-Tab: Display „– zurück zu …“, Sensorboard folgt
 - [ ] RUTX11 aus (Display ohne WLAN): Sensorboard findet das Display auf dessen Kanal, Daten fließen
 - [ ] Eco (Display dunkel, kein Landstrom): keine Suche/Trennung, nach dem Aufwachen WLAN zurück
 - [ ] OTA-Update des Sensorboards: keine Kanalsuche während des Downloads
 
-**Tastatur + Passwort-Auge (2026-12-17, gebaut).** Nur Display flashen.
-- [ ] Innenluft als Text (2026-12-18): langer Druck Voll → Text → Einfach; „Luft: …“ in Stufenfarbe, grau „kalibriert ...“ kurz nach dem Start; Ansicht bleibt nach Neustart
-- [ ] Display-Aus-Automatik EIN/AUS (2026-12-18): AUS → − / Wert / + ausgeblendet, Display bleibt tagsüber an; EIN → Start 3 min, −/+ 1–5; Neustart behält Schalter und Minuten; bisher eingestellte 1–5 min stehen nach dem Update auf EIN
-- [ ] Einmal-Shift: „ABC“, ein Buchstabe groß, danach wieder klein (Wunsch Nutzer 2026-12-18)
-- [ ] Tastatur (AP-Tab, Konnektivität, Ortssuche): „y“ nicht grau, nur eine Leertaste, Buchstaben in Reihe 4 etwa so breit wie in Reihe 2; `_ - . , :` grau; Log ohne `Tastatur … verschoben`
-- [ ] Auge im AP-Passwort: Tippen zeigt Klartext, Tastatur bleibt offen; neues Netz gewählt → wieder verborgen
+**Tastatur, Passwort-Auge, Innenluft, Display-Aus-Automatik (2026-12-17/18, in 1.1.7).**
+- [x] Innenluft als Text (2026-12-18): langer Druck Voll → Text → Einfach; „Luft: …“ in Stufenfarbe, grau „kalibriert ...“ kurz nach dem Start; Ansicht bleibt nach Neustart
+- [x] Display-Aus-Automatik EIN/AUS (2026-12-18): AUS → − / Wert / + ausgeblendet, Display bleibt tagsüber an; EIN → Start 3 min, −/+ 1–5; Neustart behält Schalter und Minuten; bisher eingestellte 1–5 min stehen nach dem Update auf EIN
+- [x] Einmal-Shift: „ABC“, ein Buchstabe groß, danach wieder klein (Wunsch Nutzer 2026-12-18)
+- [x] Tastatur (AP-Tab, Konnektivität, Ortssuche): „y“ nicht grau, nur eine Leertaste, Buchstaben in Reihe 4 etwa so breit wie in Reihe 2; `_ - . , :` grau; Log ohne `Tastatur … verschoben`
+- [x] Auge im AP-Passwort: Tippen zeigt Klartext, Tastatur bleibt offen; neues Netz gewählt → wieder verborgen
 - [ ] Sicherheitsabfrage mit Passwort: Auge da; Service-PIN: kein Auge
 - [ ] Konnektivitäts-Modal WLAN-Passwort: Auge da, langer Text läuft nicht unter das Auge
 
-**Kanal ohne Router + Rückfrage beim WLAN-Wechsel (2026-12-17, nicht gebaut, Syntaxprüfung ok).** Sensorboard + Display zusammen flashen.
+**Kanal ohne Router + Rückfrage beim WLAN-Wechsel (2026-12-17, in 1.1.7).**
 - [ ] Beide Logs nach Neustart mit RUTX11 aus: `Kanal der letzten Verbindung aus NVS: N` (bzw. ohne NVS Kanal 6) und `ESP-NOW Init (Kanal N)` auf beiden gleich; Messwerte kommen
 - [ ] RUTX11 aus, AP-Tab „Netze suchen“ → danach weiter Messwerte (kein „keine Daten“)
 - [ ] Sensorboard aus, im AP-Tab speichern → nach ~9 s Rückfrage; „Abbrechen“ → „Abgebrochen …“, gespeichertes Netz unverändert; „Trotzdem wechseln“ → Display wechselt
 - [ ] Rückfrage offen, Modal schließen → gilt als Abbruch, kein Absturz; Log `ap_cfg_conn: Stack-Reserve` > 1 KB (Popup wird im Task gebaut)
 - [ ] Wechsel ins Handy-Hotspot mit laufendem Sensorboard: beide im neuen Netz, Messwerte laufen
 
-**Router-Typ + Standort von Hand (2026-12-17, nicht gebaut, Syntaxprüfung ok).** Nur Display flashen.
+**Router-Typ + Standort von Hand (2026-12-17, in 1.1.7).**
 - [ ] Einstellungen > AP > Router „Kein Router“: Log `Kein Router eingestellt – Router-Abfragen ausgesetzt`, keine UCI-Logs mehr; LTE-Symbol aus, WLAN-Symbol = eigenes WLAN; Konnektivitäts-Modal zeigt Hinweis statt WLAN/LTE, kein Router-LEDs-Knopf; LTE-Tab abgedeckt; keine „Tarif“/„Daten“-Meldung
 - [ ] Mit Handy-Hotspot (Display + Sensorboard im selben Netz): Messwerte laufen weiter
 - [ ] Wetter-Modal: Ortsname/Stift → Dialog; „Munchen“ suchen → München in der Liste; antippen → Wetter lädt sofort (Log `weather_http`), Ortsname unten links + im Modal, Sonnenzeiten passend
@@ -92,12 +96,12 @@
 - [ ] Tastaturen im Konnektivitäts-Modal und AP-Tab unverändert QWERTZ (gemeinsames `womo_keyboard`)
 - [ ] Handbuch-Screenshots neu: `einst-ap.png` (Router-Zeile), Dialog „Standort“, Konnektivität ohne Router
 
-**WLAN-Suche ohne Router (2026-12-08, nicht gebaut).** Sensorboard + Display gemeinsam flashen.
+**WLAN-Suche ohne Router (2026-12-08, in 1.1.7).**
 - [ ] Router aus: über 10 min keine „keine Daten“-Meldung für Gas/Tank/Bat
 - [ ] Router wieder an: beide Boards verbinden sich innerhalb ~15 s
 - [ ] Neustart beider Boards mit Router aus, dann Router an: Verbindung spätestens nach ~2 min
 
-**WLAN-Wechsel Einstellungen > AP (2026-10-25, gebaut, nicht getestet).** Display und Sensorboard gemeinsam flashen (`womo_config.h` geändert).
+**WLAN-Wechsel Einstellungen > AP (2026-10-25, in 1.1.7).** Teilweise überholt durch „Sensorboard folgt dem Display“ (2026-12-18).
 - [ ] AP-Tab rechts oben: „Sensorboard: <SSID> (… dBm)“ grün; Sensorboard aus → nach 10 s „keine Daten“
 - [ ] Richtiges Passwort, neues Netz: Sensorboard-Log `Neue Zugangsdaten bestätigt`, Label zeigt das neue Netz; wenn möglich Netz auf **anderem Kanal**
 - [ ] Falsches Passwort: Sensorboard-Log `… nicht erreichbar – zurück auf …`, wieder im alten Netz; Display fällt per Autoretry zurück
@@ -108,7 +112,7 @@
 - [ ] Gleiches Netz mit gleichem Passwort erneut speichern → keine Abfrage
 - [ ] Tastatur verdeckt das Popup nicht; Texte DE/EN mit Umlauten korrekt
 
-**ESP-NOW Kopplung + Verschlüsselung, `/api/cmd`-Freigabeliste (2026-10-25, nicht gebaut).** Beide Boards gemeinsam flashen. In `womo_credentials.h` müssen `WOMO_ESPNOW_PMK`/`LMK` stehen (auf diesem Rechner erzeugt, siehe `.example`).
+**ESP-NOW Kopplung + Verschlüsselung, `/api/cmd`-Freigabeliste (2026-10-25, in 1.1.7).** In `womo_credentials.h` müssen `WOMO_ESPNOW_PMK`/`LMK` stehen (auf diesem Rechner erzeugt, siehe `.example`).
 - [ ] Erststart (NVS ohne `espnow_peer`): beide Logs `… gekoppelt: <MAC>`, danach Daten wie gewohnt; Service-Tab zeigt „Gekoppelt: <MAC>“ (2026-10-25: Boards laufen nach Flash → Kopplung und Verschlüsselung funktionieren grundsätzlich)
 
 **Servicebereich (2026-10-25, auf Hardware teilweise getestet).**
@@ -130,27 +134,27 @@
 - [ ] Web-Dashboard: 12V-Button nur Anzeige, kein WLAN-Formular in den Einstellungen; Radio/Gas/IMU funktionieren weiter
 - [ ] `curl -X POST http://womo-sensor.local/api/cmd -d '{"cmd":"pwr_12v_off"}'` → HTTP 403, Log `über HTTP gesperrt`
 
-**OTA-Update (2026-12-06, Branch `feature/ota-update`, gebaut).** Erst beide Boards einmal per USB flashen (neue Partitionstabelle, Version 1.1.0).
+**OTA-Update (2026-12-06, seit PR #21 in `main`).** Update auf 1.1.7 auf beiden Boards erfolgreich (2026-12-18).
 - [x] Nach USB-Flash: Kopplung erhalten, Boards laufen (2026-12-06); Web-Dashboard (eingebettete Dateien) noch nicht ausdrücklich geprüft
 - [x] Tab Software: Versionen, Suche, oranger Hinweis (2026-12-06)
 - [x] Komplettes Update 1.1.3 → 1.1.4 Sensorboard + Display über GitHub-Release (2026-12-07)
 - [ ] Freier Heap Sensorboard während des Downloads (TLS ohne PSRAM) – lief durch, Wert nicht gemessen
 - [x] Bildstörungen beim Display-Download: stark → Licht aus während des Downloads (2026-12-08, `19aaff1`)
-- [ ] Display-Download dunkel: Hinweis 4 s, dann Licht aus, nach Neustart an; Download-Dauer wie vorher (CPU-Sperre); bei Fehler Licht wieder an
+- [x] Display-Download dunkel: Hinweis, Licht aus, nach Neustart an (1.1.5–1.1.7)
+- [ ] Bei Download-Fehler geht das Licht wieder an
 - [ ] Rollback: Image ohne Bestätigung (z. B. Display während der ersten 30 s neu starten) → alte Version
 - [ ] Unsigniertes/fremd signiertes Image wird abgelehnt („Update ungültig (Signatur)“)
 
-**Nachtruhe abschaltbar (2026-12-06, gebaut).** Anlass: „deaktiviert“ ließ das Display trotzdem ab 22 Uhr nach 5 min ausgehen (Ruhezeit war fest).
+**Nachtruhe abschaltbar (2026-12-06, in 1.1.7).**
 - [ ] System-Tab: drei Zeilen im Abschnitt Display passen, nichts abgeschnitten (DE/EN)
-- [ ] Nachtruhe AUS + Automatik „deaktiviert“ → nach 22 Uhr bleibt das Display an
+- [ ] Nachtruhe AUS + Display-Aus-Automatik AUS → nach 22 Uhr bleibt das Display an
 - [ ] Nachtruhe nachts wieder EIN → nach 5 min dunkel; Einstellung bleibt nach Neustart
 
-**Display-Aus-Automatik + Einschalten bei Meldung (2026-10-25, Layout auf Hardware geprüft).**
+**Display-Aus-Automatik + Einschalten bei Meldung (2026-10-25, Schalter EIN/AUS seit 2026-12-18).**
 - [x] System-Tab: Töne | Sprache | Zeit / RTC nebeneinander, „Display“ darunter auf einer Seite (2026-10-25)
 - [ ] Werte der Display-Einstellungen bleiben nach Neustart; Zeit-/RTC-Text auch auf Englisch ohne Überlappung
-- [ ] „nach 1 min“: ohne Berührung nach 1 min dunkel; erste Berührung weckt nur, löst nichts aus
+- [ ] EIN, 1 min: ohne Berührung nach 1 min dunkel; erste Berührung weckt nur, löst nichts aus
 - [ ] Berührungen in einem offenen Modal halten das Display an
-- [ ] „deaktiviert“: tagsüber bleibt es an (bisheriges Verhalten)
 - [ ] Backlight-Taste aus → bleibt aus; an → Timer läuft
 - [ ] Neue Warnung bei „Warnung + Alarm“ tagsüber → Display geht an; bei „Nur Alarm“ nicht; „Nie“ → bleibt dunkel
 - [ ] Ruhezeit: Warnung weckt nicht, Alarm schon; Timeout 5 min bzw. kürzere Einstellung
@@ -166,12 +170,11 @@
 - [x] Im Dunkeln kommen alle Daten weiter an (2026-10-26)
 - [ ] Bei Licht kein Unterschied zu vorher (Animationen, Touch)
 
-**Wetter-Position im NVS wieder aktiv (2026-10-26, nicht gebaut).** Seit Commit `6e45262` (2026-04) wurde sie nicht mehr gespeichert (Compiler-Warnung `weather_nvs_save` unbenutzt).
-- [ ] Build ohne Warnung `weather_nvs_save defined but not used`
+**Wetter-Position im NVS wieder aktiv (2026-10-26, in 1.1.7).**
 - [ ] Nach GPS-Fix und Neustart: Wetter kommt sofort für den letzten Standort (nicht den Stand von April), kein Absturz
 
-**Screenshot-Hotspot oben rechts (2026-11-07, gebaut mit 0 und 1, nicht getestet).** Ersetzt den globalen Indev-Long-Press, der alle Widget-Long-Presses und den Service-Zugang blockiert hat. Nur Entwicklung: `WOMO_ENABLE_SCREENSHOT 1` in `display_config.h`.
-- [ ] Long-Press oben rechts (60×60 px) → `/sdcard/screenshots/screen_JJJJMMTT_HHMMSS.bmp`, Hotspot nicht im Bild
+**Screenshot-Hotspot oben rechts (2026-11-07, Handbuch-Screenshots damit erstellt 2026-11-30).** Ersetzt den globalen Indev-Long-Press, der alle Widget-Long-Presses und den Service-Zugang blockiert hat. Nur Entwicklung: `WOMO_ENABLE_SCREENSHOT 1` in `display_config.h`.
+- [x] Long-Press oben rechts (60×60 px) → `/sdcard/screenshots/screen_JJJJMMTT_HHMMSS.bmp` (2026-11-30)
 - [ ] Auch bei offenem Modal (Einstellungen, Forecast, Konnektivität) und Popups oben im Einstellungen-Modal
 - [ ] Ton (2026-11-30): Erfolgston nach dem Speichern, Fehlerton ohne SD-Karte bzw. bei zweitem Druck während der Aufnahme (nur mit Systemtönen EIN)
 - [ ] Zwei Screenshots in derselben Sekunde → zweite Datei `_1`, nichts überschrieben
@@ -192,7 +195,6 @@
 - **Kalibrierungs-UI**: NVS-Layer + Web-UI für HX711/Batterie/Tank-Kalibrierung (heute alles hardcodiert in `sensor_config.h`)
 - **GasBee-Status im Hauptbildschirm**: Akku/Quelle bisher nur im Einstellungs-Tab „Sensoren“ sichtbar (2026-10-17), nicht am Gas-Widget
 - **Drucktrend-Anzeige**: BME280 Drucktrend visuell (aktuell nur Text)
-- **OTA-Update**: Firmware-Update über WLAN
 - **LTE-Modemstatus im Display**: `lte.modem` (up/down aus `status.json`) wird noch nicht ausgewertet, z. B. „Modem nicht erreichbar“ im Konnektivitäts-Modal
 
 ## Bekannte Probleme / Einschränkungen

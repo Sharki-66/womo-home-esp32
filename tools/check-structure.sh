@@ -32,7 +32,7 @@ echo ""
 
 # --- Pflicht-Dateien ---
 echo "📄 Wichtige Dateien..."
-for file in README.md docs/README.md .github/copilot-instructions.md \
+for file in README.md docs/README.md \
             .gitignore womo-sensor.code-workspace womo-display.code-workspace \
             firmware/display/CMakeLists.txt firmware/sensorboard/CMakeLists.txt; do
     if [[ -f "$file" ]]; then

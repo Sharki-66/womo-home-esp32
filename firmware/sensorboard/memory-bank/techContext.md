@@ -46,11 +46,7 @@ OUTPUT HIGH ist sicher (kein direkter Vgs-Querstrom mehr). Boot: `rtc_gpio_hold_
 - **12V-Sense GPIO14** (`SENSOR_PWR_12V_SENSE_*`): `ctrl.pwr_on` meldet den gemessenen
   Bordnetzzustand (Display-Button = Realität), Grace `SENSOR_PWR_12V_SENSE_GRACE_MS`
   nach Puls. Polarität `SENSOR_PWR_12V_SENSE_ACTIVE_HIGH` — TODO(hardware): messen.
-- ⚠️ **Bekannter Hardware-Bug (2026-09), siehe `progress.md`:** Treiber Q1/Q2 für J7
-  „12V EIN"/„12V AUS" sind IRLML2244 (P-Kanal, High-Side, schaltet +12V), der EBL
-  erwartet aber Pull-to-GND (Low-Side). Relais schaltet dadurch nicht — unabhängig
-  von Pulslänge/Sense. Fix: Q1/Q2 → IRLML6244 (N-Kanal, gleiches Pinout).
-  Rev 0.6: Q6/Q7 = IRLML6244 gegen GND – im Schaltplan behoben, Hardware-Test offen.
+- EBL erwartet Pull-to-GND: Rev 0.5 hatte P-Kanal-Treiber (Relais schaltete nie), ab Rev 0.6 Q6/Q7 = IRLML6244 (N-Kanal gegen GND). Test am EBL offen.
 
 ### Multimedia (GPIO13, N-Kanal MOSFET)
 - HIGH = EIN, LOW = AUS

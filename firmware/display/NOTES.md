@@ -9,7 +9,7 @@
 
 ## Aktuell stabile Erkenntnisse
 
-- Die Bootzeit wurde deutlich verbessert, nachdem die RS485-Initialisierung aus dem kritischen Bootpfad herausgezogen wurde.
+- Die Bootzeit wurde deutlich verbessert, nachdem die Sensorboard-Anbindung (damals RS485, heute ESP-NOW) aus dem kritischen Bootpfad herausgezogen wurde.
 - Die asynchrone SD-Initialisierung ist aktuell die bessere Wahl als eine frühe synchrone SD-Initialisierung im Bootpfad.
 - Die TLS-Stabilität wurde verbessert, indem der mbedTLS-Speicherbedarf reduziert und Hardware-AES deaktiviert wurde.
 - Ein Reboot konnte auf NVS-Schreibzugriffe aus `router_poll_task` zurückgeführt werden; dieser Hot-Path schreibt die GPS-Position für das Wetter nun nicht mehr direkt ins NVS.

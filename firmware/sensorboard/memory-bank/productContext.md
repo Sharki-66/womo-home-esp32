@@ -38,7 +38,7 @@ Primärkanal. Das Sensorboard ist der **Sender**, das Display der **Empfänger**
 ### → Browser (HTTP Web-Dashboard)
 - Erreichbar unter `http://Womo-Sensor.local/` (mDNS)
 - Zeigt alle Sensordaten, ermöglicht Steuerkommandos
-- Statische Dateien aus SPIFFS-Partition `storage`
+- Statische Dateien in die App eingebettet (`web/`, `EMBED_FILES`, keine SPIFFS-Partition mehr)
 - API: `/api/status`, `/api/data`, `/api/imu`, `/api/cmd` (POST)
 
 ## Nutzerkontext

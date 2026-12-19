@@ -143,7 +143,7 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
 - Kalibrierung in NVS (`bno055` Namespace)
 
 ## WiFi-Credential-Flow
-Wenn kein SSID in NVS: Sensorboard sendet `type:"wifi_pass_request"` per ESP-NOW → Display zeigt Passwort-Dialog → sendet Credentials per `cmd` zurück → Sensorboard verbindet.
+Fehlen Zugangsdaten, scheitert die Anmeldung oder ist das Display in einem anderen Netz: Sensorboard sendet `type:"wifi_pass_request"` per ESP-NOW (höchstens alle `WOMO_WIFI_CRED_REQ_INTERVAL_MS`) → Display antwortet automatisch mit `wifi_config` aus seiner Known-List → Sensorboard verbindet auf dem Kanal des Displays. Details: `CLAUDE.md` („WLAN: Sensorboard folgt dem Display“).
 
 `wifi_config` (auch vom AP-Tab des Displays) ist eine Probeverbindung: NVS erst nach GOT_IP, nach `SENSOR_WIFI_RETRY_MAX` Fehlversuchen zurück auf die gespeicherten Daten (`sensor_wifi.c`, `s_trial_*`).
 

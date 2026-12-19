@@ -3,7 +3,7 @@
 Kurzübersicht des Boards basierend auf den Waveshare-Wiki-Informationen und den bereits kopierten Inhalten.
 
 ## Bilder
-- Onboard-Ressourcen (beschriftet): ![Onboard-Ansicht](./ESP32-S3-LCD-7-02.png)
+- Beschriftete Onboard-Ansicht: im Waveshare-Wiki (Bild liegt nicht im Repo).
 
 ## Kernmerkmale
 - ESP32-S3-WROOM-1-N16R8 (16 MB Flash, 8 MB PSRAM, 512 KB SRAM, 384 KB ROM), LX7 Dual-Core bis 240 MHz.

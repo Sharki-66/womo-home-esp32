@@ -70,7 +70,8 @@ main/
 ├── hardware/
 │   ├── waveshare_rgb_lcd_port  LCD + Touch + CH422G Init
 │   ├── lvgl_port               LVGL Flush, Buffer, Task, Indev
-│   └── buzzer                  Piezo-Buzzer (Warn/Alarm-Töne)
+│   ├── buzzer                  Piezo-Buzzer (Warn/Alarm-Töne)
+│   └── womo_power              Eco bei dunklem Licht (Pixeltakt, DFS)
 ├── network/
 │   ├── womo_wifi               STA-Verbindung + NVS-Passwort-Speicher (RUTX11)
 │   ├── womo_weather_http       Open-Meteo API (aktuell + 5-Tage daily + 24 h hourly)
