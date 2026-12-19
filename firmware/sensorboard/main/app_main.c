@@ -19,6 +19,7 @@
 #include "sensors/bno055_sensor.h"
 #include "sensors/bme680_sensor.h"
 #include "sensors/hx711_sensor.h"
+#include "sensors/gas_source.h"
 #include "sensors/ina226_sensor.h"
 #include "time/rtc_pcf8523.h"
 #include "time/time_sync.h"
@@ -301,12 +302,6 @@ void app_main(void)
         ESP_LOGW(TAG, "BME680 nicht aktiv (err=%s)", esp_err_to_name(bme_err));
     }
 
-    // HX711 (Gaswaage) starten
-    esp_err_t hx_err = hx711_app_start();
-    if (hx_err != ESP_OK) {
-        ESP_LOGW(TAG, "HX711 nicht aktiv (err=%s)", esp_err_to_name(hx_err));
-    }
-
     // INA226 (Strom-/Leistungsmessung Hauptleitung) starten
     esp_err_t ina_err = ina226_app_start();
     if (ina_err != ESP_OK) {
@@ -323,6 +318,14 @@ void app_main(void)
     esp_err_t gasbee_err = gasbee_ble_scanner_init();
     if (gasbee_err != ESP_OK) {
         ESP_LOGW(TAG, "GasBee Scanner nicht gestartet (err=%s)", esp_err_to_name(gasbee_err));
+    }
+
+    // HX711 (Gaswaage am Kabel) nach dem GasBee-Scanner: sind beide Flaschen einer
+    // GasBee zugeordnet, bleibt er aus (keine Präsenzprüfung, keine Fehlermeldungen)
+    gas_source_update_hx711();
+    esp_err_t hx_err = hx711_app_start();
+    if (hx_err != ESP_OK) {
+        ESP_LOGW(TAG, "HX711 nicht aktiv (err=%s)", esp_err_to_name(hx_err));
     }
     // Kalibrierung per GATT (nur auf Anfrage des Display-Assistenten, GasBee an USB)
     gasbee_gatt_cal_init();

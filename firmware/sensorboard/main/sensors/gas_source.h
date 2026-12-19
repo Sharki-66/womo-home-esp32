@@ -11,6 +11,7 @@
  *
  * Einheitliche Gewichtsquelle für die Gasflaschen A/B:
  *
+ *   0. Beide Flaschen per GasBee zugeordnet → HX711 aus (gas_source_update_hx711)
  *   1. HX711-Modul am Kabel vorhanden (valid_a || valid_b) → HX711 liefert A+B (Vorrang)
  *   2. sonst GasBee (BLE, per MAC Flasche A/B zugeordnet), wenn nicht veraltet
  *      (SENSOR_GASBEE_STALE_MS seit der letzten neuen seq)
@@ -62,6 +63,13 @@ void gas_source_get_snapshot(gas_source_snapshot_t *out);
 
 /** @brief Kurzname der Quelle für Topics ("hx", "ble", "none"). */
 const char *gas_source_name(gas_src_t src);
+
+/**
+ * @brief HX711 abschalten, wenn beide Flaschen einer GasBee zugeordnet sind,
+ *        sonst einschalten. Beim Start (vor hx711_app_start) und nach jeder
+ *        Änderung der GasBee-Zuordnung (gasbee_config) aufrufen.
+ */
+void gas_source_update_hx711(void);
 
 #ifdef __cplusplus
 }

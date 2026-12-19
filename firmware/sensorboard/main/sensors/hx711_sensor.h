@@ -28,6 +28,11 @@ esp_err_t hx711_app_start(void);
 
 esp_err_t hx711_app_get_snapshot(hx711_snapshot_t *out);
 
+/** HX711 ab-/einschalten (aus: keine Messung, Snapshot ohne Wert, Power-Down).
+ *  Gesteuert von gas_source_update_hx711(): aus, wenn beide Flaschen per GasBee. */
+void hx711_app_set_disabled(bool off);
+bool hx711_app_is_disabled(void);
+
 /** HX711 in Power-Down versetzen (vor Deep Sleep aufrufen). */
 void hx711_app_sleep(void);
 

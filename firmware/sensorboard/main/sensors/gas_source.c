@@ -81,3 +81,10 @@ const char *gas_source_name(gas_src_t src)
         default:             return "none";
     }
 }
+
+void gas_source_update_hx711(void)
+{
+    uint8_t mac[6];
+    bool both = gasbee_ble_scanner_get_filter(0, mac) && gasbee_ble_scanner_get_filter(1, mac);
+    hx711_app_set_disabled(both);
+}

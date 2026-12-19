@@ -20,6 +20,9 @@ static const char *TAG = "hx711_app";
 
 static hx711_t s_hx = {0};
 static TaskHandle_t s_task = NULL;
+// Aus, wenn beide Flaschen über GasBees laufen (gas_source_update_hx711): keine
+// Messung, keine Fehlermeldungen, Gasquelle sind direkt die GasBees.
+static volatile bool s_disabled = false;
 static SemaphoreHandle_t s_mutex = NULL;
 static hx711_snapshot_t s_last = {0};
 
@@ -28,6 +31,28 @@ static const size_t HX711_SAMPLES = SENSOR_HX711_AVG_SAMPLES;
 static const uint32_t HX711_WAIT_TIMEOUT_MS = SENSOR_HX711_READY_TIMEOUT_MS;
 static const uint32_t HX711_WAIT_BACKOFF_MS = SENSOR_HX711_READY_BACKOFF_MS;
 static const uint32_t HX711_WAIT_RETRY = SENSOR_HX711_READY_RETRY_COUNT;
+
+void hx711_app_set_disabled(bool off)
+{
+    if (s_disabled == off) return;
+    s_disabled = off;
+    if (off) {
+        if (s_mutex && xSemaphoreTake(s_mutex, pdMS_TO_TICKS(200)) == pdTRUE) {
+            s_last.valid_a = false;
+            s_last.valid_b = false;
+            xSemaphoreGive(s_mutex);
+        }
+        if (s_task) hx711_power_down(&s_hx, true);
+        ESP_LOGI(TAG, "HX711 aus (beide Flaschen über GasBee)");
+    } else {
+        ESP_LOGI(TAG, "HX711 wieder aktiv");
+    }
+}
+
+bool hx711_app_is_disabled(void)
+{
+    return s_disabled;
+}
 
 void hx711_app_sleep(void)
 {
@@ -129,6 +154,10 @@ static void hx711_task(void *arg)
     bool fail_reported = false;
     const TickType_t delay_ticks = pdMS_TO_TICKS(HX711_LOG_INTERVAL_MS);
     while (1) {
+        if (s_disabled) {
+            vTaskDelay(delay_ticks);
+            continue;
+        }
         int32_t raw_a = 0;
         int32_t raw_b = 0;
         float kg_a = 0.0f;
@@ -198,6 +227,13 @@ esp_err_t hx711_app_start(void)
     // DOUT intern hochziehen, damit "kein Sensor" erkannt werden kann
     gpio_set_pull_mode(SENSOR_HX711_DOUT_GPIO, GPIO_PULLUP_ONLY);
 
+    if (s_disabled) {
+        hx711_power_down(&s_hx, true);
+        BaseType_t rd = xTaskCreatePinnedToCore(hx711_task, "hx711_task", 4096, NULL, 4, &s_task, 0);
+        ESP_LOGI(TAG, "HX711 aus (beide Flaschen über GasBee), keine Präsenzprüfung");
+        return (rd == pdPASS) ? ESP_OK : ESP_FAIL;
+    }
+
     // Präsenz-Check mit Re-Trys und Backoff, nach Startup-Delay – bricht nicht ab, falls Sensor später kommt
     vTaskDelay(pdMS_TO_TICKS(SENSOR_HX711_STARTUP_DELAY_MS));
 
@@ -228,7 +264,9 @@ esp_err_t hx711_app_start(void)
 esp_err_t hx711_app_get_snapshot(hx711_snapshot_t *out)
 {
     ESP_RETURN_ON_FALSE(out != NULL, ESP_ERR_INVALID_ARG, TAG, "out ist NULL");
-    ESP_RETURN_ON_FALSE(s_task != NULL, ESP_ERR_INVALID_STATE, TAG, "HX711 nicht gestartet");
+    // Ohne Task oder abgeschaltet: still „kein Wert“ (vorher ERROR-Log bei jedem
+    // Topic-Aufruf, zweimal alle 10 s)
+    if (s_task == NULL || s_disabled) return ESP_ERR_INVALID_STATE;
 
     if (xSemaphoreTake(s_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
         *out = s_last;

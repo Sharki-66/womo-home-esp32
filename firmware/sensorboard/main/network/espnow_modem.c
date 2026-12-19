@@ -1597,6 +1597,7 @@ static bool modem_execute_command(const cJSON *root, const char *cmd_str, esp_er
         const char *mac_a = (cJSON_IsString(j_a) && j_a->valuestring) ? j_a->valuestring : "";
         const char *mac_b = (cJSON_IsString(j_b) && j_b->valuestring) ? j_b->valuestring : "";
         cmd_err = gasbee_ble_scanner_set_macs(mac_a, mac_b);
+        gas_source_update_hx711();   /* beide Flaschen per GasBee → HX711 aus */
         ESP_LOGI(TAG, "GasBee-Config aktualisiert: A=%s B=%s", mac_a, mac_b);
     } else if (strcmp(cmd_str, "gasbee_scan_request") == 0) {
         s_gasbee_scan_cfg_only = cJSON_IsTrue(cJSON_GetObjectItem(root, "cfg_only"));
