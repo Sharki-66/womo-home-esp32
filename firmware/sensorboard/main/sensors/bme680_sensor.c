@@ -398,6 +398,16 @@ static void bsec_delete_legacy_state(void)
         nvs_commit(handle);
         ESP_LOGI(TAG, "Alter BSEC NVS-Key '%s' entfernt", BSEC_NVS_KEY_INDOOR_LEGACY);
     }
+    // Zustand der Vorversion (SENSOR_BME680_BSEC_STATE_VERSION - 1) beider Adressen
+    const uint8_t addrs[2] = { SENSOR_BME280_I2C_ADDR, SENSOR_BME680_I2C_ADDR };
+    for (int i = 0; i < 2 && SENSOR_BME680_BSEC_STATE_VERSION > 1; i++) {
+        char key[16];
+        snprintf(key, sizeof(key), "state_in_%02x_v%u", addrs[i], SENSOR_BME680_BSEC_STATE_VERSION - 1);
+        if (nvs_erase_key(handle, key) == ESP_OK) {
+            nvs_commit(handle);
+            ESP_LOGW(TAG, "Alter BSEC-Zustand '%s' verworfen", key);
+        }
+    }
     nvs_close(handle);
 }
 
@@ -511,8 +521,27 @@ static void process_bme680(bsec_ctx_t *ctx)
             return;
         }
 
-        // Verwende den gespeicherten next_call Timestamp für sensor_control
-        int64_t call_time_ns = (s_bsec_next_call_ns > 0) ? s_bsec_next_call_ns : now_ns;
+        // BSEC immer mit der aktuellen Zeit aufrufen (Bosch-Vorgabe). Vorher wurde der
+        // alte Soll-Zeitpunkt übergeben: nach einer einzigen Verspätung rechnete BSEC
+        // next_call von der Vergangenheit aus weiter, die Schleife wartete dann jedes
+        // Mal die vollen BME680_LOG_INTERVAL_MS (5,3-s-Takt statt 3 s), BSEC setzte den
+        // Einlauf zurück und die IAQ-Genauigkeit blieb dauerhaft 0 (2026-12-19).
+        // Pünktlich (bis 1 s nach next_call): Soll-Zeitpunkt nehmen, damit der Takt exakt
+        // 3,000 s bleibt (die Task wacht ein paar ms später auf). Später: neu aufsetzen.
+        int64_t call_time_ns = now_ns;
+        if (s_bsec_next_call_ns > 0) {
+            int64_t late_ms = (now_ns - s_bsec_next_call_ns) / 1000000LL;
+            if (late_ms <= 1000) {
+                call_time_ns = s_bsec_next_call_ns;
+            } else {
+                static int64_t s_late_log_us = 0;
+                if ((now_ns / 1000LL - s_late_log_us) > 60000000LL) {
+                    s_late_log_us = now_ns / 1000LL;
+                    ESP_LOGW(TAG, "%s: BSEC-Messung %lld ms zu spät – Takt neu aufgesetzt",
+                             ctx->label, (long long)late_ms);
+                }
+            }
+        }
         
         bsec_bme_settings_t settings = {0};
         bsec_library_return_t sc = bsec_sensor_control(call_time_ns, &settings);
@@ -840,9 +869,10 @@ static void bme680_task(void *arg)
         now_ns = now_us * 1000LL;
         int64_t delay_ms = BME680_LOG_INTERVAL_MS;
 
-        if (BME680_USE_BSEC && s_bsec_ready && s_bsec_next_call_ns > now_ns) {
+        if (BME680_USE_BSEC && s_bsec_ready && s_bsec_next_call_ns > 0) {
+            // Überfällig → gleich wieder (Untergrenze unten), nicht die volle Pause
             int64_t delta_ms = (s_bsec_next_call_ns - now_ns) / 1000000LL;
-            if (delta_ms > 0 && delta_ms < delay_ms) {
+            if (delta_ms < delay_ms) {
                 delay_ms = delta_ms;
             }
         }

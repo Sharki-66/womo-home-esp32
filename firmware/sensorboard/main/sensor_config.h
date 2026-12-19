@@ -369,7 +369,8 @@
 // Differenz hier eintragen (Ref = Sensor − Offset).
 #define SENSOR_BME680_TEMP_OFFSET_C  4.0f   // Typisch 3-6 °C für ESP32-S3 DevKitC
 // Bei Tausch des Innen-BME680 hochzaehlen, damit BSEC keinen alten Baseline-State laedt.
-#define SENSOR_BME680_BSEC_STATE_VERSION 3
+// 4 (2026-12-19): Zustand aus dem gestörten 5,3-s-Takt verwerfen (IAQ-Genauigkeit blieb 0).
+#define SENSOR_BME680_BSEC_STATE_VERSION 4
 
 // =============================================================================
 // Gas Consumption Calculation (EMA-based rate tracking)
