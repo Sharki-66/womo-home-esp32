@@ -6,6 +6,12 @@ Erledigte Themen stehen im Git-Verlauf. Feste Abläufe und Entscheidungen: `syst
 
 ## Aktuell
 
+### IAQ-Genauigkeit blieb 0 (2026-12-19, auf Hardware getestet)
+Display zeigte nach 24 h Dauerbetrieb „Luft: kalibriert ...“, Anhauchen änderte nichts. Befund (Log mit INFO): `run_in=0`, Takt nach einer einzelnen Verspätung dauerhaft 5,3 s statt 3 s (`bsec_sensor_control` mit altem Soll-Zeitpunkt + volle 5-s-Pause bei überfälligem `next_call`), gespeicherter BSEC-Zustand dadurch unbrauchbar (IAQ stieg, während der Gaswiderstand stieg). Korrektur in `bme680_sensor.c`, Zustand v4. Test: nach 5 min `acc=1`, Anhauchen IAQ 63 → 472 mit `acc=2`, Takt durchgehend 3,0 s. Ursache der ersten Verspätung unbekannt – WARN „BSEC-Messung … zu spät“ beobachten.
+
+### HX711 aus bei zwei GasBees (2026-12-19, auf Hardware getestet)
+Beide Flaschen per GasBee zugeordnet → HX711 aus (`gas_source_update_hx711`), keine Fehlerzeilen mehr (vorher zweimal alle 10 s ERROR „HX711 nicht gestartet“). Wunsch Nutzer: nur wenn beide GasBees hinterlegt sind.
+
 ### WLAN folgt dem Display (2026-12-18, in 1.1.7)
 `sensor_wifi.c`: ein Steuer-Task `wifi_ctl_task` für alle Treiberaufrufe. Das Display meldet im `hb` Kanal und Netz, das Sensorboard verbindet nur auf dem Display-Kanal, sucht das Display nach 30 s Stille auf allen Kanälen, holt Zugangsdaten per `wifi_pass_request` und schickt das ACK zu `wifi_config` vor dem Wechsel. Kanal der letzten Verbindung im NVS (`wifi_cfg`/`home_ch`). Tests: `firmware/display/memory-bank/progress.md`.
 

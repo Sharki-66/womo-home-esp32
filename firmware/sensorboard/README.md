@@ -84,7 +84,7 @@ Quelle der Vorgabe: `firmware/gasbee_nrf` (XIAO nRF52840). Das Sensorboard **sca
 
 Tara, Voll-Referenz, Netto, Füllstand und Verbrauchsrate berechnet das Sensorboard genau wie beim Kabel-HX711. Akku-% per LiPo-Kennlinie `SENSOR_GASBEE_LIPO_CURVE` (TODO: am echten Akku verifizieren). Veraltet nach `SENSOR_GASBEE_STALE_MS` (2 Zyklen + Sendefenster) ohne neue `seq`.
 
-**Quellenwahl (`sensors/gas_source.c`):** HX711-Modul am Kabel vorhanden (DOUT antwortet) → HX711 liefert A+B (Vorrang). Sonst GasBee A/B, sofern aktuell. Sonst `nc`. Eine fehlende Wägezelle bei vorhandenem HX711-Modul ist nicht erkennbar – dieser Mischbetrieb ist nicht vorgesehen. Beim Wechsel HX711 ↔ GasBee wird die Basis der Verbrauchsrate neu gesetzt.
+**Quellenwahl (`sensors/gas_source.c`):** Beide Flaschen einer GasBee zugeordnet → HX711 aus (keine Messung, keine Fehlermeldungen). Sonst: HX711-Modul am Kabel vorhanden (DOUT antwortet) → HX711 liefert A+B (Vorrang). Sonst GasBee A/B, sofern aktuell. Sonst `nc`. Eine fehlende Wägezelle bei vorhandenem HX711-Modul ist nicht erkennbar – dieser Mischbetrieb ist nicht vorgesehen. Beim Wechsel HX711 ↔ GasBee wird die Basis der Verbrauchsrate neu gesetzt.
 
 **nc vs. leer (`gas`-Topic `nc_a`/`nc_b`):** GasBee: `nc` nur, wenn keine aktuellen Werte kommen (veraltet, HX711-Fehler-Flag oder **unkalibriert**); gültiger Wert unter `SENSOR_GAS_NO_BOTTLE_THRESHOLD_KG` (1 kg, keine Flasche auf der Waage) = **leer** → `pct_a` 0, Gas-Alarm im Display. HX711 am Kabel: unter Schwelle weiterhin `nc` (abgesteckte Wägezelle sonst nicht erkennbar). Leere Waage wird weder als aktive Flasche gewählt noch als Voll-Referenz übernommen.
 
@@ -103,8 +103,9 @@ Tara, Voll-Referenz, Netto, Füllstand und Verbrauchsrate berechnet das Sensorbo
 gesendet, wenn ein IAQ-Wert vorliegt (ca. 5 min, fabrikneuer Sensor 20–30 min). `iaq_acc` läuft
 0 → 3 (0 = nicht stabilisiert, 1 = unsicher, 2 = mittel, 3 = kalibriert); Stufe 3 typ. nach
 einigen Stunden, das Auto-Kalibriermodell ist nach ~4 Tagen Dauerbetrieb voll eingeschwungen
-(4d-Config). Der BSEC-State wird ab Accuracy ≥ 3 in NVS gesichert, sodass ein Neustart nahe der
-zuletzt erreichten Genauigkeit beginnt. Das Display nutzt IAQ erst ab `iaq_acc >= 2` für Alarme.
+(4d-Config). Der BSEC-State wird bei jeder Verbesserung der Accuracy und alle 10 min im NVS
+gesichert, sodass ein Neustart nahe der zuletzt erreichten Genauigkeit beginnt. Voraussetzung ist
+der exakte 3-s-Takt (siehe `CLAUDE.md`, BSEC-Takt); ohne ihn bleibt `iaq_acc` auf 0. Das Display nutzt IAQ erst ab `iaq_acc >= 2` für Alarme.
 
 **12V-Bordnetz (bistabiles LBE-Relais):** `cmd:"pwr_12v_on"` / `pwr_12v_off` löst je einen
 Relais-Puls von `SENSOR_PWR_12V_PULSE_MS` (500 ms) aus – dieselbe Konstante für Boot-EIN-Puls,
@@ -166,7 +167,7 @@ Die ELF-Datei muss exakt zur laufenden Version passen: per USB geflasht → `bui
 |---|---|---|
 | `bno055` | `calib`, `pr_zero` | Kalibrierungsoffsets, Pressure-Zero |
 | `bme680` | `press_hist` | Luftdruck-Historie (96 Samples / 24h) |
-| `bsec` | `state_in_<addr>_v<n>` | BSEC IAQ State (sensorspezifisch, z.B. `state_in_76_v3`) |
+| `bsec` | `state_in_<addr>_v<n>` | BSEC IAQ State (sensorspezifisch, z.B. `state_in_77_v4`) |
 | `gas_state` | `gas` | Gasverbrauch (Raten, Voll-Referenzen, letzter Wert mit Uhrzeit + Quelle) |
 | `tank_state` | `tank1`, `tank2` | Tank-Verbrauchsraten |
 | `wifi_cfg` | `ssid`, `pass` | WLAN-Zugangsdaten (RUTX11) |
