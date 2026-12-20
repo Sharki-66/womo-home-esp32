@@ -133,6 +133,9 @@ static lv_obj_t *air_title_label_in = NULL; // Air value heading indoor
 static lv_obj_t *air_title_label = NULL; // Air value heading
 static uint8_t s_indoor_view = WOMO_AIR_VIEW_FULL; // womo_air_view_t, im NVS (womo_disp)
 static lv_obj_t *air_text_label_in = NULL;           // „Luft: gut“ (Ansicht TEXT)
+// Ursprung des Innenluft-Blocks (beim Anlegen gemerkt). lv_obj_get_x/y() liefert vor
+// dem ersten Layout-Durchlauf 0 → beim Start sprangen Feuchte/Temp nach oben links.
+static lv_coord_t s_air_x = 0, s_air_y = 0;
 static lv_obj_t *imu_pitch_label = NULL;
 static lv_obj_t *imu_roll_label = NULL;
 static lv_obj_t *imu_heading_label = NULL;
@@ -3802,8 +3805,8 @@ static void indoor_air_apply_view(void)
     obj_show(air_text_label_in, s_indoor_view == WOMO_AIR_VIEW_TEXT);
     /* Feuchte + Temp: nebeneinander (Vollansicht) oder untereinander (Text/Einfach) */
     if (humid_label_in && temp_label_in && air_title_label_in) {
-        lv_coord_t bx = lv_obj_get_x(air_title_label_in);
-        lv_coord_t by = lv_obj_get_y(air_title_label_in);
+        lv_coord_t bx = s_air_x;
+        lv_coord_t by = s_air_y;
         if (!full) {
             lv_obj_set_style_text_align(humid_label_in, LV_TEXT_ALIGN_RIGHT, 0);
             lv_obj_set_width(humid_label_in, 160);
@@ -5018,6 +5021,8 @@ void app_main()
     // Innenluft jetzt an IMU-Position (rechts oben)
     lv_coord_t air_x = disp_w - right_margin - 160 - 3;
     lv_coord_t air_y = top_offset - 20;
+    s_air_x = air_x;
+    s_air_y = air_y;
     air_title_label_in = lv_label_create(screen);
     lv_label_set_text(air_title_label_in, womo_locale_get_string(STR_AIR_INDOOR));
     lv_obj_set_style_text_font(air_title_label_in, &lv_font_montserrat_16, 0);
