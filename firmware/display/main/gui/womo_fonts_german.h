@@ -26,6 +26,7 @@ extern "C" {
 extern const lv_font_t lv_font_montserrat_12_german;
 extern const lv_font_t lv_font_montserrat_14_german;
 extern const lv_font_t lv_font_montserrat_16_german;
+extern const lv_font_t lv_font_montserrat_16_german_bold;   // Montserrat-Bold, Überschriften in den Einstellungs-Tabs
 extern const lv_font_t lv_font_montserrat_20_german;
 extern const lv_font_t lv_font_montserrat_24_german;
 // Material-Symbole (Rounded) als Icon-Font

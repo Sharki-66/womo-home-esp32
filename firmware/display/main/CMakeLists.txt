@@ -25,6 +25,7 @@ idf_component_register(
         "gui/fonts/lv_font_montserrat_12_german.c"
         "gui/fonts/lv_font_montserrat_14_german.c"
         "gui/fonts/lv_font_montserrat_16_german.c"
+        "gui/fonts/lv_font_montserrat_16_german_bold.c"
         "gui/fonts/lv_font_montserrat_20_german.c"
         "gui/fonts/lv_font_montserrat_24_german.c"
         "network/womo_wifi.c"

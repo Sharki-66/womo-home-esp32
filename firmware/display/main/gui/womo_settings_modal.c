@@ -1763,7 +1763,7 @@ static lv_obj_t *make_section_title(lv_obj_t *parent, int x, int y, int w, womo_
 {
     lv_obj_t *title = lv_label_create(parent);
     lv_label_set_text(title, womo_locale_get_string(id));
-    lv_obj_set_style_text_font(title, &lv_font_montserrat_16_german, 0);
+    lv_obj_set_style_text_font(title, &lv_font_montserrat_16_german_bold, 0);
     lv_obj_set_style_text_color(title, lv_color_hex(0x333333), 0);
     lv_obj_set_pos(title, x, y);
     make_section_sep_at(parent, x, y + 26, w);
@@ -2880,7 +2880,7 @@ static void build_tab_grenzwerte(lv_obj_t *tab)
 
     s_thr_title_lbl = lv_label_create(tab);
     lv_label_set_text(s_thr_title_lbl, womo_locale_get_string(STR_THRESH_TITLE));
-    lv_obj_set_style_text_font(s_thr_title_lbl, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_font(s_thr_title_lbl, &lv_font_montserrat_16_german_bold, 0);
     lv_obj_set_style_text_color(s_thr_title_lbl, lv_color_hex(0x333333), 0);
     lv_obj_set_pos(s_thr_title_lbl, 0, 0);
 
@@ -3559,7 +3559,7 @@ static void build_tab_ap(lv_obj_t *tab)
 
     lv_obj_t *title = lv_label_create(tab);
     lv_label_set_text(title, "WLAN-Verbindung (AP)");
-    lv_obj_set_style_text_font(title, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_font(title, &lv_font_montserrat_16_german_bold, 0);
     lv_obj_set_style_text_color(title, lv_color_hex(0x333333), 0);
     lv_obj_set_pos(title, 0, 0);
 
