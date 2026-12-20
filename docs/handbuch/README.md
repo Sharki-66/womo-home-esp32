@@ -238,6 +238,7 @@ WLAN, in das sich **Display und Sensorboard** einwählen (normalerweise der Rout
 | Zeit / RTC | Uhrzeit-Quelle, letzte Synchronisation, Zustand der Uhren-Batterie |
 | Display-Aus-Automatik | **EIN**: Display geht nach der eingestellten Zeit ohne Berührung aus, mit **−** / **+** 1–5 Minuten (Start 3 Minuten). **AUS** (Standard): tagsüber bleibt es an (nachts siehe Nachtruhe) |
 | Nachtruhe 22-8 Uhr | **EIN** (Standard): nachts geht das Display nach spätestens 5 Minuten ohne Berührung aus, auch wenn die Display-Aus-Automatik AUS ist, und nur ein Alarm schaltet es ein. **AUS**: nachts wie tagsüber |
+| Bei Landstrom immer an | **EIN**: Solange Landstrom da ist, bleibt das Display tagsüber an (die Display-Aus-Automatik zählt dann nicht). Kommt der Landstrom, geht ein dunkles Display tagsüber von selbst an. Die Nachtruhe gilt weiter. **AUS** (Standard): wie ohne Landstrom |
 | Bei Meldung einschalten | dunkles Display bei **Nie**, **Nur Alarm** oder **Warnung + Alarm** einschalten |
 
 ### Software

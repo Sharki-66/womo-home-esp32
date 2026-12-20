@@ -132,6 +132,8 @@ static lv_obj_t *s_disp_wake_btn[WOMO_DISP_WAKE_COUNT];
 static lv_obj_t *s_disp_wake_btn_lbl[WOMO_DISP_WAKE_COUNT];
 static lv_obj_t *s_disp_quiet_lbl     = NULL;
 static lv_obj_t *s_disp_quiet_btn     = NULL;
+static lv_obj_t *s_disp_shore_lbl     = NULL;   /* „Bei Landstrom immer an“ */
+static lv_obj_t *s_disp_shore_btn     = NULL;
 
 /* Software-Tab (Firmware-Update, network/womo_ota.c) */
 static lv_obj_t *s_sw_title_lbl       = NULL;
@@ -442,6 +444,7 @@ static void disp_refresh(void)
         }
     }
     if (s_disp_quiet_btn) sound_btn_update(s_disp_quiet_btn, cfg.quiet);
+    if (s_disp_shore_btn) sound_btn_update(s_disp_shore_btn, cfg.shore_on);
 }
 
 static void disp_auto_step_cb(lv_event_t *e)
@@ -462,6 +465,16 @@ static void disp_auto_toggle_cb(lv_event_t *e)
     womo_disp_cfg_t cfg;
     womo_disp_cfg_get(&cfg);
     cfg.auto_off_on = !cfg.auto_off_on;
+    womo_disp_cfg_set(&cfg);
+    disp_refresh();
+}
+
+static void disp_shore_cb(lv_event_t *e)
+{
+    (void)e;
+    womo_disp_cfg_t cfg;
+    womo_disp_cfg_get(&cfg);
+    cfg.shore_on = !cfg.shore_on;
     womo_disp_cfg_set(&cfg);
     disp_refresh();
 }
@@ -543,6 +556,7 @@ static void settings_locale_cb(void)
     set_label_str(s_disp_auto_lbl,   STR_DISP_AUTO_OFF);
     set_label_str(s_disp_wake_lbl,   STR_DISP_WAKE);
     set_label_str(s_disp_quiet_lbl,  STR_DISP_QUIET);
+    set_label_str(s_disp_shore_lbl,  STR_DISP_SHORE);
     disp_refresh();
 
     /* Software-Tab */
@@ -833,6 +847,8 @@ static void close_modal(void)
     memset(s_disp_wake_btn_lbl, 0, sizeof(s_disp_wake_btn_lbl));
     s_disp_quiet_lbl   = NULL;
     s_disp_quiet_btn   = NULL;
+    s_disp_shore_lbl   = NULL;
+    s_disp_shore_btn   = NULL;
     s_pair_status_lbl  = NULL;
     s_pair_btn_lbl     = NULL;
     s_ruuvi_title_lbl  = NULL;
@@ -3248,6 +3264,22 @@ static void build_tab_system(lv_obj_t *tab)
     lv_obj_set_style_text_font(quiet_lbl, &lv_font_montserrat_14, 0);
     lv_obj_center(quiet_lbl);
     lv_obj_add_event_cb(s_disp_quiet_btn, disp_quiet_cb, LV_EVENT_CLICKED, NULL);
+
+    /* Bei Landstrom immer an: rechts neben der Nachtruhe (vierte Zeile passt nicht) */
+    const int shore_btn_x = w - 64;
+    s_disp_shore_lbl = lte_make_label(tab, xc + 80, y0 + 74, shore_btn_x - (xc + 80) - 8, 0x333333);
+    lv_label_set_long_mode(s_disp_shore_lbl, LV_LABEL_LONG_DOT);
+    lv_label_set_text(s_disp_shore_lbl, womo_locale_get_string(STR_DISP_SHORE));
+    s_disp_shore_btn = lv_btn_create(tab);
+    lv_obj_set_size(s_disp_shore_btn, 64, 30);
+    lv_obj_set_pos(s_disp_shore_btn, shore_btn_x, y0 + 68);
+    lv_obj_set_style_radius(s_disp_shore_btn, 6, 0);
+    lv_obj_set_style_border_width(s_disp_shore_btn, 0, 0);
+    lv_obj_set_style_pad_all(s_disp_shore_btn, 0, 0);
+    lv_obj_t *shore_lbl = lv_label_create(s_disp_shore_btn);
+    lv_obj_set_style_text_font(shore_lbl, &lv_font_montserrat_14, 0);
+    lv_obj_center(shore_lbl);
+    lv_obj_add_event_cb(s_disp_shore_btn, disp_shore_cb, LV_EVENT_CLICKED, NULL);
 
     s_disp_wake_lbl = lte_make_label(tab, 0, y0 + 112, xc - 10, 0x333333);
     lv_label_set_text(s_disp_wake_lbl, womo_locale_get_string(STR_DISP_WAKE));

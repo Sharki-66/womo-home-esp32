@@ -770,6 +770,9 @@ static uint32_t backlight_idle_timeout_ms(void)
     if (quiet_hours_active) {
         return (cfg_ms != 0 && cfg_ms < QUIET_TOUCH_TIMEOUT_MS) ? cfg_ms : QUIET_TOUCH_TIMEOUT_MS;
     }
+    if (cfg.shore_on && shore_power_present) {
+        return 0;   /* „Bei Landstrom immer an“: tagsüber kein Aus-Timer */
+    }
     return cfg_ms;
 }
 
@@ -822,9 +825,24 @@ static void backlight_wake_for_message(bool alarm)
     backlight_start_idle_timer();
 }
 
+/* „Bei Landstrom immer an“ (Einstellungen > System > Display): Landstrom gekommen
+ * bzw. Schalter eingeschaltet → tagsüber einschalten; Timer neu bewerten (bei
+ * Landstrom ohne Aus-Timer, ohne Landstrom wieder die Display-Aus-Automatik).
+ * Nachtruhe bleibt: dort gilt backlight_idle_timeout_ms() wie bisher. */
+static void backlight_shore_update(bool switch_on)
+{
+    womo_disp_cfg_t cfg;
+    womo_disp_cfg_get(&cfg);
+    if (switch_on && cfg.shore_on && shore_power_present && !quiet_hours_active && !backlight_on) {
+        ESP_LOGI(TAG, "Landstrom: Display an");
+        backlight_set(true);
+    }
+    if (backlight_on) backlight_start_idle_timer();
+}
+
 static void on_disp_cfg_changed(void)
 {
-    if (backlight_on) backlight_start_idle_timer();
+    backlight_shore_update(true);
 }
 
 /* Router-Typ geändert (Einstellungen > AP, LVGL-Task). Ohne RUTX11 sofort alle
@@ -2459,6 +2477,7 @@ gas_done:
         }
         if (shore_changed) {
             shore_power_present = snapshot.power.ac_present;
+            backlight_shore_update(shore_power_present);   /* kommt → ggf. an; geht → Automatik */
             shore_power_update_label();
             if (shore_label) {
                 update_shore_icon(lv_color_hex(0xF9A825), shore_power_present);

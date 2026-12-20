@@ -43,6 +43,7 @@ typedef struct {
     uint8_t wake;               /* womo_disp_wake_t */
     bool    quiet;              /* Nachtruhe 22–8 Uhr (Licht nach 5 min aus, nur Alarm weckt) */
     uint8_t air_view;           /* womo_air_view_t, Ansicht Innenluft */
+    bool    shore_on;           /* Bei Landstrom tagsüber immer an (Nachtruhe gilt weiter) */
 } womo_disp_cfg_t;
 
 typedef void (*womo_disp_cfg_change_cb_t)(void);

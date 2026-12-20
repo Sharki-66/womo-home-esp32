@@ -23,6 +23,7 @@ static womo_disp_cfg_t s_cfg = {
     .wake         = WOMO_DISP_WAKE_ALL,
     .quiet        = true,               /* Standard: bisheriges Verhalten */
     .air_view     = WOMO_AIR_VIEW_FULL,
+    .shore_on     = false,              /* Standard: bisheriges Verhalten */
 };
 static womo_disp_cfg_change_cb_t s_change_cb = NULL;
 static portMUX_TYPE s_lock = portMUX_INITIALIZER_UNLOCKED;
@@ -47,6 +48,7 @@ void womo_disp_cfg_init(void)
     if (nvs_get_u8(h, "wake",     &v8) == ESP_OK && v8 < WOMO_DISP_WAKE_COUNT)        s_cfg.wake = v8;
     if (nvs_get_u8(h, "quiet",    &v8) == ESP_OK)                                     s_cfg.quiet = (v8 != 0);
     if (nvs_get_u8(h, "air_view", &v8) == ESP_OK && v8 < WOMO_AIR_VIEW_COUNT)         s_cfg.air_view = v8;
+    if (nvs_get_u8(h, "shore_on", &v8) == ESP_OK)                                     s_cfg.shore_on = (v8 != 0);
     nvs_close(h);
     ESP_LOGI(TAG, "Display aus NVS: Auto-Aus %s %u min, Aufwecken %u, Nachtruhe %u",
              s_cfg.auto_off_on ? "EIN" : "AUS", s_cfg.auto_off_min, s_cfg.wake, s_cfg.quiet);
@@ -73,6 +75,7 @@ void womo_disp_cfg_set(const womo_disp_cfg_t *in)
         nvs_set_u8(h, "auto_off", in->auto_off_min);
         nvs_set_u8(h, "auto_on",  in->auto_off_on ? 1 : 0);
         nvs_set_u8(h, "air_view", in->air_view);
+        nvs_set_u8(h, "shore_on", in->shore_on ? 1 : 0);
         nvs_set_u8(h, "wake",     in->wake);
         nvs_set_u8(h, "quiet",    in->quiet ? 1 : 0);
         nvs_commit(h);
