@@ -2785,7 +2785,7 @@ static void system_time_info_refresh(void)
     switch (womo_time_get_source()) {
         case TIME_SOURCE_NTP:          src_name = "NTP (Internet)";       break;
         case TIME_SOURCE_GPS:          src_name = "GPS (Router)";         break;
-        case TIME_SOURCE_SENSOR:       src_name = "Sensorboard ESP-NOW";  break;
+        case TIME_SOURCE_SENSOR:       src_name = "Sensorboard";          break;   /* per ESP-NOW */
         case TIME_SOURCE_INTERNAL_RTC: src_name = womo_locale_get_string(STR_TIME_SRC_RTC); break;
         default:                       src_name = "---"; break;
     }
@@ -2812,7 +2812,7 @@ static void system_time_info_refresh(void)
                         :              womo_locale_get_string(STR_STATUS_OK);
 
     char text[300];
-    int n = snprintf(text, sizeof(text), "%s\n  %s\n%s\n  %s\n%s\n  %s",
+    int n = snprintf(text, sizeof(text), "%s %s\n%s %s\n%s %s",
                      womo_locale_get_string(STR_TIME_SOURCE),    src_name,
                      womo_locale_get_string(STR_TIME_LAST_SYNC), sync_buf,
                      womo_locale_get_string(STR_TIME_RTC_BATT),  rtc_bat);
@@ -3171,10 +3171,14 @@ static void build_tab_lte(lv_obj_t *tab)
 
 /* System-Tab, zwei Spalten: links Töne + Sprache, rechts Zeit / RTC */
 /* Drei Spalten Töne | Sprache | Zeit / RTC, darunter Display über die ganze Breite */
-#define SYS_COL_W    190
-#define SYS_COL_GAP  ((MODAL_W - 2 * PAD - 3 * SYS_COL_W) / 2)
-#define SYS_COL2_X   (SYS_COL_W + SYS_COL_GAP)
-#define SYS_COL3_X   (2 * (SYS_COL_W + SYS_COL_GAP))
+/* Drei gleich breite Spalten Töne | Sprache | Zeit / RTC. Zeit/RTC eine Zeile je Angabe:
+ * längste „RTC-Batterie: SCHWACH !!“ ≈ 187 px in montserrat_14_german (ohne Kerning) */
+#define SYS_COL1_W   190
+#define SYS_COL2_W   190
+#define SYS_COL3_W   190
+#define SYS_COL_GAP  ((MODAL_W - 2 * PAD - SYS_COL1_W - SYS_COL2_W - SYS_COL3_W) / 2)
+#define SYS_COL2_X   (SYS_COL1_W + SYS_COL_GAP)
+#define SYS_COL3_X   (SYS_COL2_X + SYS_COL2_W + SYS_COL_GAP)
 #define SYS_DISP_Y   164   /* drei Zeilen Display müssen in die Tab-Höhe (302 px) passen */
 
 static lv_obj_t *make_sound_row(lv_obj_t *tab, int y, womo_string_id_t name,
@@ -3189,7 +3193,7 @@ static lv_obj_t *make_sound_row(lv_obj_t *tab, int y, womo_string_id_t name,
 
     lv_obj_t *btn = lv_btn_create(tab);
     lv_obj_set_size(btn, 64, 30);
-    lv_obj_set_pos(btn, SYS_COL_W - 64, y);   /* rechtsbündig in der Spalte */
+    lv_obj_set_pos(btn, SYS_COL1_W - 64, y);  /* rechtsbündig in der Spalte */
     lv_obj_set_style_radius(btn, 6, 0);
     lv_obj_set_style_border_width(btn, 0, 0);
     lv_obj_set_style_pad_all(btn, 0, 0);
@@ -3206,22 +3210,22 @@ static void build_tab_system(lv_obj_t *tab)
     make_tab_base(tab);
 
     /* Spalte 1: Töne */
-    s_sound_title_lbl = make_section_title(tab, 0, 0, SYS_COL_W, STR_SOUND_SECTION);
+    s_sound_title_lbl = make_section_title(tab, 0, 0, SYS_COL1_W, STR_SOUND_SECTION);
     s_btn_tones = make_sound_row(tab, 40, STR_SOUND_TONES, &s_tones_lbl,
                                  display_buzzer_is_enabled(), sound_tones_cb);
     s_btn_touch = make_sound_row(tab, 86, STR_SOUND_TOUCH_CLICK, &s_touch_lbl,
                                  display_buzzer_is_click_enabled(), sound_touch_cb);
 
     /* Spalte 2: Sprache */
-    build_lang_section(tab, SYS_COL2_X, 0, SYS_COL_W);
+    build_lang_section(tab, SYS_COL2_X, 0, SYS_COL2_W);
 
     /* Spalte 3: Zeit / RTC (lange Zeilen brechen um) */
-    s_time_title_lbl = make_section_title(tab, SYS_COL3_X, 0, SYS_COL_W, STR_TIME_SECTION);
+    s_time_title_lbl = make_section_title(tab, SYS_COL3_X, 0, SYS_COL3_W, STR_TIME_SECTION);
     s_time_info_lbl = lv_label_create(tab);
     lv_obj_set_style_text_font(s_time_info_lbl, &lv_font_montserrat_14_german, 0);
     lv_obj_set_style_text_color(s_time_info_lbl, lv_color_hex(0x444444), 0);
     lv_obj_set_pos(s_time_info_lbl, SYS_COL3_X, 40);
-    lv_obj_set_width(s_time_info_lbl, SYS_COL_W);
+    lv_obj_set_width(s_time_info_lbl, SYS_COL3_W);
     lv_label_set_long_mode(s_time_info_lbl, LV_LABEL_LONG_WRAP);
     system_time_info_refresh();
 
