@@ -75,6 +75,7 @@ typedef struct {
     struct {
         bool valid;
         bool is_ruuvi;     // true: Ruuvi-BLE-Fallback statt verkabeltem BME280/680
+        bool ruuvi_press;  // Ruuvi misst selbst Luftdruck (Feld "press"; fehlt → false)
         bool batt_valid;   // true: Ruuvi-Batteriespannung vorhanden
         uint16_t batt_mv;  // Ruuvi-Batteriespannung (mV, nur wenn batt_valid)
         float temperature_c;
@@ -96,6 +97,7 @@ typedef struct {
         bool valid;
         bool iaq_valid;    // true nur wenn BME680 IAQ-Daten liefert (nicht bei Ruuvi-Fallback)
         bool is_ruuvi;     // true: Ruuvi-BLE-Fallback statt verkabeltem BME280/680
+        bool ruuvi_press;  // Ruuvi misst selbst Luftdruck (Feld "press"; fehlt → false)
         bool batt_valid;   // true: Ruuvi-Batteriespannung vorhanden
         uint16_t batt_mv;  // Ruuvi-Batteriespannung (mV, nur wenn batt_valid)
         float temperature_c;

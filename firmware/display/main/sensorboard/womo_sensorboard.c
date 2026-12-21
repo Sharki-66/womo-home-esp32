@@ -1391,6 +1391,8 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
                 s_latest_data.bme680_indoor.valid     = true;
                 s_latest_data.bme680_indoor.iaq_valid = (iaq_val != NULL);
                 s_latest_data.bme680_indoor.is_ruuvi  = is_ruuvi;
+                s_latest_data.bme680_indoor.ruuvi_press =
+                    is_ruuvi && cJSON_IsTrue(cJSON_GetObjectItem(root, "press"));
                 if (is_ruuvi && batt_mv) {
                     s_latest_data.bme680_indoor.batt_valid = true;
                     s_latest_data.bme680_indoor.batt_mv    = (uint16_t)batt_mv->valueint;
@@ -1432,6 +1434,8 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
             if (cJSON_IsString(chip)) {
                 s_latest_data.bme680.valid    = true;
                 s_latest_data.bme680.is_ruuvi = is_ruuvi;
+                s_latest_data.bme680.ruuvi_press =
+                    is_ruuvi && cJSON_IsTrue(cJSON_GetObjectItem(root, "press"));
                 if (is_ruuvi && batt_mv) {
                     s_latest_data.bme680.batt_valid = true;
                     s_latest_data.bme680.batt_mv    = (uint16_t)batt_mv->valueint;

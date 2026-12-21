@@ -44,6 +44,8 @@ Topics (Round-Robin, max. 1 pro 100 ms, Intervalle aus `firmware/shared/womo_con
 | `gas` | 10 s | `src`, `active`, `net`, `rate1h`, `rate2h`, `rest_h`, … |
 | `bme_in` | 10 s | `chip`, `addr`, `temp_c`, `rh_pct`, `press_hpa`, `ts`; nur BME680: `gas_kohm` sowie – erst nach BSEC-Burn-in – `iaq`, `iaq_acc` (0–3), `eco2_ppm`, `bvoc_ppm`; Ruuvi-Fallback zusätzlich `batt_mv` |
 | `bme_out` | 10 s | `chip`, `addr`, `temp_c`, `rh_pct`, `press_hpa`, `ts`; bei Trend `press_trend_state` (`fall_fast`/`fall_slow`/`steady`/`rise_slow`/`rise_fast`) + `press_trend_hpa_h`; nur BME680: `gas_kohm`; kein IAQ/BSEC außen; Ruuvi-Fallback zusätzlich `batt_mv` |
+
+`bme_in`/`bme_out` mit `chip:"ruuvi"` enthalten seit 2026-12-21 `press` (bool, Ruuvi misst selbst Luftdruck). Ohne eigenen Drucksensor ist `press_hpa` in `bme_out` der Innendruck.
 | `ruuvi_scan` | nur auf Anfrage | ein Frame pro Tag: `sid`, `idx`, `cnt` (0 = keiner) + `mac`, `rssi`, `temp_c`, `has_pressure`, `age_s` – alle zuletzt gesehenen Ruuvi-Tags (unabhängig vom Filter), Antwort auf `ruuvi_scan_request` |
 | `gasbee_scan` | nur auf Anfrage | ein Frame pro GasBee: `sid`, `idx`, `cnt` (0 = keine) + `mac`, `rssi`, `weight_kg`, `batt_mv`, `batt_pct`, `chg`, `cal`, `cfg`, `bee_seq`, `age_s` – alle gesehenen GasBees, Antwort auf `gasbee_scan_request` |
 | `gasbee_cal_result` | nach `gasbee_cal` | `step` (`zero`/`ref`), `ok`, `err` (0 ok, > 0 ATT-Fehler der GasBee, < 0 Sensorboard-Fehler, s. `gasbee_gatt_cal.h`), `msg` |

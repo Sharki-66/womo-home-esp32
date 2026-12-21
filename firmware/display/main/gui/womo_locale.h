@@ -338,6 +338,8 @@ typedef enum {
     STR_DISP_QUIET,
     STR_DISP_SHORE,
     // Meldungsprotokoll (langer Druck auf die Statuszeile)
+    STR_SENS_RUUVI_TH,
+    STR_SENS_RUUVI_THP,
     STR_EVT_TITLE,
     STR_EVT_CLEAR,
     STR_EVT_CLEAR_CONFIRM,

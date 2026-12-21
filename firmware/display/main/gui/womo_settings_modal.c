@@ -196,6 +196,7 @@ static void svc_open(void);
 /* ── Ruuvi-Tag: MAC-Konfiguration ───────────────────────────── */
 static lv_obj_t   *s_ruuvi_indoor_lbl    = NULL;
 static lv_obj_t   *s_ruuvi_outdoor_lbl   = NULL;
+static lv_obj_t   *s_ruuvi_sens_lbl[2]   = {NULL, NULL};   /* 2. Zeile: Wettersensoren des Tags (innen/außen) */
 static lv_obj_t   *s_ruuvi_status_lbl    = NULL;
 static lv_obj_t   *s_ruuvi_scan_btn_in   = NULL;
 static lv_obj_t   *s_ruuvi_scan_btn_out  = NULL;
@@ -882,6 +883,8 @@ static void close_modal(void)
     womo_sensorboard_set_ruuvi_scan_callback(NULL, NULL);
     s_ruuvi_indoor_lbl    = NULL;
     s_ruuvi_outdoor_lbl   = NULL;
+    s_ruuvi_sens_lbl[0]   = NULL;
+    s_ruuvi_sens_lbl[1]   = NULL;
     s_ruuvi_status_lbl    = NULL;
     s_ruuvi_scan_btn_in   = NULL;
     s_ruuvi_scan_btn_out  = NULL;
@@ -1883,6 +1886,20 @@ static void ruuvi_refresh_labels(void)
         lv_label_set_text(s_ruuvi_outdoor_lbl, buf);
     }
 
+    /* Zweite Zeile: Sensoren des zugeordneten Tags, nur wenn Daten von ihm kommen */
+    {
+        bool tag_in  = !wired_in  && s_ruuvi_indoor_mac[0]  && have_sd && sd.bme680_indoor.is_ruuvi;
+        bool tag_out = !wired_out && s_ruuvi_outdoor_mac[0] && have_sd && sd.bme680.is_ruuvi;
+        if (s_ruuvi_sens_lbl[0]) {
+            lv_label_set_text(s_ruuvi_sens_lbl[0], !tag_in ? "" : womo_locale_get_string(
+                sd.bme680_indoor.ruuvi_press ? STR_SENS_RUUVI_THP : STR_SENS_RUUVI_TH));
+        }
+        if (s_ruuvi_sens_lbl[1]) {
+            lv_label_set_text(s_ruuvi_sens_lbl[1], !tag_out ? "" : womo_locale_get_string(
+                sd.bme680.ruuvi_press ? STR_SENS_RUUVI_THP : STR_SENS_RUUVI_TH));
+        }
+    }
+
     if (s_ruuvi_scan_btn_in) {
         if (wired_in) lv_obj_add_state(s_ruuvi_scan_btn_in, LV_STATE_DISABLED);
         else          lv_obj_clear_state(s_ruuvi_scan_btn_in, LV_STATE_DISABLED);
@@ -2842,6 +2859,15 @@ static void build_tab_sensoren(lv_obj_t *tab)
     s_ruuvi_scan_btn_out = make_cfg_row(tab, 74, STR_SENS_OUTDOOR, &s_sens_row_lbl[1],
                                         &s_ruuvi_outdoor_lbl, STR_SENS_SCAN_BTN, 60,
                                         ruuvi_scan_btn_cb, ruuvi_clear_outdoor_cb, (void *)1);
+    /* Zweite Zeile je Ruuvi-Tag: welche Wettersensoren er hat (keine Messwerte) */
+    for (int k = 0; k < 2; k++) {
+        s_ruuvi_sens_lbl[k] = lv_label_create(tab);
+        lv_label_set_text(s_ruuvi_sens_lbl[k], "");
+        lv_obj_set_style_text_font(s_ruuvi_sens_lbl[k], &lv_font_montserrat_12_german, 0);
+        lv_obj_set_style_text_color(s_ruuvi_sens_lbl[k], lv_color_black(), 0);
+        lv_obj_set_pos(s_ruuvi_sens_lbl[k], 64, (k == 0 ? 44 : 74) + 15);
+        lv_obj_set_width(s_ruuvi_sens_lbl[k], 330);
+    }
 
     /* GasBee: BLE-Gaswaage je Flasche per Einrichten-Assistent (USB) zuordnen und
      * kalibrieren, Akku anzeigen (nur belegt, wenn statt der Kabelwaage (HX711)

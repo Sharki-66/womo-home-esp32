@@ -878,6 +878,7 @@ static void modem_publish_bme_in(void)
             cJSON_AddNumberToObject(root, "temp_c",    round2(ruuvi.temp_c));
             cJSON_AddNumberToObject(root, "rh_pct",    round2(ruuvi.humidity_pct));
             cJSON_AddNumberToObject(root, "press_hpa", round2(ruuvi.pressure_hpa));
+            cJSON_AddBoolToObject(root, "press", ruuvi.has_pressure);   /* misst der Tag selbst Druck? */
             if (ruuvi.battery_valid)
                 cJSON_AddNumberToObject(root, "batt_mv", ruuvi.battery_mv);
             cJSON_AddNumberToObject(root, "ts",        ts_us_to_epoch_ms(ruuvi.timestamp_us));
@@ -955,6 +956,8 @@ static void modem_publish_bme_out(void)
             cJSON_AddStringToObject(root, "chip", "ruuvi");
             cJSON_AddNumberToObject(root, "temp_c", round2(ruuvi.temp_c));
             cJSON_AddNumberToObject(root, "rh_pct", round2(ruuvi.humidity_pct));
+            /* Misst der Tag selbst Druck? Sonst ist press_hpa unten der Innendruck */
+            cJSON_AddBoolToObject(root, "press", ruuvi.has_pressure);
             if (ruuvi.has_pressure) {
                 cJSON_AddNumberToObject(root, "press_hpa", round2(ruuvi.pressure_hpa));
             } else {

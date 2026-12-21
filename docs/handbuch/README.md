@@ -210,7 +210,7 @@ Für Gasflaschen, Frischwasser und Grauwasser je ein Wert für **Warnung** und *
 
 ![Sensoren](img/einst-sensoren.png)
 
-- **Temperatur (Ruuvi-Tag)**, Innen und Außen: zeigt den zugeordneten Ruuvi-Tag mit Batteriespannung. **Scan** sucht Tags in der Nähe (siehe [Ruuvi-Tag zuordnen](#ruuvi-tag-zuordnen)), **×** entfernt die Zuordnung. „Bus-Sensor aktiv (Vorrang)“ = ein Kabelsensor ist angeschlossen, der Ruuvi wird nicht gebraucht.
+- **Temperatur (Ruuvi-Tag)**, Innen und Außen: zeigt den zugeordneten Ruuvi-Tag mit Batteriespannung, darunter seine Wettersensoren („Temp · Feuchte · Druck“, ohne Drucksensor „Temp · Feuchte“). **Scan** sucht Tags in der Nähe (siehe [Ruuvi-Tag zuordnen](#ruuvi-tag-zuordnen)), **×** entfernt die Zuordnung. „Bus-Sensor aktiv (Vorrang)“ = ein Kabelsensor ist angeschlossen, der Ruuvi wird nicht gebraucht.
 - **Gaswaage (GasBee)**, Flasche A (vorne) und B (hinten): Zustand der Gaswaage mit Akku. **Einrichten** startet den [Assistenten](#gaswaage-gasbee-einrichten), **×** entfernt die Zuordnung. „Kabelwaage aktiv (Vorrang)“ = eine Waage am Kabel ist angeschlossen und hat Vorrang.
 
 ### LTE
