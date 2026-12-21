@@ -21,6 +21,7 @@
 #include "../espnow/womo_espnow.h"
 #include "womo_display_cfg.h"
 #include "womo_keyboard.h"
+#include "womo_press_check.h"
 #include "../network/womo_router_cfg.h"
 #include "../hardware/buzzer.h"
 #include "../hardware/lvgl_port.h"
@@ -332,6 +333,7 @@ static void ruuvi_cfg_load(char *indoor, size_t indoor_sz, char *outdoor, size_t
 
 static esp_err_t ruuvi_cfg_save(const char *indoor, const char *outdoor)
 {
+    womo_press_check_reset();   /* anderer Tag → Druck-Versatz neu lernen */
     nvs_handle_t h;
     esp_err_t err = nvs_open(NVS_RUUVI_NS, NVS_READWRITE, &h);
     if (err != ESP_OK) return err;

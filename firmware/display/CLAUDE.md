@@ -75,6 +75,10 @@
 
 - **LTE** (Mobilfunk-Tarif, Logik in `gui/womo_tariff.c/h`, NVS `womo_tariff`): Hinweis vor Ablauf (0–14 Tage, 0 = aus, Standard 3), Warnung Restvolumen (0–50 % in 5er-Schritten, 0 = aus, Standard 10), manueller Termin (−/+ Tag, „Heute aufgeladen“ = heute + Rhythmus, X löscht) mit Rhythmus 4 Wochen / 30 Tage / 1 Monat. Darunter der automatische Termin aus pass.telekom.de (X verwirft ihn, z. B. nach Tarifwechsel) und „Nächster Ablauf“.
 
+## Druckvergleich (Display)
+
+- `gui/womo_press_check.c/h` (seit 2026-12-21): Mit zwei echten Drucksensoren (innen BME680 bzw. Ruuvi mit `press`, außen BME280 am Kabel bzw. Ruuvi mit `press`) wird der Abstand innen − außen einmal pro Minute ausgewertet. Versatz gelernt (gleitender Mittelwert, 6 h, NVS `womo_press` `off_x1000`/`n`, alle 30 min gespeichert), gelernt nach 1440 Minutenwerten. Danach Abweichung > `WOMO_PRESS_DEV_HPA` (0,5 hPa), vorher Rohabstand > `WOMO_PRESS_ABS_HPA` (2 hPa); 10 Minuten am Stück → Fehlerquelle `SENSOR_ERR_SRC_PRESS` (nur WARNING, Grund „Druck innen/außen“). Unauffällige Werte fließen ins Lernen, auffällige nicht. Grund der Toleranz: Absolutgenauigkeit laut Bosch-Datenblatt ±0,6 hPa (BME680) / ±1,0 hPa (BME280); gemessen am 2026-12-21 0,6 hPa Abstand bei intakten Sensoren. Neue Ruuvi-Zuordnung (`ruuvi_cfg_save`) verwirft den Versatz. Infozeile „Druckvergleich aktiv …“ einmal je Start.
+
 ## Meldungsprotokoll (Display)
 
 - `gui/womo_event_log.c/h` (seit 2026-12-21): RAM-Ring `WOMO_EVT_RAM_MAX` (200, PSRAM) + SD-Datei `/sdcard/logs/meldungen.csv` (`epoch;uptime_s;type;level;src;text`, ab 1 MB → `meldungen.1.csv`). Schreib-Task `evt_log` (interner Stack, Queue) wartet bis 120 s auf das (asynchrone) Einbinden der SD, lädt dann die letzten 200 Zeilen vor den RAM-Inhalt. Ohne SD nur RAM (Hinweis im Fenster).

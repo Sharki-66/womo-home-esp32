@@ -217,6 +217,7 @@ typedef enum {
     STR_ERR_SRC_TARIFF,
     STR_ERR_SRC_DATA,
     STR_ERR_SRC_GASBEE,
+    STR_ERR_SRC_PRESS,
     // Fehler-Stapel: Gründe (Statuszeile + Log)
     STR_ERR_SRC_TANK,
     STR_ERR_REASON_NO_DATA,

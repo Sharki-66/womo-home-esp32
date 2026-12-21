@@ -132,6 +132,7 @@ Die Statuszeile (Nr. 18) zeigt **„Status: OK“** oder die wichtigste Meldung 
 | Tarif | Mobilfunk-Tarif läuft ab oder ist abgelaufen |
 | Daten | Mobilfunk-Restvolumen unter Grenzwert |
 | GasBee | Akku einer Gaswaage unter 10 % oder Laden unter 0 °C |
+| Druck … / … | Die beiden Luftdrucksensoren (innen und außen) weichen mehr als 0,5 hPa von ihrem üblichen Abstand ab, 10 Minuten lang – ein Sensor misst vermutlich falsch. Den üblichen Abstand lernt das Display in den ersten 24 Stunden (bis dahin meldet es erst ab 2 hPa) und nach jeder neuen Ruuvi-Zuordnung neu. Nur mit zwei echten Drucksensoren |
 
 **So funktionieren Meldungen:**
 - Eine neue Warnung oder ein neuer Alarm erzeugt einen **Ton** (bei eingeschalteten Systemtönen) und kann das dunkle Display einschalten (Einstellung „Bei Meldung einschalten“).

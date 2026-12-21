@@ -73,6 +73,7 @@ static const char *PLACEHOLDER_GPS = "GPS : ---";
 #include "gui/womo_tariff.h"
 #include "gui/womo_display_cfg.h"
 #include "gui/womo_event_log.h"
+#include "gui/womo_press_check.h"
 #include "esp_system.h"
 #include "gui/womo_event_log_modal.h"
 /* lodepng nicht mehr benötigt – Screenshot schreibt BMP ohne Zwischenpuffer */
@@ -278,12 +279,13 @@ typedef enum {
     SENSOR_ERR_SRC_TARIFF, // Mobilfunk-Tarif läuft ab / abgelaufen (womo_tariff)
     SENSOR_ERR_SRC_DATA,   // Mobilfunk-Restvolumen unter Schwelle (womo_tariff)
     SENSOR_ERR_SRC_GASBEE, // GasBee-Akku unter 10 % bzw. Laden unter 0 °C
+    SENSOR_ERR_SRC_PRESS,  // zwei Drucksensoren weichen vom gelernten Versatz ab (womo_press_check)
     SENSOR_ERR_SRC_MAX
 } sensor_err_src_t;
 
 static const womo_string_id_t sensor_err_src_str[SENSOR_ERR_SRC_MAX] = {
     STR_ERR_SRC_GAS, STR_ERR_SRC_FRESH, STR_ERR_SRC_GREY, STR_ERR_SRC_BAT, STR_ERR_SRC_LINK,
-    STR_ERR_SRC_IAQ, STR_ERR_SRC_TARIFF, STR_ERR_SRC_DATA, STR_ERR_SRC_GASBEE
+    STR_ERR_SRC_IAQ, STR_ERR_SRC_TARIFF, STR_ERR_SRC_DATA, STR_ERR_SRC_GASBEE, STR_ERR_SRC_PRESS
 };
 
 // Tarif- und GasBee-Quellen zeigen Termin, Prozent bzw. Grund statt eines festen Namens (Text aus womo_locale)
@@ -2063,6 +2065,21 @@ static void ui_update_timer_cb(lv_timer_t *timer)
         }
         if (iaq_status > sensor_err_states[SENSOR_ERR_SRC_IAQ].current) {
             sensor_err_states[SENSOR_ERR_SRC_IAQ].current = iaq_status;
+        }
+    }
+
+    // Zwei Drucksensoren (innen + außen, je echter Sensor) gegenseitig prüfen:
+    // Abweichung vom gelernten Versatz > 0,5 hPa über 10 min → Warnung
+    {
+        const bool in_ok  = snapshot.bme680_indoor.valid &&
+                            (!snapshot.bme680_indoor.is_ruuvi || snapshot.bme680_indoor.ruuvi_press);
+        const bool out_ok = snapshot.bme680.valid &&
+                            (!snapshot.bme680.is_ruuvi || snapshot.bme680.ruuvi_press);
+        char press_reason[24];
+        if (womo_press_check_update(in_ok, snapshot.bme680_indoor.pressure_hpa,
+                                    out_ok, snapshot.bme680.pressure_hpa,
+                                    press_reason, sizeof(press_reason))) {
+            sensor_err_raise(SENSOR_ERR_SRC_PRESS, WOMO_STATUS_WARNING, press_reason);
         }
     }
 
@@ -4808,6 +4825,7 @@ void app_main()
         womo_thresholds_init();
         womo_tariff_init();
         womo_disp_cfg_init();
+        womo_press_check_init();
         womo_disp_cfg_register_change_cb(on_disp_cfg_changed);
         womo_router_cfg_init();
         womo_router_cfg_register_change_cb(on_router_cfg_changed);

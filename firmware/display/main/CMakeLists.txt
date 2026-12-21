@@ -20,6 +20,7 @@ idf_component_register(
         "gui/womo_place_dialog.c"
         "gui/womo_event_log.c"
         "gui/womo_event_log_modal.c"
+        "gui/womo_press_check.c"
         "gui/womo_fonts_german.c"
         "assets/ducato_asset.c"
         "gui/fonts/lv_font_material_16.c"
