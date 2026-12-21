@@ -140,6 +140,17 @@ Die Statuszeile (Nr. 18) zeigt **„Status: OK“** oder die wichtigste Meldung 
 - Eine quittierte Meldung verschwindet, sobald der Wert wieder etwa 3 s lang in Ordnung ist. Solange der Wert schlecht bleibt, kommt sie nach dem Quittieren nicht wieder – erst wenn es schlimmer wird (Warnung → Alarm).
 - Die **Farben der Anzeigen** (Tank, Flasche, Batterie) zeigen dagegen immer den aktuellen Zustand.
 
+**Meldungsprotokoll:** **Lange drücken auf die Statuszeile** öffnet das Fenster „Meldungen“. Dort steht jede Meldung mit Datum und Uhrzeit, die neueste oben:
+
+| Eintrag | Bedeutung |
+|---|---|
+| Warnung (gelb) / Alarm (rot) | Meldung kam bzw. wurde schlimmer, mit Grund und Wert, z. B. „Gas: Gas Vorne 8%“ |
+| Quittiert (blau) | durch Antippen der Statuszeile bestätigt |
+| Wieder OK (grün) | Wert ist wieder in Ordnung (nach etwa 3 s) |
+| Display gestartet | mit Startgrund, z. B. Einschalten, Update, Absturz |
+
+Fehlte bei einer Meldung noch die Uhrzeit (kurz nach dem Einschalten), steht stattdessen die Zeit seit dem Start („+0:02 h“). **Löschen** leert das Protokoll (mit Rückfrage). Das Protokoll liegt auf der SD-Karte (`logs/meldungen.csv`, am PC z. B. mit einer Tabellenkalkulation lesbar) und bleibt über Neustarts erhalten; im Fenster stehen die letzten 200 Einträge. Ohne SD-Karte gehen die Einträge beim Ausschalten verloren.
+
 TODO(Bild): Screenshot mit Warnung in der Statuszeile.
 
 ---

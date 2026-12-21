@@ -61,6 +61,8 @@ main/
 │   ├── womo_forecast_modal     5-Tage-Vorhersage Modal (Open-Meteo daily)
 │   ├── womo_place_dialog       Dialog „Standort“: Ortssuche + Trefferliste (aus dem Wetter-Modal)
 │   ├── womo_keyboard           gemeinsame QWERTZ-Belegung für lv_keyboard
+│   ├── womo_event_log          Meldungsprotokoll (RAM + SD logs/meldungen.csv)
+│   ├── womo_event_log_modal    Fenster „Meldungen“ (langer Druck auf die Statuszeile)
 │   ├── womo_connectivity_modal WLAN/LTE/AP-Steuerung
 │   ├── womo_router_leds_modal  Router-LED-Statusanzeige
 │   ├── womo_settings_modal     Einstellungs-Modal: Tabs Grenzwerte | Sensoren | LTE | AP | System | Software

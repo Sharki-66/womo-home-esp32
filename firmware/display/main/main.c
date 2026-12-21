@@ -72,6 +72,9 @@ static const char *PLACEHOLDER_GPS = "GPS : ---";
 #include "gui/womo_thresholds.h"
 #include "gui/womo_tariff.h"
 #include "gui/womo_display_cfg.h"
+#include "gui/womo_event_log.h"
+#include "esp_system.h"
+#include "gui/womo_event_log_modal.h"
 /* lodepng nicht mehr benötigt – Screenshot schreibt BMP ohne Zwischenpuffer */
 
 // Default thresholds werden jetzt über womo_thresholds.h verwaltet (veränderbar via Einstellungen)
@@ -312,6 +315,9 @@ typedef struct {
 
 static sensor_err_state_t sensor_err_states[SENSOR_ERR_SRC_MAX] = {0};
 static womo_status_level_t sensor_err_prev_current[SENSOR_ERR_SRC_MAX] = {0};
+// Meldungsprotokoll: zuletzt protokollierte Stufe je Quelle (kommt/steigt/wieder OK)
+static womo_status_level_t sensor_err_logged[SENSOR_ERR_SRC_MAX] = {0};
+static bool s_status_long_pressed = false;   // langer Druck soll nicht zusätzlich quittieren
 
 // Hebt current einer Quelle an (nie ab) und merkt sich den Grund des höchsten Levels.
 static void sensor_err_raise(int src, womo_status_level_t lvl, const char *reason)
@@ -2632,6 +2638,19 @@ gas_done:
             }
             sensor_err_prev_current[_si] = sensor_err_states[_si].current;
         }
+        // Meldungsprotokoll: kommt (OK → Warnung/Alarm) bzw. steigt (Warnung → Alarm)
+        if (sensor_err_states[_si].current > sensor_err_logged[_si]) {
+            const char *reason = sensor_err_reason_tick[_si][0] ? sensor_err_reason_tick[_si]
+                                                                : sensor_err_src_label(_si);
+            womo_event_log_add(sensor_err_logged[_si] == WOMO_STATUS_OK ? WOMO_EVT_RAISE : WOMO_EVT_ESCALATE,
+                               (uint8_t)sensor_err_states[_si].current,
+                               womo_locale_get_string(sensor_err_src_str[_si]), reason);
+            sensor_err_logged[_si] = sensor_err_states[_si].current;
+        } else if (sensor_err_states[_si].current > WOMO_STATUS_OK &&
+                   sensor_err_states[_si].current < sensor_err_logged[_si]) {
+            // Alarm → Warnung: still nachführen, damit ein neuer Anstieg wieder erscheint
+            sensor_err_logged[_si] = sensor_err_states[_si].current;
+        }
         if (sensor_err_states[_si].current > WOMO_STATUS_OK) {
             // Fehler aktiv → Latch hochziehen, OK-Streak resetten
             sensor_err_states[_si].ok_streak = 0;
@@ -2647,6 +2666,13 @@ gas_done:
             // Sensor meldet OK
             if (sensor_err_states[_si].ok_streak < 255) {
                 sensor_err_states[_si].ok_streak++;
+            }
+            // Meldungsprotokoll: wieder OK erst nach der Entprellung (kein Flattern)
+            if (sensor_err_logged[_si] > WOMO_STATUS_OK &&
+                sensor_err_states[_si].ok_streak >= SENSOR_ERR_OK_DEBOUNCE) {
+                womo_event_log_add(WOMO_EVT_CLEAR, WOMO_STATUS_OK,
+                                   womo_locale_get_string(sensor_err_src_str[_si]), "");
+                sensor_err_logged[_si] = WOMO_STATUS_OK;
             }
             // Latch darf nur fallen wenn quittiert UND stabil erholt
             if (sensor_err_states[_si].acked >= sensor_err_states[_si].latched &&
@@ -4122,12 +4148,31 @@ static void backlight_button_event_cb(lv_event_t *event)
 
 static void status_label_event_cb(lv_event_t *event)
 {
-    if (!event || lv_event_get_code(event) != LV_EVENT_CLICKED) {
+    if (!event) return;
+    lv_event_code_t code = lv_event_get_code(event);
+    if (code == LV_EVENT_PRESSED) {
+        s_status_long_pressed = false;
+        return;
+    }
+    if (code == LV_EVENT_LONG_PRESSED) {
+        /* Langer Druck: Meldungsprotokoll öffnen (quittiert nicht) */
+        s_status_long_pressed = true;
+        womo_event_log_modal_show(lv_screen_active());
+        return;
+    }
+    if (code != LV_EVENT_CLICKED || s_status_long_pressed) {
         return;
     }
 
     // Aktuell angezeigten Fehler quittieren (acked = latched)
     if (sensor_err_display_idx >= 0 && sensor_err_display_idx < SENSOR_ERR_SRC_MAX) {
+        if (sensor_err_states[sensor_err_display_idx].latched >
+            sensor_err_states[sensor_err_display_idx].acked) {
+            womo_event_log_add(WOMO_EVT_ACK,
+                               (uint8_t)sensor_err_states[sensor_err_display_idx].latched,
+                               womo_locale_get_string(sensor_err_src_str[sensor_err_display_idx]),
+                               sensor_err_src_label(sensor_err_display_idx));
+        }
         sensor_err_states[sensor_err_display_idx].acked =
             sensor_err_states[sensor_err_display_idx].latched;
         ESP_LOGI(TAG, "Sensorstatus '%s' (Level=%d) quittiert",
@@ -4744,6 +4789,22 @@ void app_main()
         // Initialize locale system
         womo_locale_init();
         womo_locale_register_change_cb(on_locale_changed);
+        womo_event_log_init();
+        {
+            womo_string_id_t rs;
+            switch (esp_reset_reason()) {
+                case ESP_RST_POWERON:   rs = STR_SW_RST_POWERON;  break;
+                case ESP_RST_SW:        rs = STR_SW_RST_SW;       break;
+                case ESP_RST_PANIC:     rs = STR_SW_RST_PANIC;    break;
+                case ESP_RST_INT_WDT:
+                case ESP_RST_TASK_WDT:
+                case ESP_RST_WDT:       rs = STR_SW_RST_WDT;      break;
+                case ESP_RST_BROWNOUT:  rs = STR_SW_RST_BROWNOUT; break;
+                case ESP_RST_DEEPSLEEP: rs = STR_SW_RST_SLEEP;    break;
+                default:                rs = STR_SW_RST_EXT;      break;   /* Reset-Taste, USB, Flash */
+            }
+            womo_event_log_add(WOMO_EVT_BOOT, WOMO_STATUS_OK, "Display", womo_locale_get_string(rs));
+        }
         womo_thresholds_init();
         womo_tariff_init();
         womo_disp_cfg_init();
@@ -5411,6 +5472,8 @@ void app_main()
         lv_obj_set_style_pad_all(status_btn, 0, 0);
         lv_obj_add_flag(status_btn, LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(status_btn, status_label_event_cb, LV_EVENT_CLICKED, NULL);
+        lv_obj_add_event_cb(status_btn, status_label_event_cb, LV_EVENT_PRESSED, NULL);
+        lv_obj_add_event_cb(status_btn, status_label_event_cb, LV_EVENT_LONG_PRESSED, NULL);  /* Meldungen */
 
         status_inlay = lv_obj_create(status_btn);
         lv_obj_set_style_radius(status_inlay, LV_RADIUS_CIRCLE, 0);

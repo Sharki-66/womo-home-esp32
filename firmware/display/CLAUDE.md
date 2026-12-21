@@ -75,6 +75,12 @@
 
 - **LTE** (Mobilfunk-Tarif, Logik in `gui/womo_tariff.c/h`, NVS `womo_tariff`): Hinweis vor Ablauf (0–14 Tage, 0 = aus, Standard 3), Warnung Restvolumen (0–50 % in 5er-Schritten, 0 = aus, Standard 10), manueller Termin (−/+ Tag, „Heute aufgeladen“ = heute + Rhythmus, X löscht) mit Rhythmus 4 Wochen / 30 Tage / 1 Monat. Darunter der automatische Termin aus pass.telekom.de (X verwirft ihn, z. B. nach Tarifwechsel) und „Nächster Ablauf“.
 
+## Meldungsprotokoll (Display)
+
+- `gui/womo_event_log.c/h` (seit 2026-12-21): RAM-Ring `WOMO_EVT_RAM_MAX` (200, PSRAM) + SD-Datei `/sdcard/logs/meldungen.csv` (`epoch;uptime_s;type;level;src;text`, ab 1 MB → `meldungen.1.csv`). Schreib-Task `evt_log` (interner Stack, Queue) wartet bis 120 s auf das (asynchrone) Einbinden der SD, lädt dann die letzten 200 Zeilen vor den RAM-Inhalt. Ohne SD nur RAM (Hinweis im Fenster).
+- Ereignisse aus `main.c`: Start (`WOMO_EVT_BOOT`, Startgrund über `STR_SW_RST_*`), in der Latch-Schleife des Fehler-Stapels kommt/steigt (`sensor_err_logged[]`, Grund aus `sensor_err_reason_tick`) und wieder OK erst nach `SENSOR_ERR_OK_DEBOUNCE`, Quittieren in `status_label_event_cb`.
+- Fenster `gui/womo_event_log_modal.c`: langer Druck auf die Statuszeile (`LV_EVENT_LONG_PRESSED`; `s_status_long_pressed` verhindert, dass derselbe Druck auch quittiert). Neueste oben, Löschen mit Rückfrage.
+
 ## Hintergrundbeleuchtung (Display)
 
 - Nur Ein/Aus über CH422G (`wavesahre_rgb_lcd_bl_on/off()`), kein Dimmen im Code. Logik in `main.c` (`backlight_*`), Einstellungen in `gui/womo_display_cfg.c/h` (NVS `womo_disp`: `auto_on` EIN/AUS + `auto_off` 1–5 min, Startwert `WOMO_DISP_AUTO_OFF_DEFAULT_MIN` 3; ohne `auto_on` (ältere Firmware) gilt `auto_off` 0 = AUS, 1–5 = EIN, `wake` Nie/Alarm/alle; Standard deaktiviert bzw. Warnung + Alarm).
