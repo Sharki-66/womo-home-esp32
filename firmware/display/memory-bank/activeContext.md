@@ -6,6 +6,9 @@ Erledigte Themen stehen nicht mehr hier, sondern im Git-Verlauf. Bleibende Entsc
 
 ## Aktuell
 
+### Tag/Nacht-Theme nach Kaltstart (2026-12-22, ungetestet)
+Abends blieb das Display minutenlang hellblau: ohne Uhrzeit in den ersten 5 s galten bis zum GPS-Fix des Routers die Ersatz-Sonnenzeiten (Untergang 20:00). Jetzt Nachholen in `time_update_timer_cb` mit der Wetter-Position. Restliche 8 s hell nach Neustart: Farb-Cache in `womo_theme.c` wurde bei neuen Sonnenzeiten nicht verworfen, Bildspeicher mit Ersatzzeiten vorgefüllt – beides behoben. Test in `progress.md`.
+
 ### WLAN: Sensorboard folgt dem Display (2026-12-18, in 1.1.7)
 Nach einem WLAN-Wechsel waren die Boards stundenlang getrennt. Ursachen: `womo_wifi_connect` rief bei laufendem WLAN nie `esp_wifi_connect` auf; das Sensorboard wechselte vor dem `cmd_ack`; Netze aus mehreren APs gleichen Namens auf verschiedenen Kanälen. Lösung: Das Display bestimmt Netz und Kanal (`hb` mit `ch`, `ssid`), das Sensorboard folgt (Kanalsuche, `wifi_pass_request`). Display: zentraler `wifi_begin_connect`, Rückkehr ins alte Netz bei gescheitertem Wechsel, `WIFI_STORAGE_RAM`, Zugangsdaten bei `GOT_IP` merken. Details: `CLAUDE.md` beider Boards. Mehrfach-AP-Netz, Neustart und Zugangsdaten-Anfrage sind getestet, die Tests mit UI und ohne Router stehen aus.
 

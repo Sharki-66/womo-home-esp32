@@ -415,6 +415,11 @@ void womo_theme_set_sun_times(uint8_t sunrise_hour, uint8_t sunrise_min,
     sun_times.sunset_minute  = sunset_min;
 
     if (changed) {
+        /* Gecachte Farbe gilt für die alten Zeiten – sonst bleibt z. B. das
+         * Tagesblau der Ersatzzeiten bis zum nächsten Minutenwechsel stehen. */
+        last_computed_hour = 255;
+        last_computed_minute = 255;
+        is_twilight_cached = false;
         ESP_LOGI(TAG, "Sun times updated - Sunrise: %02d:%02d, Sunset: %02d:%02d",
                  sunrise_hour, sunrise_min, sunset_hour, sunset_min);
     }

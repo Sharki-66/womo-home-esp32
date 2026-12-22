@@ -50,6 +50,7 @@
 ### Boot-Verhalten
 - WiFi-Autoretry bevorzugt gespeicherte AP-Konfiguration aus NVS
 - Fallback auf Kconfig-SSID wenn kein gespeicherter AP
+- Tag/Nacht-Theme (2026-12-22): Kommt die Uhrzeit erst nach der 5-s-Wartezeit (NTP/Sensorboard), holt `time_update_timer_cb` die Sonnenzeiten mit der Wetter-Position nach (`womo_weather_http_get_position`: Live-GPS > Standort von Hand > NVS). Vorher galten bis zum GPS-Fix des Routers die Ersatzzeiten 06:30–20:00 → abends minutenlang hellblau. Uhrzeit vom Sensorboard aus der Warteschleife entfernt (ESP-NOW startet erst danach). Zusätzlich: `womo_theme_set_sun_times` verwirft den Farb-Cache (sonst Tagesblau bis zum Minutenwechsel), Sonnenzeiten schon vor der Display-Init, wenn die Uhrzeit gültig ist (Bildspeicher-Vorfüllung), `full_theme_refresh()` nach dem Nachholen
 
 ### Steuerung
 - **12V-Bordnetz**: Long-Press auf Blitz-Button (unten links), ESP-NOW-Kommando `pwr_12v_on/off`
@@ -57,6 +58,10 @@
 - **Einstellungen**: Click auf Zahnrad-Button
 
 ## Offene Hardware-Tests
+
+**Tag/Nacht-Theme nach Kaltstart (2026-12-22).**
+- [ ] Abends Neustart über den Monitor: sofort dunkelblau (erste Rückmeldung nach Teilfix: noch 8 s hell)
+- [ ] Abends Display + RUTX11 stromlos, wieder an: dunkelblau, sobald die Uhrzeit da ist (Log `Sonnenzeiten nachgeholt` bzw. `Boot sun times`), nicht erst beim `Router GPS`
 
 **WLAN: Sensorboard folgt dem Display (2026-12-18).** In 1.1.7.
 - [x] Mehrfach-AP-Netz (Gästenetz aus zwei APs): Sensorboard startet am AP auf Kanal 11, Display auf 3 → nach 30 s Suche, Display auf Kanal 3 gefunden, dort verbunden, Daten fließen

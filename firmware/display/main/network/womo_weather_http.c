@@ -527,6 +527,16 @@ void womo_weather_http_set_warn_callback(womo_weather_warn_cb_t cb, void *user_d
     s_ctx.warn_user_data = user_data;
 }
 
+bool womo_weather_http_get_position(double *lat, double *lon)
+{
+    char la[16], lo[16];
+    if (!lat || !lon) return false;
+    if (!weather_http_pick(true, la) || !weather_http_pick(false, lo)) return false;
+    *lat = strtod(la, NULL);
+    *lon = strtod(lo, NULL);
+    return true;
+}
+
 void womo_weather_http_set_location(double lat, double lon)
 {
     char lat_buf[16], lon_buf[16];

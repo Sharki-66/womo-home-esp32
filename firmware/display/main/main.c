@@ -2991,6 +2991,27 @@ static void time_update_timer_cb(lv_timer_t *timer)
     // Update WiFi status (2 lines: RSSI first, then SSID)
     update_connectivity_label();
 
+    // ── Sonnenzeiten nachholen ───────────────────────────────────────────
+    // Wird die Uhrzeit erst nach der 5-s-Wartezeit beim Start gültig (NTP,
+    // Sensorboard), gelten sonst bis zum ersten GPS-Fix des Routers die
+    // Ersatzzeiten 06:30–20:00 → abends minutenlang Tag-Theme. Deshalb hier
+    // mit dem besten bekannten Ort rechnen; der GPS-Fix überschreibt später.
+    if (time_valid_now) {
+        uint8_t sr_h, sr_m, ss_h, ss_m;
+        if (!womo_time_get_sun_times(&sr_h, &sr_m, &ss_h, &ss_m)) {
+            double lat = 50.0, lon = 10.0;   /* wie beim Start: Mitte Deutschland */
+            bool known = womo_weather_http_get_position(&lat, &lon);
+            if (womo_time_update_location(lat, lon) &&
+                womo_time_get_sun_times(&sr_h, &sr_m, &ss_h, &ss_m)) {
+                ESP_LOGI(TAG, "Sonnenzeiten nachgeholt (%s %.3f/%.3f): auf %02d:%02d, unter %02d:%02d",
+                         known ? "Position" : "Ersatzort", lat, lon, sr_h, sr_m, ss_h, ss_m);
+                /* Sofort neu anwenden, auch wenn der Mode gleich bleibt
+                 * (Bildschirmfarbe stammt evtl. noch von den Ersatzzeiten). */
+                full_theme_refresh();
+            }
+        }
+    }
+
     // ── Theme-Mode jede Sekunde prüfen ──────────────────────────────────
     // womo_theme_update() ist billig (nur Zeit-Vergleich). Bei Mode-Wechsel
     // (z.B. DAY→SUNSET, NIGHT→SUNRISE, SUNSET→NIGHT) sofort Hintergrundbild +
@@ -4758,7 +4779,19 @@ void app_main()
     // Fallback sunrise/sunset – MESZ-Durchschnitt für Zentraleuropa.
     // Wird bei erstem GPS-Fix oder nach NTP-Sync via sun_calc überschrieben.
     womo_theme_set_sun_times(6, 30, 20, 0);
-    
+
+    // Uhrzeit schon gültig (Software-/Monitor-Reset, RTC-Zeit des Chips läuft
+    // weiter)? Dann Sonnenzeiten jetzt berechnen, damit die Display-Init den
+    // Bildspeicher gleich in der richtigen Farbe vorfüllt (sonst Tagesblau der
+    // Ersatzzeiten). NVS ist seit womo_wifi_init() eingerichtet.
+    {
+        double lat = 50.0, lon = 10.0;
+        (void)womo_weather_http_get_position(&lat, &lon);
+        if (womo_time_update_location(lat, lon)) {
+            ESP_LOGI(TAG, "Sonnenzeiten vor Display-Init (%.3f/%.3f)", lat, lon);
+        }
+    }
+
     // Initialize display (uses I2C for touch controller)
     {
         int64_t t0 = esp_timer_get_time();
@@ -5565,32 +5598,19 @@ void app_main()
                  esp_err_to_name(wifi_err));
     }
 
-    // Auf gültige Zeit warten: NTP oder Sensorboard-Timestamp (max 5s).
-    // Der Sensorboard-Link läuft bereits (Init in create_ui()), das Sensorboard
-    // sendet nach dem ersten Display-Heartbeat Pakete mit timestamp_ms.
+    // Auf gültige Zeit warten (max 5 s): Systemuhr nach Software-Reset noch
+    // gültig oder NTP schnell genug. Die Uhrzeit vom Sensorboard kann hier nicht
+    // ankommen, ESP-NOW startet erst danach (sensorboard_init_task); sie setzt
+    // womo_sensorboard.c später selbst. Kommt die Uhrzeit erst nach der
+    // Wartezeit, holt time_update_timer_cb() die Sonnenzeiten nach.
     {
         bool time_ok = false;
         for (int i = 0; i < 50; i++) {  // max 5s (50 × 100ms)
-            // 1) NTP/GPS hat System-Uhr gesetzt?
             struct tm t;
             if (womo_time_get(&t) == ESP_OK && t.tm_year >= (2024 - 1900)) {
                 ESP_LOGI(TAG, "Time valid (system clock) after %d ms", i * 100);
                 time_ok = true;
                 break;
-            }
-            // 2) Timestamp vom Sensorboard verfügbar?
-            taskENTER_CRITICAL(&display_data_spinlock);
-            uint64_t ts_ms = latest_sensor_data.timestamp_ms;
-            taskEXIT_CRITICAL(&display_data_spinlock);
-            if (ts_ms > 0) {
-                int64_t sensor_link_secs = (int64_t)(ts_ms / 1000ULL);
-                // Plausibilitätscheck: nach 2024-01-01
-                if (sensor_link_secs > 1704067200) {
-                    womo_time_sync_gps((time_t)sensor_link_secs);
-                    ESP_LOGI(TAG, "Time synced from Sensorboard after %d ms", i * 100);
-                    time_ok = true;
-                    break;
-                }
             }
             vTaskDelay(pdMS_TO_TICKS(100));
         }
@@ -5598,15 +5618,17 @@ void app_main()
             ESP_LOGW(TAG, "No time source available after 5s – using DAY default");
         }
 
-        // Sonnenzeiten sofort berechnen (mit Fallback-Koordinaten),
-        // damit das Boot-Theme korrekte Tages-/Nachtgrenzen hat.
+        // Sonnenzeiten sofort berechnen (bekannte Position, sonst Mitte
+        // Deutschland), damit das Boot-Theme korrekte Tages-/Nachtgrenzen hat.
         // Wird später durch exakte GPS-Koordinaten überschrieben.
         if (time_ok) {
-            if (womo_time_update_location(50.0, 10.0)) {
+            double lat = 50.0, lon = 10.0;
+            (void)womo_weather_http_get_position(&lat, &lon);
+            if (womo_time_update_location(lat, lon)) {
                 uint8_t sr_h, sr_m, ss_h, ss_m;
                 womo_time_get_sun_times(&sr_h, &sr_m, &ss_h, &ss_m);
-                ESP_LOGI(TAG, "Boot sun times (approx): sunrise=%02d:%02d sunset=%02d:%02d",
-                         sr_h, sr_m, ss_h, ss_m);
+                ESP_LOGI(TAG, "Boot sun times (%.3f/%.3f): sunrise=%02d:%02d sunset=%02d:%02d",
+                         lat, lon, sr_h, sr_m, ss_h, ss_m);
             }
         }
     }

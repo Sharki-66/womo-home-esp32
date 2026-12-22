@@ -96,6 +96,17 @@ bool womo_weather_http_is_running(void);
 void womo_weather_http_set_location(double lat, double lon);
 
 /**
+ * @brief Position, die auch das Wetter nutzt (Live-GPS > Standort von Hand >
+ * letzte GPS-Position aus NVS).
+ *
+ * Liest beim ersten Aufruf das NVS – nur aus Task mit internem Stack aufrufen
+ * (LVGL-Task).
+ *
+ * @return false, wenn keine Position bekannt ist.
+ */
+bool womo_weather_http_get_position(double *lat, double *lon);
+
+/**
  * @brief Standort von Hand (womo_place) setzen oder löschen (valid=false).
  *
  * Rangfolge der Position: Live-GPS (womo_weather_http_set_location) >
