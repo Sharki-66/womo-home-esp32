@@ -59,6 +59,9 @@
 
 ## Offene Hardware-Tests
 
+**Innenluft: Kalibrierstand (2026-12-22).**
+- [ ] Vollansicht: „Kal. x/3“ über dem IAQ, Farben 0–1 orange / 2 Textfarbe / 3 grün, passt neben langen bVOC-Werten (sonst auf „x/3“ kürzen), Screenshot fürs Handbuch
+
 **Tag/Nacht-Theme nach Kaltstart (2026-12-22).**
 - [ ] Abends Neustart über den Monitor: sofort dunkelblau (erste Rückmeldung nach Teilfix: noch 8 s hell)
 - [ ] Abends Display + RUTX11 stromlos, wieder an: dunkelblau, sobald die Uhrzeit da ist (Log `Sonnenzeiten nachgeholt` bzw. `Boot sun times`), nicht erst beim `Router GPS`

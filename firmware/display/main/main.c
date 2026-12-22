@@ -133,6 +133,7 @@ static lv_obj_t *humid_label_in = NULL;  // Indoor humidity display
 static lv_obj_t *press_label_in = NULL;  // Indoor CO2 display (eCO2)
 static lv_obj_t *gas_label_in = NULL;    // Indoor IAQ display
 static lv_obj_t *voc_label_in = NULL;    // Indoor bVOC display
+static lv_obj_t *acc_label_in = NULL;    // Indoor IAQ-Genauigkeit (BSEC 0–3), über IAQ
 static lv_obj_t *air_title_label_in = NULL; // Air value heading indoor
 static lv_obj_t *air_title_label = NULL; // Air value heading
 static uint8_t s_indoor_view = WOMO_AIR_VIEW_FULL; // womo_air_view_t, im NVS (womo_disp)
@@ -526,6 +527,7 @@ static void apply_text_theme_colors(void)
     if (gas_label_in)   lv_obj_set_style_text_color(gas_label_in,   text_color, 0);
     if (press_label_in) lv_obj_set_style_text_color(press_label_in, text_color, 0);
     if (voc_label_in)   lv_obj_set_style_text_color(voc_label_in,   text_color, 0);
+    if (acc_label_in)   lv_obj_set_style_text_color(acc_label_in,   text_color, 0);
     if (sensor_debug_label) lv_obj_set_style_text_color(sensor_debug_label, text_color, 0);
     if (imu_pitch_label) lv_obj_set_style_text_color(imu_pitch_label, lv_color_black(), 0);
     if (imu_roll_label) lv_obj_set_style_text_color(imu_roll_label, lv_color_black(), 0);
@@ -1925,6 +1927,7 @@ static void ui_update_timer_cb(lv_timer_t *timer)
         static char last_iaq_text_in[40] = "";
         static char last_co2_text_in[40] = "";
         static char last_voc_text_in[40] = "";
+        static char last_acc_text_in[40] = "";
         static char last_humid_text_in[40] = "";
         static char last_temp_text_in[40] = "";
 
@@ -2001,6 +2004,25 @@ static void ui_update_timer_cb(lv_timer_t *timer)
                     lv_obj_set_style_text_color(voc_label_in, womo_theme_is_daytime() ? lv_color_black() : lv_color_white(), 0);
                 }
             }
+            if (acc_label_in) {
+                /* BSEC-IAQ-Genauigkeit: 0 Einlauf, 1 unsicher, 2 kalibriert (ab hier
+                 * warnt der Fehler-Stapel), 3 voll kalibriert */
+                char buf[40];
+                lv_color_t c = womo_theme_is_daytime() ? lv_color_black() : lv_color_white();
+                if (snapshot.bme680_indoor.iaq_valid) {
+                    uint8_t acc = snapshot.bme680_indoor.iaq_accuracy;
+                    snprintf(buf, sizeof(buf), womo_locale_get_string(STR_AIR_ACC_FMT), (unsigned)acc);
+                    if (acc >= 3)      c = lv_color_make(0, 180, 0);    /* grün */
+                    else if (acc <= 1) c = lv_color_make(255, 165, 0);  /* orange */
+                } else {
+                    strlcpy(buf, womo_locale_get_string(STR_AIR_ACC_NONE), sizeof(buf));
+                }
+                if (strcmp(buf, last_acc_text_in) != 0) {
+                    lv_label_set_text(acc_label_in, buf);
+                    strlcpy(last_acc_text_in, buf, sizeof(last_acc_text_in));
+                }
+                lv_obj_set_style_text_color(acc_label_in, c, 0);   /* wie die Nachbarn je Tick (Theme-Wechsel) */
+            }
             if (humid_label_in) {
                 char buf[40];
                 snprintf(buf, sizeof(buf), "%.1f %%", snapshot.bme680_indoor.humidity_percent);
@@ -2039,6 +2061,11 @@ static void ui_update_timer_cb(lv_timer_t *timer)
                 strncpy(last_voc_text_in, PLACEHOLDER_BVOC, sizeof(last_voc_text_in) - 1);
                 last_voc_text_in[sizeof(last_voc_text_in) - 1] = '\0';
                 lv_obj_set_style_text_color(voc_label_in, ph_color, 0);
+            }
+            if (acc_label_in && strcmp(womo_locale_get_string(STR_AIR_ACC_NONE), last_acc_text_in) != 0) {
+                lv_label_set_text(acc_label_in, womo_locale_get_string(STR_AIR_ACC_NONE));
+                strlcpy(last_acc_text_in, womo_locale_get_string(STR_AIR_ACC_NONE), sizeof(last_acc_text_in));
+                lv_obj_set_style_text_color(acc_label_in, ph_color, 0);
             }
             if (humid_label_in && strcmp(PLACEHOLDER_HUMIDITY, last_humid_text_in) != 0) {
                 lv_label_set_text(humid_label_in, PLACEHOLDER_HUMIDITY);
@@ -3866,6 +3893,7 @@ static void indoor_air_apply_view(void)
     obj_show(gas_label_in,   full);
     obj_show(press_label_in, full);
     obj_show(voc_label_in,   full);
+    obj_show(acc_label_in,   full);
     obj_show(air_text_label_in, s_indoor_view == WOMO_AIR_VIEW_TEXT);
     /* Feuchte + Temp: nebeneinander (Vollansicht) oder untereinander (Text/Einfach) */
     if (humid_label_in && temp_label_in && air_title_label_in) {
@@ -5182,6 +5210,14 @@ void app_main()
     lv_obj_set_width(voc_label_in, 160);
     lv_obj_set_style_text_align(voc_label_in, LV_TEXT_ALIGN_RIGHT, 0);
     lv_obj_set_pos(voc_label_in, air_x, air_y + 50);    // bVOC oben
+
+    acc_label_in = lv_label_create(screen);
+    lv_label_set_text(acc_label_in, womo_locale_get_string(STR_AIR_ACC_NONE));
+    lv_obj_set_style_text_font(acc_label_in, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(acc_label_in, lv_color_black(), 0);
+    lv_obj_set_width(acc_label_in, 160);
+    lv_obj_set_style_text_align(acc_label_in, LV_TEXT_ALIGN_RIGHT, 0);
+    lv_obj_set_pos(acc_label_in, air_x + 61, air_y + 50);  // Genauigkeit über IAQ
 
     /* „Luft: gut“ – dritte Zeile der Textansicht (unter Feuchte/Temp) */
     air_text_label_in = lv_label_create(screen);

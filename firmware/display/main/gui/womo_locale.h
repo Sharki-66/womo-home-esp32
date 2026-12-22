@@ -425,6 +425,8 @@ typedef enum {
     STR_AIR_Q_VERY_POOR,
     STR_AIR_Q_CALIB,
     STR_AIR_Q_NONE,
+    STR_AIR_ACC_FMT,      // „Kal. %u/3“ – BSEC-IAQ-Genauigkeit (Innenluft, Vollansicht)
+    STR_AIR_ACC_NONE,     // „Kal. -“
     // Max value
     STR_MAX
 } womo_string_id_t;

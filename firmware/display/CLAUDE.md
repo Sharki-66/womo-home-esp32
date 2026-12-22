@@ -59,7 +59,7 @@
 
 ## Innenluft-Block (Display)
 
-- Langer Druck schaltet reihum (`indoor_air_long_press_cb`, `indoor_air_apply_view`): **Voll** (Feuchte | Temp, bVOC, CO2, IAQ als Zahl) → **Text** (Feuchte, Temp, „Luft: gut“) → **Einfach** (Feuchte, Temp). Auswahl `womo_disp_cfg_t.air_view` (NVS `womo_disp`/`air_view`), bleibt über Neustarts (seit 2026-12-18).
+- Langer Druck schaltet reihum (`indoor_air_long_press_cb`, `indoor_air_apply_view`): **Voll** (Feuchte | Temp, bVOC, CO2, IAQ als Zahl, über dem IAQ die BSEC-Genauigkeit „Kal. 0–3/3“ aus `iaq_acc`, `acc_label_in`: 3 grün, 2 Textfarbe, 0–1 orange, seit 2026-12-22) → **Text** (Feuchte, Temp, „Luft: gut“) → **Einfach** (Feuchte, Temp). Auswahl `womo_disp_cfg_t.air_view` (NVS `womo_disp`/`air_view`), bleibt über Neustarts (seit 2026-12-18).
 - Textstufen (`air_text_update`, `STR_AIR_Q_*`): ≤ 50 sehr gut (grün), ≤ 100 gut (gelbgrün), < `THRESH_IAQ_WARN_DEFAULT` (150) mäßig (gelb), < `THRESH_IAQ_CRIT_DEFAULT` (250) schlecht (orange), darüber sehr schlecht (rot) – Grenzen wie Warnung/Alarm im Fehler-Stapel. `iaq_accuracy` 0 → „kalibriert ...“ grau; ohne IAQ (Ruuvi) „--“.
 
 ## Einstellungen-Modal (Display)

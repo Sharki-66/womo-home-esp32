@@ -66,7 +66,7 @@ TODO(Hardware): Lage der Touch-Fläche (Sensorboard GPIO6) im Fahrzeug beschreib
 | 6 | **Frischwasser-Werte** | Liter, Verbrauch in L/h (negativ = Verbrauch), Restlaufzeit in Stunden. Mit den Original-Tanksonden des Fahrzeugs bleiben Verbrauch und Restlaufzeit bei 0 | – |
 | 7 | **Tanks** Frisch / Grau | Füllstand in %. Hinter dem Namen steht, welcher Sensor misst: **[V]** = Votronic-Sensor (stufenlos), **[S]** = Original-Tanksonde des Fahrzeugs (nur 0/25/50/75/100 %). Der Votronic hat Vorrang; meldet er nichts (nicht angeschlossen oder Tank leer), gilt die Original-Sonde. Ein leerer Tank und eine abgezogene Sonde sehen gleich aus (0 %). Farbe nach [Grenzwerten](#grenzwerte) | – |
 | 8 | **220 V** (Blitz) | Landstrom: gelb = vorhanden, grau = nicht vorhanden | nur Anzeige |
-| 9 | **Luftwerte innen** | Feuchte, Temperatur; mit Luftgütesensor zusätzlich bVOC, CO2 und IAQ (grün/orange/rot) | **Lange drücken** wechselt reihum: alle Werte → Luft als Text → nur Feuchte und Temperatur. Die Ansicht bleibt nach dem Ausschalten erhalten |
+| 9 | **Luftwerte innen** | Feuchte, Temperatur; mit Luftgütesensor zusätzlich bVOC, CO2 und IAQ (grün/orange/rot), über dem IAQ der Kalibrierstand „Kal. 0/3“ bis „Kal. 3/3“ (orange = IAQ noch unsicher, grün = voll kalibriert) | **Lange drücken** wechselt reihum: alle Werte → Luft als Text → nur Feuchte und Temperatur. Die Ansicht bleibt nach dem Ausschalten erhalten |
 | 10 | **Gas-Werte** | „Gas (V)“ bzw. „(H)“ = gerade benutzte Flasche vorne/hinten, Restgas in kg, Verbrauch in g/h, Restlaufzeit in Stunden. „nc“ = keine Messung | – |
 | 11 | **Gasflaschen** Vorne / Hinten | Füllstand in % | **Lange drücken** → „Flasche gewechselt?“ (siehe [Gasflasche wechseln](#gasflasche-wechseln)) |
 | 12 | **Neigung** | Pitch (vorn/hinten), Roll (seitlich), Himmelsrichtung | **Lange drücken** → „Neigung kalibrieren“ (siehe [Neigung nullen](#neigung-nullen)) |
@@ -83,6 +83,10 @@ TODO(Hardware): Lage der Touch-Fläche (Sensorboard GPIO6) im Fahrzeug beschreib
 **GPS-Details (Nr. 16):** Koordinaten, Höhe, Geschwindigkeit, Kurs, Anzahl Satelliten (SV), Genauigkeit und Uhrzeit des letzten Fixes.
 
 ![GPS-Details](img/gps-details.png)
+
+**Kalibrierstand „Kal.“ (Nr. 9, alle Werte):** Der Luftgütesensor lernt laufend, was für ihn saubere Luft ist. 0 = startet gerade, 1 = noch unsicher (orange), 2 = kalibriert, 3 = voll kalibriert (grün). Erst ab 2 warnt die Statuszeile bei schlechter Luft. Nach einem Ortswechsel oder langer Standzeit kann der Wert wieder sinken, das ist normal.
+
+TODO(Bild): Vollansicht Innenluft mit „Kal.“.
 
 **Innenluft-Einfachansicht (Nr. 9):**
 

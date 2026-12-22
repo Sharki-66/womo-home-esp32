@@ -392,6 +392,8 @@ static const char* s_strings[WOMO_LOCALE_MAX][STR_MAX] = {
         [STR_AIR_Q_VERY_POOR]         = "sehr schlecht",
         [STR_AIR_Q_CALIB]             = "kalibriert ...",
         [STR_AIR_Q_NONE]              = "--",
+        [STR_AIR_ACC_FMT]             = "Kal. %u/3",
+        [STR_AIR_ACC_NONE]            = "Kal. -",
         [STR_PLACE_HINT]              = "Umlaute weglassen (Munchen, Koln). Nur Ortsnamen, keine Postleitzahl. GPS vom Router hat Vorrang.",
     },
     // English strings
@@ -769,6 +771,8 @@ static const char* s_strings[WOMO_LOCALE_MAX][STR_MAX] = {
         [STR_AIR_Q_VERY_POOR]         = "very poor",
         [STR_AIR_Q_CALIB]             = "calibrating ...",
         [STR_AIR_Q_NONE]              = "--",
+        [STR_AIR_ACC_FMT]             = "Cal. %u/3",
+        [STR_AIR_ACC_NONE]            = "Cal. -",
         [STR_PLACE_HINT]              = "Town names only, no postcode. GPS from the router takes priority.",
     }
 };
