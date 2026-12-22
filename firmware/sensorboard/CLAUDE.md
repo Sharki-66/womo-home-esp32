@@ -20,7 +20,7 @@ Build, Flash und Monitor werden vom Nutzer über VS Code Tasks gestartet — nur
 | `SENSOR_BOARD_REV` (5/6) muss zur verbauten Platine passen | Ab Rev 0.6 sind 12V EIN/AUS getauscht (GPIO12 = EIN, GPIO11 = AUS); falscher Wert schaltet das Bordnetz verkehrt herum |
 | INA226 auf Rev 0.6: Vin+/Vin- kurzgeschlossen (Schaltplanfehler, Fix Rev 0.6a) | Messwerte erst nach Hardware-Umbau sinnvoll, Details `hardware/schematics/Sensorboard/memory-bank/` |
 | Relais-Puls: `SENSOR_PWR_12V_PULSE_MS` (500 ms), eine Konstante für alle 3 Puls-Stellen | 100 ms reichten dem Relais nicht zum Umschalten |
-| GPIO14 (12V-Sense): Eingang, aktiver Pegel per `SENSOR_PWR_12V_SENSE_ACTIVE_HIGH` (TODO(hardware): Polarität messen) | `ctrl.pwr_on` meldet den gemessenen Bordnetzzustand. EBL erwartet an 12V EIN/AUS Pull-to-GND: Rev 0.5 hatte dort P-Kanal-FETs (Relais schaltete nie), ab Rev 0.6 Q6/Q7 = IRLML6244 N-Kanal gegen GND (J5.1/J5.2) – Test am EBL noch offen |
+| GPIO14 (12V-Sense): Eingang, aktiver Pegel per `SENSOR_PWR_12V_SENSE_ACTIVE_HIGH` (1 = HIGH, im Fahrzeug bestätigt 2026-12-22) | `ctrl.pwr_on` meldet den gemessenen Bordnetzzustand. EBL erwartet an 12V EIN/AUS Pull-to-GND: Rev 0.5 hatte dort P-Kanal-FETs (Relais schaltete nie), ab Rev 0.6 Q6/Q7 = IRLML6244 N-Kanal gegen GND (J5.1/J5.2) – am EBL im Ducato getestet 2026-12-22, Sense-Polarität bestätigt |
 
 ## ESP-NOW-Protokoll (Kurzfassung)
 Seit 2026-06 ESP-NOW statt RS485 (Commit `e1eae83`). Transport `network/espnow_transport.c`, Topics/Kommandos `network/espnow_modem.c` (internes Präfix `modem_*`).

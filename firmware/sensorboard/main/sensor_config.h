@@ -303,8 +303,8 @@
 //     Button zeigt Realität statt nur des kommandierten Zustands).
 // 0 = reines Soft-Flag (nur der zuletzt kommandierte Zustand).
 #define SENSOR_PWR_12V_SENSE_ENABLE      1
-// Aktiver Pegel des Sense-Eingangs. Annahme analog AC-Sense: 12V vorhanden -> HIGH.
-// TODO(hardware): per Messung an GPIO14 verifizieren; bei invertierter Beschaltung 0.
+// Aktiver Pegel des Sense-Eingangs: 12V vorhanden -> HIGH (im Ducato bestätigt
+// 2026-12-22, Blitz-Button zeigt den Zustand richtig). Bei invertierter Beschaltung 0.
 #define SENSOR_PWR_12V_SENSE_ACTIVE_HIGH 1
 // Nach einem Relais-Puls braucht die 12V-Schiene Zeit zum Auf-/Abbau. Solange wird
 // weiter der kommandierte Zustand gemeldet, nicht der Sense-Pin.

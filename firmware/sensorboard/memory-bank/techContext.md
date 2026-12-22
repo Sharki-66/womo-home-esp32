@@ -45,8 +45,8 @@ OUTPUT HIGH ist sicher (kein direkter Vgs-Querstrom mehr). Boot: `rtc_gpio_hold_
   (app_main.c Boot, espnow_modem.c Laufzeit, deep_sleep.c AUS).
 - **12V-Sense GPIO14** (`SENSOR_PWR_12V_SENSE_*`): `ctrl.pwr_on` meldet den gemessenen
   Bordnetzzustand (Display-Button = Realität), Grace `SENSOR_PWR_12V_SENSE_GRACE_MS`
-  nach Puls. Polarität `SENSOR_PWR_12V_SENSE_ACTIVE_HIGH` — TODO(hardware): messen.
-- EBL erwartet Pull-to-GND: Rev 0.5 hatte P-Kanal-Treiber (Relais schaltete nie), ab Rev 0.6 Q6/Q7 = IRLML6244 (N-Kanal gegen GND). Test am EBL offen.
+  nach Puls. Polarität `SENSOR_PWR_12V_SENSE_ACTIVE_HIGH` = 1, im Ducato bestätigt (2026-12-22).
+- EBL erwartet Pull-to-GND: Rev 0.5 hatte P-Kanal-Treiber (Relais schaltete nie), ab Rev 0.6 Q6/Q7 = IRLML6244 (N-Kanal gegen GND). Am EBL im Ducato getestet 2026-12-22.
 
 ### Multimedia (GPIO13, N-Kanal MOSFET)
 - HIGH = EIN, LOW = AUS

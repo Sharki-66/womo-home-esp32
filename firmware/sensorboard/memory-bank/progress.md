@@ -1,6 +1,6 @@
 # Progress – WoMoHome Sensorboard
 
-*Stand: 2026-12-19, Firmware 1.1.7 (per OTA), Platine Rev 0.6*
+*Stand: 2026-12-22, Firmware 1.1.7 (per OTA), Platine Rev 0.6, im Ducato verbaut*
 
 ## Fertig (produktiv)
 
@@ -16,8 +16,9 @@
 | HX711 Wägezellen (Gas A+B) | 3-Sample-Mittel, EMA-Rate, NVS-Persistenz |
 | INA226 Strom/Leistung | `elec`-Topic, Eigenverbrauch Sensorboard/Display |
 | Analog ADC (Bat + Tank) | Median-of-3, Kalibrierung, NC-Erkennung |
-| 12V Bordnetz Steuerung | Bistabiles Relais, Puls `SENSOR_PWR_12V_PULSE_MS` (500 ms), `ctrl.pwr_on` = GPIO14-Sense (echter Ist-Zustand). Rev 0.6: N-Kanal Q6/Q7, EIN/AUS-Pins getauscht (`SENSOR_BOARD_REV`) — **Test am EBL offen** |
-| Multimedia-Steuerung | N-MOSFET GPIO13 |
+| 12V Bordnetz Steuerung | Bistabiles Relais, Puls `SENSOR_PWR_12V_PULSE_MS` (500 ms), `ctrl.pwr_on` = GPIO14-Sense (echter Ist-Zustand). Rev 0.6: N-Kanal Q6/Q7, EIN/AUS-Pins getauscht (`SENSOR_BOARD_REV`). Im Ducato am EBL getestet 2026-12-22: Ein/Aus schaltet, Blitz-Button zeigt den Zustand richtig (Sense-Polarität bestätigt) |
+| Multimedia-Steuerung | N-MOSFET GPIO13, im Ducato getestet 2026-12-22 |
+| Landstrom-Erkennung (`ctrl.ac_present`) | Im Ducato getestet 2026-12-22, Anzeige am Display korrekt |
 | Display 5V (GPIO7 → Q5 → Q4) | HIGH = EIN, LOW = AUS (neue Platine mit Q5-Treiber) |
 | Deep-Sleep + Touch-Wakeup | GPIO6 kapazitiv, RTC-fähig |
 | PCF8523 RTC | I2C 0x68, NTP-Sync nach WiFi-Connect |

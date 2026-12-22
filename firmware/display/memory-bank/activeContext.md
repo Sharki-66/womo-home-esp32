@@ -1,6 +1,6 @@
 # Active Context — WoMoHome Display
 
-*Stand: 2026-12-19. Firmware 1.1.7 läuft auf Display und Sensorboard (per OTA, 2026-12-18). Gearbeitet wird direkt auf `main`.*
+*Stand: 2026-12-22. Firmware 1.1.7 läuft auf Display und Sensorboard (per OTA, 2026-12-18), beide seit 2026-12-22 im Ducato verbaut. Dort getestet: 12V-Relais, Radio, Landstrom-Anzeige, WLAN-Wechsel Router → Handy-Hotspot über den AP-Tab. Gearbeitet wird direkt auf `main`.*
 
 Erledigte Themen stehen nicht mehr hier, sondern im Git-Verlauf. Bleibende Entscheidungen: `systemPatterns.md` (Abschnitt „Entscheidungen“). Offene Tests: `progress.md`.
 

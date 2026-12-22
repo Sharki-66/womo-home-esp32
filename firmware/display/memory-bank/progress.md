@@ -83,7 +83,7 @@
 - [ ] RUTX11 aus, AP-Tab „Netze suchen“ → danach weiter Messwerte (kein „keine Daten“)
 - [ ] Sensorboard aus, im AP-Tab speichern → nach ~9 s Rückfrage; „Abbrechen“ → „Abgebrochen …“, gespeichertes Netz unverändert; „Trotzdem wechseln“ → Display wechselt
 - [ ] Rückfrage offen, Modal schließen → gilt als Abbruch, kein Absturz; Log `ap_cfg_conn: Stack-Reserve` > 1 KB (Popup wird im Task gebaut)
-- [ ] Wechsel ins Handy-Hotspot mit laufendem Sensorboard: beide im neuen Netz, Messwerte laufen
+- [x] Wechsel ins Handy-Hotspot mit laufendem Sensorboard: beide im neuen Netz, Messwerte laufen (2026-12-22, im Ducato über den AP-Tab)
 
 **Router-Typ + Standort von Hand (2026-12-17, in 1.1.7).**
 - [ ] Einstellungen > AP > Router „Kein Router“: Log `Kein Router eingestellt – Router-Abfragen ausgesetzt`, keine UCI-Logs mehr; LTE-Symbol aus, WLAN-Symbol = eigenes WLAN; Konnektivitäts-Modal zeigt Hinweis statt WLAN/LTE, kein Router-LEDs-Knopf; LTE-Tab abgedeckt; keine „Tarif“/„Daten“-Meldung
@@ -146,14 +146,14 @@
 - [ ] Unsigniertes/fremd signiertes Image wird abgelehnt („Update ungültig (Signatur)“)
 
 **Nachtruhe abschaltbar (2026-12-06, in 1.1.7).**
-- [ ] System-Tab: drei Zeilen im Abschnitt Display passen, nichts abgeschnitten (DE/EN)
-- [ ] Nachtruhe AUS + Display-Aus-Automatik AUS → nach 22 Uhr bleibt das Display an
-- [ ] Nachtruhe nachts wieder EIN → nach 5 min dunkel; Einstellung bleibt nach Neustart
+- [x] System-Tab: drei Zeilen im Abschnitt Display passen, nichts abgeschnitten (DE/EN)
+- [x] Nachtruhe AUS + Display-Aus-Automatik AUS → nach 22 Uhr bleibt das Display an
+- [x] Nachtruhe nachts wieder EIN → nach 5 min dunkel; Einstellung bleibt nach Neustart
 
 **Display-Aus-Automatik + Einschalten bei Meldung (2026-10-25, Schalter EIN/AUS seit 2026-12-18).**
 - [x] System-Tab: Töne | Sprache | Zeit / RTC nebeneinander, „Display“ darunter auf einer Seite (2026-10-25)
-- [ ] Werte der Display-Einstellungen bleiben nach Neustart; Zeit-/RTC-Text auch auf Englisch ohne Überlappung
-- [ ] EIN, 1 min: ohne Berührung nach 1 min dunkel; erste Berührung weckt nur, löst nichts aus
+- [x] Werte der Display-Einstellungen bleiben nach Neustart; Zeit-/RTC-Text auch auf Englisch ohne Überlappung
+- [x] EIN, 1 min: ohne Berührung nach 1 min dunkel; erste Berührung weckt nur, löst nichts aus
 - [ ] Berührungen in einem offenen Modal halten das Display an
 - [ ] Backlight-Taste aus → bleibt aus; an → Timer läuft
 - [ ] Neue Warnung bei „Warnung + Alarm“ tagsüber → Display geht an; bei „Nur Alarm“ nicht; „Nie“ → bleibt dunkel
@@ -165,13 +165,13 @@
 - [x] Messung B: `WOMO_PM_DFS_ENABLE 1` (Pixeltakt 8 MHz + DFS) → **1,5 W** gesamt (vorher 1,8 W; Display dunkel ≈ 0,8 W statt 1,1 W) (2026-10-26)
 - [ ] Optional: `WOMO_ECO_PCLK_HZ` 4 MHz → __ W
 - [x] Bild nach dem Aufwachen sofort sauber (2026-10-26)
-- [ ] Bild auch nach langer Dunkelphase (Nacht) sauber
-- [ ] Aufwachen per Berührung reagiert ohne spürbare Verzögerung
+- [x] Bild auch nach langer Dunkelphase (Nacht) sauber
+- [x] Aufwachen per Berührung reagiert ohne spürbare Verzögerung
 - [x] Im Dunkeln kommen alle Daten weiter an (2026-10-26)
-- [ ] Bei Licht kein Unterschied zu vorher (Animationen, Touch)
+- [x] Bei Licht kein Unterschied zu vorher (Animationen, Touch)
 
 **Wetter-Position im NVS wieder aktiv (2026-10-26, in 1.1.7).**
-- [ ] Nach GPS-Fix und Neustart: Wetter kommt sofort für den letzten Standort (nicht den Stand von April), kein Absturz
+- [x] Nach GPS-Fix und Neustart: Wetter kommt sofort für den letzten Standort (nicht den Stand von April), kein Absturz
 
 **Screenshot-Hotspot oben rechts (2026-11-07, Handbuch-Screenshots damit erstellt 2026-11-30).** Ersetzt den globalen Indev-Long-Press, der alle Widget-Long-Presses und den Service-Zugang blockiert hat. Nur Entwicklung: `WOMO_ENABLE_SCREENSHOT 1` in `display_config.h`.
 - [x] Long-Press oben rechts (60×60 px) → `/sdcard/screenshots/screen_JJJJMMTT_HHMMSS.bmp` (2026-11-30)

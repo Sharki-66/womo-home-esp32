@@ -1,6 +1,6 @@
 # Active Context – WoMoHome Sensorboard
 
-*Stand: 2026-12-19. Firmware 1.1.7 läuft auf Sensorboard und Display (per OTA, 2026-12-18). Platine Rev 0.6 verbaut (`SENSOR_BOARD_REV` 6). Gearbeitet wird direkt auf `main`.*
+*Stand: 2026-12-22. Firmware 1.1.7 läuft auf Sensorboard und Display (per OTA, 2026-12-18). Platine Rev 0.6 (`SENSOR_BOARD_REV` 6), seit 2026-12-22 im Ducato verbaut; 12V-Relais am EBL, Radio, Landstrom und WLAN-Wechsel dort getestet. Gearbeitet wird direkt auf `main`.*
 
 Erledigte Themen stehen im Git-Verlauf. Feste Abläufe und Entscheidungen: `systemPatterns.md` / `techContext.md`. Offene Punkte als Tabelle: `progress.md`.
 

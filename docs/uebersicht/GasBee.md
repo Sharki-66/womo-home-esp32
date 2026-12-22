@@ -1,5 +1,7 @@
 ---
-tags: [uebersicht, gasbee]
+tags:
+  - uebersicht
+  - gasbee
 ---
 # GasBee
 

@@ -1,27 +1,32 @@
 {
 	"nodes":[
 		{"id":"g_fz","type":"group","x":-660,"y":-420,"width":1520,"height":980,"label":"Wohnmobil (Ducato, 12 V)"},
-		{"id":"display","type":"file","file":"docs/uebersicht/Display.md","x":-200,"y":-360,"width":340,"height":160,"color":"4"},
-		{"id":"sensor","type":"file","file":"docs/uebersicht/Sensorboard.md","x":-200,"y":40,"width":340,"height":160,"color":"1"},
-		{"id":"gasbee","type":"file","file":"docs/uebersicht/GasBee.md","x":-620,"y":260,"width":300,"height":140,"color":"3"},
-		{"id":"hx","type":"text","text":"**Gaswaage am Kabel**\nHX711, Vorrang vor GasBee\n[[Mechanik]]","x":-620,"y":40,"width":300,"height":120},
-		{"id":"rutx","type":"text","text":"**Teltonika RUTX11**\nWLAN · LTE · GNSS\n[[Infrastruktur]]","x":360,"y":-140,"width":300,"height":140,"color":"5"},
 		{"id":"start","type":"file","file":"docs/uebersicht/Start.md","x":1000,"y":-420,"width":280,"height":120},
-		{"id":"tankbee","type":"file","file":"docs/uebersicht/TankBee.md","x":-200,"y":360,"width":300,"height":140,"color":"3"},
-		{"id":"ruuvi","type":"text","text":"**Ruuvi-Tags**\nTemperatur/Feuchte per BLE","x":240,"y":380,"width":260,"height":100},
-		{"id":"net","type":"text","text":"**Internet**\nGitHub Releases (OTA), Wetter, NTP","x":1000,"y":-140,"width":280,"height":120},
+		{"id":"net","type":"text","text":"**Internet**\nGitHub Releases (OTA), Wetter, NTP","x":1000,"y":-140,"width":280,"height":120,"color":"2"},
 		{"id":"offen","type":"file","file":"docs/uebersicht/Offene Punkte.md","x":1000,"y":80,"width":280,"height":120,"color":"1"},
-		{"id":"shared","type":"text","text":"**firmware/shared/womo_config.h**\nKanal, Intervalle, Timeouts\n(gilt für Display + Sensorboard)","x":-620,"y":-270,"width":300,"height":140,"color":"6"}
+		{"id":"shared","type":"text","text":"**firmware/shared/womo_config.h**\nKanal, Intervalle, Timeouts\n(gilt für Display + Sensorboard)","x":-580,"y":-240,"width":300,"height":130,"color":"6"},
+		{"id":"hx","type":"text","text":"**Gaswaage am Kabel**\nHX711, Vorrang vor GasBee\n[[Mechanik]]","x":-620,"y":140,"width":300,"height":120},
+		{"id":"sensor","type":"file","file":"docs/uebersicht/Sensorboard.md","x":-50,"y":40,"width":340,"height":160,"color":"1"},
+		{"id":"display","type":"file","file":"docs/uebersicht/Display.md","x":-50,"y":-360,"width":340,"height":160,"color":"4"},
+		{"id":"gasbee","type":"file","file":"docs/uebersicht/GasBee.md","x":-430,"y":360,"width":300,"height":140,"color":"3"},
+		{"id":"tankbee","type":"file","file":"docs/uebersicht/TankBee.md","x":-50,"y":360,"width":300,"height":140,"color":"3"},
+		{"id":"ruuvi","type":"text","text":"**Ruuvi-Tags**\nTemperatur/Feuchte per BLE","x":380,"y":400,"width":260,"height":100},
+		{"id":"rutx","type":"text","text":"**Teltonika RUTX11**\nWLAN · LTE · GNSS\n[[Infrastruktur]]","x":490,"y":-245,"width":300,"height":140,"color":"5"},
+		{"id":"e7e48828b6de7bbc","x":460,"y":140,"width":260,"height":120,"type":"text","text":"**INA226**\nEigenverbrauch Sensorboard + Display, I2C 0x40\n"}
 	],
 	"edges":[
-		{"id":"e1","fromNode":"sensor","fromSide":"top","toNode":"display","toSide":"bottom","label":"ESP-NOW (JSON, ≤250 Byte)"},
-		{"id":"e2","fromNode":"gasbee","fromSide":"right","toNode":"sensor","toSide":"left","label":"BLE Advertising v1"},
+		{"id":"e1","fromNode":"sensor","fromSide":"top","toNode":"display","toSide":"bottom","fromEnd":"arrow","label":"ESP-NOW (JSON, ≤250 Byte)"},
 		{"id":"e3","fromNode":"tankbee","fromSide":"top","toNode":"sensor","toSide":"bottom","label":"BLE (geplant)"},
-		{"id":"e4","fromNode":"ruuvi","fromSide":"left","toNode":"sensor","toSide":"right","label":"BLE"},
 		{"id":"e5","fromNode":"hx","fromSide":"right","toNode":"sensor","toSide":"left","label":"Kabel"},
 		{"id":"e6","fromNode":"display","fromSide":"right","toNode":"rutx","toSide":"left","label":"HTTP/UCI"},
 		{"id":"e7","fromNode":"sensor","fromSide":"right","toNode":"rutx","toSide":"bottom","label":"WLAN (NTP, Web-Dashboard)"},
 		{"id":"e8","fromNode":"rutx","fromSide":"right","toNode":"net","toSide":"left","label":"LTE / WLAN"},
-		{"id":"e9","fromNode":"shared","fromSide":"right","toNode":"display","toSide":"left"}
+		{"id":"e9","fromNode":"shared","fromSide":"right","toNode":"display","toSide":"left"},
+		{"id":"f349b7aa9de9886e","fromNode":"shared","fromSide":"bottom","toNode":"sensor","toSide":"left"},
+		{"id":"3d4388c4af8833e0","fromNode":"gasbee","fromSide":"top","toNode":"sensor","toSide":"bottom","label":"BLE"},
+		{"id":"305a0a24d1802fdb","fromNode":"ruuvi","fromSide":"top","toNode":"sensor","toSide":"bottom","label":"BLE"},
+		{"id":"34022b74eee2e46f","fromNode":"e7e48828b6de7bbc","fromSide":"left","toNode":"sensor","toSide":"right"},
+		{"id":"f7ffbad2cc9dc931","fromNode":"net","fromSide":"left","toNode":"display","toSide":"bottom","color":"2","label":"OTA (GitHub Releases"},
+		{"id":"5221fbcf9824a54a","fromNode":"net","fromSide":"left","toNode":"sensor","toSide":"top","color":"2"}
 	]
 }
