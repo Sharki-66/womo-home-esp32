@@ -173,7 +173,7 @@ typedef struct {
         bool radio_on;         // Multimedia/Radio aktiv (nur wenn 12V an)
         bool ac_present;       // 230V Landstrom angeschlossen
         bool sb_eco;           // Sensorboard im Eco-Modus (ctrl "eco")
-        bool rtc_bat_low;      // BLF: RTC-Backup-Batterie schwach (<~1.2V)
+        bool rtc_bat_low;      // BLF: RTC-Backup-Batterie schwach (< typ. 2,5 V, PCF8523 V_th(bat)low)
         bool rtc_bat_switched; // BSF: Seit letztem Reset mind. 1× auf RTC-Batterie gelaufen
         bool buzzer_on;        // Globale Systemtöne aktiv
         bool touch_click_on;   // Touch-Klick-Ton aktiv

@@ -140,6 +140,7 @@ typedef enum {
     STR_TIME_AGO_H,       // Format mit %lu
     STR_TIME_BATT_UNKNOWN,
     STR_TIME_BATT_LOW,
+    STR_TIME_BATT_OK,
     STR_TIME_RTC_POWER_LOST,
     // Settings modal – Sensoren-Tab
     STR_SENS_RUUVI_SECTION,

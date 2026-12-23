@@ -251,7 +251,7 @@ WLAN, in das sich **Display und Sensorboard** einwählen (normalerweise der Rout
 | Systemtöne | Töne bei Warnung, Alarm, Erfolg/Fehler |
 | Touch-Klick | Klickgeräusch bei jeder Berührung |
 | Sprache | Deutsch / English |
-| Zeit / RTC | Uhrzeit-Quelle, letzte Synchronisation, Zustand der Uhren-Batterie |
+| Zeit / RTC | Uhrzeit-Quelle, letzte Synchronisation, Zustand der Uhren-Batterie im Sensorboard: „OK (> 2,5 V)“ oder „SCHWACH“. Die Uhr meldet nur, ob die Knopfzelle unter 2,5 V gefallen ist, eine Spannung kann sie nicht messen. |
 | Display-Aus-Automatik | **EIN**: Display geht nach der eingestellten Zeit ohne Berührung aus, mit **−** / **+** 1–5 Minuten (Start 3 Minuten). **AUS** (Standard): tagsüber bleibt es an (nachts siehe Nachtruhe) |
 | Nachtruhe 22-8 Uhr | **EIN** (Standard): nachts geht das Display nach spätestens 5 Minuten ohne Berührung aus, auch wenn die Display-Aus-Automatik AUS ist, und nur ein Alarm schaltet es ein. **AUS**: nachts wie tagsüber |
 | Bei Landstrom immer an | **EIN**: Solange Landstrom da ist, bleibt das Display tagsüber an (die Display-Aus-Automatik zählt dann nicht). Kommt der Landstrom, geht ein dunkles Display tagsüber von selbst an. Die Nachtruhe gilt weiter. **AUS** (Standard): wie ohne Landstrom |

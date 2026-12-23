@@ -43,7 +43,7 @@ typedef struct {
     time_source_t active_source;     ///< Aktive Zeitquelle
     time_t last_sync_time;           ///< Zeitpunkt der letzten Synchronisation (system time)
     time_t last_sync_value;          ///< Wert der letzten Synchronisation (UTC)
-    bool rtc_battery_low;            ///< BLF: Batteriespannung unter ~1.2V
+    bool rtc_battery_low;            ///< BLF: Batteriespannung unter typ. 2,5 V
     bool rtc_bat_switched;           ///< BSF: VDD-Ausfall erkannt, Chip lief auf Batterie
     bool system_time_valid;          ///< System-Zeit ist gültig (nicht 1970-01-01)
     uint32_t gps_sync_count;         ///< Anzahl erfolgreicher GPS-Synchronisationen
@@ -106,8 +106,8 @@ esp_err_t time_sync_start_ntp(const char *ntp_server);
  * @brief Prüft RTC-Batteriestatus
  *
  * Liest PCF8523 Control_3 Register:
- * - BLF (Bit 3): Batteriespannung unter ~1.2V
- * - BSF (Bit 4): VDD-Ausfall erkannt, Chip lief auf Batterie
+ * - BLF (Bit 2): Batteriespannung unter typ. 2,5 V
+ * - BSF (Bit 3): VDD-Ausfall erkannt, Chip lief auf Batterie (beim Start gemerkt)
  *
  * @param[out] battery_low   true wenn BLF gesetzt
  * @param[out] bat_switched  true wenn BSF gesetzt (darf NULL sein)

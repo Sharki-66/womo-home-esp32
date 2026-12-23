@@ -35,7 +35,7 @@ Topics (Round-Robin, max. 1 pro 100 ms, Intervalle aus `firmware/shared/womo_con
 
 | Topic | Intervall | Kernfelder |
 |---|---|---|
-| `ctrl` | 2 s | `pwr_on` (12V-Sense GPIO14, s. u.), `radio_on`, `ac_present`, `eco` (nur `true` im Eco-Modus), `rtc_bat_low`, `rtc_bat_switched`, `ssid` (verbundenes WLAN, leer = keins), `rssi` (nur wenn verbunden), `wifi_trial` (nur `true` beim Testen neuer Zugangsdaten), `uptime`, `heap` (ehemals `hb`) |
+| `ctrl` | 2 s | `pwr_on` (12V-Sense GPIO14, s. u.), `radio_on`, `ac_present`, `eco` (nur `true` im Eco-Modus), `rtc_bat_low` (PCF8523-Flag BLF: Knopfzelle < typ. 2,5 V, keine Spannungsmessung), `rtc_bat_switched` (BSF beim Start: Sensorboard war ohne Strom, RTC lief auf Knopfzelle), `ssid` (verbundenes WLAN, leer = keins), `rssi` (nur wenn verbunden), `wifi_trial` (nur `true` beim Testen neuer Zugangsdaten), `uptime`, `heap` (ehemals `hb`) |
 | `imu` | 2 s | `yaw_deg`, `pitch_deg`, `roll_deg`, `hdg`, `cal`, `calibrated` |
 | `elec` | 1 s | `v_bus`, `i_a`, `p_w`, `v_shunt_mv` |
 | `bat` | 5 s | `b1`, `b2` (V), `nc1`, `nc2` |

@@ -6,6 +6,9 @@ Erledigte Themen stehen nicht mehr hier, sondern im Git-Verlauf. Bleibende Entsc
 
 ## Aktuell
 
+### RTC-Batterie: Anzeige und Bit-Fehler (2026-12-23, ungetestet)
+System-Tab zeigt „OK (> 2,5 V)“ statt nur „OK“ (`STR_TIME_BATT_OK`). Der PCF8523 im Sensorboard misst keine Spannung, er meldet nur BLF (typ. 2,5 V, NXP-Datenblatt Rev. 7, 8.5.3; die alten Kommentare mit ~1,2 V waren falsch). Im Sensorboard lagen BSF/BLF auf Bit 4/3 statt 3/2 (Datenblatt Tabelle 9) → „schwach“ meldete die Umschaltung, „war ohne Strom“ kam nie. Behoben in `rtc_pcf8523.c`, BSF wird beim Start gemerkt. Test in `progress.md`.
+
 ### Tag/Nacht-Theme nach Kaltstart (2026-12-22, ungetestet)
 Abends blieb das Display minutenlang hellblau: ohne Uhrzeit in den ersten 5 s galten bis zum GPS-Fix des Routers die Ersatz-Sonnenzeiten (Untergang 20:00). Jetzt Nachholen in `time_update_timer_cb` mit der Wetter-Position. Restliche 8 s hell nach Neustart: Farb-Cache in `womo_theme.c` wurde bei neuen Sonnenzeiten nicht verworfen, Bildspeicher mit Ersatzzeiten vorgefüllt – beides behoben. Test in `progress.md`.
 

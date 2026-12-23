@@ -6,6 +6,9 @@ Erledigte Themen stehen im Git-Verlauf. Feste Abläufe und Entscheidungen: `syst
 
 ## Aktuell
 
+### PCF8523: Bits BSF/BLF falsch (2026-12-23, behoben, ungetestet)
+`rtc_pcf8523.c` las BSF auf Bit 4 (unbenutzt) und BLF auf Bit 3 (= BSF), laut NXP-Datenblatt Rev. 7, Tabelle 9 BSF = Bit 3, BLF = Bit 2. Jetzt richtig; BSF wird beim Start gemerkt (`s_bsf_at_boot`) und dann gelöscht, BLF ist nur lesbar und wird nicht mehr „quittiert“. Schwelle BLF typ. 2,5 V (nicht ~1,2 V). Test: `firmware/display/memory-bank/progress.md`.
+
 ### IAQ-Genauigkeit blieb 0 (2026-12-19, auf Hardware getestet)
 Display zeigte nach 24 h Dauerbetrieb „Luft: kalibriert ...“, Anhauchen änderte nichts. Befund (Log mit INFO): `run_in=0`, Takt nach einer einzelnen Verspätung dauerhaft 5,3 s statt 3 s (`bsec_sensor_control` mit altem Soll-Zeitpunkt + volle 5-s-Pause bei überfälligem `next_call`), gespeicherter BSEC-Zustand dadurch unbrauchbar (IAQ stieg, während der Gaswiderstand stieg). Korrektur in `bme680_sensor.c`, Zustand v4. Test: nach 5 min `acc=1`, Anhauchen IAQ 63 → 472 mit `acc=2`, Takt durchgehend 3,0 s. Ursache der ersten Verspätung unbekannt – WARN „BSEC-Messung … zu spät“ beobachten.
 

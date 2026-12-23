@@ -2826,9 +2826,11 @@ static void system_time_info_refresh(void)
     bool rtc_valid = false, rtc_low = false, rtc_sw = false;
     womo_get_rtc_battery_status(&rtc_valid, &rtc_low, &rtc_sw);
 
+    /* PCF8523 (Sensorboard) misst die Spannung nicht, er meldet nur das Flag BLF:
+     * V_BAT < V_th(bat)low, typ. 2,5 V (NXP-Datenblatt Rev. 7, Abschnitt 8.5.3) */
     const char *rtc_bat = !rtc_valid ? womo_locale_get_string(STR_TIME_BATT_UNKNOWN)
                         : rtc_low    ? womo_locale_get_string(STR_TIME_BATT_LOW)
-                        :              womo_locale_get_string(STR_STATUS_OK);
+                        :              womo_locale_get_string(STR_TIME_BATT_OK);
 
     char text[300];
     int n = snprintf(text, sizeof(text), "%s %s\n%s %s\n%s %s",

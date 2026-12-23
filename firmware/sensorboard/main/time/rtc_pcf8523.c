@@ -16,18 +16,23 @@
 #include "hal/sensor_i2c_bus.h"
 #include "sensor_config.h"
 
-// PCF8523 Control_3 Bits
+// PCF8523 Control_3 Bits (NXP-Datenblatt Rev. 7, Tabelle 9; Bit 4 unbenutzt).
+// Bis 2026-12-23 lagen BSF/BLF hier auf Bit 4/3 → „schwach“ meldete in Wahrheit die Umschaltung.
 #define PCF8523_CTRL3_PM2       (1 << 7)  // Power Management Bit 2
 #define PCF8523_CTRL3_PM1       (1 << 6)  // Power Management Bit 1
 #define PCF8523_CTRL3_PM0       (1 << 5)  // Power Management Bit 0
-#define PCF8523_CTRL3_BSF       (1 << 4)  // Battery Switch-over Flag (VDD-Ausfall erkannt)
-#define PCF8523_CTRL3_BLF       (1 << 3)  // Battery Low Flag (Spannung < ~1.2V)
+#define PCF8523_CTRL3_BSF       (1 << 3)  // Battery Switch-over Flag (VDD-Ausfall erkannt), per Schreiben 0 löschen
+#define PCF8523_CTRL3_BLF       (1 << 2)  // Battery Low Flag (V_BAT < typ. 2,5 V), nur lesbar, löscht sich selbst
 #define PCF8523_CTRL3_BSIE      (1 << 1)  // Battery Switch-over Interrupt Enable
 #define PCF8523_CTRL3_BLIE      (1 << 0)  // Battery Low Interrupt Enable
 
 #define PCF8523_ADDR            0x68
 #define PCF8523_REG_CONTROL_1   0x00
 #define PCF8523_REG_CONTROL_3   0x02
+
+// BSF beim Start (vor dem Löschen): Sensorboard war seit dem letzten Lauf ohne Strom,
+// die RTC lief auf der Knopfzelle
+static bool s_bsf_at_boot = false;
 #define PCF8523_REG_SECONDS     0x03
 
 #define PCF8523_LOG_INTERVAL_MS 5000
@@ -211,15 +216,17 @@ esp_err_t pcf8523_app_start(void)
         bool bsf = (ctrl3 & PCF8523_CTRL3_BSF) != 0;
         ESP_LOGI(TAG, "Control_3 = 0x%02X | BLF=%d (bat low) BSF=%d (power-cut)", ctrl3, blf, bsf);
 
-        if (blf) ESP_LOGW(TAG, "⚠️  RTC Batterie schwach (BLF gesetzt) – wird quittiert");
+        s_bsf_at_boot = bsf;
+        if (blf) ESP_LOGW(TAG, "⚠️  RTC Batterie schwach (BLF gesetzt)");
         if (bsf) ESP_LOGW(TAG, "⚡ RTC war auf Batterie (BSF – VDD-Ausfall erkannt) – wird quittiert");
         if (!blf && !bsf) ESP_LOGI(TAG, "✓ RTC Batterie OK, kein Stromausfall erkannt");
 
         // PM-Bits 7-5 auf 000 = Standard Battery Switch-over aktivieren
-        // BSF und BLF löschen (Sticky-Flags müssen explizit quittiert werden)
+        // BSF löschen (bleibt sonst gesetzt; Wert steht in s_bsf_at_boot).
+        // BLF ist nur lesbar, das Schreiben von 0 ist wirkungslos.
         uint8_t new_ctrl3 = ctrl3
             & ~(PCF8523_CTRL3_PM2 | PCF8523_CTRL3_PM1 | PCF8523_CTRL3_PM0)
-            & ~(PCF8523_CTRL3_BSF | PCF8523_CTRL3_BLF);
+            & ~PCF8523_CTRL3_BSF;
         esp_err_t write_err = pcf8523_write_byte(PCF8523_REG_CONTROL_3, new_ctrl3);
         if (write_err == ESP_OK) {
             ESP_LOGI(TAG, "Battery Switch-over aktiviert, Flags quittiert (Standard-Mode)");
@@ -254,7 +261,7 @@ esp_err_t pcf8523_app_get_battery_status(bool *bat_low, bool *bat_switched)
     }
 
     if (bat_low)     *bat_low     = (ctrl3 & PCF8523_CTRL3_BLF) != 0;
-    if (bat_switched) *bat_switched = (ctrl3 & PCF8523_CTRL3_BSF) != 0;
+    if (bat_switched) *bat_switched = s_bsf_at_boot || (ctrl3 & PCF8523_CTRL3_BSF) != 0;
 
     return ESP_OK;
 }
