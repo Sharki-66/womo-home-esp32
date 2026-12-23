@@ -78,3 +78,6 @@ dist/
 
 # Obsidian-Vault-Einstellungen (lokal)
 .obsidian/
+
+# Große Dateien (> 10 MB), jederzeit vom Hersteller zu laden, Quelle in der README des Ordners
+firmware/display/tools/MaterialSymbolsOutlined.ttf
