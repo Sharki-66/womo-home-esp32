@@ -1,8 +1,14 @@
 # Active Context – GasBee-nRF Hardware (KiCad)
 
-Stand: 2026-12-13
+Stand: 2026-12-24
 
-## Rev 0.1 – bestellt am 2026-12-13 (Nutzen WoMo-Bees), in Produktion
+## Inbetriebnahme Rev 0.1 (2026-12-24)
+
+Erste Platine ist kalibriert und läuft mit dem Normalbetrieb-Image. HX711, Wägezelle an J1, Akku an J3 und Laden funktionieren (Messwerte: `firmware/gasbee_nrf/README.md`, Abschnitt Status). Rohwert steigt mit dem Gewicht, die Polarität an J1 passt also bei der verwendeten Waage.
+
+Noch offen: AVDD (Soll 2,75 V) und Ruhestrom messen.
+
+## Rev 0.1 – bestellt am 2026-12-13 (Nutzen WoMo-Bees), geliefert
 
 Bestellt zusammen mit der TankBee über den Nutzen `hardware/schematics/Nutzen/WoMo-Bees/` (dort heißen die Bauteile +100, z. B. U101). Seit 2026-12-13 tragen J1 (XH) und J3 (PicoBlade) das Feld `FT Rotation Offset = 180` (JLCPCB-Vorschau zeigte sie verdreht). SW1 wurde nur in der JLCPCB-Vorschau verschoben, der Versatz steht nicht in den Dateien. JLCPCB hat für U1 (HX711) C6705483 statt C43656 angezeigt (laut LCSC beides HX711 Avia, SOP-16).
 
@@ -21,7 +27,7 @@ Firmware-Pins: DOUT → D2 (linke Leiste Pin 3), PD_SCK → D3 (Pin 4), siehe `f
 ### Offen nach Lieferung (Inbetriebnahme)
 - BAT-Pad-Lage am echten XIAO nachmessen (nur aus Seeed-Footprint abgeleitet: VBAT ≈ 118,15/87,07, GND ≈ 118,15/85,16).
 - SW1-Versatz für Nachbestellungen bestimmen und als `FT Position Offset` eintragen.
-- Polarität J3 beim ersten Einstecken mit Multimeter prüfen, bevor der XIAO dran ist (Pin 1 = +BATT). Falls verpolt: Crimpkontakte im Akkustecker tauschen. JLCPCB-Vorschau: Drehung J3 (keine Plugin-Korrektur für PicoBlade).
+- Polarität J3: Der erste Akku passt (2026-12-24, lädt). Bei jedem weiteren Akku vor dem Einschalten messen (Pin 1 = +BATT, der Kontakt näher an J1). Falls verpolt: Crimpkontakte im Akkustecker tauschen. JLCPCB-Vorschau: Drehung J3 (keine Plugin-Korrektur für PicoBlade).
 - Kosmetisch: Bestückungsdruck J1 am Platinenrand (2 DRC-Warnungen).
 
 ## Arbeitsweise / Stolpersteine
