@@ -438,7 +438,7 @@ import Layout from '../layouts/Layout.astro';
     <div class="max-w-5xl mx-auto">
       <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Kaufen</h2>
       <p class="text-center text-gray-400 max-w-2xl mx-auto mb-16">
-        Fremdprodukte direkt beim Hersteller bestellen. Eigenentwicklungen auf Anfrage.
+        Fremdprodukte direkt beim Hersteller bestellen. Eigenentwicklungen sind in Entwicklung, derzeit kein Verkauf.
       </p>
 
       <!-- Fremdprodukte -->
@@ -482,9 +482,9 @@ import Layout from '../layouts/Layout.astro';
       <h3 class="text-lg font-semibold text-amber-400 mb-4">Eigenentwicklungen</h3>
       <div class="grid sm:grid-cols-3 gap-6">
         {[
-          { title: "Sensorboard",    desc: "Fertig aufgebaut und getestet. Inkl. Firmware.",                      available: false },
+          { title: "Sensorboard", price: "Selbstbau", desc: "In Entwicklung, derzeit kein Verkauf. Schaltplan und Firmware für den Selbstbau auf GitHub.", available: false, badge: "in Entwicklung", href: "https://github.com/Sharki-66/womo-home-esp32" },
           { title: "GasBee",         price: "Selbstbau", desc: "Kabellose BLE-Gaswaage mit Akku. Aktuell als Selbstbau (Quellen auf GitHub) – eigene Platine in Entwicklung.", available: false, badge: "Platine in Entwicklung", href: "https://github.com/Sharki-66/womo-home-esp32" },
-          { title: "Waageplattform", desc: "Achteckige Trespa-Platte (6 mm) mit 4 Wägezellen à 50 kg, Kabel in gefrästen Nuten, JST-XH-Stecker an der Kante – eine pro Gasflasche. Pläne siehe Mechanik.", available: false },
+          { title: "Waageplattform", price: "Selbstbau", desc: "Achteckige Trespa-Platte (6 mm) mit 4 Wägezellen à 50 kg, Kabel in gefrästen Nuten, JST-XH-Stecker an der Kante – eine pro Gasflasche. Pläne siehe Mechanik.", available: false, badge: "in Entwicklung", href: "https://github.com/Sharki-66/womo-home-esp32" },
         ].map(p => (
           <div class="rounded-2xl p-6 flex flex-col gap-3" style={`background:var(--c-bg-surface);border:1px solid var(--c-border);opacity:${p.available ? '1' : '0.7'}`}>
             <div class="flex items-start justify-between gap-2">
@@ -538,12 +538,12 @@ import Layout from '../layouts/Layout.astro';
             a: "Ja. Sensorboard und Display funken direkt per ESP-NOW miteinander – ohne Kabel, ohne Router, ohne Internet. GasBee und RuuviTags senden per Bluetooth an das Sensorboard. LTE und GPS sind optional – nur Online-Wetter und Tarifabfrage brauchen Internet."
           },
           {
-            q: "Was kostet das Komplettsystem fertig aufgebaut?",
-            a: "Preis auf Anfrage – abhängig von Komponenten und Einbau. Einfach das Kontaktformular nutzen."
+            q: "Kann ich das Komplettsystem fertig aufgebaut kaufen?",
+            a: "Derzeit nicht. Das System ist in Entwicklung, ein Verkauf findet noch nicht statt. Der Selbstbau ist mit den Quellen auf GitHub möglich."
           },
           {
             q: "Wie kommt die Firmware auf die Geräte?",
-            a: "Die Firmware wird aus den Quellen gebaut: Sensorboard und Display mit ESP-IDF 5.5, die GasBee mit dem nRF Connect SDK. Geflasht wird per USB-Kabel. Programmieren muss man dafür nicht, aber die Entwicklungsumgebung einrichten. Beim fertig aufgebauten Sensorboard ist die Firmware schon drauf.",
+            a: "Die Firmware wird aus den Quellen gebaut: Sensorboard und Display mit ESP-IDF 5.5, die GasBee mit dem nRF Connect SDK. Geflasht wird per USB-Kabel. Programmieren muss man dafür nicht, aber die Entwicklungsumgebung einrichten.",
             link: { href: "https://github.com/Sharki-66/womo-home-esp32/tree/main/firmware", label: "→ Firmware-Verzeichnisse auf GitHub" }
           },
           {
@@ -574,9 +574,9 @@ import Layout from '../layouts/Layout.astro';
   <!-- KONTAKT -->
   <section id="kontakt" class="py-24 px-4 bg-gray-900">
     <div class="max-w-2xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4">Kontakt & Anfrage</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Kontakt</h2>
       <p class="text-gray-400 mb-12">
-        Interesse an einem Eigenprodukt oder allgemeine Fragen? Schreib mir – ich melde mich persönlich.
+        Fragen zum Projekt oder zum Selbstbau? Schreib mir – ich melde mich persönlich.
       </p>
       <form
         action="mailto:WoMoHome@gmx.de"
@@ -594,12 +594,9 @@ import Layout from '../layouts/Layout.astro';
             class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:border-amber-400 transition" />
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-2">Interesse</label>
+          <label class="block text-sm font-semibold mb-2">Thema</label>
           <select name="interest" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:outline-none focus:border-amber-400 transition">
-            <option value="sensorboard">Sensorboard</option>
-            <option value="gasbee">GasBee (Selbstbau / Platine)</option>
-            <option value="waage">Waageplattform</option>
-            <option value="komplett">Komplettsystem</option>
+            <option value="selbstbau">Frage zum Selbstbau</option>
             <option value="frage" selected>Allgemeine Frage</option>
           </select>
         </div>
@@ -610,7 +607,7 @@ import Layout from '../layouts/Layout.astro';
         </div>
         <button type="submit"
           class="w-full bg-amber-400 text-gray-950 font-bold py-4 rounded-xl text-lg hover:bg-amber-300 transition shadow-lg shadow-amber-400/20">
-          Anfrage senden
+          Nachricht senden
         </button>
       </form>
     </div>
