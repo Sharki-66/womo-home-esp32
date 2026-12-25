@@ -1,8 +1,12 @@
 # Active Context – TankBee-nRF Hardware (KiCad)
 
-Stand: 2026-12-13
+Stand: 2026-12-25
 
-## Rev 0.1 – bestellt am 2026-12-13 (Nutzen WoMo-Bees), in Produktion
+Platinen geliefert. Die Firmware (`firmware/tankbee_nrf/`) läuft im Testmodus auf der ersten Platine: Lastschalter, I²C und FDC1004 ok. Nächster Schritt: Kupferband-Test nach der Checkliste in der dortigen README, Skizze `docs/tankbee/img/tankbee_elektroden.svg`.
+
+Idee für später (nicht entschieden): Elektroden als kürzbare Leiterplatte statt Kupferband, siehe `docs/tankbee/recherche.md` Abschnitt i. Erst nach dem Kupferband-Test.
+
+## Rev 0.1 – bestellt am 2026-12-13 (Nutzen WoMo-Bees), geliefert
 
 Bestellt zusammen mit der GasBee über den Nutzen `hardware/schematics/Nutzen/WoMo-Bees/` (dort heißen die Bauteile +200, z. B. U202). J2 (PicoBlade) und J3 (XH) tragen `FT Rotation Offset = 180`. SW1 wurde nur in der JLCPCB-Vorschau verschoben, der Versatz steht nicht in den Dateien.
 

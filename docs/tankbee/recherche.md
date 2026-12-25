@@ -136,6 +136,12 @@ Umsetzung nach [OOP 3.2, TIDA 4.3]:
 - Weil differenziell gemessen wird, wirkt der CAPDAC nicht. Jede Eingangskapazität muss < 115 pF und die Differenz < 15 pF sein [DS 6.4.2]. Siehe unten „Erwartete Kapazitätsänderung“.
 - SNOA925 hat den Versuch mit **von Hand geschnittenem Kupferband** gemacht, TIDA-00317 mit einer Starrflex-Platine. Laut SNOA925 sinkt der Fehler mit einer genaueren Platinenelektrode weiter [OOP 4.3.3].
 
+### Anordnung am Tank (Skizze)
+
+![Anordnung der Elektroden am Tank](img/tankbee_elektroden.png)
+
+Nach [OOP Abb. 5, 6, 8], LEVEL geteilt nach Abschnitt h. Die Platine auf halber Höhe ist ein Vorschlag (kurze Leitungen zu beiden LEVEL-Hälften). Vektorfassung: [tankbee_elektroden.svg](img/tankbee_elektroden.svg).
+
 ### Auslegung der Elektroden (TI-Hinweise)
 
 Aus [TIDA 4.4] und [BASICS 7.2.1]:
@@ -305,6 +311,8 @@ Firmware-Gegenstück: `firmware/tankbee_nrf/drivers/sensor/fdc1004/samples/fdc10
 
 ## e) Tank-Advertising-Format v1 (Entwurf)
 
+**Umgesetzt (2026-12-24):** Verbindlich ist die Beschreibung in `firmware/tankbee_nrf/README.md`.
+
 Angelehnt an GasBee v1 (`firmware/gasbee_nrf/README.md`, `firmware/sensorboard/README.md`): gleiche Struktur, Company-ID 0xFFFF (Bluetooth SIG: Test/interne Nutzung), eigener Name, Burst-Schema wie GasBee.
 
 | AD-Element | Inhalt | Byte |
@@ -431,15 +439,65 @@ Bauteilnamen seit dem Umnummerieren im Schaltplan (2026-12-13), **JP1 und JP2 ha
 
 - Wanddicke an der Klebestelle messen (Nutzer, Punkt 12)
 - Elektrodenmaße (Breite, Abstände, Höhe der Abschnitte, Isolierschicht): am Kupferband festlegen, Platine hängt nicht davon ab
-- GATT-UUIDs und Ablauf der Kalibrierung (leer, voll, Kalibrierwerte lesen/schreiben) analog GasBee 0x2B11–0x2B13 festlegen
-- Füllstandsrechnung aus zwei LEVEL-Abschnitten in der Firmware festlegen
+- Erledigt (2026-12-24): GATT-UUIDs, Kalibrierung (leer + aktueller Stand in Promille) und Füllstandsrechnung (Summe beider LEVEL-Abschnitte, linear), siehe `firmware/tankbee_nrf/README.md`
+- RL-Kompensation: nach den ersten Messungen entscheiden, RL wird gesendet und bei der Kalibrierung mitgespeichert
 - Treiber-Beispiel `samples/fdc1004_beispiel/app.overlay` von RE auf LEVEL oben umstellen (Konfiguration ist dieselbe, nur die Bedeutung von CIN3 ändert sich)
+
+---
+
+## i) Elektroden als Leiterplatte (Idee, 2026-12-25)
+
+Spätere Alternative zum Kupferband. **Noch nicht entschieden, erst nach dem Kupferband-Test:** Streifenbreite und Hub pro cm sind noch nicht gemessen. Bis dahin gilt Abschnitt h (Kupferband).
+
+**Grundgedanke:** reiner Elektrodenstreifen ohne Bauteile, Anschluss an J3 der vorhandenen TankBee. Die Elektrodenseite muss plan am Tank kleben, durchgesteckte Pins (XIAO, J3) würden dort stören.
+
+### Kürzen auf die Tankhöhe
+
+- Gekürzt wird nur am oberen Ende (LEVEL oben, CIN3), RL sitzt unten.
+- Die Firmware rechnet mit der Summe beider LEVEL-Abschnitte. Bei gleicher Streifenbreite bleibt sie linear, nach dem Kürzen neu kalibrieren.
+- Schnittmarken (z. B. alle 5 cm), an denen das Kupfer nur über schmale Stege weiterläuft (weniger Kurzschlussgefahr durch Grat). Keine V-Nut (schwächt den Streifen). Schnittkante entgraten und versiegeln.
+
+### Optionen
+
+| Option | Vorteile | Nachteile |
+|---|---|---|
+| A: FR4, ein langer Streifen | einfach, formstabil, sägbar | Länge (Fertigung, Versand, TODO Grenzen prüfen), Luftspalt bei gewölbter Wand, nicht für runde Tanks |
+| B: Flex-Leiterplatte | schmiegt sich an, mit der Schere kürzbar, auch für runde Tanks | vermutlich teurer (TODO Preis), Länge begrenzt |
+| C: FR4-Module, z. B. 20 cm | kleine Platinen, Länge über die Anzahl | Verbindungen und Lücken an jedem Stoß |
+
+JLCPCB nennt für Flex max. 234 × 490 mm, an anderer Stelle ca. 250 × 500 mm [JLCFLEX, JLCPANEL]. 60 cm gehen dort nicht am Stück:
+
+- **B1 (Vorschlag):** zwei Flex-Streifen, unten LEVEL unten + RL, oben LEVEL oben. TankBee auf halber Höhe am Stoß, damit beide LEVEL-Anschlüsse kurz sind. Nur RL braucht eine Leitung nach unten. Schirme am Stoß verbinden.
+- B2: ein Streifen mit ca. 49 cm, ein Teil der Höhe wird nicht erfasst.
+- B3: anderer Fertiger für lange Flex-Leiterplatten (TODO Recherche).
+
+Vorschlag insgesamt: A für ebene Wände, B1 falls der Streifen universell passen soll.
+
+### Tankformen
+
+- **Rund, stehend:** Flex passt, Pegel bleibt linear zur Höhe.
+- **Rund, liegend:** Streifenlänge, Füllhöhe und Volumen sind nicht proportional. Die Firmware bräuchte eine Umrechnung oder mehrere Stützpunkte (heute: leer + ein Referenzstand).
+- **Nicht geeignet:** Metalltanks (schirmen das Feld ab). Doppelwandige, geschäumte Tanks vermutlich auch nicht (Wand viel dicker). Sicken, Rippen und Kugelformen ergeben Luftspalte.
+
+### Tankmaterial und Kleber
+
+- Material des eigenen Tanks unbekannt. **Annahme PE:** Stichprobe vom 2026-12-25, alle Festtanks mit genauer Materialangabe sind aus PE (Fusion, Carysan, Aplast, Lilie bei Camping Wagner, Reimo 95 l und 112 l für Ducato).
+- Wanddicke wird kaum angegeben. Reimo 112 l (8 kg, 1250 × 290 × 670 mm): grob 3 mm im Mittel (**Rechnung** mit Quaderoberfläche und angenommenen 0,94 g/cm³). Ersetzt die Messung nicht.
+- JLCPCB liefert Flex auf Wunsch mit einseitigem Klebeband (3M468, 3M9077, tesa8854) [JLCSTIFF]. Für PE/PP empfiehlt 3M den Kleber 300LSE [300LSE], z. B. 9471LE (0,06 mm) oder 9472LE (0,13 mm). In der JLCPCB-Liste nicht gefunden, daher ohne Kleber bestellen und selbst aufbringen.
+
+### Offene Punkte (TODO)
+
+- Kupferband-Test: Hub pro cm, Streifenbreite, Störfestigkeit. Jeder LEVEL-Abschnitt muss unter 15 pF Hub bleiben
+- Prüfen, ob sich die Wand bei vollem Tank wölbt
+- Klebeprobe: 300LSE auf den gereinigten Tank, Haftung nach einigen Tagen prüfen
+- Lagenzahl: Leitungen, die am nassen Bereich vorbeiführen (RL bei B1, CIN3 bei Anschluss unten), müssen geschirmt sein. Vermutlich 4 Lagen, bei Flex dann Biegeradius prüfen
+- Last der Schirmtreiber (max. 400 pF je SHLD [DS 5.5]): dünnes Flex-Material erhöht die Kapazität zwischen den Lagen
 
 ---
 
 ## Quellen
 
-Alle abgerufen am 2026-12-10.
+Abgerufen am 2026-12-10, sofern nicht anders angegeben.
 
 | Kürzel | Dokument | URL |
 |---|---|---|
@@ -457,6 +515,10 @@ Alle abgerufen am 2026-12-10.
 | [JLC] | JLCPCB-Teilestatus Basic/Extended über den Spiegel jlcsearch (tscircuit), Schema `https://jlcsearch.tscircuit.com/api/search?q=<Cxxxx>` | https://jlcsearch.tscircuit.com/ |
 | [XIAO] | Seeed Wiki XIAO nRF52840 (Schaltplan-Links) | https://wiki.seeedstudio.com/XIAO_BLE/ |
 | [ZEPHYR] | Board `xiao_ble` in NCS v3.4.1: `zephyr/boards/seeed/xiao_ble/seeed_xiao_connector.dtsi`, `xiao_ble-pinctrl.dtsi` (i2c1 = P0.04 SDA / P0.05 SCL) | lokal `~/ncs/v3.4.1/zephyr`, upstream https://github.com/nrfconnect/sdk-zephyr |
+| [JLCFLEX] | JLCPCB Flex PCB Capabilities (2026-12-25, über Suchergebnis) | https://jlcpcb.com/capabilities/flex-pcb-capabilities |
+| [JLCPANEL] | JLCPCB Design Guidelines for Flex PCB Panels (2026-12-25, über Suchergebnis) | https://jlcpcb.com/blog/design-guidelines-flex-pcb-panels |
+| [JLCSTIFF] | JLCPCB FPC Stiffener & EMI Guide (2026-12-25, über Suchergebnis) | https://jlcpcb.com/help/article/fpc-stiffener-emi-guide |
+| [300LSE] | 3M High Strength Acrylic Adhesive 300LSE (2026-12-25, über Suchergebnis) | https://multimedia.3m.com/mws/media/1371387O/3m-high-strength-acrylic-adhesive-300lse.pdf |
 | [KICAD] | KiCad-Symbolbibliotheken `Power_Management` (TPS22917DBV, TPS22919DCK), `Sensor_Proximity` (FDC1004) | lokal `/usr/share/kicad/symbols/` |
 
 Nicht verifiziert: JLCPCB-Bestand der Teile (nur über den Spiegel jlcsearch, kann veraltet sein), Pull-ups auf dem XIAO an D4/D5, Pinbelegung/Polarität im Datenblatt der Molex-/JST-Teile (nur LCSC-Angaben), RG174-Werte anderer Hersteller.
