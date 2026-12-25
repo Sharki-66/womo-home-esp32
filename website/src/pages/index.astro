@@ -482,9 +482,9 @@ import Layout from '../layouts/Layout.astro';
       <h3 class="text-lg font-semibold text-amber-400 mb-4">Eigenentwicklungen</h3>
       <div class="grid sm:grid-cols-3 gap-6">
         {[
-          { title: "Sensorboard",    desc: "Fertig aufgebaut und getestet. Inkl. Firmware.",                      available: true  },
+          { title: "Sensorboard",    desc: "Fertig aufgebaut und getestet. Inkl. Firmware.",                      available: false },
           { title: "GasBee",         price: "Selbstbau", desc: "Kabellose BLE-Gaswaage mit Akku. Aktuell als Selbstbau (Quellen auf GitHub) – eigene Platine in Entwicklung.", available: false, badge: "Platine in Entwicklung", href: "https://github.com/Sharki-66/womo-home-esp32" },
-          { title: "Waageplattform", desc: "Achteckige Trespa-Platte (6 mm) mit 4 Wägezellen à 50 kg, Kabel in gefrästen Nuten, JST-XH-Stecker an der Kante – eine pro Gasflasche. Pläne siehe Mechanik.", available: true  },
+          { title: "Waageplattform", desc: "Achteckige Trespa-Platte (6 mm) mit 4 Wägezellen à 50 kg, Kabel in gefrästen Nuten, JST-XH-Stecker an der Kante – eine pro Gasflasche. Pläne siehe Mechanik.", available: false },
         ].map(p => (
           <div class="rounded-2xl p-6 flex flex-col gap-3" style={`background:var(--c-bg-surface);border:1px solid var(--c-border);opacity:${p.available ? '1' : '0.7'}`}>
             <div class="flex items-start justify-between gap-2">
