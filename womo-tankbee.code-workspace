@@ -1,0 +1,75 @@
+{
+  "folders": [
+    {
+      "name": "TankBee nRF (XIAO nRF52840) - MAIN",
+      "path": "firmware/tankbee_nrf"
+    }
+  ],
+  "settings": {
+    "files.associations": { "*.h": "c", "*.c": "c", "*.overlay": "dts", "*.conf": "properties" },
+    "C_Cpp.default.compileCommands": "${workspaceFolder:TankBee nRF (XIAO nRF52840) - MAIN}/build/tankbee_nrf/compile_commands.json",
+    "files.defaultLanguage": "c",
+    "explorer.sortOrder": "foldersNestsFiles",
+    "idf.showOnboardingOnInit": false,
+    "chat.agent.maxRequests": 50
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Build TankBee nRF (Testmodus)",
+        "detail": "Status-LED an, Messintervall 60 s (debug.conf)",
+        "type": "shell",
+        "command": "~/.vscode/extensions/nordic-semiconductor.nrf-connect-*/platform/nrfutil/bin/nrfutil-sdk-manager toolchain launch --ncs-version v3.4.1 -- env ZEPHYR_BASE=$HOME/ncs/v3.4.1/zephyr west build -p always -b xiao_ble -d build . -- -DEXTRA_CONF_FILE=debug.conf",
+        "options": { "cwd": "${workspaceFolder:TankBee nRF (XIAO nRF52840) - MAIN}" },
+        "group": { "kind": "build", "isDefault": true },
+        "problemMatcher": { "base": "$gcc", "fileLocation": "absolute" },
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+      },
+      {
+        "label": "Build TankBee nRF (Normalbetrieb)",
+        "detail": "Status-LED aus, Messintervall 300 s",
+        "type": "shell",
+        "command": "~/.vscode/extensions/nordic-semiconductor.nrf-connect-*/platform/nrfutil/bin/nrfutil-sdk-manager toolchain launch --ncs-version v3.4.1 -- env ZEPHYR_BASE=$HOME/ncs/v3.4.1/zephyr west build -p always -b xiao_ble -d build .",
+        "options": { "cwd": "${workspaceFolder:TankBee nRF (XIAO nRF52840) - MAIN}" },
+        "group": "build",
+        "problemMatcher": { "base": "$gcc", "fileLocation": "absolute" },
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+      },
+      {
+        "label": "Flash TankBee nRF (UF2)",
+        "detail": "Vorher Reset 2x drücken, dann erscheint das Laufwerk XIAO-SENSE",
+        "type": "shell",
+        "command": "uf2=build/tankbee_nrf/zephyr/zephyr.uf2; drv=/media/$USER/XIAO-SENSE; [ -d \"$drv\" ] || drv=/run/media/$USER/XIAO-SENSE; [ -f \"$uf2\" ] || { echo \"$uf2 fehlt – erst bauen.\"; exit 1; }; [ -d \"$drv\" ] || { echo \"Laufwerk XIAO-SENSE nicht gefunden – Reset am XIAO 2x schnell drücken und Task erneut starten.\"; exit 1; }; cp -v \"$uf2\" \"$drv/\" && sync && echo 'Fertig. Der XIAO startet neu, das Laufwerk verschwindet (normal).'",
+        "options": { "cwd": "${workspaceFolder:TankBee nRF (XIAO nRF52840) - MAIN}" },
+        "group": "build",
+        "problemMatcher": [],
+        "presentation": { "reveal": "always", "panel": "shared", "clear": false }
+      },
+      {
+        "label": "Monitor TankBee nRF",
+        "detail": "tools/tankbee-monitor.sh, Beenden mit Strg+]",
+        "type": "shell",
+        "command": "${workspaceFolder:TankBee nRF (XIAO nRF52840) - MAIN}/../../tools/tankbee-monitor.sh",
+        "problemMatcher": [],
+        "isBackground": true,
+        "presentation": { "reveal": "always", "panel": "dedicated", "focus": true, "clear": true }
+      },
+      {
+        "label": "Clean TankBee nRF",
+        "type": "shell",
+        "command": "rm -rf build",
+        "options": { "cwd": "${workspaceFolder:TankBee nRF (XIAO nRF52840) - MAIN}" },
+        "group": "build",
+        "problemMatcher": [],
+        "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+      }
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "nordic-semiconductor.nrf-connect-extension-pack",
+      "ms-vscode.cpptools"
+    ]
+  }
+}

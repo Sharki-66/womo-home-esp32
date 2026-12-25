@@ -1,0 +1,35 @@
+21:09:16 SE (einzeln gegen GND, CAPDAC) startet (XIAO nRF52840), Messintervall 60 s
+21:09:16 [00:00:00.001,281] <inf> tankbee: QSPI-Flash in Deep Power-Down
+21:09:16 [00:00:00.001,312] <inf> status_led: Status-LED aktiv (Testmodus)
+21:09:16 [00:00:00.005,187] <inf> udc_nrf: SUSPEND state detected
+21:09:16 [00:00:00.008,239] <inf> fs_nvs: 8 Sectors of 4096 bytes
+21:09:16 [00:00:00.008,239] <inf> fs_nvs: alloc wra: 0, fe8
+21:09:16 [00:00:00.008,239] <inf> fs_nvs: data wra: 0, 0
+21:09:16 [00:00:00.008,300] <inf> tankbee: Kalibrierung: fehlt, leer=0 fF, Spanne=0 fF, Tankart=0
+21:09:16 [00:00:00.008,422] <inf> bt_sdc_hci_driver: SoftDevice Controller build revision:
+21:09:17 b4 0b 11 18 91 a8 42 2e  f6 71 c1 84 8c 5e ea 79 |......B. .q
+21:09:20 ...^.y
+21:09:20 b1 32 60 8f [00:00:30.452,972] <inf> tank_sensor: DIAG CIN1=21613 fF (±100, DAC 3)  CIN2=3231 fF (±3, DAC 0)  CIN3=25593 fF (±115, DAC 6)
+21:09:20 [00:00:30.454,925] <inf> tankbee: Füllstand ungültig | Akku=4162 mV | FDC1004 ok
+21:09:25 [00:00:35.452,972] <inf> tank_sensor: DIAG CIN1=21587 fF (±88, DAC 3)  CIN2=3230 fF (±3, DAC 0)  CIN3=25626 fF (±122, DAC 6)
+21:09:25 [00:00:35.454,925] <inf> tankbee: Füllstand ungültig | Akku=3762 mV | FDC1004 ok
+21:09:30 [00:00:40.452,972] <inf> tank_sensor: DIAG CIN1=21580 fF (±85, DAC 3)  CIN2=3229 fF (±4, DAC 0)  CIN3=25630 fF (±110, DAC 6)
+21:09:30 [00:00:40.454,925] <inf> tankbee: Füllstand ungültig | Akku=4159 mV | FDC1004 ok
+21:09:35 [00:00:45.452,972] <inf> tank_sensor: DIAG CIN1=21587 fF (±79, DAC 3)  CIN2=3229 fF (±4, DAC 0)  CIN3=25629 fF (±97, DAC 6)
+21:09:35 [00:00:45.454,925] <inf> tankbee: Füllstand ungültig | Akku=3761 mV | FDC1004 ok
+21:09:40 [00:00:50.452,972] <inf> tank_sensor: DIAG CIN1=21587 fF (±83, DAC 3)  CIN2=3228 fF (±4, DAC 0)  CIN3=25621 fF (±102, DAC 6)
+21:09:40 [00:00:50.454,925] <inf> tankbee: Füllstand ungültig | Akku=4158 mV | FDC1004 ok
+21:09:45 [00:00:55.452,972] <inf> tank_sensor: DIAG CIN1=21592 fF (±82, DAC 3)  CIN2=3228 fF (±3, DAC 0)  CIN3=25627 fF (±87, DAC 6)
+21:09:45 [00:00:55.454,925] <inf> tankbee: Füllstand ungültig | Akku=3762 mV | FDC1004 ok
+21:09:50 [00:01:00.452,972] <inf> tank_sensor: DIAG CIN1=21576 fF (±70, DAC 3)  CIN2=3228 fF (±4, DAC 0)  CIN3=25641 fF (±80, DAC 6)
+21:09:50 [00:01:00.454,925] <inf> tankbee: Füllstand ungültig | Akku=4159 mV | FDC1004 ok
+21:09:55 [00:01:05.452,972] <inf> tank_sensor: DIAG CIN1=21601 fF (±66, DAC 3)  CIN2=3227 fF (±3, DAC 0)  CIN3=25588 fF (±91, DAC 6)
+21:09:55 [00:01:05.454,925] <inf> tankbee: Füllstand ungültig | Akku=3757 mV | FDC1004 ok
+21:10:00 [00:01:10.452,972] <inf> tank_sensor: DIAG CIN1=21592 fF (±66, DAC 3)  CIN2=3227 fF (±4, DAC 0)  CIN3=25609 fF (±91, DAC 6)
+21:10:00 [00:01:10.454,925] <inf> tankbee: Füllstand ungültig | Akku=4158 mV | FDC1004 ok
+21:10:05 [00:01:15.452,972] <inf> tank_sensor: DIAG CIN1=21603 fF (±75, DAC 3)  CIN2=3228 fF (±4, DAC 0)  CIN3=25609 fF (±96, DAC 6)
+21:10:05 [00:01:15.454,925] <inf> tankbee: Füllstand ungültig | Akku=3765 mV | FDC1004 ok
+21:10:10 [00:01:20.452,972] <inf> tank_sensor: DIAG CIN1=21608 fF (±46, DAC 3)  CIN2=3228 fF (±4, DAC 0)  CIN3=25597 fF (±87, DAC 6)
+21:10:10 [00:01:20.454,925] <inf> tankbee: Füllstand ungültig | Akku=4158 mV | FDC1004 ok
+21:10:15 [00:01:25.452,972] <inf> tank_sensor: DIAG CIN1=21597 fF (±68, DAC 3)  CIN2=3227 fF (±5, DAC 0)  CIN3=25619 fF (±91, DAC 6)
+21:10:15 [00:01:25.454,925] <inf> tankbee: Füllstand ungültig | Akku=4153 mV | FDC1004 ok

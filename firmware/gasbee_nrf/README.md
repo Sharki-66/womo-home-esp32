@@ -176,6 +176,7 @@ Hinweis: Der Projektpfad darf **keine Leerzeichen** enthalten, sonst bricht der 
    ```bash
    cp build/gasbee_nrf/zephyr/zephyr.uf2 /media/$USER/XIAO-SENSE/ && sync
    ```
+   Je nach Linux-System liegt das Laufwerk stattdessen unter `/run/media/$USER/XIAO-SENSE/`. Der Flash-Task prüft beide Orte.
    Der XIAO startet sofort neu und wirft das Laufwerk aus. Der Kopiervorgang kann deshalb wie fehlgeschlagen aussehen, obwohl das Flashen geklappt hat. Erfolgreich war es, wenn der GasBee danach wieder sendet, zum Beispiel am Display oder im BLE-Scan. Nur das Testmodus-Image meldet sich zusätzlich als serieller Port `Zephyr_Project_CDC_ACM`.
 
 ## Log-Monitor (USB-CDC, nur Testmodus)

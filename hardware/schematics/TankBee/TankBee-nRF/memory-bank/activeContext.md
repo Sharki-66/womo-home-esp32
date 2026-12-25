@@ -2,7 +2,7 @@
 
 Stand: 2026-12-25
 
-Platinen geliefert. Die Firmware (`firmware/tankbee_nrf/`) läuft im Testmodus auf der ersten Platine: Lastschalter, I²C und FDC1004 ok. Nächster Schritt: Kupferband-Test nach der Checkliste in der dortigen README, Skizze `docs/tankbee/img/tankbee_elektroden.svg`.
+Platinen geliefert. Die Firmware (`firmware/tankbee_nrf/`) läuft im Testmodus auf der ersten Platine: Lastschalter, I²C und FDC1004 ok. Kupferband-Test am 10-l-Kanister: Füllkurve und Handtest gemessen (`docs/tankbee/kanistertest.md`), offen ist die unterschiedliche Empfindlichkeit der beiden LEVEL-Streifen. Messverfahren seit 2026-12-25: einzeln gegen GND mit CAPDAC. Gegenelektrode an J3 Pin 6 (GND), SHLD1 an Pin 1, Pin 5 (SHLD2) frei. Die Platine passt dafür unverändert. Nächste Schritte: CAPDAC-Firmware flashen und vergleichen, Muster am echten Tank.
 
 Idee für später (nicht entschieden): Elektroden als kürzbare Leiterplatte statt Kupferband, siehe `docs/tankbee/recherche.md` Abschnitt i. Erst nach dem Kupferband-Test.
 

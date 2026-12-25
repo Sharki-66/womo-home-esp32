@@ -1,0 +1,1370 @@
+21:36:12 TANK [00:23:20.452,972] <inf> tank_sensor: DIAG CIN1=21815 fF (±21, DAC 3)  CIN2=3207 fF (±2, DAC 0)  CIN3=25745 fF (±28, DAC 6)
+21:36:12 TANK [00:23:25.452,972] <inf> tank_sensor: DIAG CIN1=21826 fF (±28, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25733 fF (±26, DAC 6)
+21:36:12 TANK [00:23:30.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±11, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25759 fF (±28, DAC 6)
+21:36:12 TANK [00:23:35.452,972] <inf> tank_sensor: DIAG CIN1=21809 fF (±24, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25739 fF (±31, DAC 6)
+21:36:12 START
+21:36:13 TANK [00:23:40.452,972] <inf> tank_sensor: DIAG CIN1=21824 fF (±8, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25734
+21:36:15 TANK [00:23:40.454,925] <inf> tankbee: Fü[00:27:25.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±23, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25742 fF (±28, DAC 6)
+21:36:16 GAS GasBee-A v=1 brutto_g=21180 akku=4082 seq=188 flags=0f
+21:36:20 TANK [00:27:30.452,972] <inf> tank_sensor: DIAG CIN1=21821 fF (±18, DAC 3)  CIN2=3207 fF (±1, DAC 0)  CIN3=25748 fF (±34, DAC 6)
+21:36:25 TANK [00:27:35.452,972] <inf> tank_sensor: DIAG CIN1=21808 fF (±28, DAC 3)  CIN2=3208 fF (±3, DAC 0)  CIN3=25733 fF (±23, DAC 6)
+21:36:26 GAS GasBee-A v=1 brutto_g=21180 akku=4093 seq=190 flags=0f
+21:36:30 TANK [00:27:40.452,972] <inf> tank_sensor: DIAG CIN1=21810 fF (±17, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25743 fF (±21, DAC 6)
+21:36:35 TANK [00:27:45.452,972] <inf> tank_sensor: DIAG CIN1=21809 fF (±23, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25741 fF (±24, DAC 6)
+21:36:40 TANK [00:27:50.452,972] <inf> tank_sensor: DIAG CIN1=21808 fF (±13, DAC 3)  CIN2=3208 fF (±3, DAC 0)  CIN3=25720 fF (±40, DAC 6)
+21:36:45 GAS GasBee-A v=1 brutto_g=21180 akku=4089 seq=194 flags=0f
+21:36:45 TANK [00:27:55.452,972] <inf> tank_sensor: DIAG CIN1=21814 fF (±21, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25746 fF (±31, DAC 6)
+21:36:50 TANK [00:28:00.452,972] <inf> tank_sensor: DIAG CIN1=21818 fF (±13, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25749 fF (±17, DAC 6)
+21:36:55 TANK [00:28:05.452,972] <inf> tank_sensor: DIAG CIN1=21816 fF (±16, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25748 fF (±37, DAC 6)
+21:36:59 GAS GasBee-A v=1 brutto_g=21160 akku=4095 seq=197 flags=0f
+21:37:00 TANK [00:28:10.452,972] <inf> tank_sensor: DIAG CIN1=21814 fF (±25, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25736 fF (±27, DAC 6)
+21:37:05 TANK [00:28:15.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±16, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25742 fF (±33, DAC 6)
+21:37:10 TANK [00:28:20.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±20, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25743 fF (±28, DAC 6)
+21:37:15 TANK [00:28:25.452,972] <inf> tank_sensor: DIAG CIN1=21810 fF (±17, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25745 fF (±34, DAC 6)
+21:37:20 TANK [00:28:30.452,972] <inf> tank_sensor: DIAG CIN1=21804 fF (±24, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25734 fF (±29, DAC 6)
+21:37:21 GAS GasBee-A v=1 brutto_g=21070 akku=4085 seq=201 flags=0f
+21:37:25 TANK [00:28:35.452,972] <inf> tank_sensor: DIAG CIN1=21813 fF (±15, DAC 3)  CIN2=3209 fF (±1, DAC 0)  CIN3=25751 fF (±22, DAC 6)
+21:37:30 TANK [00:28:40.452,972] <inf> tank_sensor: DIAG CIN1=21821 fF (±26, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25745 fF (±35, DAC 6)
+21:37:34 GAS GasBee-A v=1 brutto_g=21000 akku=4098 seq=204 flags=0f
+21:37:35 TANK [00:28:45.452,972] <inf> tank_sensor: DIAG CIN1=21813 fF (±6, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25736 fF (±14, DAC 6)
+21:37:40 TANK [00:28:50.452,880] <inf> tank_sensor: DIAG CIN1=21805 fF (±27, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25728 fF (±35, DAC 6)
+21:37:45 TANK [00:28:55.452,972] <inf> tank_sensor: DIAG CIN1=21809 fF (±20, DAC 3)  CIN2=3208 fF (±1, DAC 0)  CIN3=25747 fF (±18, DAC 6)
+21:37:50 TANK [00:29:00.452,789] <inf> tank_sensor: DIAG CIN1=21820 fF (±8, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25736 fF (±37, DAC 6)
+21:37:55 TANK [00:29:05.452,911] <inf> tank_sensor: DIAG CIN1=21811 fF (±23, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25730 fF (±30, DAC 6)
+21:37:56 GAS GasBee-A v=1 brutto_g=20870 akku=4099 seq=208 flags=0f
+21:38:00 TANK [00:29:10.452,972] <inf> tank_sensor: DIAG CIN1=21806 fF (±29, DAC 3)  CIN2=3208 fF (±3, DAC 0)  CIN3=25747 fF (±20, DAC 6)
+21:38:02 GAS GasBee-A v=1 brutto_g=20840 akku=4099 seq=209 flags=0f
+21:38:05 TANK [00:29:15.452,972] <inf> tank_sensor: DIAG CIN1=21821 fF (±18, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25731 fF (±27, DAC 6)
+21:38:10 TANK [00:29:20.452,941] <inf> tank_sensor: DIAG CIN1=21806 fF (±36, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25737 fF (±17, DAC 6)
+21:38:12 GAS GasBee-A v=1 brutto_g=20760 akku=4101 seq=211 flags=0f
+21:38:15 TANK [00:29:25.452,941] <inf> tank_sensor: DIAG CIN1=21814 fF (±17, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25751 fF (±21, DAC 6)
+21:38:20 TANK [00:29:30.452,972] <inf> tank_sensor: DIAG CIN1=21817 fF (±21, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25729 fF (±38, DAC 6)
+21:38:25 TANK [00:29:35.452,972] <inf> tank_sensor: DIAG CIN1=21817 fF (±18, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25742 fF (±34, DAC 6)
+21:38:30 TANK [00:29:40.452,972] <inf> tank_sensor: DIAG CIN1=21821 fF (±32, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25740 fF (±33, DAC 6)
+21:38:32 GAS GasBee-A v=1 brutto_g=20790 akku=4101 seq=215 flags=0f
+21:38:35 TANK [00:29:45.453,002] <inf> tank_sensor: DIAG CIN1=21807 fF (±18, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25733 fF (±19, DAC 6)
+21:38:40 GAS GasBee-B v=1 brutto_g=14710 akku=3959 seq=34 flags=05
+21:38:40 TANK [00:29:50.452,880] <inf> tank_sensor: DIAG CIN1=21814 fF (±21, DAC 3)  CIN2=3207 fF (±3, DAC 0)  CIN3=25734 fF (±29, DAC 6)
+21:38:45 TANK [00:29:55.452,972] <inf> tank_sensor: DIAG CIN1=21808 fF (±16, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25735 fF (±41, DAC 6)
+21:38:50 TANK [00:30:00.452,972] <inf> tank_sensor: DIAG CIN1=21818 fF (±26, DAC 3)  CIN2=3208 fF (±1, DAC 0)  CIN3=25736 fF (±26, DAC 6)
+21:38:52 GAS GasBee-A v=1 brutto_g=20670 akku=4093 seq=219 flags=0f
+21:38:55 TANK [00:30:05.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±23, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25738 fF (±36, DAC 6)
+21:38:56 GAS GasBee-A v=1 brutto_g=20660 akku=4103 seq=220 flags=0f
+21:39:00 TANK [00:30:10.453,002] <inf> tank_sensor: DIAG CIN1=21808 fF (±24, DAC 3)  CIN2=3208 fF (±3, DAC 0)  CIN3=25741 fF (±18, DAC 6)
+21:39:05 TANK [00:30:15.452,972] <inf> tank_sensor: DIAG CIN1=21807 fF (±12, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25736 fF (±21, DAC 6)
+21:39:09 GAS GasBee-A v=1 brutto_g=20620 akku=4103 seq=223 flags=0f
+21:39:10 TANK [00:30:20.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±20, DAC 3)  CIN2=3208 fF (±1, DAC 0)  CIN3=25737 fF (±18, DAC 6)
+21:39:13 GAS GasBee-A v=1 brutto_g=20610 akku=4101 seq=224 flags=0f
+21:39:15 TANK [00:30:25.452,972] <inf> tank_sensor: DIAG CIN1=21804 fF (±13, DAC 3)  CIN2=3207 fF (±2, DAC 0)  CIN3=25725 fF (±26, DAC 6)
+21:39:20 TANK [00:30:30.452,972] <inf> tank_sensor: DIAG CIN1=21818 fF (±15, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25739 fF (±30, DAC 6)
+21:39:23 GAS GasBee-A v=1 brutto_g=20580 akku=4105 seq=226 flags=0f
+21:39:25 TANK [00:30:35.452,972] <inf> tank_sensor: DIAG CIN1=21815 fF (±27, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25743 fF (±18, DAC 6)
+21:39:30 GAS GasBee-A v=1 brutto_g=20560 akku=4094 seq=227 flags=0f
+21:39:30 TANK [00:30:40.452,972] <inf> tank_sensor: DIAG CIN1=21813 fF (±22, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25734 fF (±22, DAC 6)
+21:39:35 TANK [00:30:45.452,972] <inf> tank_sensor: DIAG CIN1=21812 fF (±23, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25745 fF (±19, DAC 6)
+21:39:40 TANK [00:30:50.452,972] <inf> tank_sensor: DIAG CIN1=21817 fF (±17, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25740 fF (±33, DAC 6)
+21:39:45 TANK [00:30:55.452,972] <inf> tank_sensor: DIAG CIN1=21815 fF (±22, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25748 fF (±19, DAC 6)
+21:39:46 GAS GasBee-A v=1 brutto_g=20520 akku=4095 seq=230 flags=0f
+21:39:50 GAS GasBee-A v=1 brutto_g=20510 akku=4106 seq=231 flags=0f
+21:39:50 TANK [00:31:00.452,972] <inf> tank_sensor: DIAG CIN1=21807 fF (±13, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25734 fF (±32, DAC 6)
+21:39:55 TANK [00:31:05.452,972] <inf> tank_sensor: DIAG CIN1=21809 fF (±20, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25739 fF (±34, DAC 6)
+21:40:00 TANK [00:31:10.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±21, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25737 fF (±32, DAC 6)
+21:40:05 TANK [00:31:15.452,972] <inf> tank_sensor: DIAG CIN1=21812 fF (±17, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25741 fF (±27, DAC 6)
+21:40:09 GAS GasBee-A v=1 brutto_g=20460 akku=4097 seq=235 flags=0f
+21:40:10 TANK [00:31:20.452,972] <inf> tank_sensor: DIAG CIN1=21812 fF (±24, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25740 fF (±17, DAC 6)
+21:40:15 TANK [00:31:25.452,972] <inf> tank_sensor: DIAG CIN1=21817 fF (±17, DAC 3)  CIN2=3208 fF (±3, DAC 0)  CIN3=25731 fF (±29, DAC 6)
+21:40:20 TANK [00:31:30.452,972] <inf> tank_sensor: DIAG CIN1=21823 fF (±17, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25734 fF (±11, DAC 6)
+21:40:23 GAS GasBee-A v=1 brutto_g=20420 akku=4106 seq=238 flags=0f
+21:40:25 TANK [00:31:35.452,972] <inf> tank_sensor: DIAG CIN1=21808 fF (±11, DAC 3)  CIN2=3208 fF (±1, DAC 0)  CIN3=25749 fF (±27, DAC 6)
+21:40:30 TANK [00:31:40.452,972] <inf> tank_sensor: DIAG CIN1=21817 fF (±17, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25734 fF (±19, DAC 6)
+21:40:31 GAS GasBee-A v=1 brutto_g=20410 akku=4103 seq=239 flags=0f
+21:40:35 TANK [00:31:45.452,972] <inf> tank_sensor: DIAG CIN1=21812 fF (±21, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25747 fF (±17, DAC 6)
+21:40:36 GAS GasBee-A v=1 brutto_g=20390 akku=4108 seq=240 flags=0f
+21:40:40 TANK [00:31:50.452,972] <inf> tank_sensor: DIAG CIN1=21808 fF (±18, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25743 fF (±23, DAC 6)
+21:40:43 GAS GasBee-A v=1 brutto_g=20370 akku=4106 seq=242 flags=0f
+21:40:45 TANK [00:31:55.452,972] <inf> tank_sensor: DIAG CIN1=21813 fF (±28, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25741 fF (±19, DAC 6)
+21:40:50 TANK [00:32:00.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±10, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25754 fF (±33, DAC 6)
+21:40:55 TANK [00:32:05.452,972] <inf> tank_sensor: DIAG CIN1=21812 fF (±19, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25743 fF (±24, DAC 6)
+21:41:00 TANK [00:32:10.452,972] <inf> tank_sensor: DIAG CIN1=21816 fF (±23, DAC 3)  CIN2=3208 fF (±1, DAC 0)  CIN3=25737 fF (±31, DAC 6)
+21:41:01 GAS GasBee-A v=1 brutto_g=20330 akku=4107 seq=245 flags=0f
+21:41:05 TANK [00:32:15.452,972] <inf> tank_sensor: DIAG CIN1=21813 fF (±14, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25743 fF (±12, DAC 6)
+21:41:10 TANK [00:32:20.453,002] <inf> tank_sensor: DIAG CIN1=21812 fF (±21, DAC 3)  CIN2=3209 fF (±1, DAC 0)  CIN3=25743 fF (±30, DAC 6)
+21:41:11 GAS GasBee-A v=1 brutto_g=20310 akku=4107 seq=247 flags=0f
+21:41:15 TANK [00:32:25.452,972] <inf> tank_sensor: DIAG CIN1=21818 fF (±13, DAC 3)  CIN2=3208 fF (±3, DAC 0)  CIN3=25740 fF (±39, DAC 6)
+21:41:20 TANK [00:32:30.453,094] <inf> tank_sensor: DIAG CIN1=21814 fF (±12, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25739 fF (±31, DAC 6)
+21:41:21 GAS GasBee-A v=1 brutto_g=20280 akku=4108 seq=249 flags=0f
+21:41:25 TANK [00:32:35.452,972] <inf> tank_sensor: DIAG CIN1=21825 fF (±19, DAC 3)  CIN2=3208 fF (±3, DAC 0)  CIN3=25737 fF (±24, DAC 6)
+21:41:30 TANK [00:32:40.452,972] <inf> tank_sensor: DIAG CIN1=21818 fF (±16, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25737 fF (±23, DAC 6)
+21:41:35 TANK [00:32:45.452,972] <inf> tank_sensor: DIAG CIN1=21809 fF (±33, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25735 fF (±35, DAC 6)
+21:41:40 TANK [00:32:50.452,941] <inf> tank_sensor: DIAG CIN1=21813 fF (±16, DAC 3)  CIN2=3209 fF (±1, DAC 0)  CIN3=25745 fF (±17, DAC 6)
+21:41:45 TANK [00:32:55.452,972] <inf> tank_sensor: DIAG CIN1=21820 fF (±25, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25740 fF (±36, DAC 6)
+21:41:50 TANK [00:33:00.452,972] <inf> tank_sensor: DIAG CIN1=21815 fF (±23, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25729 fF (±34, DAC 6)
+21:41:52 GAS GasBee-A v=1 brutto_g=20200 akku=4110 seq=255 flags=0f
+21:41:55 TANK [00:33:05.452,972] <inf> tank_sensor: DIAG CIN1=21815 fF (±20, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25740 fF (±29, DAC 6)
+21:42:00 TANK [00:33:10.452,941] <inf> tank_sensor: DIAG CIN1=21808 fF (±8, DAC 3)  CIN2=3207 fF (±2, DAC 0)  CIN3=25747 fF (±31, DAC 6)
+21:42:05 TANK [00:33:15.452,972] <inf> tank_sensor: DIAG CIN1=21825 fF (±29, DAC 3)  CIN2=3210 fF (±2, DAC 0)  CIN3=25733 fF (±31, DAC 6)
+21:42:10 TANK [00:33:20.453,063] <inf> tank_sensor: DIAG CIN1=21815 fF (±19, DAC 3)  CIN2=3208 fF (±1, DAC 0)  CIN3=25751 fF (±20, DAC 6)
+21:42:15 TANK [00:33:25.452,911] <inf> tank_sensor: DIAG CIN1=21820 fF (±36, DAC 3)  CIN2=3208 fF (±1, DAC 0)  CIN3=25733 fF (±19, DAC 6)
+21:42:16 GAS GasBee-A v=1 brutto_g=20140 akku=4112 seq=4 flags=0f
+21:42:18 GAS GasBee-A v=1 brutto_g=20130 akku=4111 seq=5 flags=0f
+21:42:20 TANK [00:33:30.452,941] <inf> tank_sensor: DIAG CIN1=21813 fF (±22, DAC 3)  CIN2=3208 fF (±1, DAC 0)  CIN3=25758 fF (±14, DAC 6)
+21:42:25 TANK [00:33:35.452,941] <inf> tank_sensor: DIAG CIN1=21822 fF (±12, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25743 fF (±28, DAC 6)
+21:42:29 GAS GasBee-A v=1 brutto_g=20100 akku=4112 seq=7 flags=0f
+21:42:30 TANK [00:33:40.452,972] <inf> tank_sensor: DIAG CIN1=21820 fF (±19, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25736 fF (±26, DAC 6)
+21:42:35 TANK [00:33:45.452,972] <inf> tank_sensor: DIAG CIN1=21819 fF (±11, DAC 3)  CIN2=3210 fF (±2, DAC 0)  CIN3=25742 fF (±21, DAC 6)
+21:42:39 GAS GasBee-A v=1 brutto_g=20080 akku=4111 seq=9 flags=0f
+21:42:40 TANK [00:33:50.452,972] <inf> tank_sensor: DIAG CIN1=21818 fF (±12, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25742 fF (±36, DAC 6)
+21:42:45 TANK [00:33:55.452,972] <inf> tank_sensor: DIAG CIN1=21819 fF (±12, DAC 3)  CIN2=3208 fF (±1, DAC 0)  CIN3=25747 fF (±30, DAC 6)
+21:42:50 TANK [00:34:00.452,972] <inf> tank_sensor: DIAG CIN1=21814 fF (±22, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25742 fF (±28, DAC 6)
+21:42:50 GAS GasBee-A v=1 brutto_g=20050 akku=4112 seq=11 flags=0f
+21:42:55 TANK [00:34:05.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±13, DAC 3)  CIN2=3208 fF (±3, DAC 0)  CIN3=25741 fF (±24, DAC 6)
+21:43:00 TANK [00:34:10.452,972] <inf> tank_sensor: DIAG CIN1=21817 fF (±21, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25731 fF (±11, DAC 6)
+21:43:00 GAS GasBee-A v=1 brutto_g=20030 akku=4114 seq=13 flags=0f
+21:43:05 TANK [00:34:15.452,972] <inf> tank_sensor: DIAG CIN1=21817 fF (±22, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25740 fF (±17, DAC 6)
+21:43:10 TANK [00:34:20.452,972] <inf> tank_sensor: DIAG CIN1=21812 fF (±28, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25735 fF (±24, DAC 6)
+21:43:14 GAS GasBee-A v=1 brutto_g=19990 akku=4119 seq=16 flags=0f
+21:43:15 TANK [00:34:25.452,972] <inf> tank_sensor: DIAG CIN1=21818 fF (±19, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25738 fF (±22, DAC 6)
+21:43:20 TANK [00:34:30.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±21, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25751 fF (±25, DAC 6)
+21:43:25 TANK [00:34:35.452,972] <inf> tank_sensor: DIAG CIN1=21818 fF (±15, DAC 3)  CIN2=3210 fF (±3, DAC 0)  CIN3=25725 fF (±20, DAC 6)
+21:43:30 TANK [00:34:40.452,972] <inf> tank_sensor: DIAG CIN1=21817 fF (±28, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25744 fF (±25, DAC 6)
+21:43:31 GAS GasBee-A v=1 brutto_g=19950 akku=4116 seq=19 flags=0f
+21:43:35 TANK [00:34:45.452,972] <inf> tank_sensor: DIAG CIN1=21816 fF (±21, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25734 fF (±20, DAC 6)
+21:43:38 GAS GasBee-A v=1 brutto_g=19930 akku=4119 seq=21 flags=0f
+21:43:40 TANK [00:34:50.452,972] <inf> tank_sensor: DIAG CIN1=21819 fF (±24, DAC 3)  CIN2=3210 fF (±3, DAC 0)  CIN3=25732 fF (±20, DAC 6)
+21:43:45 TANK [00:34:55.452,972] <inf> tank_sensor: DIAG CIN1=21824 fF (±21, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25739 fF (±42, DAC 6)
+21:43:50 TANK [00:35:00.452,972] <inf> tank_sensor: DIAG CIN1=21824 fF (±13, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25739 fF (±22, DAC 6)
+21:43:54 GAS GasBee-A v=1 brutto_g=19890 akku=4107 seq=24 flags=0f
+21:43:55 TANK [00:35:05.452,972] <inf> tank_sensor: DIAG CIN1=21817 fF (±18, DAC 3)  CIN2=3209 fF (±1, DAC 0)  CIN3=25734 fF (±15, DAC 6)
+21:44:00 TANK [00:35:10.452,972] <inf> tank_sensor: DIAG CIN1=21807 fF (±18, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25744 fF (±23, DAC 6)
+21:44:05 TANK [00:35:15.452,972] <inf> tank_sensor: DIAG CIN1=21816 fF (±32, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25723 fF (±35, DAC 6)
+21:44:10 TANK [00:35:20.452,972] <inf> tank_sensor: DIAG CIN1=21816 fF (±26, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25747 fF (±18, DAC 6)
+21:44:15 TANK [00:35:25.452,972] <inf> tank_sensor: DIAG CIN1=21819 fF (±13, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25742 fF (±31, DAC 6)
+21:44:20 TANK [00:35:30.452,972] <inf> tank_sensor: DIAG CIN1=21816 fF (±21, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25738 fF (±27, DAC 6)
+21:44:25 TANK [00:35:35.452,972] <inf> tank_sensor: DIAG CIN1=21809 fF (±21, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25742 fF (±32, DAC 6)
+21:44:30 TANK [00:35:40.452,911] <inf> tank_sensor: DIAG CIN1=21813 fF (±20, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25731 fF (±25, DAC 6)
+21:44:34 GAS GasBee-A v=1 brutto_g=19790 akku=4120 seq=32 flags=0f
+21:44:35 TANK [00:35:45.453,002] <inf> tank_sensor: DIAG CIN1=21819 fF (±21, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25739 fF (±21, DAC 6)
+21:44:38 GAS GasBee-A v=1 brutto_g=19780 akku=4118 seq=33 flags=0f
+21:44:40 TANK [00:35:50.453,002] <inf> tank_sensor: DIAG CIN1=21815 fF (±9, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25740 fF (±19, DAC 6)
+21:44:45 TANK [00:35:55.452,880] <inf> tank_sensor: DIAG CIN1=21816 fF (±14, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25749 fF (±23, DAC 6)
+21:44:50 TANK [00:36:00.452,972] <inf> tank_sensor: DIAG CIN1=21827 fF (±6, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25743 fF (±37, DAC 6)
+21:44:51 GAS GasBee-A v=1 brutto_g=19750 akku=4119 seq=35 flags=0f
+21:44:55 TANK [00:36:05.452,972] <inf> tank_sensor: DIAG CIN1=21822 fF (±22, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25740 fF (±34, DAC 6)
+21:45:00 TANK [00:36:10.452,972] <inf> tank_sensor: DIAG CIN1=21818 fF (±12, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25738 fF (±33, DAC 6)
+21:45:00 GAS GasBee-A v=1 brutto_g=19730 akku=4123 seq=37 flags=0f
+21:45:05 TANK [00:36:15.453,002] <inf> tank_sensor: DIAG CIN1=21815 fF (±15, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25742 fF (±19, DAC 6)
+21:45:10 TANK [00:36:20.452,972] <inf> tank_sensor: DIAG CIN1=21810 fF (±15, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25746 fF (±17, DAC 6)
+21:45:11 GAS GasBee-A v=1 brutto_g=19700 akku=4123 seq=39 flags=0f
+21:45:15 TANK [00:36:25.452,972] <inf> tank_sensor: DIAG CIN1=21820 fF (±16, DAC 3)  CIN2=3209 fF (±3, DAC 0)  CIN3=25743 fF (±14, DAC 6)
+21:45:20 TANK [00:36:30.453,002] <inf> tank_sensor: DIAG CIN1=21812 fF (±21, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25745 fF (±16, DAC 6)
+21:45:25 TANK [00:36:35.452,819] <inf> tank_sensor: DIAG CIN1=21805 fF (±8, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25722 fF (±26, DAC 6)
+21:45:26 GAS GasBee-A v=1 brutto_g=19670 akku=4121 seq=42 flags=0f
+21:45:30 TANK [00:36:40.452,972] <inf> tank_sensor: DIAG CIN1=21822 fF (±12, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25727 fF (±14, DAC 6)
+21:45:33 GAS GasBee-A v=1 brutto_g=19660 akku=4127 seq=43 flags=0f
+21:45:35 TANK [00:36:45.452,972] <inf> tank_sensor: DIAG CIN1=21806 fF (±24, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25722 fF (±13, DAC 6)
+21:45:40 TANK [00:36:50.452,972] <inf> tank_sensor: DIAG CIN1=21810 fF (±31, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25712 fF (±25, DAC 6)
+21:45:45 TANK [00:36:55.452,911] <inf> tank_sensor: DIAG CIN1=21817 fF (±10, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25718 fF (±20, DAC 6)
+21:45:48 GAS GasBee-A v=1 brutto_g=19610 akku=4124 seq=47 flags=0f
+21:45:50 TANK [00:37:00.452,972] <inf> tank_sensor: DIAG CIN1=21817 fF (±22, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25706 fF (±28, DAC 6)
+21:45:55 TANK [00:37:05.452,972] <inf> tank_sensor: DIAG CIN1=21812 fF (±8, DAC 3)  CIN2=3208 fF (±1, DAC 0)  CIN3=25689 fF (±17, DAC 6)
+21:46:00 TANK [00:37:10.452,972] <inf> tank_sensor: DIAG CIN1=21819 fF (±9, DAC 3)  CIN2=3209 fF (±2, DAC 0)  CIN3=25687 fF (±22, DAC 6)
+21:46:05 TANK [00:37:15.452,972] <inf> tank_sensor: DIAG CIN1=21805 fF (±7, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25670 fF (±25, DAC 6)
+21:46:07 GAS GasBee-A v=1 brutto_g=19570 akku=4124 seq=50 flags=0f
+21:46:10 TANK [00:37:20.452,972] <inf> tank_sensor: DIAG CIN1=21810 fF (±15, DAC 3)  CIN2=3209 fF (±1, DAC 0)  CIN3=25657 fF (±40, DAC 6)
+21:46:15 TANK [00:37:25.452,972] <inf> tank_sensor: DIAG CIN1=21809 fF (±10, DAC 3)  CIN2=3208 fF (±3, DAC 0)  CIN3=25646 fF (±20, DAC 6)
+21:46:20 TANK [00:37:30.452,972] <inf> tank_sensor: DIAG CIN1=21819 fF (±15, DAC 3)  CIN2=3208 fF (±3, DAC 0)  CIN3=25638 fF (±24, DAC 6)
+21:46:25 TANK [00:37:35.452,972] <inf> tank_sensor: DIAG CIN1=21815 fF (±33, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25619 fF (±25, DAC 6)
+21:46:30 TANK [00:37:40.452,972] <inf> tank_sensor: DIAG CIN1=21824 fF (±15, DAC 3)  CIN2=3207 fF (±2, DAC 0)  CIN3=25601 fF (±27, DAC 6)
+21:46:35 GAS GasBee-A v=1 brutto_g=19500 akku=4124 seq=56 flags=0f
+21:46:35 TANK [00:37:45.452,972] <inf> tank_sensor: DIAG CIN1=21808 fF (±18, DAC 3)  CIN2=3208 fF (±2, DAC 0)  CIN3=25595 fF (±27, DAC 6)
+21:46:39 GAS GasBee-A v=1 brutto_g=19490 akku=4128 seq=57 flags=0f
+21:46:40 TANK [00:37:50.452,972] <inf> tank_sensor: DIAG CIN1=21817 fF (±15, DAC 3)  CIN2=3207 fF (±1, DAC 0)  CIN3=25573 fF (±19, DAC 6)
+21:46:45 TANK [00:37:55.452,972] <inf> tank_sensor: DIAG CIN1=21808 fF (±19, DAC 3)  CIN2=3207 fF (±3, DAC 0)  CIN3=25540 fF (±23, DAC 6)
+21:46:49 GAS GasBee-A v=1 brutto_g=19460 akku=4127 seq=59 flags=0f
+21:46:50 TANK [00:38:00.452,972] <inf> tank_sensor: DIAG CIN1=21807 fF (±31, DAC 3)  CIN2=3207 fF (±3, DAC 0)  CIN3=25526 fF (±30, DAC 6)
+21:46:55 TANK [00:38:05.452,972] <inf> tank_sensor: DIAG CIN1=21815 fF (±11, DAC 3)  CIN2=3207 fF (±2, DAC 0)  CIN3=25508 fF (±37, DAC 6)
+21:47:00 TANK [00:38:10.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±20, DAC 3)  CIN2=3207 fF (±1, DAC 0)  CIN3=25469 fF (±19, DAC 6)
+21:47:02 GAS GasBee-A v=1 brutto_g=19440 akku=4128 seq=61 flags=0f
+21:47:05 TANK [00:38:15.452,972] <inf> tank_sensor: DIAG CIN1=21807 fF (±9, DAC 3)  CIN2=3207 fF (±2, DAC 0)  CIN3=25447 fF (±7, DAC 6)
+21:47:09 GAS GasBee-A v=1 brutto_g=19420 akku=4128 seq=63 flags=0f
+21:47:10 TANK [00:38:20.452,972] <inf> tank_sensor: DIAG CIN1=21807 fF (±23, DAC 3)  CIN2=3206 fF (±3, DAC 0)  CIN3=25428 fF (±14, DAC 6)
+21:47:15 TANK [00:38:25.452,972] <inf> tank_sensor: DIAG CIN1=21808 fF (±17, DAC 3)  CIN2=3206 fF (±2, DAC 0)  CIN3=25402 fF (±18, DAC 6)
+21:47:18 GAS GasBee-A v=1 brutto_g=19400 akku=4127 seq=64 flags=0f
+21:47:20 TANK [00:38:30.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±14, DAC 3)  CIN2=3206 fF (±2, DAC 0)  CIN3=25363 fF (±25, DAC 6)
+21:47:21 GAS GasBee-A v=1 brutto_g=19390 akku=4131 seq=65 flags=0f
+21:47:25 TANK [00:38:35.452,972] <inf> tank_sensor: DIAG CIN1=21797 fF (±18, DAC 3)  CIN2=3205 fF (±2, DAC 0)  CIN3=25336 fF (±20, DAC 6)
+21:47:30 TANK [00:38:40.452,972] <inf> tank_sensor: DIAG CIN1=21811 fF (±25, DAC 3)  CIN2=3206 fF (±3, DAC 0)  CIN3=25301 fF (±13, DAC 6)
+21:47:35 TANK [00:38:45.452,972] <inf> tank_sensor: DIAG CIN1=21810 fF (±18, DAC 3)  CIN2=3205 fF (±2, DAC 0)  CIN3=25265 fF (±17, DAC 6)
+21:47:40 TANK [00:38:50.432,067] <inf> tank_sensor: DIAG CIN1=21812 fF (±15, DAC 3)  CIN2=3205 fF (±2, DAC 0)  CIN3=25209 fF (±28, DAC 3, ANSCHLAG)
+21:47:41 GAS GasBee-A v=1 brutto_g=19340 akku=4129 seq=69 flags=0f
+21:47:45 TANK [00:38:55.432,067] <inf> tank_sensor: DIAG CIN1=21810 fF (±21, DAC 3)  CIN2=3205 fF (±3, DAC 0)  CIN3=25176 fF (±23, DAC 3)
+21:47:50 TANK [00:39:00.432,067] <inf> tank_sensor: DIAG CIN1=21803 fF (±18, DAC 3)  CIN2=3204 fF (±2, DAC 0)  CIN3=25145 fF (±25, DAC 3)
+21:47:54 GAS GasBee-A v=1 brutto_g=19310 akku=4128 seq=72 flags=0f
+21:47:55 TANK [00:39:05.432,067] <inf> tank_sensor: DIAG CIN1=21801 fF (±21, DAC 3)  CIN2=3205 fF (±2, DAC 0)  CIN3=25108 fF (±18, DAC 3)
+21:48:00 TANK [00:39:10.432,067] <inf> tank_sensor: DIAG CIN1=21802 fF (±19, DAC 3)  CIN2=3204 fF (±2, DAC 0)  CIN3=25065 fF (±9, DAC 3)
+21:48:05 TANK [00:39:15.432,128] <inf> tank_sensor: DIAG CIN1=21804 fF (±19, DAC 3)  CIN2=3204 fF (±2, DAC 0)  CIN3=25035 fF (±7, DAC 3)
+21:48:07 GAS GasBee-A v=1 brutto_g=19280 akku=4127 seq=74 flags=0f
+21:48:10 TANK [00:39:20.432,067] <inf> tank_sensor: DIAG CIN1=21799 fF (±19, DAC 3)  CIN2=3203 fF (±3, DAC 0)  CIN3=24999 fF (±21, DAC 3)
+21:48:13 GAS GasBee-A v=1 brutto_g=19260 akku=4133 seq=76 flags=0f
+21:48:15 TANK [00:39:25.432,067] <inf> tank_sensor: DIAG CIN1=21798 fF (±10, DAC 3)  CIN2=3203 fF (±2, DAC 0)  CIN3=24980 fF (±13, DAC 3)
+21:48:20 TANK [00:39:30.432,006] <inf> tank_sensor: DIAG CIN1=21810 fF (±26, DAC 3)  CIN2=3202 fF (±3, DAC 0)  CIN3=24940 fF (±9, DAC 3)
+21:48:25 TANK [00:39:35.431,976] <inf> tank_sensor: DIAG CIN1=21806 fF (±13, DAC 3)  CIN2=3202 fF (±1, DAC 0)  CIN3=24898 fF (±21, DAC 3)
+21:48:30 TANK [00:39:40.432,037] <inf> tank_sensor: DIAG CIN1=21804 fF (±16, DAC 3)  CIN2=3202 fF (±2, DAC 0)  CIN3=24861 fF (±10, DAC 3)
+21:48:35 TANK [00:39:45.432,006] <inf> tank_sensor: DIAG CIN1=21792 fF (±12, DAC 3)  CIN2=3202 fF (±1, DAC 0)  CIN3=24820 fF (±13, DAC 3)
+21:48:40 TANK [00:39:50.431,945] <inf> tank_sensor: DIAG CIN1=21794 fF (±16, DAC 3)  CIN2=3201 fF (±2, DAC 0)  CIN3=24790 fF (±17, DAC 3)
+21:48:40 GAS GasBee-A v=1 brutto_g=19200 akku=4132 seq=81 flags=0f
+21:48:41 GAS GasBee-B v=1 brutto_g=14710 akku=3958 seq=36 flags=05
+21:48:45 TANK [00:39:55.432,067] <inf> tank_sensor: DIAG CIN1=21801 fF (±13, DAC 3)  CIN2=3202 fF (±1, DAC 0)  CIN3=24749 fF (±16, DAC 3)
+21:48:50 TANK [00:40:00.432,067] <inf> tank_sensor: DIAG CIN1=21790 fF (±19, DAC 3)  CIN2=3201 fF (±2, DAC 0)  CIN3=24694 fF (±16, DAC 3)
+21:48:53 GAS GasBee-A v=1 brutto_g=19170 akku=4132 seq=84 flags=0f
+21:48:55 TANK [00:40:05.432,067] <inf> tank_sensor: DIAG CIN1=21794 fF (±14, DAC 3)  CIN2=3201 fF (±2, DAC 0)  CIN3=24662 fF (±19, DAC 3)
+21:49:00 TANK [00:40:10.432,067] <inf> tank_sensor: DIAG CIN1=21802 fF (±17, DAC 3)  CIN2=3201 fF (±3, DAC 0)  CIN3=24600 fF (±28, DAC 3)
+21:49:05 TANK [00:40:15.432,067] <inf> tank_sensor: DIAG CIN1=21790 fF (±14, DAC 3)  CIN2=3201 fF (±2, DAC 0)  CIN3=24567 fF (±18, DAC 3)
+21:49:10 TANK [00:40:20.432,067] <inf> tank_sensor: DIAG CIN1=21795 fF (±16, DAC 3)  CIN2=3200 fF (±2, DAC 0)  CIN3=24507 fF (±17, DAC 3)
+21:49:15 TANK [00:40:25.432,006] <inf> tank_sensor: DIAG CIN1=21793 fF (±16, DAC 3)  CIN2=3199 fF (±2, DAC 0)  CIN3=24471 fF (±20, DAC 3)
+21:49:17 GAS GasBee-A v=1 brutto_g=19120 akku=4133 seq=88 flags=0f
+21:49:20 TANK [00:40:30.431,945] <inf> tank_sensor: DIAG CIN1=21791 fF (±18, DAC 3)  CIN2=3199 fF (±2, DAC 0)  CIN3=24418 fF (±20, DAC 3)
+21:49:25 TANK [00:40:35.432,067] <inf> tank_sensor: DIAG CIN1=21794 fF (±22, DAC 3)  CIN2=3199 fF (±2, DAC 0)  CIN3=24369 fF (±23, DAC 3)
+21:49:28 GAS GasBee-A v=1 brutto_g=19080 akku=4134 seq=91 flags=0f
+21:49:30 TANK [00:40:40.432,067] <inf> tank_sensor: DIAG CIN1=21789 fF (±21, DAC 3)  CIN2=3198 fF (±3, DAC 0)  CIN3=24329 fF (±14, DAC 3)
+21:49:35 TANK [00:40:45.432,067] <inf> tank_sensor: DIAG CIN1=21786 fF (±21, DAC 3)  CIN2=3198 fF (±3, DAC 0)  CIN3=24272 fF (±15, DAC 3)
+21:49:39 GAS GasBee-A v=1 brutto_g=19060 akku=4132 seq=93 flags=0f
+21:49:40 TANK [00:40:50.432,067] <inf> tank_sensor: DIAG CIN1=21793 fF (±19, DAC 3)  CIN2=3197 fF (±2, DAC 0)  CIN3=24228 fF (±17, DAC 3)
+21:49:45 TANK [00:40:55.432,067] <inf> tank_sensor: DIAG CIN1=21795 fF (±19, DAC 3)  CIN2=3198 fF (±2, DAC 0)  CIN3=24184 fF (±17, DAC 3)
+21:49:50 TANK [00:41:00.432,067] <inf> tank_sensor: DIAG CIN1=21792 fF (±14, DAC 3)  CIN2=3196 fF (±3, DAC 0)  CIN3=24127 fF (±29, DAC 3)
+21:49:55 TANK [00:41:05.432,067] <inf> tank_sensor: DIAG CIN1=21788 fF (±18, DAC 3)  CIN2=3196 fF (±2, DAC 0)  CIN3=24095 fF (±11, DAC 3)
+21:50:00 TANK [00:41:10.432,067] <inf> tank_sensor: DIAG CIN1=21782 fF (±24, DAC 3)  CIN2=3196 fF (±2, DAC 0)  CIN3=24047 fF (±19, DAC 3)
+21:50:05 TANK [00:41:15.432,067] <inf> tank_sensor: DIAG CIN1=21773 fF (±12, DAC 3)  CIN2=3195 fF (±2, DAC 0)  CIN3=23995 fF (±14, DAC 3)
+21:50:08 GAS GasBee-A v=1 brutto_g=18990 akku=4136 seq=99 flags=0f
+21:50:10 TANK [00:41:20.432,067] <inf> tank_sensor: DIAG CIN1=21767 fF (±17, DAC 3)  CIN2=3195 fF (±2, DAC 0)  CIN3=23941 fF (±14, DAC 3)
+21:50:13 GAS GasBee-A v=1 brutto_g=18980 akku=4138 seq=100 flags=0f
+21:50:15 TANK [00:41:25.432,067] <inf> tank_sensor: DIAG CIN1=21779 fF (±22, DAC 3)  CIN2=3195 fF (±1, DAC 0)  CIN3=23910 fF (±24, DAC 3)
+21:50:20 TANK [00:41:30.432,067] <inf> tank_sensor: DIAG CIN1=21780 fF (±16, DAC 3)  CIN2=3194 fF (±2, DAC 0)  CIN3=23854 fF (±16, DAC 3)
+21:50:25 TANK [00:41:35.432,067] <inf> tank_sensor: DIAG CIN1=21789 fF (±9, DAC 3)  CIN2=3194 fF (±1, DAC 0)  CIN3=23790 fF (±17, DAC 3)
+21:50:30 TANK [00:41:40.432,067] <inf> tank_sensor: DIAG CIN1=21775 fF (±9, DAC 3)  CIN2=3194 fF (±2, DAC 0)  CIN3=23741 fF (±20, DAC 3)
+21:50:35 GAS GasBee-A v=1 brutto_g=18940 akku=4140 seq=104 flags=0f
+21:50:35 TANK [00:41:45.432,067] <inf> tank_sensor: DIAG CIN1=21779 fF (±16, DAC 3)  CIN2=3193 fF (±3, DAC 0)  CIN3=23690 fF (±25, DAC 3)
+21:50:40 TANK [00:41:50.432,067] <inf> tank_sensor: DIAG CIN1=21781 fF (±14, DAC 3)  CIN2=3192 fF (±3, DAC 0)  CIN3=23627 fF (±21, DAC 3)
+21:50:45 TANK [00:41:55.432,067] <inf> tank_sensor: DIAG CIN1=21770 fF (±20, DAC 3)  CIN2=3192 fF (±3, DAC 0)  CIN3=23568 fF (±7, DAC 3)
+21:50:50 TANK [00:42:00.432,067] <inf> tank_sensor: DIAG CIN1=21764 fF (±17, DAC 3)  CIN2=3192 fF (±2, DAC 0)  CIN3=23522 fF (±22, DAC 3)
+21:50:52 GAS GasBee-A v=1 brutto_g=18900 akku=4131 seq=107 flags=0f
+21:50:55 TANK [00:42:05.432,067] <inf> tank_sensor: DIAG CIN1=21774 fF (±16, DAC 3)  CIN2=3191 fF (±1, DAC 0)  CIN3=23461 fF (±16, DAC 3)
+21:50:57 GAS GasBee-A v=1 brutto_g=18890 akku=4142 seq=108 flags=0f
+21:51:00 TANK [00:42:10.432,067] <inf> tank_sensor: DIAG CIN1=21766 fF (±14, DAC 3)  CIN2=3190 fF (±2, DAC 0)  CIN3=23406 fF (±24, DAC 3)
+21:51:05 TANK [00:42:15.432,067] <inf> tank_sensor: DIAG CIN1=21776 fF (±10, DAC 3)  CIN2=3190 fF (±1, DAC 0)  CIN3=23366 fF (±16, DAC 3)
+21:51:10 TANK [00:42:20.432,067] <inf> tank_sensor: DIAG CIN1=21768 fF (±20, DAC 3)  CIN2=3190 fF (±2, DAC 0)  CIN3=23307 fF (±11, DAC 3)
+21:51:15 TANK [00:42:25.432,067] <inf> tank_sensor: DIAG CIN1=21776 fF (±17, DAC 3)  CIN2=3189 fF (±2, DAC 0)  CIN3=23255 fF (±29, DAC 3)
+21:51:16 GAS GasBee-A v=1 brutto_g=18850 akku=4142 seq=112 flags=0f
+21:51:20 TANK [00:42:30.432,067] <inf> tank_sensor: DIAG CIN1=21766 fF (±4, DAC 3)  CIN2=3189 fF (±2, DAC 0)  CIN3=23213 fF (±18, DAC 3)
+21:51:25 TANK [00:42:35.432,067] <inf> tank_sensor: DIAG CIN1=21763 fF (±22, DAC 3)  CIN2=3189 fF (±2, DAC 0)  CIN3=23169 fF (±18, DAC 3)
+21:51:29 GAS GasBee-A v=1 brutto_g=18810 akku=4142 seq=115 flags=0f
+21:51:30 TANK [00:42:40.432,067] <inf> tank_sensor: DIAG CIN1=21769 fF (±13, DAC 3)  CIN2=3188 fF (±3, DAC 0)  CIN3=23106 fF (±10, DAC 3)
+21:51:35 TANK [00:42:45.432,067] <inf> tank_sensor: DIAG CIN1=21763 fF (±15, DAC 3)  CIN2=3188 fF (±2, DAC 0)  CIN3=23059 fF (±23, DAC 3)
+21:51:40 TANK [00:42:50.432,067] <inf> tank_sensor: DIAG CIN1=21767 fF (±12, DAC 3)  CIN2=3187 fF (±2, DAC 0)  CIN3=23008 fF (±24, DAC 3)
+21:51:45 TANK [00:42:55.432,067] <inf> tank_sensor: DIAG CIN1=21768 fF (±21, DAC 3)  CIN2=3187 fF (±2, DAC 0)  CIN3=22964 fF (±13, DAC 3)
+21:51:46 GAS GasBee-A v=1 brutto_g=18780 akku=4140 seq=118 flags=0f
+21:51:50 TANK [00:43:00.432,067] <inf> tank_sensor: DIAG CIN1=21770 fF (±19, DAC 3)  CIN2=3186 fF (±2, DAC 0)  CIN3=22916 fF (±15, DAC 3)
+21:51:55 TANK [00:43:05.432,006] <inf> tank_sensor: DIAG CIN1=21759 fF (±19, DAC 3)  CIN2=3186 fF (±1, DAC 0)  CIN3=22870 fF (±20, DAC 3)
+21:52:00 TANK [00:43:10.432,067] <inf> tank_sensor: DIAG CIN1=21755 fF (±17, DAC 3)  CIN2=3185 fF (±2, DAC 0)  CIN3=22828 fF (±14, DAC 3)
+21:52:05 TANK [00:43:15.432,128] <inf> tank_sensor: DIAG CIN1=21758 fF (±14, DAC 3)  CIN2=3186 fF (±2, DAC 0)  CIN3=22788 fF (±9, DAC 3)
+21:52:06 GAS GasBee-A v=1 brutto_g=18730 akku=4141 seq=122 flags=0f
+21:52:10 TANK [00:43:20.432,067] <inf> tank_sensor: DIAG CIN1=21762 fF (±17, DAC 3)  CIN2=3185 fF (±3, DAC 0)  CIN3=22723 fF (±21, DAC 3)
+21:52:15 TANK [00:43:25.432,067] <inf> tank_sensor: DIAG CIN1=21762 fF (±20, DAC 3)  CIN2=3185 fF (±2, DAC 0)  CIN3=22681 fF (±10, DAC 3)
+21:52:20 TANK [00:43:30.432,037] <inf> tank_sensor: DIAG CIN1=21757 fF (±9, DAC 3)  CIN2=3184 fF (±2, DAC 0)  CIN3=22628 fF (±19, DAC 3)
+21:52:23 GAS GasBee-A v=1 brutto_g=18690 akku=4145 seq=126 flags=0f
+21:52:25 TANK [00:43:35.432,067] <inf> tank_sensor: DIAG CIN1=21760 fF (±20, DAC 3)  CIN2=3183 fF (±2, DAC 0)  CIN3=22582 fF (±28, DAC 3)
+21:52:30 TANK [00:43:40.432,067] <inf> tank_sensor: DIAG CIN1=21766 fF (±21, DAC 3)  CIN2=3183 fF (±3, DAC 0)  CIN3=22542 fF (±17, DAC 3)
+21:52:35 TANK [00:43:45.432,067] <inf> tank_sensor: DIAG CIN1=21750 fF (±16, DAC 3)  CIN2=3182 fF (±2, DAC 0)  CIN3=22483 fF (±12, DAC 3)
+21:52:39 GAS GasBee-A v=1 brutto_g=18660 akku=4146 seq=129 flags=0f
+21:52:40 TANK [00:43:50.432,067] <inf> tank_sensor: DIAG CIN1=21755 fF (±20, DAC 3)  CIN2=3182 fF (±2, DAC 0)  CIN3=22452 fF (±13, DAC 3)
+21:52:45 TANK [00:43:55.432,067] <inf> tank_sensor: DIAG CIN1=21752 fF (±22, DAC 3)  CIN2=3182 fF (±2, DAC 0)  CIN3=22393 fF (±15, DAC 3)
+21:52:50 TANK [00:44:00.432,067] <inf> tank_sensor: DIAG CIN1=21747 fF (±19, DAC 3)  CIN2=3181 fF (±2, DAC 0)  CIN3=22347 fF (±20, DAC 3)
+21:52:55 TANK [00:44:05.432,067] <inf> tank_sensor: DIAG CIN1=21750 fF (±16, DAC 3)  CIN2=3181 fF (±3, DAC 0)  CIN3=22291 fF (±17, DAC 3)
+21:53:00 TANK [00:44:10.432,067] <inf> tank_sensor: DIAG CIN1=21758 fF (±12, DAC 3)  CIN2=3180 fF (±2, DAC 0)  CIN3=22248 fF (±19, DAC 3)
+21:53:01 GAS GasBee-A v=1 brutto_g=18610 akku=4146 seq=133 flags=0f
+21:53:05 TANK [00:44:15.432,067] <inf> tank_sensor: DIAG CIN1=21755 fF (±12, DAC 3)  CIN2=3181 fF (±2, DAC 0)  CIN3=22186 fF (±20, DAC 3)
+21:53:10 TANK [00:44:20.432,067] <inf> tank_sensor: DIAG CIN1=21746 fF (±18, DAC 3)  CIN2=3180 fF (±1, DAC 0)  CIN3=22137 fF (±18, DAC 3)
+21:53:15 TANK [00:44:25.432,067] <inf> tank_sensor: DIAG CIN1=21751 fF (±15, DAC 3)  CIN2=3178 fF (±3, DAC 0)  CIN3=22072 fF (±24, DAC 3)
+21:53:20 TANK [00:44:30.432,067] <inf> tank_sensor: DIAG CIN1=21751 fF (±18, DAC 3)  CIN2=3179 fF (±2, DAC 0)  CIN3=22022 fF (±18, DAC 3)
+21:53:25 TANK [00:44:35.432,067] <inf> tank_sensor: DIAG CIN1=21756 fF (±11, DAC 3)  CIN2=3178 fF (±2, DAC 0)  CIN3=21969 fF (±10, DAC 3)
+21:53:30 TANK [00:44:40.432,067] <inf> tank_sensor: DIAG CIN1=21749 fF (±6, DAC 3)  CIN2=3177 fF (±2, DAC 0)  CIN3=21909 fF (±8, DAC 3)
+21:53:35 GAS GasBee-A v=1 brutto_g=18530 akku=4153 seq=140 flags=0f
+21:53:35 TANK [00:44:45.432,067] <inf> tank_sensor: DIAG CIN1=21742 fF (±21, DAC 3)  CIN2=3177 fF (±1, DAC 0)  CIN3=21852 fF (±12, DAC 3)
+21:53:37 GAS GasBee-B v=1 brutto_g=14710 akku=3961 seq=37 flags=05
+21:53:40 TANK [00:44:50.432,067] <inf> tank_sensor: DIAG CIN1=21740 fF (±16, DAC 3)  CIN2=3177 fF (±2, DAC 0)  CIN3=21800 fF (±16, DAC 3)
+21:53:45 TANK [00:44:55.432,067] <inf> tank_sensor: DIAG CIN1=21742 fF (±15, DAC 3)  CIN2=3176 fF (±2, DAC 0)  CIN3=21735 fF (±13, DAC 3)
+21:53:50 TANK [00:45:00.432,067] <inf> tank_sensor: DIAG CIN1=21740 fF (±12, DAC 3)  CIN2=3177 fF (±2, DAC 0)  CIN3=21693 fF (±19, DAC 3)
+21:53:55 TANK [00:45:05.432,067] <inf> tank_sensor: DIAG CIN1=21740 fF (±8, DAC 3)  CIN2=3176 fF (±1, DAC 0)  CIN3=21637 fF (±16, DAC 3)
+21:53:59 GAS GasBee-A v=1 brutto_g=18490 akku=4153 seq=144 flags=0f
+21:54:00 TANK [00:45:10.432,067] <inf> tank_sensor: DIAG CIN1=21743 fF (±16, DAC 3)  CIN2=3175 fF (±1, DAC 0)  CIN3=21586 fF (±10, DAC 3)
+21:54:05 TANK [00:45:15.432,067] <inf> tank_sensor: DIAG CIN1=21744 fF (±19, DAC 3)  CIN2=3174 fF (±2, DAC 0)  CIN3=21523 fF (±23, DAC 3)
+21:54:10 TANK [00:45:20.432,067] <inf> tank_sensor: DIAG CIN1=21733 fF (±11, DAC 3)  CIN2=3173 fF (±2, DAC 0)  CIN3=21466 fF (±18, DAC 3)
+21:54:15 TANK [00:45:25.432,067] <inf> tank_sensor: DIAG CIN1=21730 fF (±12, DAC 3)  CIN2=3173 fF (±2, DAC 0)  CIN3=21395 fF (±21, DAC 3)
+21:54:20 TANK [00:45:30.432,067] <inf> tank_sensor: DIAG CIN1=21732 fF (±15, DAC 3)  CIN2=3172 fF (±2, DAC 0)  CIN3=21335 fF (±25, DAC 3)
+21:54:23 GAS GasBee-A v=1 brutto_g=18420 akku=4157 seq=150 flags=0f
+21:54:25 TANK [00:45:35.432,098] <inf> tank_sensor: DIAG CIN1=21728 fF (±14, DAC 3)  CIN2=3172 fF (±0, DAC 0)  CIN3=21275 fF (±17, DAC 3)
+21:54:30 TANK [00:45:40.432,067] <inf> tank_sensor: DIAG CIN1=21725 fF (±23, DAC 3)  CIN2=3171 fF (±2, DAC 0)  CIN3=21212 fF (±10, DAC 3)
+21:54:31 GAS GasBee-A v=1 brutto_g=18410 akku=4155 seq=151 flags=0f
+21:54:35 TANK [00:45:45.432,067] <inf> tank_sensor: DIAG CIN1=21722 fF (±15, DAC 3)  CIN2=3170 fF (±2, DAC 0)  CIN3=21155 fF (±12, DAC 3)
+21:54:40 GAS GasBee-A v=1 brutto_g=18390 akku=4153 seq=153 flags=0f
+21:54:40 TANK [00:45:50.432,067] <inf> tank_sensor: DIAG CIN1=21722 fF (±21, DAC 3)  CIN2=3170 fF (±1, DAC 0)  CIN3=21094 fF (±5, DAC 3)
+21:54:45 TANK [00:45:55.432,128] <inf> tank_sensor: DIAG CIN1=21727 fF (±14, DAC 3)  CIN2=3170 fF (±1, DAC 0)  CIN3=21046 fF (±13, DAC 3)
+21:54:50 TANK [00:46:00.432,067] <inf> tank_sensor: DIAG CIN1=21726 fF (±22, DAC 3)  CIN2=3170 fF (±3, DAC 0)  CIN3=20994 fF (±17, DAC 3)
+21:54:55 TANK [00:46:05.432,067] <inf> tank_sensor: DIAG CIN1=21719 fF (±18, DAC 3)  CIN2=3169 fF (±2, DAC 0)  CIN3=20945 fF (±17, DAC 3)
+21:54:58 GAS GasBee-A v=1 brutto_g=18350 akku=4159 seq=157 flags=0f
+21:55:00 TANK [00:46:10.432,067] <inf> tank_sensor: DIAG CIN1=21722 fF (±19, DAC 3)  CIN2=3169 fF (±2, DAC 0)  CIN3=20896 fF (±19, DAC 3)
+21:55:05 TANK [00:46:15.432,067] <inf> tank_sensor: DIAG CIN1=21723 fF (±14, DAC 3)  CIN2=3168 fF (±2, DAC 0)  CIN3=20843 fF (±14, DAC 3)
+21:55:10 TANK [00:46:20.432,067] <inf> tank_sensor: DIAG CIN1=21723 fF (±18, DAC 3)  CIN2=3167 fF (±2, DAC 0)  CIN3=20789 fF (±13, DAC 3)
+21:55:11 GAS GasBee-A v=1 brutto_g=18330 akku=4155 seq=159 flags=0f
+21:55:15 TANK [00:46:25.432,098] <inf> tank_sensor: DIAG CIN1=21721 fF (±14, DAC 3)  CIN2=3167 fF (±2, DAC 0)  CIN3=20723 fF (±16, DAC 3)
+21:55:20 TANK [00:46:30.432,006] <inf> tank_sensor: DIAG CIN1=21721 fF (±18, DAC 3)  CIN2=3166 fF (±3, DAC 0)  CIN3=20666 fF (±17, DAC 3)
+21:55:21 GAS GasBee-A v=1 brutto_g=18300 akku=4159 seq=161 flags=0f
+21:55:25 TANK [00:46:35.432,067] <inf> tank_sensor: DIAG CIN1=21714 fF (±15, DAC 3)  CIN2=3166 fF (±2, DAC 0)  CIN3=20604 fF (±10, DAC 3)
+21:55:30 TANK [00:46:40.432,067] <inf> tank_sensor: DIAG CIN1=21710 fF (±19, DAC 3)  CIN2=3165 fF (±1, DAC 0)  CIN3=20539 fF (±18, DAC 3)
+21:55:35 GAS GasBee-A v=1 brutto_g=18270 akku=4162 seq=164 flags=0f
+21:55:35 TANK [00:46:45.431,915] <inf> tank_sensor: DIAG CIN1=21713 fF (±24, DAC 3)  CIN2=3165 fF (±3, DAC 0)  CIN3=20478 fF (±16, DAC 3)
+21:55:38 GAS GasBee-A v=1 brutto_g=18260 akku=4159 seq=165 flags=0f
+21:55:40 TANK [00:46:50.432,037] <inf> tank_sensor: DIAG CIN1=21706 fF (±15, DAC 3)  CIN2=3164 fF (±1, DAC 0)  CIN3=20417 fF (±19, DAC 3)
+21:55:45 TANK [00:46:55.432,067] <inf> tank_sensor: DIAG CIN1=21719 fF (±20, DAC 3)  CIN2=3163 fF (±2, DAC 0)  CIN3=20362 fF (±12, DAC 3)
+21:55:49 GAS GasBee-A v=1 brutto_g=18240 akku=4159 seq=167 flags=0f
+21:55:50 TANK [00:47:00.432,067] <inf> tank_sensor: DIAG CIN1=21709 fF (±13, DAC 3)  CIN2=3163 fF (±2, DAC 0)  CIN3=20301 fF (±18, DAC 3)
+21:55:55 TANK [00:47:05.432,067] <inf> tank_sensor: DIAG CIN1=21706 fF (±23, DAC 3)  CIN2=3163 fF (±3, DAC 0)  CIN3=20243 fF (±12, DAC 3)
+21:56:00 TANK [00:47:10.432,067] <inf> tank_sensor: DIAG CIN1=21713 fF (±17, DAC 3)  CIN2=3162 fF (±1, DAC 0)  CIN3=20176 fF (±12, DAC 3)
+21:56:05 TANK [00:47:15.432,067] <inf> tank_sensor: DIAG CIN1=21709 fF (±29, DAC 3)  CIN2=3162 fF (±2, DAC 0)  CIN3=20119 fF (±11, DAC 3)
+21:56:09 GAS GasBee-A v=1 brutto_g=18200 akku=4162 seq=171 flags=0f
+21:56:10 TANK [00:47:20.432,067] <inf> tank_sensor: DIAG CIN1=21701 fF (±11, DAC 3)  CIN2=3161 fF (±2, DAC 0)  CIN3=20069 fF (±8, DAC 3)
+21:56:15 TANK [00:47:25.432,067] <inf> tank_sensor: DIAG CIN1=21708 fF (±20, DAC 3)  CIN2=3160 fF (±3, DAC 0)  CIN3=20013 fF (±16, DAC 3)
+21:56:20 TANK [00:47:30.432,067] <inf> tank_sensor: DIAG CIN1=21701 fF (±16, DAC 3)  CIN2=3159 fF (±1, DAC 0)  CIN3=19959 fF (±12, DAC 3)
+21:56:25 TANK [00:47:35.432,067] <inf> tank_sensor: DIAG CIN1=21698 fF (±19, DAC 3)  CIN2=3159 fF (±1, DAC 0)  CIN3=19901 fF (±11, DAC 3)
+21:56:29 GAS GasBee-A v=1 brutto_g=18150 akku=4159 seq=175 flags=0f
+21:56:30 TANK [00:47:40.432,067] <inf> tank_sensor: DIAG CIN1=21698 fF (±12, DAC 3)  CIN2=3158 fF (±2, DAC 0)  CIN3=19853 fF (±16, DAC 3)
+21:56:35 TANK [00:47:45.432,067] <inf> tank_sensor: DIAG CIN1=21691 fF (±16, DAC 3)  CIN2=3158 fF (±2, DAC 0)  CIN3=19796 fF (±14, DAC 3)
+21:56:40 TANK [00:47:50.432,067] <inf> tank_sensor: DIAG CIN1=21700 fF (±16, DAC 3)  CIN2=3158 fF (±3, DAC 0)  CIN3=19743 fF (±9, DAC 3)
+21:56:45 TANK [00:47:55.432,067] <inf> tank_sensor: DIAG CIN1=21696 fF (±18, DAC 3)  CIN2=3157 fF (±2, DAC 0)  CIN3=19682 fF (±18, DAC 3)
+21:56:48 GAS GasBee-A v=1 brutto_g=18110 akku=4164 seq=179 flags=0f
+21:56:50 TANK [00:48:00.432,067] <inf> tank_sensor: DIAG CIN1=21687 fF (±18, DAC 3)  CIN2=3156 fF (±2, DAC 0)  CIN3=19624 fF (±13, DAC 3)
+21:56:55 TANK [00:48:05.432,067] <inf> tank_sensor: DIAG CIN1=21700 fF (±16, DAC 3)  CIN2=3156 fF (±1, DAC 0)  CIN3=19564 fF (±10, DAC 3)
+21:56:58 GAS GasBee-A v=1 brutto_g=18090 akku=4163 seq=181 flags=0f
+21:57:00 TANK [00:48:10.432,067] <inf> tank_sensor: DIAG CIN1=21700 fF (±12, DAC 3)  CIN2=3155 fF (±2, DAC 0)  CIN3=19507 fF (±15, DAC 3)
+21:57:05 TANK [00:48:15.432,067] <inf> tank_sensor: DIAG CIN1=21693 fF (±17, DAC 3)  CIN2=3154 fF (±1, DAC 0)  CIN3=19448 fF (±14, DAC 3)
+21:57:10 TANK [00:48:20.432,067] <inf> tank_sensor: DIAG CIN1=21690 fF (±19, DAC 3)  CIN2=3153 fF (±2, DAC 0)  CIN3=19382 fF (±5, DAC 3)
+21:57:12 GAS GasBee-A v=1 brutto_g=18070 akku=4164 seq=183 flags=0f
+21:57:15 TANK [00:48:25.432,067] <inf> tank_sensor: DIAG CIN1=21692 fF (±17, DAC 3)  CIN2=3154 fF (±2, DAC 0)  CIN3=19327 fF (±15, DAC 3)
+21:57:20 TANK [00:48:30.432,067] <inf> tank_sensor: DIAG CIN1=21683 fF (±13, DAC 3)  CIN2=3153 fF (±3, DAC 0)  CIN3=19283 fF (±14, DAC 3)
+21:57:24 GAS GasBee-A v=1 brutto_g=18040 akku=4164 seq=186 flags=0f
+21:57:25 TANK [00:48:35.432,067] <inf> tank_sensor: DIAG CIN1=21686 fF (±18, DAC 3)  CIN2=3152 fF (±2, DAC 0)  CIN3=19243 fF (±6, DAC 3)
+21:57:30 TANK [00:48:40.432,067] <inf> tank_sensor: DIAG CIN1=21683 fF (±12, DAC 3)  CIN2=3151 fF (±2, DAC 0)  CIN3=19181 fF (±15, DAC 3)
+21:57:35 GAS GasBee-A v=1 brutto_g=18020 akku=4167 seq=188 flags=0f
+21:57:35 TANK [00:48:45.432,037] <inf> tank_sensor: DIAG CIN1=21678 fF (±14, DAC 3)  CIN2=3151 fF (±3, DAC 0)  CIN3=19128 fF (±8, DAC 3)
+21:57:40 TANK [00:48:50.432,037] <inf> tank_sensor: DIAG CIN1=21679 fF (±10, DAC 3)  CIN2=3150 fF (±2, DAC 0)  CIN3=19064 fF (±18, DAC 3)
+21:57:45 TANK [00:48:55.432,067] <inf> tank_sensor: DIAG CIN1=21678 fF (±14, DAC 3)  CIN2=3150 fF (±2, DAC 0)  CIN3=19033 fF (±6, DAC 3)
+21:57:50 TANK [00:49:00.432,128] <inf> tank_sensor: DIAG CIN1=21683 fF (±17, DAC 3)  CIN2=3150 fF (±1, DAC 0)  CIN3=18964 fF (±10, DAC 3)
+21:57:53 GAS GasBee-A v=1 brutto_g=17980 akku=4170 seq=192 flags=0f
+21:57:55 TANK [00:49:05.432,067] <inf> tank_sensor: DIAG CIN1=21676 fF (±7, DAC 3)  CIN2=3149 fF (±2, DAC 0)  CIN3=18918 fF (±10, DAC 3)
+21:58:00 TANK [00:49:10.432,067] <inf> tank_sensor: DIAG CIN1=21677 fF (±20, DAC 3)  CIN2=3149 fF (±2, DAC 0)  CIN3=18874 fF (±11, DAC 3)
+21:58:05 TANK [00:49:15.432,067] <inf> tank_sensor: DIAG CIN1=21675 fF (±15, DAC 3)  CIN2=3147 fF (±2, DAC 0)  CIN3=18817 fF (±15, DAC 3)
+21:58:10 TANK [00:49:20.432,067] <inf> tank_sensor: DIAG CIN1=21669 fF (±14, DAC 3)  CIN2=3147 fF (±2, DAC 0)  CIN3=18769 fF (±10, DAC 3)
+21:58:15 TANK [00:49:25.432,067] <inf> tank_sensor: DIAG CIN1=21671 fF (±16, DAC 3)  CIN2=3147 fF (±2, DAC 0)  CIN3=18705 fF (±16, DAC 3)
+21:58:20 TANK [00:49:30.432,067] <inf> tank_sensor: DIAG CIN1=21666 fF (±12, DAC 3)  CIN2=3146 fF (±2, DAC 0)  CIN3=18652 fF (±18, DAC 3)
+21:58:21 GAS GasBee-A v=1 brutto_g=17920 akku=4171 seq=197 flags=0f
+21:58:25 TANK [00:49:35.432,067] <inf> tank_sensor: DIAG CIN1=21673 fF (±11, DAC 3)  CIN2=3145 fF (±2, DAC 0)  CIN3=18588 fF (±17, DAC 3)
+21:58:27 GAS GasBee-A v=1 brutto_g=17920 akku=4168 seq=198 flags=0f
+21:58:30 TANK [00:49:40.432,067] <inf> tank_sensor: DIAG CIN1=21672 fF (±23, DAC 3)  CIN2=3145 fF (±1, DAC 0)  CIN3=18533 fF (±9, DAC 3)
+21:58:32 GAS GasBee-A v=1 brutto_g=17910 akku=4172 seq=199 flags=0f
+21:58:35 TANK [00:49:45.432,067] <inf> tank_sensor: DIAG CIN1=21669 fF (±10, DAC 3)  CIN2=3144 fF (±2, DAC 0)  CIN3=18466 fF (±16, DAC 3)
+21:58:37 GAS GasBee-A v=1 brutto_g=17900 akku=4171 seq=200 flags=0f
+21:58:38 GAS GasBee-B v=1 brutto_g=14710 akku=3959 seq=38 flags=05
+21:58:40 TANK [00:49:50.432,067] <inf> tank_sensor: DIAG CIN1=21664 fF (±17, DAC 3)  CIN2=3144 fF (±2, DAC 0)  CIN3=18405 fF (±5, DAC 3)
+21:58:45 TANK [00:49:55.432,067] <inf> tank_sensor: DIAG CIN1=21664 fF (±12, DAC 3)  CIN2=3143 fF (±3, DAC 0)  CIN3=18340 fF (±13, DAC 3)
+21:58:50 TANK [00:50:00.432,037] <inf> tank_sensor: DIAG CIN1=21674 fF (±15, DAC 3)  CIN2=3143 fF (±2, DAC 0)  CIN3=18274 fF (±9, DAC 3)
+21:58:55 TANK [00:50:05.432,067] <inf> tank_sensor: DIAG CIN1=21662 fF (±17, DAC 3)  CIN2=3142 fF (±1, DAC 0)  CIN3=18221 fF (±5, DAC 3)
+21:58:57 GAS GasBee-A v=1 brutto_g=17860 akku=4174 seq=204 flags=0f
+21:59:00 TANK [00:50:10.432,067] <inf> tank_sensor: DIAG CIN1=21670 fF (±9, DAC 3)  CIN2=3141 fF (±2, DAC 0)  CIN3=18163 fF (±18, DAC 3)
+21:59:05 TANK [00:50:15.432,067] <inf> tank_sensor: DIAG CIN1=21668 fF (±25, DAC 3)  CIN2=3141 fF (±2, DAC 0)  CIN3=18118 fF (±10, DAC 3)
+21:59:10 TANK [00:50:20.432,067] <inf> tank_sensor: DIAG CIN1=21649 fF (±14, DAC 3)  CIN2=3140 fF (±2, DAC 0)  CIN3=18082 fF (±7, DAC 3)
+21:59:13 GAS GasBee-A v=1 brutto_g=17820 akku=4174 seq=208 flags=0f
+21:59:15 TANK [00:50:25.432,067] <inf> tank_sensor: DIAG CIN1=21660 fF (±16, DAC 3)  CIN2=3140 fF (±2, DAC 0)  CIN3=18035 fF (±14, DAC 3)
+21:59:20 TANK [00:50:30.432,067] <inf> tank_sensor: DIAG CIN1=21655 fF (±15, DAC 3)  CIN2=3139 fF (±3, DAC 0)  CIN3=17988 fF (±12, DAC 3)
+21:59:24 GAS GasBee-A v=1 brutto_g=17800 akku=4174 seq=210 flags=0f
+21:59:25 TANK [00:50:35.432,067] <inf> tank_sensor: DIAG CIN1=21655 fF (±12, DAC 3)  CIN2=3139 fF (±2, DAC 0)  CIN3=17947 fF (±10, DAC 3)
+21:59:30 TANK [00:50:40.432,067] <inf> tank_sensor: DIAG CIN1=21659 fF (±12, DAC 3)  CIN2=3138 fF (±1, DAC 0)  CIN3=17894 fF (±8, DAC 3)
+21:59:35 TANK [00:50:45.432,067] <inf> tank_sensor: DIAG CIN1=21653 fF (±17, DAC 3)  CIN2=3138 fF (±2, DAC 0)  CIN3=17853 fF (±17, DAC 3)
+21:59:39 GAS GasBee-A v=1 brutto_g=17760 akku=4170 seq=213 flags=0f
+21:59:40 TANK [00:50:50.432,067] <inf> tank_sensor: DIAG CIN1=21654 fF (±16, DAC 3)  CIN2=3137 fF (±2, DAC 0)  CIN3=17801 fF (±13, DAC 3)
+21:59:45 TANK [00:50:55.432,067] <inf> tank_sensor: DIAG CIN1=21656 fF (±7, DAC 3)  CIN2=3137 fF (±1, DAC 0)  CIN3=17739 fF (±14, DAC 3)
+21:59:47 GAS GasBee-A v=1 brutto_g=17750 akku=4172 seq=214 flags=0f
+21:59:48 GAS GasBee-A v=1 brutto_g=17740 akku=4171 seq=215 flags=0f
+21:59:50 TANK [00:51:00.432,067] <inf> tank_sensor: DIAG CIN1=21650 fF (±15, DAC 3)  CIN2=3136 fF (±2, DAC 0)  CIN3=17672 fF (±5, DAC 3)
+21:59:55 TANK [00:51:05.432,067] <inf> tank_sensor: DIAG CIN1=21645 fF (±15, DAC 3)  CIN2=3135 fF (±3, DAC 0)  CIN3=17605 fF (±12, DAC 3)
+21:59:56 GAS GasBee-A v=1 brutto_g=17730 akku=4175 seq=216 flags=0f
+22:00:00 TANK [00:51:10.432,067] <inf> tank_sensor: DIAG CIN1=21649 fF (±13, DAC 3)  CIN2=3135 fF (±3, DAC 0)  CIN3=17554 fF (±16, DAC 3)
+22:00:05 TANK [00:51:15.432,067] <inf> tank_sensor: DIAG CIN1=21642 fF (±22, DAC 3)  CIN2=3134 fF (±2, DAC 0)  CIN3=17505 fF (±9, DAC 3)
+22:00:10 TANK [00:51:20.432,067] <inf> tank_sensor: DIAG CIN1=21647 fF (±10, DAC 3)  CIN2=3134 fF (±2, DAC 0)  CIN3=17477 fF (±11, DAC 3)
+22:00:11 GAS GasBee-A v=1 brutto_g=17700 akku=4177 seq=219 flags=0f
+22:00:15 TANK [00:51:25.432,067] <inf> tank_sensor: DIAG CIN1=21645 fF (±12, DAC 3)  CIN2=3134 fF (±2, DAC 0)  CIN3=17432 fF (±16, DAC 3)
+22:00:20 TANK [00:51:30.432,067] <inf> tank_sensor: DIAG CIN1=21645 fF (±9, DAC 3)  CIN2=3133 fF (±2, DAC 0)  CIN3=17393 fF (±17, DAC 3)
+22:00:22 GAS GasBee-A v=1 brutto_g=17680 akku=4172 seq=221 flags=0f
+22:00:24 GAS GasBee-A v=1 brutto_g=17670 akku=4166 seq=222 flags=0f
+22:00:25 TANK [00:51:35.432,067] <inf> tank_sensor: DIAG CIN1=21644 fF (±17, DAC 3)  CIN2=3133 fF (±1, DAC 0)  CIN3=17357 fF (±13, DAC 3)
+22:00:30 TANK [00:51:40.432,067] <inf> tank_sensor: DIAG CIN1=21636 fF (±18, DAC 3)  CIN2=3132 fF (±2, DAC 0)  CIN3=17318 fF (±11, DAC 3)
+22:00:35 TANK [00:51:45.432,067] <inf> tank_sensor: DIAG CIN1=21631 fF (±14, DAC 3)  CIN2=3131 fF (±3, DAC 0)  CIN3=17274 fF (±7, DAC 3)
+22:00:40 TANK [00:51:50.432,067] <inf> tank_sensor: DIAG CIN1=21634 fF (±18, DAC 3)  CIN2=3131 fF (±2, DAC 0)  CIN3=17216 fF (±6, DAC 3)
+22:00:45 TANK [00:51:55.432,067] <inf> tank_sensor: DIAG CIN1=21640 fF (±15, DAC 3)  CIN2=3131 fF (±2, DAC 0)  CIN3=17155 fF (±15, DAC 3)
+22:00:46 GAS GasBee-A v=1 brutto_g=17630 akku=4172 seq=226 flags=0f
+22:00:50 TANK [00:52:00.432,128] <inf> tank_sensor: DIAG CIN1=21631 fF (±18, DAC 3)  CIN2=3130 fF (±1, DAC 0)  CIN3=17091 fF (±4, DAC 3)
+22:00:55 TANK [00:52:05.431,915] <inf> tank_sensor: DIAG CIN1=21637 fF (±20, DAC 3)  CIN2=3130 fF (±2, DAC 0)  CIN3=17041 fF (±10, DAC 3)
+22:01:00 TANK [00:52:10.432,067] <inf> tank_sensor: DIAG CIN1=21628 fF (±16, DAC 3)  CIN2=3129 fF (±3, DAC 0)  CIN3=16997 fF (±6, DAC 3)
+22:01:05 TANK [00:52:15.432,037] <inf> tank_sensor: DIAG CIN1=21629 fF (±6, DAC 3)  CIN2=3128 fF (±2, DAC 0)  CIN3=16956 fF (±9, DAC 3)
+22:01:10 TANK [00:52:20.432,067] <inf> tank_sensor: DIAG CIN1=21633 fF (±13, DAC 3)  CIN2=3127 fF (±1, DAC 0)  CIN3=16916 fF (±19, DAC 3)
+22:01:10 GAS GasBee-A v=1 brutto_g=17580 akku=4176 seq=231 flags=0f
+22:01:14 GAS GasBee-A v=1 brutto_g=17570 akku=4177 seq=232 flags=0f
+22:01:15 TANK [00:52:25.432,006] <inf> tank_sensor: DIAG CIN1=21628 fF (±19, DAC 3)  CIN2=3128 fF (±3, DAC 0)  CIN3=16882 fF (±13, DAC 3)
+22:01:20 TANK [00:52:30.432,067] <inf> tank_sensor: DIAG CIN1=21627 fF (±21, DAC 3)  CIN2=3127 fF (±1, DAC 0)  CIN3=16849 fF (±9, DAC 3)
+22:01:25 TANK [00:52:35.432,067] <inf> tank_sensor: DIAG CIN1=21622 fF (±9, DAC 3)  CIN2=3126 fF (±2, DAC 0)  CIN3=16792 fF (±15, DAC 3)
+22:01:30 TANK [00:52:40.431,854] <inf> tank_sensor: DIAG CIN1=21626 fF (±21, DAC 3)  CIN2=3126 fF (±3, DAC 0)  CIN3=16749 fF (±6, DAC 3)
+22:01:32 GAS GasBee-A v=1 brutto_g=17540 akku=4176 seq=235 flags=0f
+22:01:35 TANK [00:52:45.431,976] <inf> tank_sensor: DIAG CIN1=21623 fF (±16, DAC 3)  CIN2=3125 fF (±2, DAC 0)  CIN3=16704 fF (±8, DAC 3)
+22:01:40 TANK [00:52:50.432,067] <inf> tank_sensor: DIAG CIN1=21621 fF (±13, DAC 3)  CIN2=3125 fF (±3, DAC 0)  CIN3=16662 fF (±7, DAC 3)
+22:01:40 GAS GasBee-A v=1 brutto_g=17520 akku=4164 seq=237 flags=0f
+22:01:45 TANK [00:52:55.432,037] <inf> tank_sensor: DIAG CIN1=21616 fF (±29, DAC 3)  CIN2=3124 fF (±2, DAC 0)  CIN3=16619 fF (±12, DAC 3)
+22:01:50 TANK [00:53:00.431,945] <inf> tank_sensor: DIAG CIN1=21617 fF (±15, DAC 3)  CIN2=3124 fF (±2, DAC 0)  CIN3=16571 fF (±16, DAC 3)
+22:01:55 TANK [00:53:05.432,067] <inf> tank_sensor: DIAG CIN1=21622 fF (±7, DAC 3)  CIN2=3123 fF (±2, DAC 0)  CIN3=16517 fF (±9, DAC 3)
+22:01:56 GAS GasBee-A v=1 brutto_g=17490 akku=4176 seq=240 flags=0f
+22:02:00 TANK [00:53:10.432,098] <inf> tank_sensor: DIAG CIN1=21616 fF (±17, DAC 3)  CIN2=3122 fF (±3, DAC 0)  CIN3=16454 fF (±15, DAC 3)
+22:02:05 TANK [00:53:15.432,098] <inf> tank_sensor: DIAG CIN1=21619 fF (±20, DAC 3)  CIN2=3122 fF (±2, DAC 0)  CIN3=16404 fF (±13, DAC 3)
+22:02:09 GAS GasBee-A v=1 brutto_g=17460 akku=4172 seq=243 flags=0f
+22:02:10 TANK [00:53:20.432,067] <inf> tank_sensor: DIAG CIN1=21609 fF (±23, DAC 3)  CIN2=3121 fF (±1, DAC 0)  CIN3=16360 fF (±9, DAC 3)
+22:02:15 TANK [00:53:25.432,067] <inf> tank_sensor: DIAG CIN1=21615 fF (±21, DAC 3)  CIN2=3121 fF (±2, DAC 0)  CIN3=16329 fF (±10, DAC 3)
+22:02:20 TANK [00:53:30.432,067] <inf> tank_sensor: DIAG CIN1=21618 fF (±18, DAC 3)  CIN2=3120 fF (±1, DAC 0)  CIN3=16296 fF (±10, DAC 3)
+22:02:25 TANK [00:53:35.432,067] <inf> tank_sensor: DIAG CIN1=21614 fF (±17, DAC 3)  CIN2=3119 fF (±1, DAC 0)  CIN3=16255 fF (±13, DAC 3)
+22:02:25 GAS GasBee-A v=1 brutto_g=17430 akku=4175 seq=246 flags=0f
+22:02:30 TANK [00:53:40.432,067] <inf> tank_sensor: DIAG CIN1=21611 fF (±12, DAC 3)  CIN2=3120 fF (±3, DAC 0)  CIN3=16222 fF (±13, DAC 3)
+22:02:35 TANK [00:53:45.432,067] <inf> tank_sensor: DIAG CIN1=21607 fF (±19, DAC 3)  CIN2=3119 fF (±2, DAC 0)  CIN3=16184 fF (±8, DAC 3)
+22:02:40 TANK [00:53:50.432,067] <inf> tank_sensor: DIAG CIN1=21611 fF (±11, DAC 3)  CIN2=3119 fF (±2, DAC 0)  CIN3=16151 fF (±16, DAC 3)
+22:02:40 GAS GasBee-A v=1 brutto_g=17410 akku=4174 seq=249 flags=0f
+22:02:44 GAS GasBee-A v=1 brutto_g=17400 akku=4174 seq=250 flags=0f
+22:02:45 TANK [00:53:55.432,067] <inf> tank_sensor: DIAG CIN1=21611 fF (±20, DAC 3)  CIN2=3118 fF (±2, DAC 0)  CIN3=16116 fF (±9, DAC 3)
+22:02:50 TANK [00:54:00.432,067] <inf> tank_sensor: DIAG CIN1=21606 fF (±18, DAC 3)  CIN2=3118 fF (±1, DAC 0)  CIN3=16078 fF (±8, DAC 3)
+22:02:55 TANK [00:54:05.432,067] <inf> tank_sensor: DIAG CIN1=21599 fF (±21, DAC 3)  CIN2=3117 fF (±2, DAC 0)  CIN3=16023 fF (±10, DAC 3)
+22:03:00 TANK [00:54:10.432,067] <inf> tank_sensor: DIAG CIN1=21613 fF (±16, DAC 3)  CIN2=3116 fF (±1, DAC 0)  CIN3=15963 fF (±7, DAC 3)
+22:03:04 GAS GasBee-A v=1 brutto_g=17360 akku=4174 seq=254 flags=0f
+22:03:05 TANK [00:54:15.432,067] <inf> tank_sensor: DIAG CIN1=21610 fF (±16, DAC 3)  CIN2=3116 fF (±2, DAC 0)  CIN3=15911 fF (±9, DAC 3)
+22:03:10 TANK [00:54:20.411,071] <inf> tank_sensor: DIAG CIN1=21601 fF (±24, DAC 3)  CIN2=3116 fF (±2, DAC 0)  CIN3=15832 fF (±9, DAC 0, ANSCHLAG)
+22:03:15 TANK [00:54:25.411,071] <inf> tank_sensor: DIAG CIN1=21604 fF (±18, DAC 3)  CIN2=3114 fF (±2, DAC 0)  CIN3=15786 fF (±6, DAC 0)
+22:03:15 GAS GasBee-A v=1 brutto_g=17340 akku=4174 seq=0 flags=0f
+22:03:20 TANK [00:54:30.411,071] <inf> tank_sensor: DIAG CIN1=21598 fF (±13, DAC 3)  CIN2=3114 fF (±2, DAC 0)  CIN3=15743 fF (±12, DAC 0)
+22:03:25 TANK [00:54:35.411,071] <inf> tank_sensor: DIAG CIN1=21600 fF (±13, DAC 3)  CIN2=3113 fF (±3, DAC 0)  CIN3=15693 fF (±9, DAC 0)
+22:03:30 TANK [00:54:40.411,071] <inf> tank_sensor: DIAG CIN1=21595 fF (±18, DAC 3)  CIN2=3113 fF (±2, DAC 0)  CIN3=15640 fF (±7, DAC 0)
+22:03:33 GAS GasBee-A v=1 brutto_g=17300 akku=4172 seq=4 flags=0f
+22:03:35 TANK [00:54:45.411,071] <inf> tank_sensor: DIAG CIN1=21600 fF (±19, DAC 3)  CIN2=3113 fF (±2, DAC 0)  CIN3=15591 fF (±8, DAC 0)
+22:03:38 GAS GasBee-B v=1 brutto_g=14710 akku=3959 seq=39 flags=05
+22:03:40 TANK [00:54:50.411,071] <inf> tank_sensor: DIAG CIN1=21591 fF (±20, DAC 3)  CIN2=3112 fF (±2, DAC 0)  CIN3=15550 fF (±6, DAC 0)
+22:03:42 GAS GasBee-A v=1 brutto_g=17290 akku=4172 seq=5 flags=0f
+22:03:45 TANK [00:54:55.411,071] <inf> tank_sensor: DIAG CIN1=21597 fF (±16, DAC 3)  CIN2=3112 fF (±2, DAC 0)  CIN3=15507 fF (±3, DAC 0)
+22:03:48 GAS GasBee-A v=1 brutto_g=17270 akku=4176 seq=7 flags=0f
+22:03:50 TANK [00:55:00.411,071] <inf> tank_sensor: DIAG CIN1=21598 fF (±18, DAC 3)  CIN2=3111 fF (±3, DAC 0)  CIN3=15460 fF (±11, DAC 0)
+22:03:55 TANK [00:55:05.411,071] <inf> tank_sensor: DIAG CIN1=21600 fF (±18, DAC 3)  CIN2=3110 fF (±2, DAC 0)  CIN3=15409 fF (±11, DAC 0)
+22:04:00 TANK [00:55:10.411,071] <inf> tank_sensor: DIAG CIN1=21591 fF (±2, DAC 3)  CIN2=3110 fF (±2, DAC 0)  CIN3=15371 fF (±11, DAC 0)
+22:04:05 TANK [00:55:15.411,071] <inf> tank_sensor: DIAG CIN1=21588 fF (±15, DAC 3)  CIN2=3108 fF (±2, DAC 0)  CIN3=15332 fF (±8, DAC 0)
+22:04:10 TANK [00:55:20.411,071] <inf> tank_sensor: DIAG CIN1=21585 fF (±25, DAC 3)  CIN2=3108 fF (±1, DAC 0)  CIN3=15294 fF (±11, DAC 0)
+22:04:13 GAS GasBee-A v=1 brutto_g=17220 akku=4175 seq=12 flags=0f
+22:04:15 TANK [00:55:25.411,071] <inf> tank_sensor: DIAG CIN1=21590 fF (±11, DAC 3)  CIN2=3108 fF (±1, DAC 0)  CIN3=15250 fF (±12, DAC 0)
+22:04:20 TANK [00:55:30.411,071] <inf> tank_sensor: DIAG CIN1=21589 fF (±11, DAC 3)  CIN2=3108 fF (±2, DAC 0)  CIN3=15197 fF (±11, DAC 0)
+22:04:25 TANK [00:55:35.411,071] <inf> tank_sensor: DIAG CIN1=21585 fF (±12, DAC 3)  CIN2=3107 fF (±2, DAC 0)  CIN3=15150 fF (±8, DAC 0)
+22:04:30 GAS GasBee-A v=1 brutto_g=17190 akku=4176 seq=15 flags=0f
+22:04:30 TANK [00:55:40.410,980] <inf> tank_sensor: DIAG CIN1=21586 fF (±8, DAC 3)  CIN2=3106 fF (±2, DAC 0)  CIN3=15112 fF (±9, DAC 0)
+22:04:34 GAS GasBee-A v=1 brutto_g=17190 akku=4167 seq=16 flags=0f
+22:04:35 TANK [00:55:45.411,071] <inf> tank_sensor: DIAG CIN1=21587 fF (±14, DAC 3)  CIN2=3106 fF (±2, DAC 0)  CIN3=15085 fF (±5, DAC 0)
+22:04:40 TANK [00:55:50.411,071] <inf> tank_sensor: DIAG CIN1=21588 fF (±17, DAC 3)  CIN2=3106 fF (±3, DAC 0)  CIN3=15054 fF (±8, DAC 0)
+22:04:44 GAS GasBee-A v=1 brutto_g=17170 akku=4176 seq=18 flags=0f
+22:04:45 TANK [00:55:55.411,071] <inf> tank_sensor: DIAG CIN1=21581 fF (±21, DAC 3)  CIN2=3106 fF (±3, DAC 0)  CIN3=15034 fF (±14, DAC 0)
+22:04:50 TANK [00:56:00.411,071] <inf> tank_sensor: DIAG CIN1=21583 fF (±16, DAC 3)  CIN2=3105 fF (±2, DAC 0)  CIN3=15002 fF (±9, DAC 0)
+22:04:55 TANK [00:56:05.411,071] <inf> tank_sensor: DIAG CIN1=21579 fF (±12, DAC 3)  CIN2=3104 fF (±2, DAC 0)  CIN3=14969 fF (±6, DAC 0)
+22:05:00 TANK [00:56:10.411,132] <inf> tank_sensor: DIAG CIN1=21581 fF (±15, DAC 3)  CIN2=3105 fF (±2, DAC 0)  CIN3=14937 fF (±5, DAC 0)
+22:05:05 TANK [00:56:15.411,071] <inf> tank_sensor: DIAG CIN1=21573 fF (±15, DAC 3)  CIN2=3104 fF (±2, DAC 0)  CIN3=14896 fF (±7, DAC 0)
+22:05:10 TANK [00:56:20.411,071] <inf> tank_sensor: DIAG CIN1=21585 fF (±5, DAC 3)  CIN2=3104 fF (±2, DAC 0)  CIN3=14849 fF (±11, DAC 0)
+22:05:12 GAS GasBee-A v=1 brutto_g=17120 akku=4175 seq=23 flags=0f
+22:05:15 TANK [00:56:25.411,071] <inf> tank_sensor: DIAG CIN1=21574 fF (±19, DAC 3)  CIN2=3102 fF (±3, DAC 0)  CIN3=14802 fF (±9, DAC 0)
+22:05:15 GAS GasBee-A v=1 brutto_g=17110 akku=4167 seq=24 flags=0f
+22:05:20 TANK [00:56:30.411,132] <inf> tank_sensor: DIAG CIN1=21573 fF (±17, DAC 3)  CIN2=3102 fF (±2, DAC 0)  CIN3=14755 fF (±8, DAC 0)
+22:05:25 TANK [00:56:35.411,071] <inf> tank_sensor: DIAG CIN1=21574 fF (±9, DAC 3)  CIN2=3102 fF (±2, DAC 0)  CIN3=14717 fF (±7, DAC 0)
+22:05:28 GAS GasBee-A v=1 brutto_g=17080 akku=4179 seq=27 flags=0f
+22:05:30 TANK [00:56:40.411,071] <inf> tank_sensor: DIAG CIN1=21574 fF (±17, DAC 3)  CIN2=3102 fF (±2, DAC 0)  CIN3=14669 fF (±14, DAC 0)
+22:05:35 TANK [00:56:45.411,071] <inf> tank_sensor: DIAG CIN1=21571 fF (±17, DAC 3)  CIN2=3100 fF (±2, DAC 0)  CIN3=14606 fF (±6, DAC 0)
+22:05:40 TANK [00:56:50.411,071] <inf> tank_sensor: DIAG CIN1=21563 fF (±22, DAC 3)  CIN2=3100 fF (±2, DAC 0)  CIN3=14569 fF (±8, DAC 0)
+22:05:45 TANK [00:56:55.411,071] <inf> tank_sensor: DIAG CIN1=21566 fF (±8, DAC 3)  CIN2=3099 fF (±1, DAC 0)  CIN3=14522 fF (±9, DAC 0)
+22:05:50 TANK [00:57:00.411,071] <inf> tank_sensor: DIAG CIN1=21569 fF (±26, DAC 3)  CIN2=3099 fF (±3, DAC 0)  CIN3=14481 fF (±7, DAC 0)
+22:05:55 TANK [00:57:05.411,071] <inf> tank_sensor: DIAG CIN1=21567 fF (±14, DAC 3)  CIN2=3098 fF (±1, DAC 0)  CIN3=14440 fF (±4, DAC 0)
+22:06:00 TANK [00:57:10.411,071] <inf> tank_sensor: DIAG CIN1=21567 fF (±20, DAC 3)  CIN2=3098 fF (±2, DAC 0)  CIN3=14400 fF (±6, DAC 0)
+22:06:04 GAS GasBee-A v=1 brutto_g=17020 akku=4177 seq=34 flags=0f
+22:06:05 TANK [00:57:15.411,071] <inf> tank_sensor: DIAG CIN1=21564 fF (±15, DAC 3)  CIN2=3097 fF (±2, DAC 0)  CIN3=14370 fF (±3, DAC 0)
+22:06:10 TANK [00:57:20.411,071] <inf> tank_sensor: DIAG CIN1=21567 fF (±23, DAC 3)  CIN2=3097 fF (±2, DAC 0)  CIN3=14335 fF (±8, DAC 0)
+22:06:15 TANK [00:57:25.411,071] <inf> tank_sensor: DIAG CIN1=21559 fF (±11, DAC 3)  CIN2=3097 fF (±2, DAC 0)  CIN3=14292 fF (±14, DAC 0)
+22:06:20 TANK [00:57:30.411,071] <inf> tank_sensor: DIAG CIN1=21556 fF (±20, DAC 3)  CIN2=3097 fF (±2, DAC 0)  CIN3=14257 fF (±6, DAC 0)
+22:06:25 TANK [00:57:35.411,071] <inf> tank_sensor: DIAG CIN1=21567 fF (±11, DAC 3)  CIN2=3096 fF (±1, DAC 0)  CIN3=14231 fF (±8, DAC 0)
+22:06:26 GAS GasBee-A v=1 brutto_g=16980 akku=4175 seq=38 flags=0f
+22:06:30 TANK [00:57:40.411,071] <inf> tank_sensor: DIAG CIN1=21556 fF (±11, DAC 3)  CIN2=3095 fF (±3, DAC 0)  CIN3=14203 fF (±7, DAC 0)
+22:06:30 GAS GasBee-A v=1 brutto_g=16970 akku=4177 seq=39 flags=0f
+22:06:35 TANK [00:57:45.411,071] <inf> tank_sensor: DIAG CIN1=21563 fF (±12, DAC 3)  CIN2=3095 fF (±1, DAC 0)  CIN3=14159 fF (±11, DAC 0)
+22:06:40 TANK [00:57:50.411,071] <inf> tank_sensor: DIAG CIN1=21556 fF (±16, DAC 3)  CIN2=3094 fF (±2, DAC 0)  CIN3=14116 fF (±14, DAC 0)
+22:06:45 TANK [00:57:55.411,071] <inf> tank_sensor: DIAG CIN1=21553 fF (±20, DAC 3)  CIN2=3094 fF (±2, DAC 0)  CIN3=14075 fF (±10, DAC 0)
+22:06:47 GAS GasBee-A v=1 brutto_g=16950 akku=4176 seq=42 flags=0f
+22:06:50 TANK [00:58:00.411,071] <inf> tank_sensor: DIAG CIN1=21551 fF (±14, DAC 3)  CIN2=3094 fF (±2, DAC 0)  CIN3=14030 fF (±10, DAC 0)
+22:06:53 GAS GasBee-A v=1 brutto_g=16930 akku=4176 seq=44 flags=0f
+22:06:55 TANK [00:58:05.411,071] <inf> tank_sensor: DIAG CIN1=21554 fF (±12, DAC 3)  CIN2=3093 fF (±3, DAC 0)  CIN3=13994 fF (±6, DAC 0)
+22:07:00 TANK [00:58:10.411,071] <inf> tank_sensor: DIAG CIN1=21550 fF (±16, DAC 3)  CIN2=3093 fF (±3, DAC 0)  CIN3=13955 fF (±7, DAC 0)
+22:07:04 GAS GasBee-A v=1 brutto_g=16910 akku=4176 seq=46 flags=0f
+22:07:05 TANK [00:58:15.411,071] <inf> tank_sensor: DIAG CIN1=21550 fF (±13, DAC 3)  CIN2=3092 fF (±2, DAC 0)  CIN3=13919 fF (±5, DAC 0)
+22:07:10 TANK [00:58:20.411,071] <inf> tank_sensor: DIAG CIN1=21549 fF (±16, DAC 3)  CIN2=3092 fF (±1, DAC 0)  CIN3=13870 fF (±6, DAC 0)
+22:07:15 TANK [00:58:25.411,071] <inf> tank_sensor: DIAG CIN1=21543 fF (±29, DAC 3)  CIN2=3091 fF (±2, DAC 0)  CIN3=13819 fF (±12, DAC 0)
+22:07:20 TANK [00:58:30.411,041] <inf> tank_sensor: DIAG CIN1=21537 fF (±22, DAC 3)  CIN2=3091 fF (±2, DAC 0)  CIN3=13781 fF (±10, DAC 0)
+22:07:21 GAS GasBee-A v=1 brutto_g=16880 akku=4177 seq=49 flags=0f
+22:07:23 GAS GasBee-A v=1 brutto_g=16870 akku=4177 seq=50 flags=0f
+22:07:25 TANK [00:58:35.411,163] <inf> tank_sensor: DIAG CIN1=21543 fF (±9, DAC 3)  CIN2=3090 fF (±2, DAC 0)  CIN3=13743 fF (±9, DAC 0)
+22:07:30 TANK [00:58:40.411,010] <inf> tank_sensor: DIAG CIN1=21546 fF (±10, DAC 3)  CIN2=3089 fF (±2, DAC 0)  CIN3=13705 fF (±6, DAC 0)
+22:07:35 GAS GasBee-A v=1 brutto_g=16850 akku=4177 seq=52 flags=0f
+22:07:35 TANK [00:58:45.411,102] <inf> tank_sensor: DIAG CIN1=21544 fF (±12, DAC 3)  CIN2=3089 fF (±2, DAC 0)  CIN3=13665 fF (±3, DAC 0)
+22:07:40 TANK [00:58:50.410,980] <inf> tank_sensor: DIAG CIN1=21536 fF (±9, DAC 3)  CIN2=3088 fF (±1, DAC 0)  CIN3=13625 fF (±4, DAC 0)
+22:07:45 TANK [00:58:55.411,071] <inf> tank_sensor: DIAG CIN1=21543 fF (±29, DAC 3)  CIN2=3087 fF (±2, DAC 0)  CIN3=13593 fF (±12, DAC 0)
+22:07:48 GAS GasBee-A v=1 brutto_g=16830 akku=4176 seq=55 flags=0f
+22:07:50 TANK [00:59:00.411,071] <inf> tank_sensor: DIAG CIN1=21538 fF (±18, DAC 3)  CIN2=3087 fF (±2, DAC 0)  CIN3=13538 fF (±7, DAC 0)
+22:07:55 TANK [00:59:05.411,071] <inf> tank_sensor: DIAG CIN1=21531 fF (±15, DAC 3)  CIN2=3086 fF (±2, DAC 0)  CIN3=13495 fF (±7, DAC 0)
+22:07:56 GAS GasBee-A v=1 brutto_g=16820 akku=4176 seq=56 flags=0f
+22:08:00 TANK [00:59:10.410,980] <inf> tank_sensor: DIAG CIN1=21535 fF (±4, DAC 3)  CIN2=3085 fF (±2, DAC 0)  CIN3=13452 fF (±10, DAC 0)
+22:08:05 TANK [00:59:15.411,071] <inf> tank_sensor: DIAG CIN1=21524 fF (±20, DAC 3)  CIN2=3085 fF (±2, DAC 0)  CIN3=13405 fF (±12, DAC 0)
+22:08:10 TANK [00:59:20.411,041] <inf> tank_sensor: DIAG CIN1=21528 fF (±20, DAC 3)  CIN2=3085 fF (±3, DAC 0)  CIN3=13376 fF (±5, DAC 0)
+22:08:15 TANK [00:59:25.411,102] <inf> tank_sensor: DIAG CIN1=21538 fF (±22, DAC 3)  CIN2=3084 fF (±2, DAC 0)  CIN3=13357 fF (±9, DAC 0)
+22:08:20 TANK [00:59:30.411,071] <inf> tank_sensor: DIAG CIN1=21528 fF (±20, DAC 3)  CIN2=3084 fF (±2, DAC 0)  CIN3=13322 fF (±11, DAC 0)
+22:08:25 TANK [00:59:35.411,102] <inf> tank_sensor: DIAG CIN1=21526 fF (±22, DAC 3)  CIN2=3084 fF (±2, DAC 0)  CIN3=13285 fF (±5, DAC 0)
+22:08:30 TANK [00:59:40.411,102] <inf> tank_sensor: DIAG CIN1=21528 fF (±23, DAC 3)  CIN2=3083 fF (±2, DAC 0)  CIN3=13255 fF (±7, DAC 0)
+22:08:35 TANK [00:59:45.411,071] <inf> tank_sensor: DIAG CIN1=21529 fF (±18, DAC 3)  CIN2=3083 fF (±2, DAC 0)  CIN3=13211 fF (±10, DAC 0)
+22:08:40 TANK [00:59:50.411,071] <inf> tank_sensor: DIAG CIN1=21538 fF (±8, DAC 3)  CIN2=3082 fF (±1, DAC 0)  CIN3=13170 fF (±3, DAC 0)
+22:08:43 GAS GasBee-A v=1 brutto_g=16730 akku=4179 seq=66 flags=0f
+22:08:45 TANK [00:59:55.411,071] <inf> tank_sensor: DIAG CIN1=21530 fF (±11, DAC 3)  CIN2=3082 fF (±2, DAC 0)  CIN3=13127 fF (±15, DAC 0)
+22:08:50 TANK [01:00:00.411,071] <inf> tank_sensor: DIAG CIN1=21524 fF (±6, DAC 3)  CIN2=3081 fF (±2, DAC 0)  CIN3=13087 fF (±10, DAC 0)
+22:08:52 GAS GasBee-A v=1 brutto_g=16720 akku=4179 seq=67 flags=0f
+22:08:55 TANK [01:00:05.411,071] <inf> tank_sensor: DIAG CIN1=21529 fF (±11, DAC 3)  CIN2=3080 fF (±2, DAC 0)  CIN3=13035 fF (±6, DAC 0)
+22:09:00 TANK [01:00:10.411,071] <inf> tank_sensor: DIAG CIN1=21522 fF (±14, DAC 3)  CIN2=3081 fF (±2, DAC 0)  CIN3=12996 fF (±5, DAC 0)
+22:09:01 GAS GasBee-A v=1 brutto_g=16700 akku=4177 seq=69 flags=0f
+22:09:05 TANK [01:00:15.411,071] <inf> tank_sensor: DIAG CIN1=21520 fF (±19, DAC 3)  CIN2=3079 fF (±2, DAC 0)  CIN3=12960 fF (±11, DAC 0)
+22:09:10 TANK [01:00:20.411,071] <inf> tank_sensor: DIAG CIN1=21522 fF (±18, DAC 3)  CIN2=3078 fF (±2, DAC 0)  CIN3=12913 fF (±10, DAC 0)
+22:09:10 GAS GasBee-A v=1 brutto_g=16680 akku=4177 seq=71 flags=0f
+22:09:15 TANK [01:00:25.411,071] <inf> tank_sensor: DIAG CIN1=21520 fF (±12, DAC 3)  CIN2=3078 fF (±2, DAC 0)  CIN3=12886 fF (±7, DAC 0)
+22:09:20 TANK [01:00:30.411,071] <inf> tank_sensor: DIAG CIN1=21527 fF (±12, DAC 3)  CIN2=3077 fF (±1, DAC 0)  CIN3=12839 fF (±9, DAC 0)
+22:09:25 TANK [01:00:35.411,071] <inf> tank_sensor: DIAG CIN1=21507 fF (±23, DAC 3)  CIN2=3078 fF (±3, DAC 0)  CIN3=12778 fF (±8, DAC 0)
+22:09:30 TANK [01:00:40.411,071] <inf> tank_sensor: DIAG CIN1=21504 fF (±18, DAC 3)  CIN2=3077 fF (±1, DAC 0)  CIN3=12752 fF (±11, DAC 0)
+22:09:35 TANK [01:00:45.411,071] <inf> tank_sensor: DIAG CIN1=21513 fF (±8, DAC 3)  CIN2=3076 fF (±2, DAC 0)  CIN3=12732 fF (±7, DAC 0)
+22:09:40 TANK [01:00:50.411,071] <inf> tank_sensor: DIAG CIN1=21511 fF (±17, DAC 3)  CIN2=3076 fF (±2, DAC 0)  CIN3=12719 fF (±4, DAC 0)
+22:09:45 TANK [01:00:55.411,071] <inf> tank_sensor: DIAG CIN1=21516 fF (±25, DAC 3)  CIN2=3076 fF (±3, DAC 0)  CIN3=12711 fF (±5, DAC 0)
+22:09:50 TANK [01:01:00.411,071] <inf> tank_sensor: DIAG CIN1=21512 fF (±13, DAC 3)  CIN2=3076 fF (±1, DAC 0)  CIN3=12701 fF (±7, DAC 0)
+22:09:55 TANK [01:01:05.411,071] <inf> tank_sensor: DIAG CIN1=21509 fF (±35, DAC 3)  CIN2=3076 fF (±2, DAC 0)  CIN3=12679 fF (±10, DAC 0)
+22:09:57 GAS GasBee-A v=1 brutto_g=16600 akku=4177 seq=80 flags=0f
+22:10:00 TANK [01:01:10.411,071] <inf> tank_sensor: DIAG CIN1=21513 fF (±22, DAC 3)  CIN2=3075 fF (±3, DAC 0)  CIN3=12670 fF (±5, DAC 0)
+22:10:05 TANK [01:01:15.411,071] <inf> tank_sensor: DIAG CIN1=21514 fF (±26, DAC 3)  CIN2=3076 fF (±2, DAC 0)  CIN3=12654 fF (±9, DAC 0)
+22:10:05 GAS GasBee-A v=1 brutto_g=16590 akku=4180 seq=82 flags=0f
+22:10:10 TANK [01:01:20.411,071] <inf> tank_sensor: DIAG CIN1=21506 fF (±19, DAC 3)  CIN2=3075 fF (±2, DAC 0)  CIN3=12634 fF (±12, DAC 0)
+22:10:15 TANK [01:01:25.411,071] <inf> tank_sensor: DIAG CIN1=21513 fF (±14, DAC 3)  CIN2=3075 fF (±1, DAC 0)  CIN3=12598 fF (±5, DAC 0)
+22:10:20 TANK [01:01:30.411,071] <inf> tank_sensor: DIAG CIN1=21504 fF (±10, DAC 3)  CIN2=3074 fF (±2, DAC 0)  CIN3=12563 fF (±6, DAC 0)
+22:10:25 TANK [01:01:35.411,102] <inf> tank_sensor: DIAG CIN1=21513 fF (±9, DAC 3)  CIN2=3073 fF (±1, DAC 0)  CIN3=12527 fF (±5, DAC 0)
+22:10:30 TANK [01:01:40.411,071] <inf> tank_sensor: DIAG CIN1=21504 fF (±13, DAC 3)  CIN2=3073 fF (±2, DAC 0)  CIN3=12502 fF (±10, DAC 0)
+22:10:31 GAS GasBee-A v=1 brutto_g=16550 akku=4179 seq=87 flags=0f
+22:10:35 TANK [01:01:45.411,071] <inf> tank_sensor: DIAG CIN1=21506 fF (±16, DAC 3)  CIN2=3073 fF (±2, DAC 0)  CIN3=12479 fF (±5, DAC 0)
+22:10:40 TANK [01:01:50.411,071] <inf> tank_sensor: DIAG CIN1=21503 fF (±11, DAC 3)  CIN2=3073 fF (±2, DAC 0)  CIN3=12452 fF (±7, DAC 0)
+22:10:45 GAS GasBee-A v=1 brutto_g=16520 akku=4179 seq=90 flags=0f
+22:10:45 TANK [01:01:55.411,071] <inf> tank_sensor: DIAG CIN1=21508 fF (±18, DAC 3)  CIN2=3073 fF (±3, DAC 0)  CIN3=12426 fF (±8, DAC 0)
+22:10:50 TANK [01:02:00.411,010] <inf> tank_sensor: DIAG CIN1=21504 fF (±12, DAC 3)  CIN2=3072 fF (±1, DAC 0)  CIN3=12405 fF (±10, DAC 0)
+22:10:55 TANK [01:02:05.411,071] <inf> tank_sensor: DIAG CIN1=21504 fF (±18, DAC 3)  CIN2=3072 fF (±2, DAC 0)  CIN3=12382 fF (±9, DAC 0)
+22:10:59 GAS GasBee-A v=1 brutto_g=16490 akku=4168 seq=93 flags=0f
+22:11:00 TANK [01:02:10.411,132] <inf> tank_sensor: DIAG CIN1=21508 fF (±16, DAC 3)  CIN2=3072 fF (±3, DAC 0)  CIN3=12349 fF (±7, DAC 0)
+22:11:05 TANK [01:02:15.411,071] <inf> tank_sensor: DIAG CIN1=21504 fF (±13, DAC 3)  CIN2=3071 fF (±2, DAC 0)  CIN3=12307 fF (±6, DAC 0)
+22:11:10 TANK [01:02:20.411,071] <inf> tank_sensor: DIAG CIN1=21502 fF (±12, DAC 3)  CIN2=3071 fF (±2, DAC 0)  CIN3=12254 fF (±6, DAC 0)
+22:11:15 TANK [01:02:25.411,071] <inf> tank_sensor: DIAG CIN1=21499 fF (±19, DAC 3)  CIN2=3069 fF (±2, DAC 0)  CIN3=12196 fF (±5, DAC 0)
+22:11:20 TANK [01:02:30.411,071] <inf> tank_sensor: DIAG CIN1=21497 fF (±26, DAC 3)  CIN2=3068 fF (±2, DAC 0)  CIN3=12140 fF (±8, DAC 0)
+22:11:21 GAS GasBee-A v=1 brutto_g=16460 akku=4179 seq=97 flags=0f
+22:11:25 TANK [01:02:35.411,071] <inf> tank_sensor: DIAG CIN1=21488 fF (±10, DAC 3)  CIN2=3068 fF (±2, DAC 0)  CIN3=12089 fF (±8, DAC 0)
+22:11:30 TANK [01:02:40.411,132] <inf> tank_sensor: DIAG CIN1=21483 fF (±27, DAC 3)  CIN2=3068 fF (±2, DAC 0)  CIN3=12044 fF (±8, DAC 0)
+22:11:31 GAS GasBee-A v=1 brutto_g=16440 akku=4179 seq=99 flags=0f
+22:11:35 TANK [01:02:45.411,041] <inf> tank_sensor: DIAG CIN1=21490 fF (±25, DAC 3)  CIN2=3066 fF (±3, DAC 0)  CIN3=12002 fF (±10, DAC 0)
+22:11:40 TANK [01:02:50.411,071] <inf> tank_sensor: DIAG CIN1=21500 fF (±18, DAC 3)  CIN2=3066 fF (±2, DAC 0)  CIN3=11974 fF (±4, DAC 0)
+22:11:44 GAS GasBee-A v=1 brutto_g=16430 akku=4177 seq=101 flags=0f
+22:11:45 TANK [01:02:55.411,071] <inf> tank_sensor: DIAG CIN1=21492 fF (±18, DAC 3)  CIN2=3066 fF (±3, DAC 0)  CIN3=11945 fF (±3, DAC 0)
+22:11:50 TANK [01:03:00.411,071] <inf> tank_sensor: DIAG CIN1=21489 fF (±16, DAC 3)  CIN2=3066 fF (±2, DAC 0)  CIN3=11922 fF (±5, DAC 0)
+22:11:55 TANK [01:03:05.411,071] <inf> tank_sensor: DIAG CIN1=21484 fF (±9, DAC 3)  CIN2=3066 fF (±2, DAC 0)  CIN3=11898 fF (±2, DAC 0)
+22:12:00 TANK [01:03:10.411,071] <inf> tank_sensor: DIAG CIN1=21488 fF (±12, DAC 3)  CIN2=3064 fF (±3, DAC 0)  CIN3=11871 fF (±11, DAC 0)
+22:12:05 TANK [01:03:15.411,071] <inf> tank_sensor: DIAG CIN1=21484 fF (±15, DAC 3)  CIN2=3064 fF (±3, DAC 0)  CIN3=11837 fF (±5, DAC 0)
+22:12:10 TANK [01:03:20.411,071] <inf> tank_sensor: DIAG CIN1=21481 fF (±17, DAC 3)  CIN2=3064 fF (±2, DAC 0)  CIN3=11791 fF (±11, DAC 0)
+22:12:15 TANK [01:03:25.411,071] <inf> tank_sensor: DIAG CIN1=21469 fF (±15, DAC 3)  CIN2=3063 fF (±3, DAC 0)  CIN3=11750 fF (±7, DAC 0)
+22:12:15 GAS GasBee-A v=1 brutto_g=16360 akku=4181 seq=108 flags=0f
+22:12:20 TANK [01:03:30.411,071] <inf> tank_sensor: DIAG CIN1=21480 fF (±13, DAC 3)  CIN2=3063 fF (±2, DAC 0)  CIN3=11727 fF (±7, DAC 0)
+22:12:25 TANK [01:03:35.411,071] <inf> tank_sensor: DIAG CIN1=21481 fF (±12, DAC 3)  CIN2=3062 fF (±2, DAC 0)  CIN3=11696 fF (±7, DAC 0)
+22:12:27 GAS GasBee-A v=1 brutto_g=16350 akku=4179 seq=110 flags=0f
+22:12:30 TANK [01:03:40.411,071] <inf> tank_sensor: DIAG CIN1=21477 fF (±15, DAC 3)  CIN2=3062 fF (±2, DAC 0)  CIN3=11663 fF (±5, DAC 0)
+22:12:35 TANK [01:03:45.411,071] <inf> tank_sensor: DIAG CIN1=21476 fF (±13, DAC 3)  CIN2=3062 fF (±2, DAC 0)  CIN3=11631 fF (±7, DAC 0)
+22:12:38 GAS GasBee-A v=1 brutto_g=16330 akku=4170 seq=113 flags=0f
+22:12:40 TANK [01:03:50.411,071] <inf> tank_sensor: DIAG CIN1=21488 fF (±21, DAC 3)  CIN2=3061 fF (±3, DAC 0)  CIN3=11603 fF (±12, DAC 0)
+22:12:45 TANK [01:03:55.411,071] <inf> tank_sensor: DIAG CIN1=21476 fF (±11, DAC 3)  CIN2=3060 fF (±3, DAC 0)  CIN3=11574 fF (±9, DAC 0)
+22:12:48 GAS GasBee-A v=1 brutto_g=16310 akku=4172 seq=115 flags=0f
+22:12:50 TANK [01:04:00.411,071] <inf> tank_sensor: DIAG CIN1=21471 fF (±19, DAC 3)  CIN2=3059 fF (±2, DAC 0)  CIN3=11530 fF (±4, DAC 0)
+22:12:55 TANK [01:04:05.411,071] <inf> tank_sensor: DIAG CIN1=21473 fF (±15, DAC 3)  CIN2=3060 fF (±1, DAC 0)  CIN3=11498 fF (±12, DAC 0)
+22:13:00 TANK [01:04:10.411,071] <inf> tank_sensor: DIAG CIN1=21475 fF (±13, DAC 3)  CIN2=3059 fF (±3, DAC 0)  CIN3=11465 fF (±6, DAC 0)
+22:13:02 GAS GasBee-A v=1 brutto_g=16290 akku=4177 seq=117 flags=0f
+22:13:05 TANK [01:04:15.411,071] <inf> tank_sensor: DIAG CIN1=21468 fF (±16, DAC 3)  CIN2=3058 fF (±2, DAC 0)  CIN3=11434 fF (±11, DAC 0)
+22:13:10 TANK [01:04:20.411,071] <inf> tank_sensor: DIAG CIN1=21474 fF (±11, DAC 3)  CIN2=3057 fF (±2, DAC 0)  CIN3=11400 fF (±6, DAC 0)
+22:13:14 GAS GasBee-A v=1 brutto_g=16270 akku=4172 seq=120 flags=0f
+22:13:15 TANK [01:04:25.411,071] <inf> tank_sensor: DIAG CIN1=21461 fF (±15, DAC 3)  CIN2=3057 fF (±2, DAC 0)  CIN3=11361 fF (±12, DAC 0)
+22:13:20 TANK [01:04:30.411,071] <inf> tank_sensor: DIAG CIN1=21467 fF (±10, DAC 3)  CIN2=3056 fF (±2, DAC 0)  CIN3=11330 fF (±5, DAC 0)
+22:13:20 GAS GasBee-A v=1 brutto_g=16260 akku=4179 seq=121 flags=0f
+22:13:25 TANK [01:04:35.411,071] <inf> tank_sensor: DIAG CIN1=21464 fF (±17, DAC 3)  CIN2=3056 fF (±2, DAC 0)  CIN3=11292 fF (±5, DAC 0)
+22:13:30 TANK [01:04:40.411,071] <inf> tank_sensor: DIAG CIN1=21466 fF (±9, DAC 3)  CIN2=3055 fF (±2, DAC 0)  CIN3=11254 fF (±8, DAC 0)
+22:13:35 TANK [01:04:45.411,071] <inf> tank_sensor: DIAG CIN1=21467 fF (±12, DAC 3)  CIN2=3055 fF (±2, DAC 0)  CIN3=11221 fF (±6, DAC 0)
+22:13:39 GAS GasBee-B v=1 brutto_g=14710 akku=3956 seq=41 flags=05
+22:13:40 TANK [01:04:50.411,071] <inf> tank_sensor: DIAG CIN1=21461 fF (±22, DAC 3)  CIN2=3055 fF (±2, DAC 0)  CIN3=11180 fF (±5, DAC 0)
+22:13:40 GAS GasBee-A v=1 brutto_g=16220 akku=4171 seq=125 flags=0f
+22:13:45 TANK [01:04:55.411,071] <inf> tank_sensor: DIAG CIN1=21460 fF (±18, DAC 3)  CIN2=3054 fF (±3, DAC 0)  CIN3=11154 fF (±3, DAC 0)
+22:13:50 TANK [01:05:00.411,071] <inf> tank_sensor: DIAG CIN1=21462 fF (±24, DAC 3)  CIN2=3054 fF (±2, DAC 0)  CIN3=11119 fF (±11, DAC 0)
+22:13:53 GAS GasBee-A v=1 brutto_g=16200 akku=4180 seq=128 flags=0f
+22:13:55 TANK [01:05:05.411,071] <inf> tank_sensor: DIAG CIN1=21459 fF (±22, DAC 3)  CIN2=3053 fF (±3, DAC 0)  CIN3=11094 fF (±6, DAC 0)
+22:14:00 TANK [01:05:10.411,071] <inf> tank_sensor: DIAG CIN1=21453 fF (±21, DAC 3)  CIN2=3053 fF (±2, DAC 0)  CIN3=11061 fF (±8, DAC 0)
+22:14:05 TANK [01:05:15.411,071] <inf> tank_sensor: DIAG CIN1=21459 fF (±14, DAC 3)  CIN2=3052 fF (±1, DAC 0)  CIN3=11021 fF (±6, DAC 0)
+22:14:10 GAS GasBee-A v=1 brutto_g=16170 akku=4180 seq=131 flags=0f
+22:14:10 TANK [01:05:20.411,041] <inf> tank_sensor: DIAG CIN1=21457 fF (±14, DAC 3)  CIN2=3052 fF (±2, DAC 0)  CIN3=10989 fF (±5, DAC 0)
+22:14:15 TANK [01:05:25.411,071] <inf> tank_sensor: DIAG CIN1=21460 fF (±10, DAC 3)  CIN2=3051 fF (±3, DAC 0)  CIN3=10953 fF (±2, DAC 0)
+22:14:20 TANK [01:05:30.411,071] <inf> tank_sensor: DIAG CIN1=21448 fF (±18, DAC 3)  CIN2=3051 fF (±2, DAC 0)  CIN3=10927 fF (±6, DAC 0)
+22:14:23 GAS GasBee-A v=1 brutto_g=16150 akku=4180 seq=134 flags=0f
+22:14:25 TANK [01:05:35.411,071] <inf> tank_sensor: DIAG CIN1=21448 fF (±9, DAC 3)  CIN2=3050 fF (±1, DAC 0)  CIN3=10889 fF (±6, DAC 0)
+22:14:30 TANK [01:05:40.411,071] <inf> tank_sensor: DIAG CIN1=21450 fF (±25, DAC 3)  CIN2=3049 fF (±2, DAC 0)  CIN3=10860 fF (±7, DAC 0)
+22:14:35 TANK [01:05:45.411,071] <inf> tank_sensor: DIAG CIN1=21458 fF (±8, DAC 3)  CIN2=3050 fF (±2, DAC 0)  CIN3=10837 fF (±6, DAC 0)
+22:14:37 GAS GasBee-A v=1 brutto_g=16140 akku=4177 seq=136 flags=0f
+22:14:40 TANK [01:05:50.411,071] <inf> tank_sensor: DIAG CIN1=21442 fF (±10, DAC 3)  CIN2=3049 fF (±1, DAC 0)  CIN3=10822 fF (±3, DAC 0)
+22:14:45 TANK [01:05:55.411,102] <inf> tank_sensor: DIAG CIN1=21447 fF (±14, DAC 3)  CIN2=3049 fF (±2, DAC 0)  CIN3=10798 fF (±2, DAC 0)
+22:14:49 GAS GasBee-A v=1 brutto_g=16120 akku=4170 seq=138 flags=0f
+22:14:49 GAS GasBee-A v=1 brutto_g=16110 akku=4172 seq=139 flags=0f
+22:14:50 TANK [01:06:00.411,071] <inf> tank_sensor: DIAG CIN1=21446 fF (±16, DAC 3)  CIN2=3049 fF (±1, DAC 0)  CIN3=10773 fF (±3, DAC 0)
+22:14:55 TANK [01:06:05.411,071] <inf> tank_sensor: DIAG CIN1=21443 fF (±16, DAC 3)  CIN2=3048 fF (±2, DAC 0)  CIN3=10737 fF (±5, DAC 0)
+22:14:57 GAS GasBee-A v=1 brutto_g=16100 akku=4180 seq=140 flags=0f
+22:15:00 TANK [01:06:10.411,071] <inf> tank_sensor: DIAG CIN1=21449 fF (±20, DAC 3)  CIN2=3047 fF (±3, DAC 0)  CIN3=10721 fF (±2, DAC 0)
+22:15:05 TANK [01:06:15.411,102] <inf> tank_sensor: DIAG CIN1=21454 fF (±14, DAC 3)  CIN2=3047 fF (±3, DAC 0)  CIN3=10686 fF (±7, DAC 0)
+22:15:10 TANK [01:06:20.411,071] <inf> tank_sensor: DIAG CIN1=21445 fF (±15, DAC 3)  CIN2=3047 fF (±3, DAC 0)  CIN3=10656 fF (±3, DAC 0)
+22:15:15 TANK [01:06:25.411,071] <inf> tank_sensor: DIAG CIN1=21448 fF (±10, DAC 3)  CIN2=3046 fF (±2, DAC 0)  CIN3=10625 fF (±11, DAC 0)
+22:15:16 GAS GasBee-A v=1 brutto_g=16070 akku=4170 seq=144 flags=0f
+22:15:20 TANK [01:06:30.411,102] <inf> tank_sensor: DIAG CIN1=21442 fF (±18, DAC 3)  CIN2=3046 fF (±2, DAC 0)  CIN3=10593 fF (±7, DAC 0)
+22:15:25 TANK [01:06:35.411,071] <inf> tank_sensor: DIAG CIN1=21442 fF (±14, DAC 3)  CIN2=3045 fF (±2, DAC 0)  CIN3=10575 fF (±4, DAC 0)
+22:15:28 GAS GasBee-A v=1 brutto_g=16050 akku=4180 seq=147 flags=0f
+22:15:30 TANK [01:06:40.411,071] <inf> tank_sensor: DIAG CIN1=21440 fF (±14, DAC 3)  CIN2=3045 fF (±2, DAC 0)  CIN3=10554 fF (±6, DAC 0)
+22:15:35 TANK [01:06:45.411,071] <inf> tank_sensor: DIAG CIN1=21436 fF (±10, DAC 3)  CIN2=3045 fF (±3, DAC 0)  CIN3=10537 fF (±11, DAC 0)
+22:15:39 GAS GasBee-A v=1 brutto_g=16030 akku=4181 seq=149 flags=0f
+22:15:40 TANK [01:06:50.411,071] <inf> tank_sensor: DIAG CIN1=21434 fF (±23, DAC 3)  CIN2=3045 fF (±2, DAC 0)  CIN3=10522 fF (±5, DAC 0)
+22:15:44 GAS GasBee-A v=1 brutto_g=16020 akku=4183 seq=150 flags=0f
+22:15:45 TANK [01:06:55.411,071] <inf> tank_sensor: DIAG CIN1=21440 fF (±15, DAC 3)  CIN2=3044 fF (±2, DAC 0)  CIN3=10497 fF (±6, DAC 0)
+22:15:49 GAS GasBee-A v=1 brutto_g=16020 akku=4171 seq=151 flags=0f
+22:15:50 TANK [01:07:00.411,071] <inf> tank_sensor: DIAG CIN1=21438 fF (±26, DAC 3)  CIN2=3044 fF (±2, DAC 0)  CIN3=10471 fF (±14, DAC 0)
+22:15:55 TANK [01:07:05.411,071] <inf> tank_sensor: DIAG CIN1=21437 fF (±14, DAC 3)  CIN2=3043 fF (±2, DAC 0)  CIN3=10435 fF (±5, DAC 0)
+22:15:59 GAS GasBee-A v=1 brutto_g=16000 akku=4171 seq=153 flags=0f
+22:16:00 TANK [01:07:10.411,071] <inf> tank_sensor: DIAG CIN1=21438 fF (±18, DAC 3)  CIN2=3042 fF (±2, DAC 0)  CIN3=10397 fF (±5, DAC 0)
+22:16:05 TANK [01:07:15.411,071] <inf> tank_sensor: DIAG CIN1=21437 fF (±16, DAC 3)  CIN2=3042 fF (±2, DAC 0)  CIN3=10368 fF (±12, DAC 0)
+22:16:10 TANK [01:07:20.411,071] <inf> tank_sensor: DIAG CIN1=21430 fF (±11, DAC 3)  CIN2=3042 fF (±2, DAC 0)  CIN3=10347 fF (±5, DAC 0)
+22:16:14 GAS GasBee-A v=1 brutto_g=15970 akku=4172 seq=156 flags=0f
+22:16:15 TANK [01:07:25.411,071] <inf> tank_sensor: DIAG CIN1=21427 fF (±20, DAC 3)  CIN2=3042 fF (±2, DAC 0)  CIN3=10321 fF (±6, DAC 0)
+22:16:20 TANK [01:07:30.411,071] <inf> tank_sensor: DIAG CIN1=21435 fF (±12, DAC 3)  CIN2=3041 fF (±2, DAC 0)  CIN3=10297 fF (±5, DAC 0)
+22:16:23 GAS GasBee-A v=1 brutto_g=15960 akku=4172 seq=158 flags=0f
+22:16:25 TANK [01:07:35.411,071] <inf> tank_sensor: DIAG CIN1=21425 fF (±30, DAC 3)  CIN2=3041 fF (±1, DAC 0)  CIN3=10268 fF (±9, DAC 0)
+22:16:30 TANK [01:07:40.411,071] <inf> tank_sensor: DIAG CIN1=21429 fF (±7, DAC 3)  CIN2=3040 fF (±3, DAC 0)  CIN3=10237 fF (±5, DAC 0)
+22:16:35 TANK [01:07:45.411,071] <inf> tank_sensor: DIAG CIN1=21431 fF (±18, DAC 3)  CIN2=3040 fF (±1, DAC 0)  CIN3=10200 fF (±5, DAC 0)
+22:16:40 TANK [01:07:50.411,071] <inf> tank_sensor: DIAG CIN1=21419 fF (±18, DAC 3)  CIN2=3040 fF (±3, DAC 0)  CIN3=10167 fF (±10, DAC 0)
+22:16:43 GAS GasBee-A v=1 brutto_g=15930 akku=4180 seq=162 flags=0f
+22:16:45 TANK [01:07:55.411,071] <inf> tank_sensor: DIAG CIN1=21434 fF (±21, DAC 3)  CIN2=3039 fF (±1, DAC 0)  CIN3=10139 fF (±6, DAC 0)
+22:16:50 TANK [01:08:00.411,071] <inf> tank_sensor: DIAG CIN1=21422 fF (±11, DAC 3)  CIN2=3039 fF (±3, DAC 0)  CIN3=10112 fF (±9, DAC 0)
+22:16:55 TANK [01:08:05.411,071] <inf> tank_sensor: DIAG CIN1=21422 fF (±17, DAC 3)  CIN2=3038 fF (±2, DAC 0)  CIN3=10090 fF (±6, DAC 0)
+22:17:00 TANK [01:08:10.411,071] <inf> tank_sensor: DIAG CIN1=21421 fF (±6, DAC 3)  CIN2=3038 fF (±1, DAC 0)  CIN3=10064 fF (±5, DAC 0)
+22:17:02 GAS GasBee-A v=1 brutto_g=15900 akku=4179 seq=166 flags=0f
+22:17:05 TANK [01:08:15.411,071] <inf> tank_sensor: DIAG CIN1=21421 fF (±6, DAC 3)  CIN2=3037 fF (±2, DAC 0)  CIN3=10036 fF (±6, DAC 0)
+22:17:10 TANK [01:08:20.411,071] <inf> tank_sensor: DIAG CIN1=21418 fF (±15, DAC 3)  CIN2=3037 fF (±2, DAC 0)  CIN3=10010 fF (±3, DAC 0)
+22:17:15 TANK [01:08:25.411,071] <inf> tank_sensor: DIAG CIN1=21416 fF (±11, DAC 3)  CIN2=3037 fF (±3, DAC 0)  CIN3=9979 fF (±6, DAC 0)
+22:17:20 TANK [01:08:30.411,071] <inf> tank_sensor: DIAG CIN1=21418 fF (±9, DAC 3)  CIN2=3036 fF (±3, DAC 0)  CIN3=9951 fF (±5, DAC 0)
+22:17:25 GAS GasBee-A v=1 brutto_g=15860 akku=4177 seq=170 flags=0f
+22:17:25 TANK [01:08:35.411,102] <inf> tank_sensor: DIAG CIN1=21412 fF (±16, DAC 3)  CIN2=3036 fF (±1, DAC 0)  CIN3=9926 fF (±2, DAC 0)
+22:17:30 TANK [01:08:40.411,071] <inf> tank_sensor: DIAG CIN1=21415 fF (±12, DAC 3)  CIN2=3035 fF (±2, DAC 0)  CIN3=9894 fF (±6, DAC 0)
+22:17:35 TANK [01:08:45.411,041] <inf> tank_sensor: DIAG CIN1=21410 fF (±12, DAC 3)  CIN2=3035 fF (±2, DAC 0)  CIN3=9866 fF (±5, DAC 0)
+22:17:37 GAS GasBee-A v=1 brutto_g=15850 akku=4184 seq=172 flags=0f
+22:17:40 TANK [01:08:50.411,041] <inf> tank_sensor: DIAG CIN1=21416 fF (±15, DAC 3)  CIN2=3034 fF (±1, DAC 0)  CIN3=9842 fF (±10, DAC 0)
+22:17:45 TANK [01:08:55.411,071] <inf> tank_sensor: DIAG CIN1=21413 fF (±20, DAC 3)  CIN2=3034 fF (±2, DAC 0)  CIN3=9818 fF (±6, DAC 0)
+22:17:50 TANK [01:09:00.411,071] <inf> tank_sensor: DIAG CIN1=21416 fF (±23, DAC 3)  CIN2=3034 fF (±1, DAC 0)  CIN3=9806 fF (±5, DAC 0)
+22:17:55 TANK [01:09:05.411,071] <inf> tank_sensor: DIAG CIN1=21413 fF (±22, DAC 3)  CIN2=3033 fF (±2, DAC 0)  CIN3=9785 fF (±1, DAC 0)
+22:17:59 GAS GasBee-A v=1 brutto_g=15810 akku=4184 seq=177 flags=0f
+22:18:00 TANK [01:09:10.411,071] <inf> tank_sensor: DIAG CIN1=21410 fF (±14, DAC 3)  CIN2=3034 fF (±3, DAC 0)  CIN3=9769 fF (±4, DAC 0)
+22:18:05 TANK [01:09:15.411,071] <inf> tank_sensor: DIAG CIN1=21408 fF (±12, DAC 3)  CIN2=3033 fF (±2, DAC 0)  CIN3=9745 fF (±6, DAC 0)
+22:18:10 TANK [01:09:20.411,071] <inf> tank_sensor: DIAG CIN1=21401 fF (±15, DAC 3)  CIN2=3032 fF (±2, DAC 0)  CIN3=9718 fF (±4, DAC 0)
+22:18:15 GAS GasBee-A v=1 brutto_g=15790 akku=4171 seq=180 flags=0f
+22:18:15 TANK [01:09:25.411,041] <inf> tank_sensor: DIAG CIN1=21410 fF (±10, DAC 3)  CIN2=3032 fF (±2, DAC 0)  CIN3=9691 fF (±6, DAC 0)
+22:18:20 TANK [01:09:30.411,102] <inf> tank_sensor: DIAG CIN1=21409 fF (±13, DAC 3)  CIN2=3031 fF (±3, DAC 0)  CIN3=9668 fF (±7, DAC 0)
+22:18:25 TANK [01:09:35.411,071] <inf> tank_sensor: DIAG CIN1=21400 fF (±14, DAC 3)  CIN2=3031 fF (±2, DAC 0)  CIN3=9644 fF (±4, DAC 0)
+22:18:30 TANK [01:09:40.411,071] <inf> tank_sensor: DIAG CIN1=21412 fF (±9, DAC 3)  CIN2=3031 fF (±2, DAC 0)  CIN3=9616 fF (±7, DAC 0)
+22:18:35 TANK [01:09:45.411,071] <inf> tank_sensor: DIAG CIN1=21403 fF (±15, DAC 3)  CIN2=3031 fF (±2, DAC 0)  CIN3=9587 fF (±4, DAC 0)
+22:18:40 TANK [01:09:50.411,071] <inf> tank_sensor: DIAG CIN1=21410 fF (±20, DAC 3)  CIN2=3030 fF (±2, DAC 0)  CIN3=9567 fF (±3, DAC 0)
+22:18:41 GAS GasBee-A v=1 brutto_g=15750 akku=4177 seq=185 flags=0f
+22:18:41 GAS GasBee-B v=1 brutto_g=14710 akku=3960 seq=42 flags=05
+22:18:45 TANK [01:09:55.411,071] <inf> tank_sensor: DIAG CIN1=21396 fF (±18, DAC 3)  CIN2=3030 fF (±2, DAC 0)  CIN3=9546 fF (±7, DAC 0)
+22:18:50 TANK [01:10:00.411,071] <inf> tank_sensor: DIAG CIN1=21398 fF (±18, DAC 3)  CIN2=3029 fF (±1, DAC 0)  CIN3=9535 fF (±6, DAC 0)
+22:18:55 TANK [01:10:05.411,071] <inf> tank_sensor: DIAG CIN1=21397 fF (±26, DAC 3)  CIN2=3029 fF (±2, DAC 0)  CIN3=9517 fF (±5, DAC 0)
+22:18:58 GAS GasBee-A v=1 brutto_g=15730 akku=4181 seq=188 flags=0f
+22:19:00 TANK [01:10:10.411,071] <inf> tank_sensor: DIAG CIN1=21404 fF (±12, DAC 3)  CIN2=3029 fF (±2, DAC 0)  CIN3=9495 fF (±9, DAC 0)
+22:19:03 GAS GasBee-A v=1 brutto_g=15720 akku=4179 seq=189 flags=0f
+22:19:05 TANK [01:10:15.411,071] <inf> tank_sensor: DIAG CIN1=21397 fF (±8, DAC 3)  CIN2=3029 fF (±3, DAC 0)  CIN3=9469 fF (±6, DAC 0)
+22:19:10 TANK [01:10:20.411,071] <inf> tank_sensor: DIAG CIN1=21394 fF (±11, DAC 3)  CIN2=3028 fF (±3, DAC 0)  CIN3=9448 fF (±5, DAC 0)
+22:19:15 TANK [01:10:25.411,071] <inf> tank_sensor: DIAG CIN1=21397 fF (±9, DAC 3)  CIN2=3028 fF (±2, DAC 0)  CIN3=9420 fF (±10, DAC 0)
+22:19:18 GAS GasBee-A v=1 brutto_g=15690 akku=4171 seq=192 flags=0f
+22:19:20 TANK [01:10:30.411,071] <inf> tank_sensor: DIAG CIN1=21396 fF (±10, DAC 3)  CIN2=3027 fF (±2, DAC 0)  CIN3=9396 fF (±7, DAC 0)
+22:19:25 TANK [01:10:35.411,071] <inf> tank_sensor: DIAG CIN1=21393 fF (±9, DAC 3)  CIN2=3026 fF (±2, DAC 0)  CIN3=9368 fF (±5, DAC 0)
+22:19:25 GAS GasBee-A v=1 brutto_g=15680 akku=4181 seq=194 flags=0f
+22:19:30 TANK [01:10:40.411,071] <inf> tank_sensor: DIAG CIN1=21394 fF (±13, DAC 3)  CIN2=3026 fF (±2, DAC 0)  CIN3=9332 fF (±4, DAC 0)
+22:19:35 TANK [01:10:45.411,071] <inf> tank_sensor: DIAG CIN1=21387 fF (±18, DAC 3)  CIN2=3026 fF (±2, DAC 0)  CIN3=9303 fF (±3, DAC 0)
+22:19:40 TANK [01:10:50.411,071] <inf> tank_sensor: DIAG CIN1=21378 fF (±12, DAC 3)  CIN2=3025 fF (±2, DAC 0)  CIN3=9277 fF (±4, DAC 0)
+22:19:40 GAS GasBee-A v=1 brutto_g=15660 akku=4179 seq=197 flags=0f
+22:19:45 TANK [01:10:55.411,071] <inf> tank_sensor: DIAG CIN1=21373 fF (±16, DAC 3)  CIN2=3025 fF (±2, DAC 0)  CIN3=9262 fF (±6, DAC 0)
+22:19:50 TANK [01:11:00.411,071] <inf> tank_sensor: DIAG CIN1=21377 fF (±6, DAC 3)  CIN2=3024 fF (±1, DAC 0)  CIN3=9243 fF (±6, DAC 0)
+22:19:55 TANK [01:11:05.411,071] <inf> tank_sensor: DIAG CIN1=21373 fF (±15, DAC 3)  CIN2=3024 fF (±2, DAC 0)  CIN3=9230 fF (±7, DAC 0)
+22:20:00 TANK [01:11:10.411,071] <inf> tank_sensor: DIAG CIN1=21368 fF (±6, DAC 3)  CIN2=3024 fF (±3, DAC 0)  CIN3=9220 fF (±2, DAC 0)
+22:20:05 TANK [01:11:15.411,071] <inf> tank_sensor: DIAG CIN1=21371 fF (±7, DAC 3)  CIN2=3023 fF (±3, DAC 0)  CIN3=9209 fF (±3, DAC 0)
+22:20:08 GAS GasBee-A v=1 brutto_g=15610 akku=4181 seq=203 flags=0f
+22:20:10 TANK [01:11:20.411,071] <inf> tank_sensor: DIAG CIN1=21370 fF (±20, DAC 3)  CIN2=3024 fF (±2, DAC 0)  CIN3=9196 fF (±3, DAC 0)
+22:20:15 TANK [01:11:25.411,071] <inf> tank_sensor: DIAG CIN1=21360 fF (±7, DAC 3)  CIN2=3023 fF (±2, DAC 0)  CIN3=9189 fF (±7, DAC 0)
+22:20:20 TANK [01:11:30.411,163] <inf> tank_sensor: DIAG CIN1=21352 fF (±7, DAC 3)  CIN2=3024 fF (±2, DAC 0)  CIN3=9181 fF (±4, DAC 0)
+22:20:25 TANK [01:11:35.411,071] <inf> tank_sensor: DIAG CIN1=21351 fF (±12, DAC 3)  CIN2=3022 fF (±2, DAC 0)  CIN3=9171 fF (±6, DAC 0)
+22:20:30 GAS GasBee-A v=1 brutto_g=15580 akku=4179 seq=207 flags=0f
+22:20:30 TANK [01:11:40.411,041] <inf> tank_sensor: DIAG CIN1=21352 fF (±19, DAC 3)  CIN2=3023 fF (±2, DAC 0)  CIN3=9171 fF (±4, DAC 0)
+22:20:35 TANK [01:11:45.411,071] <inf> tank_sensor: DIAG CIN1=21339 fF (±13, DAC 3)  CIN2=3023 fF (±2, DAC 0)  CIN3=9160 fF (±5, DAC 0)
+22:20:40 TANK [01:11:50.411,071] <inf> tank_sensor: DIAG CIN1=21342 fF (±7, DAC 3)  CIN2=3022 fF (±3, DAC 0)  CIN3=9154 fF (±8, DAC 0)
+22:20:41 GAS GasBee-A v=1 brutto_g=15570 akku=4170 seq=209 flags=0f
+22:20:45 TANK [01:11:55.411,010] <inf> tank_sensor: DIAG CIN1=21338 fF (±8, DAC 3)  CIN2=3022 fF (±2, DAC 0)  CIN3=9146 fF (±5, DAC 0)
+22:20:50 TANK [01:12:00.411,010] <inf> tank_sensor: DIAG CIN1=21345 fF (±12, DAC 3)  CIN2=3022 fF (±2, DAC 0)  CIN3=9137 fF (±4, DAC 0)
+22:20:54 GAS GasBee-A v=1 brutto_g=15550 akku=4172 seq=212 flags=0f
+22:20:55 TANK [01:12:05.411,071] <inf> tank_sensor: DIAG CIN1=21340 fF (±14, DAC 3)  CIN2=3022 fF (±2, DAC 0)  CIN3=9137 fF (±3, DAC 0)
+22:21:00 TANK [01:12:10.411,071] <inf> tank_sensor: DIAG CIN1=21330 fF (±21, DAC 3)  CIN2=3022 fF (±2, DAC 0)  CIN3=9126 fF (±7, DAC 0)
+22:21:04 GAS GasBee-A v=1 brutto_g=15530 akku=4181 seq=214 flags=0f
+22:21:05 TANK [01:12:15.411,071] <inf> tank_sensor: DIAG CIN1=21333 fF (±3, DAC 3)  CIN2=3021 fF (±2, DAC 0)  CIN3=9116 fF (±4, DAC 0)
+22:21:10 TANK [01:12:20.411,071] <inf> tank_sensor: DIAG CIN1=21303 fF (±18, DAC 3)  CIN2=3021 fF (±1, DAC 0)  CIN3=9117 fF (±4, DAC 0)
+22:21:11 GAS GasBee-A v=1 brutto_g=15520 akku=4179 seq=215 flags=0f
+22:21:15 TANK [01:12:25.411,102] <inf> tank_sensor: DIAG CIN1=21308 fF (±20, DAC 3)  CIN2=3021 fF (±2, DAC 0)  CIN3=9109 fF (±7, DAC 0)
+22:21:20 TANK [01:12:30.411,071] <inf> tank_sensor: DIAG CIN1=21301 fF (±26, DAC 3)  CIN2=3021 fF (±3, DAC 0)  CIN3=9100 fF (±7, DAC 0)
+22:21:25 TANK [01:12:35.411,071] <inf> tank_sensor: DIAG CIN1=21294 fF (±20, DAC 3)  CIN2=3021 fF (±2, DAC 0)  CIN3=9100 fF (±5, DAC 0)
+22:21:30 TANK [01:12:40.411,102] <inf> tank_sensor: DIAG CIN1=21287 fF (±17, DAC 3)  CIN2=3020 fF (±2, DAC 0)  CIN3=9094 fF (±4, DAC 0)
+22:21:32 GAS GasBee-A v=1 brutto_g=15500 akku=4180 seq=219 flags=0f
+22:21:35 TANK [01:12:45.411,102] <inf> tank_sensor: DIAG CIN1=21282 fF (±7, DAC 3)  CIN2=3020 fF (±2, DAC 0)  CIN3=9085 fF (±5, DAC 0)
+22:21:36 GAS GasBee-A v=1 brutto_g=15490 akku=4170 seq=220 flags=0f
+22:21:40 TANK [01:12:50.411,071] <inf> tank_sensor: DIAG CIN1=21276 fF (±9, DAC 3)  CIN2=3020 fF (±2, DAC 0)  CIN3=9081 fF (±4, DAC 0)
+22:21:43 GAS GasBee-A v=1 brutto_g=15470 akku=4181 seq=222 flags=0f
+22:21:45 TANK [01:12:55.411,071] <inf> tank_sensor: DIAG CIN1=21268 fF (±7, DAC 3)  CIN2=3020 fF (±2, DAC 0)  CIN3=9078 fF (±6, DAC 0)
+22:21:50 TANK [01:13:00.411,071] <inf> tank_sensor: DIAG CIN1=21260 fF (±19, DAC 3)  CIN2=3020 fF (±1, DAC 0)  CIN3=9073 fF (±6, DAC 0)
+22:21:54 GAS GasBee-A v=1 brutto_g=15460 akku=4184 seq=224 flags=0f
+22:21:55 TANK [01:13:05.411,071] <inf> tank_sensor: DIAG CIN1=21254 fF (±5, DAC 3)  CIN2=3019 fF (±2, DAC 0)  CIN3=9063 fF (±7, DAC 0)
+22:22:00 TANK [01:13:10.411,071] <inf> tank_sensor: DIAG CIN1=21244 fF (±16, DAC 3)  CIN2=3020 fF (±2, DAC 0)  CIN3=9060 fF (±6, DAC 0)
+22:22:05 TANK [01:13:15.411,071] <inf> tank_sensor: DIAG CIN1=21230 fF (±9, DAC 3)  CIN2=3019 fF (±2, DAC 0)  CIN3=9054 fF (±5, DAC 0)
+22:22:10 TANK [01:13:20.411,071] <inf> tank_sensor: DIAG CIN1=21224 fF (±17, DAC 3)  CIN2=3019 fF (±2, DAC 0)  CIN3=9049 fF (±8, DAC 0)
+22:22:15 TANK [01:13:25.411,071] <inf> tank_sensor: DIAG CIN1=21212 fF (±17, DAC 3)  CIN2=3018 fF (±1, DAC 0)  CIN3=9043 fF (±10, DAC 0)
+22:22:17 GAS GasBee-A v=1 brutto_g=15430 akku=4170 seq=228 flags=0f
+22:22:20 TANK [01:13:30.411,071] <inf> tank_sensor: DIAG CIN1=21204 fF (±4, DAC 3)  CIN2=3018 fF (±2, DAC 0)  CIN3=9041 fF (±3, DAC 0)
+22:22:25 TANK [01:13:35.411,071] <inf> tank_sensor: DIAG CIN1=21190 fF (±14, DAC 3)  CIN2=3018 fF (±3, DAC 0)  CIN3=9036 fF (±10, DAC 0)
+22:22:30 TANK [01:13:40.411,071] <inf> tank_sensor: DIAG CIN1=21176 fF (±9, DAC 3)  CIN2=3018 fF (±3, DAC 0)  CIN3=9032 fF (±5, DAC 0)
+22:22:30 GAS GasBee-A v=1 brutto_g=15410 akku=4174 seq=231 flags=0f
+22:22:35 TANK [01:13:45.411,071] <inf> tank_sensor: DIAG CIN1=21168 fF (±11, DAC 3)  CIN2=3017 fF (±2, DAC 0)  CIN3=9031 fF (±3, DAC 0)
+22:22:40 TANK [01:13:50.411,071] <inf> tank_sensor: DIAG CIN1=21158 fF (±15, DAC 3)  CIN2=3017 fF (±2, DAC 0)  CIN3=9020 fF (±6, DAC 0)
+22:22:45 TANK [01:13:55.411,071] <inf> tank_sensor: DIAG CIN1=21136 fF (±20, DAC 3)  CIN2=3017 fF (±1, DAC 0)  CIN3=9017 fF (±11, DAC 0)
+22:22:50 TANK [01:14:00.411,071] <inf> tank_sensor: DIAG CIN1=21132 fF (±8, DAC 3)  CIN2=3017 fF (±2, DAC 0)  CIN3=9016 fF (±7, DAC 0)
+22:22:52 GAS GasBee-A v=1 brutto_g=15380 akku=4179 seq=235 flags=0f
+22:22:55 TANK [01:14:05.411,071] <inf> tank_sensor: DIAG CIN1=21115 fF (±17, DAC 3)  CIN2=3017 fF (±2, DAC 0)  CIN3=9009 fF (±4, DAC 0)
+22:23:00 TANK [01:14:10.411,071] <inf> tank_sensor: DIAG CIN1=21095 fF (±15, DAC 3)  CIN2=3016 fF (±2, DAC 0)  CIN3=9009 fF (±8, DAC 0)
+22:23:05 TANK [01:14:15.411,071] <inf> tank_sensor: DIAG CIN1=21087 fF (±16, DAC 3)  CIN2=3016 fF (±2, DAC 0)  CIN3=8999 fF (±9, DAC 0)
+22:23:10 TANK [01:14:20.411,071] <inf> tank_sensor: DIAG CIN1=21068 fF (±15, DAC 3)  CIN2=3015 fF (±1, DAC 0)  CIN3=8996 fF (±4, DAC 0)
+22:23:13 GAS GasBee-A v=1 brutto_g=15350 akku=4172 seq=240 flags=0f
+22:23:15 TANK [01:14:25.411,071] <inf> tank_sensor: DIAG CIN1=21059 fF (±18, DAC 3)  CIN2=3015 fF (±1, DAC 0)  CIN3=8991 fF (±6, DAC 0)
+22:23:20 TANK [01:14:30.411,071] <inf> tank_sensor: DIAG CIN1=21042 fF (±15, DAC 3)  CIN2=3016 fF (±2, DAC 0)  CIN3=8984 fF (±3, DAC 0)
+22:23:25 TANK [01:14:35.411,071] <inf> tank_sensor: DIAG CIN1=21027 fF (±20, DAC 3)  CIN2=3015 fF (±2, DAC 0)  CIN3=8982 fF (±13, DAC 0)
+22:23:25 GAS GasBee-A v=1 brutto_g=15330 akku=4179 seq=242 flags=0f
+22:23:30 TANK [01:14:40.411,071] <inf> tank_sensor: DIAG CIN1=21006 fF (±22, DAC 3)  CIN2=3015 fF (±2, DAC 0)  CIN3=8976 fF (±5, DAC 0)
+22:23:30 GAS GasBee-A v=1 brutto_g=15320 akku=4180 seq=243 flags=0f
+22:23:35 TANK [01:14:45.411,071] <inf> tank_sensor: DIAG CIN1=20994 fF (±17, DAC 3)  CIN2=3015 fF (±2, DAC 0)  CIN3=8976 fF (±8, DAC 0)
+22:23:39 GAS GasBee-B v=1 brutto_g=14710 akku=3960 seq=43 flags=05
+22:23:40 TANK [01:14:50.411,071] <inf> tank_sensor: DIAG CIN1=20967 fF (±14, DAC 3)  CIN2=3014 fF (±2, DAC 0)  CIN3=8969 fF (±10, DAC 0)
+22:23:45 TANK [01:14:55.411,071] <inf> tank_sensor: DIAG CIN1=20945 fF (±13, DAC 3)  CIN2=3014 fF (±2, DAC 0)  CIN3=8965 fF (±6, DAC 0)
+22:23:50 TANK [01:15:00.411,132] <inf> tank_sensor: DIAG CIN1=20952 fF (±16, DAC 3)  CIN2=3014 fF (±2, DAC 0)  CIN3=8959 fF (±5, DAC 0)
+22:23:55 TANK [01:15:05.411,071] <inf> tank_sensor: DIAG CIN1=20922 fF (±20, DAC 3)  CIN2=3014 fF (±3, DAC 0)  CIN3=8961 fF (±4, DAC 0)
+22:24:00 GAS GasBee-A v=1 brutto_g=15280 akku=4181 seq=249 flags=0f
+22:24:00 TANK [01:15:10.411,071] <inf> tank_sensor: DIAG CIN1=20907 fF (±19, DAC 3)  CIN2=3013 fF (±1, DAC 0)  CIN3=8948 fF (±8, DAC 0)
+22:24:05 TANK [01:15:15.410,980] <inf> tank_sensor: DIAG CIN1=20879 fF (±17, DAC 3)  CIN2=3013 fF (±2, DAC 0)  CIN3=8950 fF (±6, DAC 0)
+22:24:10 GAS GasBee-A v=1 brutto_g=15270 akku=4170 seq=251 flags=0f
+22:24:10 TANK [01:15:20.411,010] <inf> tank_sensor: DIAG CIN1=20867 fF (±13, DAC 3)  CIN2=3013 fF (±2, DAC 0)  CIN3=8946 fF (±10, DAC 0)
+22:24:15 TANK [01:15:25.411,071] <inf> tank_sensor: DIAG CIN1=20853 fF (±15, DAC 3)  CIN2=3013 fF (±2, DAC 0)  CIN3=8938 fF (±7, DAC 0)
+22:24:16 GAS GasBee-A v=1 brutto_g=15260 akku=4181 seq=252 flags=0f
+22:24:20 TANK [01:15:30.411,102] <inf> tank_sensor: DIAG CIN1=20832 fF (±15, DAC 3)  CIN2=3012 fF (±3, DAC 0)  CIN3=8933 fF (±8, DAC 0)
+22:24:25 TANK [01:15:35.411,071] <inf> tank_sensor: DIAG CIN1=20819 fF (±12, DAC 3)  CIN2=3012 fF (±2, DAC 0)  CIN3=8932 fF (±2, DAC 0)
+22:24:28 GAS GasBee-A v=1 brutto_g=15240 akku=4170 seq=255 flags=0f
+22:24:30 TANK [01:15:40.411,102] <inf> tank_sensor: DIAG CIN1=20789 fF (±3, DAC 3)  CIN2=3012 fF (±2, DAC 0)  CIN3=8931 fF (±4, DAC 0)
+22:24:35 TANK [01:15:45.411,041] <inf> tank_sensor: DIAG CIN1=20765 fF (±9, DAC 3)  CIN2=3011 fF (±2, DAC 0)  CIN3=8922 fF (±3, DAC 0)
+22:24:40 TANK [01:15:50.411,071] <inf> tank_sensor: DIAG CIN1=20734 fF (±26, DAC 3)  CIN2=3011 fF (±2, DAC 0)  CIN3=8924 fF (±3, DAC 0)
+22:24:45 TANK [01:15:55.411,071] <inf> tank_sensor: DIAG CIN1=20721 fF (±23, DAC 3)  CIN2=3010 fF (±2, DAC 0)  CIN3=8920 fF (±5, DAC 0)
+22:24:46 GAS GasBee-A v=1 brutto_g=15220 akku=4177 seq=2 flags=0f
+22:24:50 TANK [01:16:00.411,071] <inf> tank_sensor: DIAG CIN1=20689 fF (±15, DAC 3)  CIN2=3010 fF (±2, DAC 0)  CIN3=8913 fF (±7, DAC 0)
+22:24:55 TANK [01:16:05.411,071] <inf> tank_sensor: DIAG CIN1=20664 fF (±10, DAC 3)  CIN2=3009 fF (±2, DAC 0)  CIN3=8907 fF (±11, DAC 0)
+22:25:00 TANK [01:16:10.411,041] <inf> tank_sensor: DIAG CIN1=20640 fF (±10, DAC 3)  CIN2=3009 fF (±2, DAC 0)  CIN3=8910 fF (±4, DAC 0)
+22:25:04 GAS GasBee-A v=1 brutto_g=15190 akku=4179 seq=6 flags=0f
+22:25:05 TANK [01:16:15.411,071] <inf> tank_sensor: DIAG CIN1=20620 fF (±18, DAC 3)  CIN2=3009 fF (±2, DAC 0)  CIN3=8901 fF (±8, DAC 0)
+22:25:10 TANK [01:16:20.411,071] <inf> tank_sensor: DIAG CIN1=20605 fF (±17, DAC 3)  CIN2=3008 fF (±1, DAC 0)  CIN3=8899 fF (±4, DAC 0)
+22:25:15 TANK [01:16:25.411,071] <inf> tank_sensor: DIAG CIN1=20581 fF (±19, DAC 3)  CIN2=3007 fF (±2, DAC 0)  CIN3=8897 fF (±8, DAC 0)
+22:25:17 GAS GasBee-A v=1 brutto_g=15490 akku=4170 seq=8 flags=0f
+22:25:20 TANK [01:16:30.411,071] <inf> tank_sensor: DIAG CIN1=20571 fF (±12, DAC 3)  CIN2=3008 fF (±2, DAC 0)  CIN3=8888 fF (±6, DAC 0)
+22:25:23 GAS GasBee-A v=1 brutto_g=15170 akku=4170 seq=10 flags=0f
+22:25:25 TANK [01:16:35.411,071] <inf> tank_sensor: DIAG CIN1=20548 fF (±10, DAC 3)  CIN2=3007 fF (±2, DAC 0)  CIN3=8884 fF (±6, DAC 0)
+22:25:30 TANK [01:16:40.411,071] <inf> tank_sensor: DIAG CIN1=20506 fF (±14, DAC 3)  CIN2=3007 fF (±1, DAC 0)  CIN3=8883 fF (±3, DAC 0)
+22:25:32 GAS GasBee-A v=1 brutto_g=15160 akku=4179 seq=11 flags=0f
+22:25:35 TANK [01:16:45.411,071] <inf> tank_sensor: DIAG CIN1=20500 fF (±13, DAC 3)  CIN2=3007 fF (±3, DAC 0)  CIN3=8880 fF (±10, DAC 0)
+22:25:40 TANK [01:16:50.411,071] <inf> tank_sensor: DIAG CIN1=20478 fF (±6, DAC 3)  CIN2=3007 fF (±2, DAC 0)  CIN3=8878 fF (±3, DAC 0)
+22:25:45 TANK [01:16:55.411,071] <inf> tank_sensor: DIAG CIN1=20448 fF (±20, DAC 3)  CIN2=3006 fF (±3, DAC 0)  CIN3=8874 fF (±8, DAC 0)
+22:25:50 TANK [01:17:00.411,071] <inf> tank_sensor: DIAG CIN1=20424 fF (±7, DAC 3)  CIN2=3006 fF (±2, DAC 0)  CIN3=8873 fF (±9, DAC 0)
+22:25:54 GAS GasBee-A v=1 brutto_g=15130 akku=4168 seq=16 flags=0f
+22:25:55 TANK [01:17:05.411,071] <inf> tank_sensor: DIAG CIN1=20408 fF (±21, DAC 3)  CIN2=3006 fF (±2, DAC 0)  CIN3=8871 fF (±7, DAC 0)
+22:26:00 TANK [01:17:10.411,071] <inf> tank_sensor: DIAG CIN1=20388 fF (±10, DAC 3)  CIN2=3005 fF (±3, DAC 0)  CIN3=8863 fF (±7, DAC 0)
+22:26:05 TANK [01:17:15.411,071] <inf> tank_sensor: DIAG CIN1=20357 fF (±25, DAC 3)  CIN2=3005 fF (±2, DAC 0)  CIN3=8860 fF (±8, DAC 0)
+22:26:10 TANK [01:17:20.411,071] <inf> tank_sensor: DIAG CIN1=20334 fF (±9, DAC 3)  CIN2=3004 fF (±2, DAC 0)  CIN3=8858 fF (±7, DAC 0)
+22:26:15 TANK [01:17:25.411,071] <inf> tank_sensor: DIAG CIN1=20312 fF (±15, DAC 3)  CIN2=3004 fF (±2, DAC 0)  CIN3=8856 fF (±6, DAC 0)
+22:26:15 GAS GasBee-A v=1 brutto_g=15100 akku=4174 seq=20 flags=0f
+22:26:20 TANK [01:17:30.411,071] <inf> tank_sensor: DIAG CIN1=20294 fF (±18, DAC 3)  CIN2=3003 fF (±2, DAC 0)  CIN3=8853 fF (±5, DAC 0)
+22:26:25 TANK [01:17:35.411,071] <inf> tank_sensor: DIAG CIN1=20271 fF (±9, DAC 3)  CIN2=3004 fF (±2, DAC 0)  CIN3=8849 fF (±6, DAC 0)
+22:26:30 TANK [01:17:40.411,071] <inf> tank_sensor: DIAG CIN1=20251 fF (±11, DAC 3)  CIN2=3003 fF (±1, DAC 0)  CIN3=8847 fF (±3, DAC 0)
+22:26:35 TANK [01:17:45.411,071] <inf> tank_sensor: DIAG CIN1=20234 fF (±17, DAC 3)  CIN2=3002 fF (±3, DAC 0)  CIN3=8843 fF (±5, DAC 0)
+22:26:40 TANK [01:17:50.411,071] <inf> tank_sensor: DIAG CIN1=20208 fF (±13, DAC 3)  CIN2=3002 fF (±2, DAC 0)  CIN3=8842 fF (±10, DAC 0)
+22:26:45 TANK [01:17:55.411,071] <inf> tank_sensor: DIAG CIN1=20184 fF (±10, DAC 3)  CIN2=3002 fF (±1, DAC 0)  CIN3=8835 fF (±7, DAC 0)
+22:26:50 TANK [01:18:00.411,071] <inf> tank_sensor: DIAG CIN1=20169 fF (±19, DAC 3)  CIN2=3001 fF (±2, DAC 0)  CIN3=8836 fF (±3, DAC 0)
+22:26:55 TANK [01:18:05.411,071] <inf> tank_sensor: DIAG CIN1=20157 fF (±9, DAC 3)  CIN2=3001 fF (±1, DAC 0)  CIN3=8833 fF (±3, DAC 0)
+22:26:56 GAS GasBee-A v=1 brutto_g=15050 akku=4171 seq=28 flags=0f
+22:27:00 TANK [01:18:10.411,071] <inf> tank_sensor: DIAG CIN1=20129 fF (±9, DAC 3)  CIN2=3001 fF (±3, DAC 0)  CIN3=8829 fF (±6, DAC 0)
+22:27:05 TANK [01:18:15.411,071] <inf> tank_sensor: DIAG CIN1=20116 fF (±9, DAC 3)  CIN2=3001 fF (±2, DAC 0)  CIN3=8826 fF (±7, DAC 0)
+22:27:06 GAS GasBee-A v=1 brutto_g=15030 akku=4167 seq=30 flags=0f
+22:27:10 TANK [01:18:20.411,071] <inf> tank_sensor: DIAG CIN1=20087 fF (±10, DAC 3)  CIN2=3001 fF (±2, DAC 0)  CIN3=8826 fF (±8, DAC 0)
+22:27:15 TANK [01:18:25.411,163] <inf> tank_sensor: DIAG CIN1=20066 fF (±12, DAC 3)  CIN2=3000 fF (±1, DAC 0)  CIN3=8822 fF (±6, DAC 0)
+22:27:19 GAS GasBee-A v=1 brutto_g=15010 akku=4176 seq=33 flags=0f
+22:27:20 TANK [01:18:30.411,071] <inf> tank_sensor: DIAG CIN1=20045 fF (±14, DAC 3)  CIN2=3000 fF (±2, DAC 0)  CIN3=8820 fF (±4, DAC 0)
+22:27:25 TANK [01:18:35.411,071] <inf> tank_sensor: DIAG CIN1=20019 fF (±10, DAC 3)  CIN2=3000 fF (±2, DAC 0)  CIN3=8818 fF (±4, DAC 0)
+22:27:30 GAS GasBee-A v=1 brutto_g=15000 akku=4168 seq=35 flags=0f
+22:27:30 TANK [01:18:40.411,071] <inf> tank_sensor: DIAG CIN1=19998 fF (±13, DAC 3)  CIN2=2999 fF (±2, DAC 0)  CIN3=8816 fF (±9, DAC 0)
+22:27:35 TANK [01:18:45.411,071] <inf> tank_sensor: DIAG CIN1=19974 fF (±7, DAC 3)  CIN2=3000 fF (±2, DAC 0)  CIN3=8813 fF (±5, DAC 0)
+22:27:40 TANK [01:18:50.411,071] <inf> tank_sensor: DIAG CIN1=19955 fF (±6, DAC 3)  CIN2=2999 fF (±2, DAC 0)  CIN3=8812 fF (±5, DAC 0)
+22:27:45 TANK [01:18:55.411,071] <inf> tank_sensor: DIAG CIN1=19934 fF (±14, DAC 3)  CIN2=2999 fF (±2, DAC 0)  CIN3=8810 fF (±5, DAC 0)
+22:27:50 TANK [01:19:00.411,071] <inf> tank_sensor: DIAG CIN1=19920 fF (±8, DAC 3)  CIN2=2998 fF (±1, DAC 0)  CIN3=8807 fF (±4, DAC 0)
+22:27:55 TANK [01:19:05.411,071] <inf> tank_sensor: DIAG CIN1=19893 fF (±11, DAC 3)  CIN2=2998 fF (±2, DAC 0)  CIN3=8806 fF (±2, DAC 0)
+22:28:00 TANK [01:19:10.411,071] <inf> tank_sensor: DIAG CIN1=19880 fF (±12, DAC 3)  CIN2=2998 fF (±2, DAC 0)  CIN3=8806 fF (±4, DAC 0)
+22:28:02 GAS GasBee-A v=1 brutto_g=14960 akku=4174 seq=41 flags=0f
+22:28:05 TANK [01:19:15.411,071] <inf> tank_sensor: DIAG CIN1=19865 fF (±11, DAC 3)  CIN2=2998 fF (±1, DAC 0)  CIN3=8799 fF (±5, DAC 0)
+22:28:10 TANK [01:19:20.411,041] <inf> tank_sensor: DIAG CIN1=19836 fF (±14, DAC 3)  CIN2=2997 fF (±2, DAC 0)  CIN3=8800 fF (±4, DAC 0)
+22:28:15 TANK [01:19:25.411,071] <inf> tank_sensor: DIAG CIN1=19821 fF (±18, DAC 3)  CIN2=2997 fF (±2, DAC 0)  CIN3=8797 fF (±5, DAC 0)
+22:28:20 TANK [01:19:30.410,919] <inf> tank_sensor: DIAG CIN1=19799 fF (±13, DAC 3)  CIN2=2996 fF (±2, DAC 0)  CIN3=8794 fF (±3, DAC 0)
+22:28:25 TANK [01:19:35.411,071] <inf> tank_sensor: DIAG CIN1=19778 fF (±20, DAC 3)  CIN2=2996 fF (±2, DAC 0)  CIN3=8790 fF (±6, DAC 0)
+22:28:27 GAS GasBee-A v=1 brutto_g=14930 akku=4180 seq=46 flags=0f
+22:28:30 TANK [01:19:40.411,193] <inf> tank_sensor: DIAG CIN1=19770 fF (±7, DAC 3)  CIN2=2996 fF (±1, DAC 0)  CIN3=8790 fF (±6, DAC 0)
+22:28:35 TANK [01:19:45.411,071] <inf> tank_sensor: DIAG CIN1=19755 fF (±9, DAC 3)  CIN2=2995 fF (±3, DAC 0)  CIN3=8787 fF (±9, DAC 0)
+22:28:40 TANK [01:19:50.411,071] <inf> tank_sensor: DIAG CIN1=19731 fF (±12, DAC 3)  CIN2=2996 fF (±2, DAC 0)  CIN3=8783 fF (±7, DAC 0)
+22:28:40 GAS GasBee-B v=1 brutto_g=14710 akku=3959 seq=44 flags=05
+22:28:40 GAS GasBee-A v=1 brutto_g=14910 akku=4171 seq=49 flags=0f
+22:28:45 TANK [01:19:55.411,071] <inf> tank_sensor: DIAG CIN1=19705 fF (±7, DAC 3)  CIN2=2995 fF (±2, DAC 0)  CIN3=8786 fF (±4, DAC 0)
+22:28:50 TANK [01:20:00.411,071] <inf> tank_sensor: DIAG CIN1=19699 fF (±9, DAC 3)  CIN2=2995 fF (±2, DAC 0)  CIN3=8781 fF (±4, DAC 0)
+22:28:55 TANK [01:20:05.411,071] <inf> tank_sensor: DIAG CIN1=19674 fF (±11, DAC 3)  CIN2=2995 fF (±2, DAC 0)  CIN3=8782 fF (±5, DAC 0)
+22:29:00 TANK [01:20:10.411,071] <inf> tank_sensor: DIAG CIN1=19657 fF (±5, DAC 3)  CIN2=2995 fF (±2, DAC 0)  CIN3=8780 fF (±12, DAC 0)
+22:29:05 TANK [01:20:15.411,071] <inf> tank_sensor: DIAG CIN1=19650 fF (±13, DAC 3)  CIN2=2994 fF (±1, DAC 0)  CIN3=8775 fF (±8, DAC 0)
+22:29:06 GAS GasBee-A v=1 brutto_g=14880 akku=4171 seq=54 flags=0f
+22:29:10 TANK [01:20:20.411,071] <inf> tank_sensor: DIAG CIN1=19617 fF (±9, DAC 3)  CIN2=2994 fF (±2, DAC 0)  CIN3=8773 fF (±9, DAC 0)
+22:29:15 TANK [01:20:25.411,071] <inf> tank_sensor: DIAG CIN1=19607 fF (±9, DAC 3)  CIN2=2993 fF (±2, DAC 0)  CIN3=8773 fF (±1, DAC 0)
+22:29:15 GAS GasBee-A v=1 brutto_g=14870 akku=4180 seq=56 flags=0f
+22:29:20 TANK [01:20:30.411,071] <inf> tank_sensor: DIAG CIN1=19596 fF (±20, DAC 3)  CIN2=2994 fF (±1, DAC 0)  CIN3=8772 fF (±7, DAC 0)
+22:29:25 TANK [01:20:35.411,071] <inf> tank_sensor: DIAG CIN1=19572 fF (±18, DAC 3)  CIN2=2992 fF (±2, DAC 0)  CIN3=8771 fF (±6, DAC 0)
+22:29:30 TANK [01:20:40.411,071] <inf> tank_sensor: DIAG CIN1=19550 fF (±6, DAC 3)  CIN2=2993 fF (±2, DAC 0)  CIN3=8771 fF (±6, DAC 0)
+22:29:35 TANK [01:20:45.411,071] <inf> tank_sensor: DIAG CIN1=19529 fF (±10, DAC 3)  CIN2=2993 fF (±1, DAC 0)  CIN3=8766 fF (±8, DAC 0)
+22:29:37 GAS GasBee-A v=1 brutto_g=14840 akku=4181 seq=60 flags=0f
+22:29:40 TANK [01:20:50.411,071] <inf> tank_sensor: DIAG CIN1=19517 fF (±10, DAC 3)  CIN2=2992 fF (±2, DAC 0)  CIN3=8764 fF (±8, DAC 0)
+22:29:45 TANK [01:20:55.411,071] <inf> tank_sensor: DIAG CIN1=19497 fF (±16, DAC 3)  CIN2=2992 fF (±2, DAC 0)  CIN3=8762 fF (±3, DAC 0)
+22:29:49 GAS GasBee-A v=1 brutto_g=14820 akku=4180 seq=63 flags=0f
+22:29:50 TANK [01:21:00.411,071] <inf> tank_sensor: DIAG CIN1=19479 fF (±12, DAC 3)  CIN2=2992 fF (±2, DAC 0)  CIN3=8763 fF (±5, DAC 0)
+22:29:55 TANK [01:21:05.411,071] <inf> tank_sensor: DIAG CIN1=19460 fF (±11, DAC 3)  CIN2=2991 fF (±2, DAC 0)  CIN3=8760 fF (±5, DAC 0)
+22:29:57 GAS GasBee-A v=1 brutto_g=14810 akku=4177 seq=64 flags=0f
+22:30:00 TANK [01:21:10.411,071] <inf> tank_sensor: DIAG CIN1=19433 fF (±6, DAC 3)  CIN2=2991 fF (±2, DAC 0)  CIN3=8754 fF (±6, DAC 0)
+22:30:05 TANK [01:21:15.411,071] <inf> tank_sensor: DIAG CIN1=19423 fF (±7, DAC 3)  CIN2=2990 fF (±2, DAC 0)  CIN3=8754 fF (±2, DAC 0)
+22:30:10 TANK [01:21:20.411,071] <inf> tank_sensor: DIAG CIN1=19402 fF (±12, DAC 3)  CIN2=2990 fF (±2, DAC 0)  CIN3=8754 fF (±10, DAC 0)
+22:30:11 GAS GasBee-A v=1 brutto_g=14800 akku=4180 seq=67 flags=0f
+22:30:15 TANK [01:21:25.411,071] <inf> tank_sensor: DIAG CIN1=19414 fF (±9, DAC 3)  CIN2=2991 fF (±2, DAC 0)  CIN3=8758 fF (±6, DAC 0)
+22:30:20 TANK [01:21:30.411,071] <inf> tank_sensor: DIAG CIN1=19380 fF (±13, DAC 3)  CIN2=2990 fF (±1, DAC 0)  CIN3=8755 fF (±6, DAC 0)
+22:30:21 GAS GasBee-A v=1 brutto_g=14810 akku=4174 seq=69 flags=0f
+22:30:25 TANK [01:21:35.411,071] <inf> tank_sensor: DIAG CIN1=19351 fF (±17, DAC 3)  CIN2=2990 fF (±2, DAC 0)  CIN3=8750 fF (±5, DAC 0)
+22:30:30 TANK [01:21:40.411,071] <inf> tank_sensor: DIAG CIN1=19311 fF (±18, DAC 3)  CIN2=2990 fF (±2, DAC 0)  CIN3=8746 fF (±6, DAC 0)
+22:30:31 GAS GasBee-A v=1 brutto_g=14390 akku=4171 seq=71 flags=0f
+22:30:35 TANK [01:21:45.410,919] <inf> tank_sensor: DIAG CIN1=19270 fF (±9, DAC 3)  CIN2=2989 fF (±2, DAC 0)  CIN3=8744 fF (±3, DAC 0)
+22:30:40 TANK [01:21:50.411,071] <inf> tank_sensor: DIAG CIN1=19237 fF (±10, DAC 3)  CIN2=2989 fF (±2, DAC 0)  CIN3=8741 fF (±4, DAC 0)
+22:30:45 TANK [01:21:55.411,071] <inf> tank_sensor: DIAG CIN1=19200 fF (±5, DAC 3)  CIN2=2987 fF (±2, DAC 0)  CIN3=8740 fF (±7, DAC 0)
+22:30:50 TANK [01:22:00.411,071] <inf> tank_sensor: DIAG CIN1=19160 fF (±6, DAC 3)  CIN2=2987 fF (±2, DAC 0)  CIN3=8734 fF (±4, DAC 0)
+22:30:55 TANK [01:22:05.411,071] <inf> tank_sensor: DIAG CIN1=19130 fF (±20, DAC 3)  CIN2=2986 fF (±2, DAC 0)  CIN3=8729 fF (±5, DAC 0)
+22:31:00 GAS GasBee-A v=1 brutto_g=14650 akku=4171 seq=77 flags=0f
+22:31:00 TANK [01:22:10.411,010] <inf> tank_sensor: DIAG CIN1=19091 fF (±14, DAC 3)  CIN2=2986 fF (±2, DAC 0)  CIN3=8729 fF (±8, DAC 0)
+22:31:05 TANK [01:22:15.411,041] <inf> tank_sensor: DIAG CIN1=19053 fF (±13, DAC 3)  CIN2=2986 fF (±2, DAC 0)  CIN3=8726 fF (±4, DAC 0)
+22:31:10 TANK [01:22:20.411,071] <inf> tank_sensor: DIAG CIN1=19021 fF (±18, DAC 3)  CIN2=2985 fF (±3, DAC 0)  CIN3=8725 fF (±8, DAC 0)
+22:31:12 GAS GasBee-A v=1 brutto_g=14620 akku=4171 seq=79 flags=0f
+22:31:15 GAS GasBee-A v=1 brutto_g=14600 akku=4177 seq=80 flags=0f
+22:31:15 TANK [01:22:25.411,041] <inf> tank_sensor: DIAG CIN1=18980 fF (±8, DAC 3)  CIN2=2985 fF (±2, DAC 0)  CIN3=8722 fF (±6, DAC 0)
+22:31:20 TANK [01:22:30.411,041] <inf> tank_sensor: DIAG CIN1=18944 fF (±12, DAC 3)  CIN2=2984 fF (±1, DAC 0)  CIN3=8719 fF (±5, DAC 0)
+22:31:25 TANK [01:22:35.410,949] <inf> tank_sensor: DIAG CIN1=18905 fF (±10, DAC 3)  CIN2=2983 fF (±2, DAC 0)  CIN3=8718 fF (±9, DAC 0)
+22:31:30 TANK [01:22:40.411,041] <inf> tank_sensor: DIAG CIN1=18852 fF (±15, DAC 3)  CIN2=2982 fF (±2, DAC 0)  CIN3=8715 fF (±7, DAC 0)
+22:31:35 TANK [01:22:45.411,071] <inf> tank_sensor: DIAG CIN1=18817 fF (±7, DAC 3)  CIN2=2982 fF (±2, DAC 0)  CIN3=8710 fF (±10, DAC 0)
+22:31:40 TANK [01:22:50.411,071] <inf> tank_sensor: DIAG CIN1=18776 fF (±10, DAC 3)  CIN2=2982 fF (±3, DAC 0)  CIN3=8712 fF (±4, DAC 0)
+22:31:42 GAS GasBee-A v=1 brutto_g=14520 akku=4179 seq=85 flags=0f
+22:31:45 TANK [01:22:55.411,071] <inf> tank_sensor: DIAG CIN1=18735 fF (±5, DAC 3)  CIN2=2981 fF (±2, DAC 0)  CIN3=8706 fF (±4, DAC 0)
+22:31:47 GAS GasBee-A v=1 brutto_g=14510 akku=4180 seq=86 flags=0f
+22:31:50 TANK [01:23:00.411,071] <inf> tank_sensor: DIAG CIN1=18700 fF (±13, DAC 3)  CIN2=2980 fF (±2, DAC 0)  CIN3=8703 fF (±8, DAC 0)
+22:31:55 TANK [01:23:05.411,071] <inf> tank_sensor: DIAG CIN1=18662 fF (±10, DAC 3)  CIN2=2981 fF (±2, DAC 0)  CIN3=8704 fF (±7, DAC 0)
+22:32:00 TANK [01:23:10.411,071] <inf> tank_sensor: DIAG CIN1=18617 fF (±14, DAC 3)  CIN2=2979 fF (±2, DAC 0)  CIN3=8696 fF (±6, DAC 0)
+22:32:05 TANK [01:23:15.411,071] <inf> tank_sensor: DIAG CIN1=18590 fF (±9, DAC 3)  CIN2=2979 fF (±2, DAC 0)  CIN3=8693 fF (±5, DAC 0)
+22:32:10 TANK [01:23:20.411,071] <inf> tank_sensor: DIAG CIN1=18548 fF (±10, DAC 3)  CIN2=2978 fF (±3, DAC 0)  CIN3=8694 fF (±3, DAC 0)
+22:32:15 TANK [01:23:25.411,071] <inf> tank_sensor: DIAG CIN1=18520 fF (±11, DAC 3)  CIN2=2978 fF (±2, DAC 0)  CIN3=8694 fF (±6, DAC 0)
+22:32:19 GAS GasBee-A v=1 brutto_g=14400 akku=4181 seq=93 flags=0f
+22:32:20 TANK [01:23:30.411,071] <inf> tank_sensor: DIAG CIN1=18480 fF (±10, DAC 3)  CIN2=2977 fF (±2, DAC 0)  CIN3=8692 fF (±3, DAC 0)
+22:32:25 TANK [01:23:35.411,071] <inf> tank_sensor: DIAG CIN1=18429 fF (±9, DAC 3)  CIN2=2977 fF (±2, DAC 0)  CIN3=8686 fF (±9, DAC 0)
+22:32:28 GAS GasBee-A v=1 brutto_g=14370 akku=4174 seq=95 flags=0f
+22:32:30 TANK [01:23:40.411,071] <inf> tank_sensor: DIAG CIN1=18398 fF (±10, DAC 3)  CIN2=2976 fF (±2, DAC 0)  CIN3=8685 fF (±2, DAC 0)
+22:32:35 TANK [01:23:45.411,071] <inf> tank_sensor: DIAG CIN1=18344 fF (±13, DAC 3)  CIN2=2976 fF (±2, DAC 0)  CIN3=8683 fF (±9, DAC 0)
+22:32:40 TANK [01:23:50.411,071] <inf> tank_sensor: DIAG CIN1=18300 fF (±7, DAC 3)  CIN2=2975 fF (±1, DAC 0)  CIN3=8679 fF (±5, DAC 0)
+22:32:45 TANK [01:23:55.411,071] <inf> tank_sensor: DIAG CIN1=18253 fF (±15, DAC 3)  CIN2=2974 fF (±1, DAC 0)  CIN3=8679 fF (±3, DAC 0)
+22:32:50 TANK [01:24:00.411,071] <inf> tank_sensor: DIAG CIN1=18203 fF (±12, DAC 3)  CIN2=2974 fF (±2, DAC 0)  CIN3=8676 fF (±13, DAC 0)
+22:32:55 TANK [01:24:05.411,071] <inf> tank_sensor: DIAG CIN1=18160 fF (±15, DAC 3)  CIN2=2973 fF (±2, DAC 0)  CIN3=8673 fF (±6, DAC 0)
+22:32:57 GAS GasBee-A v=1 brutto_g=14290 akku=4170 seq=100 flags=0f
+22:33:00 TANK [01:24:10.411,071] <inf> tank_sensor: DIAG CIN1=18128 fF (±15, DAC 3)  CIN2=2973 fF (±3, DAC 0)  CIN3=8673 fF (±10, DAC 0)
+22:33:01 GAS GasBee-A v=1 brutto_g=14280 akku=4174 seq=101 flags=0f
+22:33:05 TANK [01:24:15.411,071] <inf> tank_sensor: DIAG CIN1=18083 fF (±12, DAC 3)  CIN2=2972 fF (±2, DAC 0)  CIN3=8668 fF (±5, DAC 0)
+22:33:10 TANK [01:24:20.411,071] <inf> tank_sensor: DIAG CIN1=18041 fF (±11, DAC 3)  CIN2=2971 fF (±2, DAC 0)  CIN3=8669 fF (±5, DAC 0)
+22:33:14 GAS GasBee-A v=1 brutto_g=14240 akku=4174 seq=104 flags=0f
+22:33:15 TANK [01:24:25.411,071] <inf> tank_sensor: DIAG CIN1=18006 fF (±13, DAC 3)  CIN2=2971 fF (±2, DAC 0)  CIN3=8665 fF (±10, DAC 0)
+22:33:20 TANK [01:24:30.411,071] <inf> tank_sensor: DIAG CIN1=17972 fF (±11, DAC 3)  CIN2=2971 fF (±1, DAC 0)  CIN3=8665 fF (±6, DAC 0)
+22:33:25 TANK [01:24:35.411,071] <inf> tank_sensor: DIAG CIN1=17932 fF (±15, DAC 3)  CIN2=2969 fF (±2, DAC 0)  CIN3=8660 fF (±8, DAC 0)
+22:33:30 TANK [01:24:40.411,071] <inf> tank_sensor: DIAG CIN1=17902 fF (±11, DAC 3)  CIN2=2969 fF (±2, DAC 0)  CIN3=8661 fF (±6, DAC 0)
+22:33:35 TANK [01:24:45.411,071] <inf> tank_sensor: DIAG CIN1=17868 fF (±9, DAC 3)  CIN2=2969 fF (±2, DAC 0)  CIN3=8654 fF (±5, DAC 0)
+22:33:35 GAS GasBee-A v=1 brutto_g=14180 akku=4177 seq=108 flags=0f
+22:33:40 TANK [01:24:50.411,071] <inf> tank_sensor: DIAG CIN1=17832 fF (±12, DAC 3)  CIN2=2968 fF (±2, DAC 0)  CIN3=8658 fF (±6, DAC 0)
+22:33:42 GAS GasBee-B v=1 brutto_g=14710 akku=3960 seq=45 flags=05
+22:33:45 TANK [01:24:55.411,071] <inf> tank_sensor: DIAG CIN1=17808 fF (±12, DAC 3)  CIN2=2968 fF (±2, DAC 0)  CIN3=8653 fF (±2, DAC 0)
+22:33:50 TANK [01:25:00.411,102] <inf> tank_sensor: DIAG CIN1=17778 fF (±7, DAC 3)  CIN2=2967 fF (±1, DAC 0)  CIN3=8649 fF (±5, DAC 0)
+22:33:51 GAS GasBee-A v=1 brutto_g=14140 akku=4177 seq=111 flags=0f
+22:33:55 TANK [01:25:05.411,071] <inf> tank_sensor: DIAG CIN1=17735 fF (±15, DAC 3)  CIN2=2967 fF (±2, DAC 0)  CIN3=8652 fF (±8, DAC 0)
+22:34:00 TANK [01:25:10.411,102] <inf> tank_sensor: DIAG CIN1=17704 fF (±11, DAC 3)  CIN2=2966 fF (±2, DAC 0)  CIN3=8648 fF (±5, DAC 0)
+22:34:00 GAS GasBee-A v=1 brutto_g=14110 akku=4170 seq=113 flags=0f
+22:34:05 TANK [01:25:15.411,071] <inf> tank_sensor: DIAG CIN1=17674 fF (±8, DAC 3)  CIN2=2965 fF (±2, DAC 0)  CIN3=8645 fF (±7, DAC 0)
+22:34:10 TANK [01:25:20.411,071] <inf> tank_sensor: DIAG CIN1=17638 fF (±7, DAC 3)  CIN2=2965 fF (±1, DAC 0)  CIN3=8642 fF (±4, DAC 0)
+22:34:15 TANK [01:25:25.411,071] <inf> tank_sensor: DIAG CIN1=17609 fF (±9, DAC 3)  CIN2=2965 fF (±2, DAC 0)  CIN3=8641 fF (±8, DAC 0)
+22:34:17 GAS GasBee-A v=1 brutto_g=14070 akku=4181 seq=116 flags=0f
+22:34:20 TANK [01:25:30.411,193] <inf> tank_sensor: DIAG CIN1=17564 fF (±15, DAC 3)  CIN2=2964 fF (±2, DAC 0)  CIN3=8640 fF (±8, DAC 0)
+22:34:25 TANK [01:25:35.411,071] <inf> tank_sensor: DIAG CIN1=17542 fF (±13, DAC 3)  CIN2=2964 fF (±1, DAC 0)  CIN3=8639 fF (±7, DAC 0)
+22:34:30 TANK [01:25:40.411,071] <inf> tank_sensor: DIAG CIN1=17526 fF (±6, DAC 3)  CIN2=2963 fF (±1, DAC 0)  CIN3=8636 fF (±6, DAC 0)
+22:34:34 GAS GasBee-A v=1 brutto_g=14010 akku=4172 seq=120 flags=0f
+22:34:35 TANK [01:25:45.410,980] <inf> tank_sensor: DIAG CIN1=17491 fF (±16, DAC 3)  CIN2=2963 fF (±2, DAC 0)  CIN3=8638 fF (±10, DAC 0)
+22:34:40 TANK [01:25:50.411,071] <inf> tank_sensor: DIAG CIN1=17451 fF (±13, DAC 3)  CIN2=2963 fF (±2, DAC 0)  CIN3=8631 fF (±8, DAC 0)
+22:34:44 GAS GasBee-A v=1 brutto_g=13990 akku=4171 seq=122 flags=0f
+22:34:45 TANK [01:25:55.411,071] <inf> tank_sensor: DIAG CIN1=17419 fF (±6, DAC 3)  CIN2=2962 fF (±2, DAC 0)  CIN3=8631 fF (±5, DAC 0)
+22:34:50 TANK [01:26:00.411,041] <inf> tank_sensor: DIAG CIN1=17388 fF (±3, DAC 3)  CIN2=2962 fF (±2, DAC 0)  CIN3=8630 fF (±4, DAC 0)
+22:34:55 TANK [01:26:05.411,071] <inf> tank_sensor: DIAG CIN1=17365 fF (±8, DAC 3)  CIN2=2961 fF (±3, DAC 0)  CIN3=8627 fF (±7, DAC 0)
+22:35:00 TANK [01:26:10.410,980] <inf> tank_sensor: DIAG CIN1=17336 fF (±12, DAC 3)  CIN2=2960 fF (±2, DAC 0)  CIN3=8624 fF (±5, DAC 0)
+22:35:05 TANK [01:26:15.411,071] <inf> tank_sensor: DIAG CIN1=17298 fF (±9, DAC 3)  CIN2=2960 fF (±2, DAC 0)  CIN3=8625 fF (±3, DAC 0)
+22:35:10 TANK [01:26:20.411,071] <inf> tank_sensor: DIAG CIN1=17263 fF (±6, DAC 3)  CIN2=2959 fF (±2, DAC 0)  CIN3=8618 fF (±8, DAC 0)
+22:35:15 TANK [01:26:25.411,071] <inf> tank_sensor: DIAG CIN1=17221 fF (±10, DAC 3)  CIN2=2959 fF (±2, DAC 0)  CIN3=8617 fF (±7, DAC 0)
+22:35:20 TANK [01:26:30.411,071] <inf> tank_sensor: DIAG CIN1=17190 fF (±11, DAC 3)  CIN2=2959 fF (±2, DAC 0)  CIN3=8621 fF (±10, DAC 0)
+22:35:25 TANK [01:26:35.411,071] <inf> tank_sensor: DIAG CIN1=17165 fF (±7, DAC 3)  CIN2=2958 fF (±2, DAC 0)  CIN3=8619 fF (±7, DAC 0)
+22:35:30 TANK [01:26:40.411,071] <inf> tank_sensor: DIAG CIN1=17134 fF (±9, DAC 3)  CIN2=2958 fF (±2, DAC 0)  CIN3=8614 fF (±6, DAC 0)
+22:35:35 TANK [01:26:45.411,071] <inf> tank_sensor: DIAG CIN1=17108 fF (±11, DAC 3)  CIN2=2957 fF (±2, DAC 0)  CIN3=8611 fF (±6, DAC 0)
+22:35:37 GAS GasBee-A v=1 brutto_g=13860 akku=4176 seq=132 flags=0f
+22:35:40 TANK [01:26:50.411,071] <inf> tank_sensor: DIAG CIN1=17061 fF (±6, DAC 3)  CIN2=2956 fF (±2, DAC 0)  CIN3=8608 fF (±4, DAC 0)
+22:35:45 TANK [01:26:55.411,071] <inf> tank_sensor: DIAG CIN1=17030 fF (±5, DAC 3)  CIN2=2956 fF (±2, DAC 0)  CIN3=8607 fF (±9, DAC 0)
+22:35:47 GAS GasBee-A v=1 brutto_g=13830 akku=4172 seq=134 flags=0f
+22:35:50 TANK [01:27:00.411,071] <inf> tank_sensor: DIAG CIN1=16991 fF (±10, DAC 3)  CIN2=2955 fF (±2, DAC 0)  CIN3=8609 fF (±7, DAC 0)
+22:35:55 TANK [01:27:05.411,071] <inf> tank_sensor: DIAG CIN1=16957 fF (±6, DAC 3)  CIN2=2955 fF (±2, DAC 0)  CIN3=8606 fF (±4, DAC 0)
+22:36:00 TANK [01:27:10.411,071] <inf> tank_sensor: DIAG CIN1=16930 fF (±10, DAC 3)  CIN2=2954 fF (±2, DAC 0)  CIN3=8602 fF (±5, DAC 0)
+22:36:05 TANK [01:27:15.411,071] <inf> tank_sensor: DIAG CIN1=16890 fF (±5, DAC 3)  CIN2=2954 fF (±2, DAC 0)  CIN3=8606 fF (±3, DAC 0)
+22:36:10 TANK [01:27:20.411,071] <inf> tank_sensor: DIAG CIN1=16863 fF (±8, DAC 3)  CIN2=2953 fF (±2, DAC 0)  CIN3=8599 fF (±5, DAC 0)
+22:36:13 GAS GasBee-A v=1 brutto_g=13760 akku=4171 seq=140 flags=0f
+22:36:15 TANK [01:27:25.411,071] <inf> tank_sensor: DIAG CIN1=16830 fF (±8, DAC 3)  CIN2=2953 fF (±2, DAC 0)  CIN3=8596 fF (±4, DAC 0)
+22:36:20 TANK [01:27:30.411,071] <inf> tank_sensor: DIAG CIN1=16791 fF (±10, DAC 3)  CIN2=2952 fF (±2, DAC 0)  CIN3=8594 fF (±6, DAC 0)
+22:36:25 TANK [01:27:35.411,071] <inf> tank_sensor: DIAG CIN1=16752 fF (±7, DAC 3)  CIN2=2951 fF (±2, DAC 0)  CIN3=8598 fF (±6, DAC 0)
+22:36:30 TANK [01:27:40.411,071] <inf> tank_sensor: DIAG CIN1=16719 fF (±8, DAC 3)  CIN2=2951 fF (±3, DAC 0)  CIN3=8595 fF (±5, DAC 0)
+22:36:35 TANK [01:27:45.411,071] <inf> tank_sensor: DIAG CIN1=16684 fF (±9, DAC 3)  CIN2=2950 fF (±1, DAC 0)  CIN3=8592 fF (±7, DAC 0)
+22:36:40 TANK [01:27:50.411,071] <inf> tank_sensor: DIAG CIN1=16651 fF (±4, DAC 3)  CIN2=2949 fF (±2, DAC 0)  CIN3=8590 fF (±5, DAC 0)
+22:36:45 TANK [01:27:55.411,071] <inf> tank_sensor: DIAG CIN1=16617 fF (±8, DAC 3)  CIN2=2949 fF (±2, DAC 0)  CIN3=8587 fF (±4, DAC 0)
+22:36:50 TANK [01:28:00.411,071] <inf> tank_sensor: DIAG CIN1=16587 fF (±7, DAC 3)  CIN2=2949 fF (±2, DAC 0)  CIN3=8589 fF (±8, DAC 0)
+22:36:50 GAS GasBee-A v=1 brutto_g=13670 akku=4172 seq=147 flags=0f
+22:36:55 TANK [01:28:05.411,071] <inf> tank_sensor: DIAG CIN1=16559 fF (±4, DAC 3)  CIN2=2949 fF (±3, DAC 0)  CIN3=8580 fF (±7, DAC 0)
+22:36:58 GAS GasBee-A v=1 brutto_g=13650 akku=4175 seq=149 flags=0f
+22:37:00 TANK [01:28:10.411,071] <inf> tank_sensor: DIAG CIN1=16523 fF (±9, DAC 3)  CIN2=2948 fF (±2, DAC 0)  CIN3=8586 fF (±6, DAC 0)
+22:37:05 TANK [01:28:15.411,071] <inf> tank_sensor: DIAG CIN1=16499 fF (±9, DAC 3)  CIN2=2947 fF (±2, DAC 0)  CIN3=8582 fF (±13, DAC 0)
+22:37:08 GAS GasBee-A v=1 brutto_g=13630 akku=4174 seq=151 flags=0f
+22:37:10 TANK [01:28:20.411,071] <inf> tank_sensor: DIAG CIN1=16464 fF (±11, DAC 3)  CIN2=2947 fF (±2, DAC 0)  CIN3=8584 fF (±6, DAC 0)
+22:37:15 TANK [01:28:25.411,071] <inf> tank_sensor: DIAG CIN1=16432 fF (±8, DAC 3)  CIN2=2946 fF (±2, DAC 0)  CIN3=8578 fF (±7, DAC 0)
+22:37:20 TANK [01:28:30.411,071] <inf> tank_sensor: DIAG CIN1=16400 fF (±9, DAC 3)  CIN2=2947 fF (±2, DAC 0)  CIN3=8578 fF (±4, DAC 0)
+22:37:25 TANK [01:28:35.411,071] <inf> tank_sensor: DIAG CIN1=16375 fF (±6, DAC 3)  CIN2=2946 fF (±3, DAC 0)  CIN3=8578 fF (±6, DAC 0)
+22:37:30 TANK [01:28:40.411,071] <inf> tank_sensor: DIAG CIN1=16340 fF (±6, DAC 3)  CIN2=2944 fF (±2, DAC 0)  CIN3=8575 fF (±4, DAC 0)
+22:37:32 GAS GasBee-A v=1 brutto_g=13580 akku=4174 seq=155 flags=0f
+22:37:32 GAS GasBee-A v=1 brutto_g=13570 akku=4180 seq=156 flags=0f
+22:37:35 TANK [01:28:45.411,071] <inf> tank_sensor: DIAG CIN1=16317 fF (±7, DAC 3)  CIN2=2945 fF (±1, DAC 0)  CIN3=8569 fF (±7, DAC 0)
+22:37:40 TANK [01:28:50.411,071] <inf> tank_sensor: DIAG CIN1=16285 fF (±6, DAC 3)  CIN2=2944 fF (±2, DAC 0)  CIN3=8571 fF (±5, DAC 0)
+22:37:45 TANK [01:28:55.411,071] <inf> tank_sensor: DIAG CIN1=16261 fF (±6, DAC 3)  CIN2=2944 fF (±2, DAC 0)  CIN3=8573 fF (±9, DAC 0)
+22:37:50 TANK [01:29:00.410,949] <inf> tank_sensor: DIAG CIN1=16230 fF (±8, DAC 3)  CIN2=2943 fF (±2, DAC 0)  CIN3=8567 fF (±7, DAC 0)
+22:37:55 TANK [01:29:05.410,980] <inf> tank_sensor: DIAG CIN1=16209 fF (±4, DAC 3)  CIN2=2943 fF (±2, DAC 0)  CIN3=8566 fF (±10, DAC 0)
+22:38:00 TANK [01:29:10.411,071] <inf> tank_sensor: DIAG CIN1=16176 fF (±7, DAC 3)  CIN2=2942 fF (±2, DAC 0)  CIN3=8565 fF (±3, DAC 0)
+22:38:01 GAS GasBee-A v=1 brutto_g=13510 akku=4171 seq=161 flags=0d
+22:38:05 TANK [01:29:15.411,071] <inf> tank_sensor: DIAG CIN1=16150 fF (±5, DAC 3)  CIN2=2942 fF (±2, DAC 0)  CIN3=8565 fF (±4, DAC 0)
+22:38:10 TANK [01:29:20.411,071] <inf> tank_sensor: DIAG CIN1=16126 fF (±5, DAC 3)  CIN2=2941 fF (±3, DAC 0)  CIN3=8567 fF (±9, DAC 0)
+22:38:15 TANK [01:29:25.411,071] <inf> tank_sensor: DIAG CIN1=16090 fF (±7, DAC 3)  CIN2=2941 fF (±2, DAC 0)  CIN3=8563 fF (±6, DAC 0)
+22:38:20 TANK [01:29:30.411,041] <inf> tank_sensor: DIAG CIN1=16065 fF (±11, DAC 3)  CIN2=2941 fF (±1, DAC 0)  CIN3=8560 fF (±9, DAC 0)
+22:38:25 TANK [01:29:35.411,071] <inf> tank_sensor: DIAG CIN1=16036 fF (±12, DAC 3)  CIN2=2940 fF (±2, DAC 0)  CIN3=8557 fF (±7, DAC 0)
+22:38:30 TANK [01:29:40.411,071] <inf> tank_sensor: DIAG CIN1=16003 fF (±9, DAC 3)  CIN2=2940 fF (±2, DAC 0)  CIN3=8551 fF (±8, DAC 0)
+22:38:32 GAS GasBee-A v=1 brutto_g=13440 akku=4167 seq=167 flags=0d
+22:38:35 TANK [01:29:45.411,071] <inf> tank_sensor: DIAG CIN1=15975 fF (±10, DAC 3)  CIN2=2939 fF (±2, DAC 0)  CIN3=8552 fF (±8, DAC 0)
+22:38:40 TANK [01:29:50.411,071] <inf> tank_sensor: DIAG CIN1=15947 fF (±6, DAC 3)  CIN2=2939 fF (±2, DAC 0)  CIN3=8553 fF (±8, DAC 0)
+22:38:45 TANK [01:29:55.411,071] <inf> tank_sensor: DIAG CIN1=15921 fF (±5, DAC 3)  CIN2=2939 fF (±3, DAC 0)  CIN3=8551 fF (±5, DAC 0)
+22:38:50 TANK [01:30:00.411,071] <inf> tank_sensor: DIAG CIN1=15899 fF (±8, DAC 3)  CIN2=2937 fF (±2, DAC 0)  CIN3=8550 fF (±6, DAC 0)
+22:38:51 GAS GasBee-A v=1 brutto_g=13400 akku=4180 seq=171 flags=0d
+22:38:55 TANK [01:30:05.411,071] <inf> tank_sensor: DIAG CIN1=15872 fF (±7, DAC 3)  CIN2=2938 fF (±3, DAC 0)  CIN3=8547 fF (±10, DAC 0)
+22:38:55 GAS GasBee-A v=1 brutto_g=13390 akku=4168 seq=172 flags=0d
+22:39:00 TANK [01:30:10.390,075] <inf> tank_sensor: DIAG CIN1=15808 fF (±8, DAC 0)  CIN2=2937 fF (±2, DAC 0)  CIN3=8550 fF (±3, DAC 0)
+22:39:05 TANK [01:30:15.390,075] <inf> tank_sensor: DIAG CIN1=15786 fF (±5, DAC 0)  CIN2=2937 fF (±2, DAC 0)  CIN3=8547 fF (±6, DAC 0)
+22:39:10 TANK [01:30:20.390,075] <inf> tank_sensor: DIAG CIN1=15752 fF (±7, DAC 0)  CIN2=2936 fF (±2, DAC 0)  CIN3=8546 fF (±5, DAC 0)
+22:39:15 TANK [01:30:25.390,075] <inf> tank_sensor: DIAG CIN1=15724 fF (±3, DAC 0)  CIN2=2936 fF (±3, DAC 0)  CIN3=8544 fF (±7, DAC 0)
+22:39:20 TANK [01:30:30.390,075] <inf> tank_sensor: DIAG CIN1=15700 fF (±7, DAC 0)  CIN2=2935 fF (±2, DAC 0)  CIN3=8543 fF (±8, DAC 0)
+22:39:25 TANK [01:30:35.390,075] <inf> tank_sensor: DIAG CIN1=15675 fF (±6, DAC 0)  CIN2=2935 fF (±2, DAC 0)  CIN3=8542 fF (±12, DAC 0)
+22:39:26 GAS GasBee-A v=1 brutto_g=13330 akku=4171 seq=178 flags=0d
+22:39:30 TANK [01:30:40.390,075] <inf> tank_sensor: DIAG CIN1=15647 fF (±11, DAC 0)  CIN2=2934 fF (±1, DAC 0)  CIN3=8534 fF (±5, DAC 0)
+22:39:35 TANK [01:30:45.390,075] <inf> tank_sensor: DIAG CIN1=15624 fF (±9, DAC 0)  CIN2=2934 fF (±2, DAC 0)  CIN3=8543 fF (±5, DAC 0)
+22:39:35 GAS GasBee-A v=1 brutto_g=13310 akku=4164 seq=180 flags=0d
+22:39:40 TANK [01:30:50.390,075] <inf> tank_sensor: DIAG CIN1=15593 fF (±6, DAC 0)  CIN2=2934 fF (±2, DAC 0)  CIN3=8539 fF (±2, DAC 0)
+22:39:45 TANK [01:30:55.390,075] <inf> tank_sensor: DIAG CIN1=15563 fF (±12, DAC 0)  CIN2=2933 fF (±2, DAC 0)  CIN3=8535 fF (±5, DAC 0)
+22:39:49 GAS GasBee-A v=1 brutto_g=13290 akku=4166 seq=183 flags=0d
+22:39:50 TANK [01:31:00.390,075] <inf> tank_sensor: DIAG CIN1=15546 fF (±6, DAC 0)  CIN2=2932 fF (±2, DAC 0)  CIN3=8533 fF (±7, DAC 0)
+22:39:55 TANK [01:31:05.390,075] <inf> tank_sensor: DIAG CIN1=15521 fF (±3, DAC 0)  CIN2=2932 fF (±2, DAC 0)  CIN3=8532 fF (±5, DAC 0)
+22:40:00 TANK [01:31:10.390,075] <inf> tank_sensor: DIAG CIN1=15488 fF (±3, DAC 0)  CIN2=2932 fF (±2, DAC 0)  CIN3=8531 fF (±5, DAC 0)
+22:40:05 TANK [01:31:15.390,075] <inf> tank_sensor: DIAG CIN1=15463 fF (±4, DAC 0)  CIN2=2932 fF (±2, DAC 0)  CIN3=8529 fF (±4, DAC 0)
+22:40:10 TANK [01:31:20.390,075] <inf> tank_sensor: DIAG CIN1=15442 fF (±8, DAC 0)  CIN2=2931 fF (±1, DAC 0)  CIN3=8531 fF (±5, DAC 0)
+22:40:15 TANK [01:31:25.390,075] <inf> tank_sensor: DIAG CIN1=15411 fF (±6, DAC 0)  CIN2=2930 fF (±2, DAC 0)  CIN3=8524 fF (±8, DAC 0)
+22:40:15 GAS GasBee-A v=1 brutto_g=13450 akku=4163 seq=188 flags=0d
+22:40:20 TANK [01:31:30.390,075] <inf> tank_sensor: DIAG CIN1=15398 fF (±7, DAC 0)  CIN2=2930 fF (±2, DAC 0)  CIN3=8527 fF (±5, DAC 0)
+22:40:25 TANK [01:31:35.390,075] <inf> tank_sensor: DIAG CIN1=15360 fF (±7, DAC 0)  CIN2=2930 fF (±2, DAC 0)  CIN3=8524 fF (±4, DAC 0)
+22:40:30 TANK [01:31:40.390,075] <inf> tank_sensor: DIAG CIN1=15347 fF (±8, DAC 0)  CIN2=2930 fF (±2, DAC 0)  CIN3=8524 fF (±8, DAC 0)
+22:40:34 GAS GasBee-A v=1 brutto_g=13200 akku=4166 seq=192 flags=0d
+22:40:35 TANK [01:31:45.390,075] <inf> tank_sensor: DIAG CIN1=15315 fF (±3, DAC 0)  CIN2=2929 fF (±2, DAC 0)  CIN3=8524 fF (±8, DAC 0)
+22:40:40 TANK [01:31:50.390,075] <inf> tank_sensor: DIAG CIN1=15289 fF (±9, DAC 0)  CIN2=2929 fF (±2, DAC 0)  CIN3=8518 fF (±7, DAC 0)
+22:40:45 TANK [01:31:55.390,075] <inf> tank_sensor: DIAG CIN1=15263 fF (±7, DAC 0)  CIN2=2928 fF (±1, DAC 0)  CIN3=8523 fF (±3, DAC 0)
+22:40:47 GAS GasBee-A v=1 brutto_g=13180 akku=4166 seq=195 flags=0d
+22:40:50 TANK [01:32:00.390,045] <inf> tank_sensor: DIAG CIN1=15237 fF (±5, DAC 0)  CIN2=2928 fF (±2, DAC 0)  CIN3=8517 fF (±11, DAC 0)
+22:40:53 GAS GasBee-A v=1 brutto_g=13170 akku=4166 seq=196 flags=0d
+22:40:55 TANK [01:32:05.390,197] <inf> tank_sensor: DIAG CIN1=15214 fF (±6, DAC 0)  CIN2=2927 fF (±2, DAC 0)  CIN3=8519 fF (±5, DAC 0)
+22:41:00 TANK [01:32:10.390,075] <inf> tank_sensor: DIAG CIN1=15192 fF (±4, DAC 0)  CIN2=2927 fF (±1, DAC 0)  CIN3=8516 fF (±10, DAC 0)
+22:41:05 TANK [01:32:15.390,075] <inf> tank_sensor: DIAG CIN1=15169 fF (±5, DAC 0)  CIN2=2927 fF (±2, DAC 0)  CIN3=8514 fF (±13, DAC 0)
+22:41:10 TANK [01:32:20.390,106] <inf> tank_sensor: DIAG CIN1=15152 fF (±4, DAC 0)  CIN2=2926 fF (±2, DAC 0)  CIN3=8515 fF (±7, DAC 0)
+22:41:15 TANK [01:32:25.390,075] <inf> tank_sensor: DIAG CIN1=15126 fF (±1, DAC 0)  CIN2=2926 fF (±2, DAC 0)  CIN3=8508 fF (±3, DAC 0)
+22:41:20 TANK [01:32:30.390,075] <inf> tank_sensor: DIAG CIN1=15106 fF (±3, DAC 0)  CIN2=2925 fF (±2, DAC 0)  CIN3=8508 fF (±10, DAC 0)
+22:41:23 GAS GasBee-A v=1 brutto_g=13120 akku=4162 seq=201 flags=0d
+22:41:25 TANK [01:32:35.390,075] <inf> tank_sensor: DIAG CIN1=15070 fF (±8, DAC 0)  CIN2=2925 fF (±2, DAC 0)  CIN3=8506 fF (±8, DAC 0)
+22:41:29 GAS GasBee-A v=1 brutto_g=13110 akku=4166 seq=203 flags=0d
+22:41:30 TANK [01:32:40.390,045] <inf> tank_sensor: DIAG CIN1=15053 fF (±8, DAC 0)  CIN2=2924 fF (±2, DAC 0)  CIN3=8509 fF (±11, DAC 0)
+22:41:35 TANK [01:32:45.390,075] <inf> tank_sensor: DIAG CIN1=15027 fF (±5, DAC 0)  CIN2=2924 fF (±1, DAC 0)  CIN3=8510 fF (±13, DAC 0)
+22:41:40 TANK [01:32:50.390,075] <inf> tank_sensor: DIAG CIN1=15008 fF (±5, DAC 0)  CIN2=2924 fF (±2, DAC 0)  CIN3=8503 fF (±4, DAC 0)
+22:41:45 TANK [01:32:55.390,075] <inf> tank_sensor: DIAG CIN1=14984 fF (±9, DAC 0)  CIN2=2924 fF (±2, DAC 0)  CIN3=8503 fF (±4, DAC 0)
+22:41:50 TANK [01:33:00.390,075] <inf> tank_sensor: DIAG CIN1=14954 fF (±7, DAC 0)  CIN2=2923 fF (±2, DAC 0)  CIN3=8503 fF (±5, DAC 0)
+22:41:54 GAS GasBee-A v=1 brutto_g=13070 akku=4163 seq=208 flags=0d
+22:41:55 TANK [01:33:05.390,075] <inf> tank_sensor: DIAG CIN1=14930 fF (±4, DAC 0)  CIN2=2923 fF (±2, DAC 0)  CIN3=8505 fF (±4, DAC 0)
+22:42:00 TANK [01:33:10.390,075] <inf> tank_sensor: DIAG CIN1=14936 fF (±5, DAC 0)  CIN2=2923 fF (±2, DAC 0)  CIN3=8501 fF (±4, DAC 0)
+22:42:04 GAS GasBee-A v=1 brutto_g=13050 akku=4163 seq=210 flags=0d
+22:42:05 TANK [01:33:15.390,075] <inf> tank_sensor: DIAG CIN1=14903 fF (±9, DAC 0)  CIN2=2922 fF (±3, DAC 0)  CIN3=8501 fF (±4, DAC 0)
+22:42:10 TANK [01:33:20.390,075] <inf> tank_sensor: DIAG CIN1=14884 fF (±7, DAC 0)  CIN2=2922 fF (±2, DAC 0)  CIN3=8499 fF (±9, DAC 0)
+22:42:15 TANK [01:33:25.390,075] <inf> tank_sensor: DIAG CIN1=14851 fF (±9, DAC 0)  CIN2=2921 fF (±2, DAC 0)  CIN3=8499 fF (±6, DAC 0)
+22:42:20 TANK [01:33:30.390,075] <inf> tank_sensor: DIAG CIN1=14830 fF (±6, DAC 0)  CIN2=2921 fF (±2, DAC 0)  CIN3=8496 fF (±5, DAC 0)
+22:42:21 GAS GasBee-A v=1 brutto_g=13030 akku=4163 seq=213 flags=0d
+22:42:25 TANK [01:33:35.390,075] <inf> tank_sensor: DIAG CIN1=14816 fF (±6, DAC 0)  CIN2=2921 fF (±2, DAC 0)  CIN3=8496 fF (±7, DAC 0)
+22:42:30 TANK [01:33:40.390,075] <inf> tank_sensor: DIAG CIN1=14784 fF (±7, DAC 0)  CIN2=2920 fF (±2, DAC 0)  CIN3=8493 fF (±6, DAC 0)
+22:42:35 TANK [01:33:45.390,075] <inf> tank_sensor: DIAG CIN1=14783 fF (±8, DAC 0)  CIN2=2920 fF (±2, DAC 0)  CIN3=8493 fF (±7, DAC 0)
+22:42:38 GAS GasBee-A v=1 brutto_g=13000 akku=4162 seq=217 flags=0d
+22:42:40 TANK [01:33:50.390,075] <inf> tank_sensor: DIAG CIN1=14760 fF (±5, DAC 0)  CIN2=2920 fF (±1, DAC 0)  CIN3=8489 fF (±3, DAC 0)
+22:42:45 TANK [01:33:55.390,075] <inf> tank_sensor: DIAG CIN1=14731 fF (±6, DAC 0)  CIN2=2919 fF (±2, DAC 0)  CIN3=8488 fF (±8, DAC 0)
+22:42:48 GAS GasBee-A v=1 brutto_g=12980 akku=4174 seq=219 flags=0d
+22:42:50 TANK [01:34:00.390,075] <inf> tank_sensor: DIAG CIN1=14719 fF (±6, DAC 0)  CIN2=2919 fF (±2, DAC 0)  CIN3=8488 fF (±5, DAC 0)
+22:42:55 TANK [01:34:05.390,075] <inf> tank_sensor: DIAG CIN1=14702 fF (±4, DAC 0)  CIN2=2919 fF (±3, DAC 0)  CIN3=8487 fF (±10, DAC 0)
+22:42:59 GAS GasBee-A v=1 brutto_g=12970 akku=4162 seq=221 flags=0d
+22:43:00 TANK [01:34:10.390,075] <inf> tank_sensor: DIAG CIN1=14669 fF (±5, DAC 0)  CIN2=2918 fF (±2, DAC 0)  CIN3=8486 fF (±6, DAC 0)
+22:43:05 TANK [01:34:15.390,075] <inf> tank_sensor: DIAG CIN1=14648 fF (±5, DAC 0)  CIN2=2918 fF (±1, DAC 0)  CIN3=8483 fF (±5, DAC 0)
+22:43:10 TANK [01:34:20.390,075] <inf> tank_sensor: DIAG CIN1=14622 fF (±3, DAC 0)  CIN2=2918 fF (±2, DAC 0)  CIN3=8485 fF (±8, DAC 0)
+22:43:15 TANK [01:34:25.390,075] <inf> tank_sensor: DIAG CIN1=14606 fF (±7, DAC 0)  CIN2=2918 fF (±2, DAC 0)  CIN3=8480 fF (±9, DAC 0)
+22:43:20 TANK [01:34:30.390,075] <inf> tank_sensor: DIAG CIN1=14579 fF (±6, DAC 0)  CIN2=2917 fF (±2, DAC 0)  CIN3=8482 fF (±7, DAC 0)
+22:43:25 TANK [01:34:35.390,075] <inf> tank_sensor: DIAG CIN1=14566 fF (±8, DAC 0)  CIN2=2916 fF (±2, DAC 0)  CIN3=8482 fF (±3, DAC 0)
+22:43:26 GAS GasBee-A v=1 brutto_g=12930 akku=4171 seq=226 flags=0d
+22:43:30 TANK [01:34:40.390,075] <inf> tank_sensor: DIAG CIN1=14542 fF (±5, DAC 0)  CIN2=2916 fF (±1, DAC 0)  CIN3=8481 fF (±10, DAC 0)
+22:43:35 TANK [01:34:45.390,075] <inf> tank_sensor: DIAG CIN1=14521 fF (±5, DAC 0)  CIN2=2916 fF (±2, DAC 0)  CIN3=8476 fF (±3, DAC 0)
+22:43:36 GAS GasBee-A v=1 brutto_g=12920 akku=4162 seq=228 flags=0d
+22:43:40 TANK [01:34:50.390,075] <inf> tank_sensor: DIAG CIN1=14501 fF (±4, DAC 0)  CIN2=2916 fF (±2, DAC 0)  CIN3=8481 fF (±9, DAC 0)
+22:43:44 GAS GasBee-B v=1 brutto_g=14720 akku=3959 seq=47 flags=05
+22:43:45 TANK [01:34:55.389,984] <inf> tank_sensor: DIAG CIN1=14488 fF (±4, DAC 0)  CIN2=2915 fF (±1, DAC 0)  CIN3=8478 fF (±4, DAC 0)
+22:43:49 GAS GasBee-A v=1 brutto_g=12900 akku=4171 seq=231 flags=0d
+22:43:50 TANK [01:35:00.389,984] <inf> tank_sensor: DIAG CIN1=14462 fF (±7, DAC 0)  CIN2=2915 fF (±2, DAC 0)  CIN3=8479 fF (±8, DAC 0)
+22:43:55 TANK [01:35:05.389,984] <inf> tank_sensor: DIAG CIN1=14444 fF (±5, DAC 0)  CIN2=2915 fF (±1, DAC 0)  CIN3=8478 fF (±7, DAC 0)
+22:43:59 GAS GasBee-A v=1 brutto_g=12890 akku=4172 seq=233 flags=0d
+22:44:00 TANK [01:35:10.390,045] <inf> tank_sensor: DIAG CIN1=14426 fF (±5, DAC 0)  CIN2=2914 fF (±2, DAC 0)  CIN3=8476 fF (±9, DAC 0)
+22:44:05 TANK [01:35:15.390,136] <inf> tank_sensor: DIAG CIN1=14406 fF (±4, DAC 0)  CIN2=2915 fF (±2, DAC 0)  CIN3=8475 fF (±10, DAC 0)
+22:44:10 TANK [01:35:20.390,045] <inf> tank_sensor: DIAG CIN1=14385 fF (±4, DAC 0)  CIN2=2913 fF (±2, DAC 0)  CIN3=8473 fF (±9, DAC 0)
+22:44:11 GAS GasBee-A v=1 brutto_g=12880 akku=4162 seq=235 flags=0d
+22:44:15 TANK [01:35:25.390,075] <inf> tank_sensor: DIAG CIN1=14370 fF (±8, DAC 0)  CIN2=2914 fF (±1, DAC 0)  CIN3=8475 fF (±7, DAC 0)
+22:44:20 TANK [01:35:30.390,075] <inf> tank_sensor: DIAG CIN1=14352 fF (±3, DAC 0)  CIN2=2913 fF (±2, DAC 0)  CIN3=8468 fF (±7, DAC 0)
+22:44:25 TANK [01:35:35.390,075] <inf> tank_sensor: DIAG CIN1=14333 fF (±4, DAC 0)  CIN2=2913 fF (±2, DAC 0)  CIN3=8469 fF (±6, DAC 0)
+22:44:30 TANK [01:35:40.390,014] <inf> tank_sensor: DIAG CIN1=14312 fF (±3, DAC 0)  CIN2=2913 fF (±2, DAC 0)  CIN3=8469 fF (±7, DAC 0)
+22:44:32 GAS GasBee-A v=1 brutto_g=12850 akku=4170 seq=239 flags=0d
+22:44:35 TANK [01:35:45.390,075] <inf> tank_sensor: DIAG CIN1=14291 fF (±2, DAC 0)  CIN2=2912 fF (±2, DAC 0)  CIN3=8469 fF (±13, DAC 0)
+22:44:40 TANK [01:35:50.390,045] <inf> tank_sensor: DIAG CIN1=14276 fF (±5, DAC 0)  CIN2=2912 fF (±2, DAC 0)  CIN3=8470 fF (±9, DAC 0)
+22:44:45 GAS GasBee-A v=1 brutto_g=12830 akku=4172 seq=242 flags=0d
+22:44:45 TANK [01:35:55.390,136] <inf> tank_sensor: DIAG CIN1=14260 fF (±4, DAC 0)  CIN2=2912 fF (±2, DAC 0)  CIN3=8466 fF (±3, DAC 0)
+22:44:50 TANK [01:36:00.390,075] <inf> tank_sensor: DIAG CIN1=14239 fF (±5, DAC 0)  CIN2=2911 fF (±1, DAC 0)  CIN3=8464 fF (±10, DAC 0)
+22:44:55 TANK [01:36:05.390,075] <inf> tank_sensor: DIAG CIN1=14230 fF (±6, DAC 0)  CIN2=2911 fF (±2, DAC 0)  CIN3=8464 fF (±7, DAC 0)
+22:45:00 TANK [01:36:10.390,075] <inf> tank_sensor: DIAG CIN1=14217 fF (±3, DAC 0)  CIN2=2911 fF (±2, DAC 0)  CIN3=8463 fF (±5, DAC 0)
+22:45:02 GAS GasBee-A v=1 brutto_g=12810 akku=4164 seq=245 flags=0d
+22:45:05 TANK [01:36:15.390,075] <inf> tank_sensor: DIAG CIN1=14198 fF (±4, DAC 0)  CIN2=2911 fF (±1, DAC 0)  CIN3=8465 fF (±11, DAC 0)
+22:45:10 TANK [01:36:20.390,075] <inf> tank_sensor: DIAG CIN1=14183 fF (±7, DAC 0)  CIN2=2910 fF (±1, DAC 0)  CIN3=8464 fF (±4, DAC 0)
+22:45:15 GAS GasBee-A v=1 brutto_g=12800 akku=4163 seq=248 flags=0d
+22:45:15 TANK [01:36:25.390,075] <inf> tank_sensor: DIAG CIN1=14165 fF (±4, DAC 0)  CIN2=2910 fF (±2, DAC 0)  CIN3=8458 fF (±5, DAC 0)
+22:45:20 TANK [01:36:30.390,075] <inf> tank_sensor: DIAG CIN1=14155 fF (±6, DAC 0)  CIN2=2910 fF (±2, DAC 0)  CIN3=8459 fF (±7, DAC 0)
+22:45:25 TANK [01:36:35.390,075] <inf> tank_sensor: DIAG CIN1=14140 fF (±6, DAC 0)  CIN2=2910 fF (±2, DAC 0)  CIN3=8459 fF (±7, DAC 0)
+22:45:28 GAS GasBee-A v=1 brutto_g=12780 akku=4170 seq=251 flags=0d
+22:45:30 TANK [01:36:40.390,075] <inf> tank_sensor: DIAG CIN1=14116 fF (±5, DAC 0)  CIN2=2910 fF (±2, DAC 0)  CIN3=8459 fF (±6, DAC 0)
+22:45:35 TANK [01:36:45.390,075] <inf> tank_sensor: DIAG CIN1=14105 fF (±3, DAC 0)  CIN2=2909 fF (±2, DAC 0)  CIN3=8458 fF (±5, DAC 0)
+22:45:40 TANK [01:36:50.390,075] <inf> tank_sensor: DIAG CIN1=14087 fF (±5, DAC 0)  CIN2=2909 fF (±2, DAC 0)  CIN3=8453 fF (±13, DAC 0)
+22:45:45 TANK [01:36:55.390,075] <inf> tank_sensor: DIAG CIN1=14072 fF (±3, DAC 0)  CIN2=2909 fF (±2, DAC 0)  CIN3=8457 fF (±12, DAC 0)
+22:45:49 GAS GasBee-A v=1 brutto_g=12760 akku=4159 seq=255 flags=0d
+22:45:50 TANK [01:37:00.390,075] <inf> tank_sensor: DIAG CIN1=14057 fF (±7, DAC 0)  CIN2=2908 fF (±1, DAC 0)  CIN3=8456 fF (±6, DAC 0)
+22:45:55 TANK [01:37:05.390,075] <inf> tank_sensor: DIAG CIN1=14041 fF (±3, DAC 0)  CIN2=2908 fF (±2, DAC 0)  CIN3=8457 fF (±11, DAC 0)
+22:46:00 TANK [01:37:10.390,075] <inf> tank_sensor: DIAG CIN1=14023 fF (±3, DAC 0)  CIN2=2907 fF (±1, DAC 0)  CIN3=8453 fF (±10, DAC 0)
+22:46:05 TANK [01:37:15.390,075] <inf> tank_sensor: DIAG CIN1=14012 fF (±6, DAC 0)  CIN2=2908 fF (±2, DAC 0)  CIN3=8450 fF (±6, DAC 0)
+22:46:10 TANK [01:37:20.390,075] <inf> tank_sensor: DIAG CIN1=13995 fF (±2, DAC 0)  CIN2=2907 fF (±2, DAC 0)  CIN3=8452 fF (±5, DAC 0)
+22:46:11 GAS GasBee-A v=1 brutto_g=12740 akku=4171 seq=3 flags=0d
+22:46:15 TANK [01:37:25.390,075] <inf> tank_sensor: DIAG CIN1=13981 fF (±3, DAC 0)  CIN2=2907 fF (±2, DAC 0)  CIN3=8451 fF (±6, DAC 0)
+22:46:20 TANK [01:37:30.390,075] <inf> tank_sensor: DIAG CIN1=13963 fF (±4, DAC 0)  CIN2=2907 fF (±2, DAC 0)  CIN3=8444 fF (±11, DAC 0)
+22:46:21 GAS GasBee-A v=1 brutto_g=12730 akku=4168 seq=5 flags=0d
+22:46:25 TANK [01:37:35.390,075] <inf> tank_sensor: DIAG CIN1=13950 fF (±6, DAC 0)  CIN2=2907 fF (±2, DAC 0)  CIN3=8449 fF (±7, DAC 0)
+22:46:30 TANK [01:37:40.390,075] <inf> tank_sensor: DIAG CIN1=13934 fF (±3, DAC 0)  CIN2=2907 fF (±2, DAC 0)  CIN3=8448 fF (±6, DAC 0)
+22:46:34 GAS GasBee-A v=1 brutto_g=12720 akku=4159 seq=8 flags=0d
+22:46:35 TANK [01:37:45.390,075] <inf> tank_sensor: DIAG CIN1=13920 fF (±4, DAC 0)  CIN2=2906 fF (±2, DAC 0)  CIN3=8451 fF (±8, DAC 0)
+22:46:40 TANK [01:37:50.390,075] <inf> tank_sensor: DIAG CIN1=13908 fF (±4, DAC 0)  CIN2=2906 fF (±2, DAC 0)  CIN3=8445 fF (±3, DAC 0)
+22:46:45 TANK [01:37:55.390,075] <inf> tank_sensor: DIAG CIN1=13892 fF (±4, DAC 0)  CIN2=2906 fF (±2, DAC 0)  CIN3=8442 fF (±10, DAC 0)
+22:46:48 GAS GasBee-A v=1 brutto_g=12700 akku=4172 seq=11 flags=0d
+22:46:50 TANK [01:38:00.390,075] <inf> tank_sensor: DIAG CIN1=13882 fF (±2, DAC 0)  CIN2=2906 fF (±2, DAC 0)  CIN3=8448 fF (±9, DAC 0)
+22:46:55 TANK [01:38:05.390,075] <inf> tank_sensor: DIAG CIN1=13869 fF (±4, DAC 0)  CIN2=2905 fF (±2, DAC 0)  CIN3=8444 fF (±3, DAC 0)
+22:47:00 TANK [01:38:10.390,075] <inf> tank_sensor: DIAG CIN1=13853 fF (±3, DAC 0)  CIN2=2905 fF (±1, DAC 0)  CIN3=8446 fF (±4, DAC 0)
+22:47:05 TANK [01:38:15.390,075] <inf> tank_sensor: DIAG CIN1=13841 fF (±2, DAC 0)  CIN2=2905 fF (±2, DAC 0)  CIN3=8443 fF (±5, DAC 0)
+22:47:10 TANK [01:38:20.390,045] <inf> tank_sensor: DIAG CIN1=13829 fF (±8, DAC 0)  CIN2=2905 fF (±2, DAC 0)  CIN3=8440 fF (±11, DAC 0)
+22:47:15 TANK [01:38:25.390,014] <inf> tank_sensor: DIAG CIN1=13818 fF (±5, DAC 0)  CIN2=2904 fF (±1, DAC 0)  CIN3=8443 fF (±9, DAC 0)
+22:47:20 TANK [01:38:30.390,075] <inf> tank_sensor: DIAG CIN1=13805 fF (±7, DAC 0)  CIN2=2904 fF (±2, DAC 0)  CIN3=8443 fF (±6, DAC 0)
+22:47:25 TANK [01:38:35.390,075] <inf> tank_sensor: DIAG CIN1=13790 fF (±3, DAC 0)  CIN2=2904 fF (±2, DAC 0)  CIN3=8437 fF (±6, DAC 0)
+22:47:25 GAS GasBee-A v=1 brutto_g=12670 akku=4161 seq=18 flags=0d
+22:47:30 TANK [01:38:40.390,075] <inf> tank_sensor: DIAG CIN1=13778 fF (±8, DAC 0)  CIN2=2904 fF (±2, DAC 0)  CIN3=8441 fF (±7, DAC 0)
+22:47:33 GAS GasBee-A v=1 brutto_g=12670 akku=4171 seq=20 flags=0d
+22:47:35 TANK [01:38:45.390,075] <inf> tank_sensor: DIAG CIN1=13766 fF (±6, DAC 0)  CIN2=2903 fF (±1, DAC 0)  CIN3=8439 fF (±9, DAC 0)
+22:47:40 TANK [01:38:50.390,075] <inf> tank_sensor: DIAG CIN1=13749 fF (±5, DAC 0)  CIN2=2903 fF (±2, DAC 0)  CIN3=8435 fF (±6, DAC 0)
+22:47:43 GAS GasBee-A v=1 brutto_g=12660 akku=4170 seq=22 flags=0d
+22:47:45 TANK [01:38:55.390,106] <inf> tank_sensor: DIAG CIN1=13740 fF (±5, DAC 0)  CIN2=2903 fF (±1, DAC 0)  CIN3=8436 fF (±10, DAC 0)
+22:47:50 TANK [01:39:00.390,075] <inf> tank_sensor: DIAG CIN1=13731 fF (±3, DAC 0)  CIN2=2903 fF (±2, DAC 0)  CIN3=8437 fF (±10, DAC 0)
+22:47:53 GAS GasBee-A v=1 brutto_g=12650 akku=4159 seq=24 flags=0d
+22:47:55 TANK [01:39:05.390,045] <inf> tank_sensor: DIAG CIN1=13716 fF (±3, DAC 0)  CIN2=2903 fF (±2, DAC 0)  CIN3=8436 fF (±7, DAC 0)
+22:48:00 TANK [01:39:10.390,075] <inf> tank_sensor: DIAG CIN1=13706 fF (±3, DAC 0)  CIN2=2902 fF (±2, DAC 0)  CIN3=8433 fF (±3, DAC 0)
+22:48:05 TANK [01:39:15.390,075] <inf> tank_sensor: DIAG CIN1=13695 fF (±4, DAC 0)  CIN2=2903 fF (±2, DAC 0)  CIN3=8433 fF (±7, DAC 0)
+22:48:10 TANK [01:39:20.390,075] <inf> tank_sensor: DIAG CIN1=13682 fF (±6, DAC 0)  CIN2=2902 fF (±2, DAC 0)  CIN3=8431 fF (±10, DAC 0)
+22:48:15 GAS GasBee-A v=1 brutto_g=12640 akku=4163 seq=28 flags=0d
+22:48:15 TANK [01:39:25.390,075] <inf> tank_sensor: DIAG CIN1=13671 fF (±3, DAC 0)  CIN2=2902 fF (±1, DAC 0)  CIN3=8434 fF (±7, DAC 0)
+22:48:20 TANK [01:39:30.390,075] <inf> tank_sensor: DIAG CIN1=13661 fF (±4, DAC 0)  CIN2=2902 fF (±1, DAC 0)  CIN3=8434 fF (±5, DAC 0)
+22:48:25 TANK [01:39:35.390,075] <inf> tank_sensor: DIAG CIN1=13651 fF (±3, DAC 0)  CIN2=2902 fF (±2, DAC 0)  CIN3=8425 fF (±8, DAC 0)
+22:48:30 TANK [01:39:40.390,075] <inf> tank_sensor: DIAG CIN1=13642 fF (±3, DAC 0)  CIN2=2902 fF (±2, DAC 0)  CIN3=8430 fF (±9, DAC 0)
+22:48:31 GAS GasBee-A v=1 brutto_g=12630 akku=4164 seq=31 flags=0d
+22:48:35 TANK [01:39:45.390,075] <inf> tank_sensor: DIAG CIN1=13633 fF (±4, DAC 0)  CIN2=2901 fF (±2, DAC 0)  CIN3=8429 fF (±8, DAC 0)
+22:48:40 TANK [01:39:50.390,075] <inf> tank_sensor: DIAG CIN1=13623 fF (±3, DAC 0)  CIN2=2902 fF (±1, DAC 0)  CIN3=8429 fF (±12, DAC 0)
+22:48:43 GAS GasBee-A v=1 brutto_g=12620 akku=4172 seq=34 flags=0d
+22:48:45 TANK [01:39:55.390,075] <inf> tank_sensor: DIAG CIN1=13618 fF (±3, DAC 0)  CIN2=2901 fF (±1, DAC 0)  CIN3=8429 fF (±8, DAC 0)
+22:48:50 TANK [01:40:00.390,075] <inf> tank_sensor: DIAG CIN1=13609 fF (±4, DAC 0)  CIN2=2901 fF (±2, DAC 0)  CIN3=8425 fF (±11, DAC 0)
+22:48:55 TANK [01:40:05.390,075] <inf> tank_sensor: DIAG CIN1=13597 fF (±6, DAC 0)  CIN2=2901 fF (±2, DAC 0)  CIN3=8428 fF (±3, DAC 0)
+22:49:00 TANK [01:40:10.390,075] <inf> tank_sensor: DIAG CIN1=13589 fF (±3, DAC 0)  CIN2=2901 fF (±2, DAC 0)  CIN3=8428 fF (±6, DAC 0)
+22:49:05 TANK [01:40:15.390,075] <inf> tank_sensor: DIAG CIN1=13583 fF (±6, DAC 0)  CIN2=2901 fF (±1, DAC 0)  CIN3=8427 fF (±13, DAC 0)
+22:49:10 TANK [01:40:20.390,075] <inf> tank_sensor: DIAG CIN1=13573 fF (±8, DAC 0)  CIN2=2900 fF (±2, DAC 0)  CIN3=8427 fF (±11, DAC 0)
+22:49:10 GAS GasBee-A v=1 brutto_g=12600 akku=4170 seq=39 flags=0d
+22:49:15 TANK [01:40:25.390,075] <inf> tank_sensor: DIAG CIN1=13567 fF (±5, DAC 0)  CIN2=2900 fF (±2, DAC 0)  CIN3=8423 fF (±6, DAC 0)
+22:49:20 TANK [01:40:30.390,075] <inf> tank_sensor: DIAG CIN1=13557 fF (±2, DAC 0)  CIN2=2900 fF (±2, DAC 0)  CIN3=8424 fF (±10, DAC 0)
+22:49:25 TANK [01:40:35.390,075] <inf> tank_sensor: DIAG CIN1=13551 fF (±2, DAC 0)  CIN2=2900 fF (±2, DAC 0)  CIN3=8426 fF (±6, DAC 0)
+22:49:30 TANK [01:40:40.390,075] <inf> tank_sensor: DIAG CIN1=13542 fF (±7, DAC 0)  CIN2=2900 fF (±3, DAC 0)  CIN3=8424 fF (±4, DAC 0)
+22:49:35 TANK [01:40:45.390,075] <inf> tank_sensor: DIAG CIN1=13541 fF (±3, DAC 0)  CIN2=2900 fF (±2, DAC 0)  CIN3=8419 fF (±14, DAC 0)
+22:49:40 TANK [01:40:50.390,075] <inf> tank_sensor: DIAG CIN1=13533 fF (±4, DAC 0)  CIN2=2900 fF (±2, DAC 0)  CIN3=8423 fF (±6, DAC 0)
+22:49:45 TANK [01:40:55.390,075] <inf> tank_sensor: DIAG CIN1=13523 fF (±4, DAC 0)  CIN2=2899 fF (±2, DAC 0)  CIN3=8422 fF (±9, DAC 0)
+22:49:50 TANK [01:41:00.390,075] <inf> tank_sensor: DIAG CIN1=13517 fF (±5, DAC 0)  CIN2=2900 fF (±2, DAC 0)  CIN3=8423 fF (±5, DAC 0)
+22:49:54 GAS GasBee-A v=1 brutto_g=12580 akku=4162 seq=48 flags=0d
+22:49:55 TANK [01:41:05.390,075] <inf> tank_sensor: DIAG CIN1=13508 fF (±7, DAC 0)  CIN2=2900 fF (±2, DAC 0)  CIN3=8422 fF (±6, DAC 0)
+22:50:00 TANK [01:41:10.390,075] <inf> tank_sensor: DIAG CIN1=13501 fF (±2, DAC 0)  CIN2=2899 fF (±1, DAC 0)  CIN3=8421 fF (±7, DAC 0)
+22:50:05 TANK [01:41:15.390,075] <inf> tank_sensor: DIAG CIN1=13496 fF (±4, DAC 0)  CIN2=2899 fF (±2, DAC 0)  CIN3=8420 fF (±9, DAC 0)
+22:50:10 TANK [01:41:20.390,075] <inf> tank_sensor: DIAG CIN1=13489 fF (±3, DAC 0)  CIN2=2899 fF (±2, DAC 0)  CIN3=8422 fF (±9, DAC 0)
+22:50:15 TANK [01:41:25.390,075] <inf> tank_sensor: DIAG CIN1=13482 fF (±4, DAC 0)  CIN2=2899 fF (±2, DAC 0)  CIN3=8419 fF (±12, DAC 0)
+22:50:18 GAS GasBee-A v=1 brutto_g=12570 akku=4161 seq=53 flags=0d
+22:50:20 TANK [01:41:30.390,045] <inf> tank_sensor: DIAG CIN1=13474 fF (±4, DAC 0)  CIN2=2899 fF (±3, DAC 0)  CIN3=8420 fF (±8, DAC 0)
+22:50:25 TANK [01:41:35.390,045] <inf> tank_sensor: DIAG CIN1=13469 fF (±6, DAC 0)  CIN2=2899 fF (±1, DAC 0)  CIN3=8419 fF (±9, DAC 0)
+22:50:29 GAS GasBee-A v=1 brutto_g=12570 akku=4167 seq=55 flags=0d
+22:50:30 TANK [01:41:40.390,075] <inf> tank_sensor: DIAG CIN1=13461 fF (±3, DAC 0)  CIN2=2899 fF (±2, DAC 0)  CIN3=8415 fF (±13, DAC 0)
+22:50:35 TANK [01:41:45.390,075] <inf> tank_sensor: DIAG CIN1=13455 fF (±7, DAC 0)  CIN2=2899 fF (±2, DAC 0)  CIN3=8416 fF (±9, DAC 0)
+22:50:40 TANK [01:41:50.390,075] <inf> tank_sensor: DIAG CIN1=13445 fF (±4, DAC 0)  CIN2=2899 fF (±3, DAC 0)  CIN3=8419 fF (±8, DAC 0)
+22:50:45 TANK [01:41:55.390,075] <inf> tank_sensor: DIAG CIN1=13441 fF (±4, DAC 0)  CIN2=2898 fF (±2, DAC 0)  CIN3=8414 fF (±11, DAC 0)
+22:50:50 TANK [01:42:00.390,106] <inf> tank_sensor: DIAG CIN1=13435 fF (±3, DAC 0)  CIN2=2898 fF (±2, DAC 0)  CIN3=8415 fF (±7, DAC 0)
+22:50:50 GAS GasBee-A v=1 brutto_g=12560 akku=4161 seq=59 flags=0d
+22:50:55 TANK [01:42:05.390,075] <inf> tank_sensor: DIAG CIN1=13429 fF (±5, DAC 0)  CIN2=2898 fF (±2, DAC 0)  CIN3=8409 fF (±6, DAC 0)
+22:50:55 GAS GasBee-A v=1 brutto_g=12560 akku=4161 seq=60 flags=0d
+22:51:00 TANK [01:42:10.390,075] <inf> tank_sensor: DIAG CIN1=13425 fF (±6, DAC 0)  CIN2=2898 fF (±2, DAC 0)  CIN3=8412 fF (±10, DAC 0)
+22:51:05 TANK [01:42:15.390,075] <inf> tank_sensor: DIAG CIN1=13414 fF (±3, DAC 0)  CIN2=2898 fF (±2, DAC 0)  CIN3=8413 fF (±5, DAC 0)
+22:51:10 TANK [01:42:20.390,197] <inf> tank_sensor: DIAG CIN1=13410 fF (±4, DAC 0)  CIN2=2898 fF (±2, DAC 0)  CIN3=8413 fF (±5, DAC 0)
+22:51:10 GAS GasBee-A v=1 brutto_g=12550 akku=4161 seq=63 flags=0d
+22:51:15 TANK [01:42:25.390,075] <inf> tank_sensor: DIAG CIN1=13404 fF (±6, DAC 0)  CIN2=2897 fF (±2, DAC 0)  CIN3=8410 fF (±6, DAC 0)
+22:51:20 TANK [01:42:30.390,075] <inf> tank_sensor: DIAG CIN1=13399 fF (±4, DAC 0)  CIN2=2898 fF (±2, DAC 0)  CIN3=8413 fF (±7, DAC 0)
+22:51:25 TANK [01:42:35.390,075] <inf> tank_sensor: DIAG CIN1=13392 fF (±4, DAC 0)  CIN2=2897 fF (±2, DAC 0)  CIN3=8408 fF (±13, DAC 0)
+22:51:30 TANK [01:42:40.390,075] <inf> tank_sensor: DIAG CIN1=13388 fF (±8, DAC 0)  CIN2=2897 fF (±2, DAC 0)  CIN3=8409 fF (±7, DAC 0)
+22:51:34 GAS GasBee-A v=1 brutto_g=12540 akku=4158 seq=68 flags=0d
+22:51:35 TANK [01:42:45.390,075] <inf> tank_sensor: DIAG CIN1=13380 fF (±1, DAC 0)  CIN2=2897 fF (±1, DAC 0)  CIN3=8411 fF (±8, DAC 0)
+22:51:40 TANK [01:42:50.390,075] <inf> tank_sensor: DIAG CIN1=13374 fF (±6, DAC 0)  CIN2=2897 fF (±2, DAC 0)  CIN3=8408 fF (±20, DAC 0)
+22:51:41 GAS GasBee-A v=1 brutto_g=12540 akku=4159 seq=69 flags=0d
+22:51:45 TANK [01:42:55.390,075] <inf> tank_sensor: DIAG CIN1=13370 fF (±5, DAC 0)  CIN2=2897 fF (±2, DAC 0)  CIN3=8414 fF (±3, DAC 0)
+22:51:50 TANK [01:43:00.390,075] <inf> tank_sensor: DIAG CIN1=13364 fF (±6, DAC 0)  CIN2=2897 fF (±3, DAC 0)  CIN3=8414 fF (±11, DAC 0)
+22:51:54 GAS GasBee-A v=1 brutto_g=12540 akku=4161 seq=72 flags=0d
+22:51:55 TANK [01:43:05.390,075] <inf> tank_sensor: DIAG CIN1=13363 fF (±3, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8410 fF (±7, DAC 0)
+22:52:00 TANK [01:43:10.390,075] <inf> tank_sensor: DIAG CIN1=13356 fF (±5, DAC 0)  CIN2=2897 fF (±2, DAC 0)  CIN3=8409 fF (±7, DAC 0)
+22:52:01 GAS GasBee-A v=1 brutto_g=12540 akku=4161 seq=73 flags=0d
+22:52:05 TANK [01:43:15.390,075] <inf> tank_sensor: DIAG CIN1=13353 fF (±6, DAC 0)  CIN2=2897 fF (±2, DAC 0)  CIN3=8408 fF (±6, DAC 0)
+22:52:10 TANK [01:43:20.390,075] <inf> tank_sensor: DIAG CIN1=13348 fF (±2, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8408 fF (±11, DAC 0)
+22:52:15 TANK [01:43:25.390,075] <inf> tank_sensor: DIAG CIN1=13344 fF (±5, DAC 0)  CIN2=2897 fF (±2, DAC 0)  CIN3=8406 fF (±8, DAC 0)
+22:52:20 TANK [01:43:30.390,075] <inf> tank_sensor: DIAG CIN1=13341 fF (±4, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8411 fF (±5, DAC 0)
+22:52:25 TANK [01:43:35.390,075] <inf> tank_sensor: DIAG CIN1=13342 fF (±4, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8404 fF (±8, DAC 0)
+22:52:30 TANK [01:43:40.390,075] <inf> tank_sensor: DIAG CIN1=13338 fF (±8, DAC 0)  CIN2=2897 fF (±2, DAC 0)  CIN3=8406 fF (±7, DAC 0)
+22:52:35 TANK [01:43:45.390,075] <inf> tank_sensor: DIAG CIN1=13340 fF (±5, DAC 0)  CIN2=2897 fF (±1, DAC 0)  CIN3=8406 fF (±12, DAC 0)
+22:52:37 GAS GasBee-A v=1 brutto_g=12530 akku=4158 seq=80 flags=0d
+22:52:40 TANK [01:43:50.390,075] <inf> tank_sensor: DIAG CIN1=13338 fF (±6, DAC 0)  CIN2=2897 fF (±2, DAC 0)  CIN3=8408 fF (±9, DAC 0)
+22:52:45 TANK [01:43:55.390,075] <inf> tank_sensor: DIAG CIN1=13332 fF (±4, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8407 fF (±6, DAC 0)
+22:52:50 TANK [01:44:00.390,075] <inf> tank_sensor: DIAG CIN1=13329 fF (±3, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8405 fF (±7, DAC 0)
+22:52:55 TANK [01:44:05.390,075] <inf> tank_sensor: DIAG CIN1=13331 fF (±4, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8406 fF (±9, DAC 0)
+22:53:00 TANK [01:44:10.390,075] <inf> tank_sensor: DIAG CIN1=13332 fF (±3, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8404 fF (±5, DAC 0)
+22:53:05 TANK [01:44:15.390,075] <inf> tank_sensor: DIAG CIN1=13330 fF (±6, DAC 0)  CIN2=2896 fF (±3, DAC 0)  CIN3=8404 fF (±8, DAC 0)
+22:53:10 TANK [01:44:20.390,075] <inf> tank_sensor: DIAG CIN1=13329 fF (±4, DAC 0)  CIN2=2896 fF (±1, DAC 0)  CIN3=8403 fF (±4, DAC 0)
+22:53:12 GAS GasBee-A v=1 brutto_g=12540 akku=4159 seq=87 flags=0d
+22:53:15 TANK [01:44:25.390,075] <inf> tank_sensor: DIAG CIN1=13325 fF (±5, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8404 fF (±3, DAC 0)
+22:53:18 GAS GasBee-A v=1 brutto_g=12540 akku=4168 seq=89 flags=0d
+22:53:20 TANK [01:44:30.390,075] <inf> tank_sensor: DIAG CIN1=13326 fF (±6, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8407 fF (±8, DAC 0)
+22:53:25 TANK [01:44:35.390,045] <inf> tank_sensor: DIAG CIN1=13324 fF (±4, DAC 0)  CIN2=2896 fF (±1, DAC 0)  CIN3=8405 fF (±5, DAC 0)
+22:53:30 TANK [01:44:40.390,075] <inf> tank_sensor: DIAG CIN1=13324 fF (±4, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8406 fF (±6, DAC 0)
+22:53:31 GAS GasBee-A v=1 brutto_g=12530 akku=4161 seq=91 flags=0d
+22:53:35 TANK [01:44:45.390,045] <inf> tank_sensor: DIAG CIN1=13323 fF (±6, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8402 fF (±12, DAC 0)
+22:53:37 GAS GasBee-A v=1 brutto_g=12530 akku=4159 seq=92 flags=0d
+22:53:37 GAS GasBee-B v=1 brutto_g=14710 akku=3959 seq=49 flags=05
+22:53:40 TANK [01:44:50.390,045] <inf> tank_sensor: DIAG CIN1=13322 fF (±4, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8402 fF (±7, DAC 0)
+22:53:45 TANK [01:44:55.390,045] <inf> tank_sensor: DIAG CIN1=13319 fF (±5, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8405 fF (±11, DAC 0)
+22:53:50 TANK [01:45:00.390,106] <inf> tank_sensor: DIAG CIN1=13320 fF (±6, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8403 fF (±5, DAC 0)
+22:53:55 TANK [01:45:05.390,075] <inf> tank_sensor: DIAG CIN1=13315 fF (±8, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8404 fF (±9, DAC 0)
+22:54:00 TANK [01:45:10.390,014] <inf> tank_sensor: DIAG CIN1=13312 fF (±4, DAC 0)  CIN2=2896 fF (±1, DAC 0)  CIN3=8402 fF (±7, DAC 0)
+22:54:05 TANK [01:45:15.390,075] <inf> tank_sensor: DIAG CIN1=13316 fF (±6, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8397 fF (±5, DAC 0)
+22:54:07 GAS GasBee-A v=1 brutto_g=12530 akku=4158 seq=98 flags=0d
+22:54:10 TANK [01:45:20.390,014] <inf> tank_sensor: DIAG CIN1=13315 fF (±6, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8401 fF (±5, DAC 0)
+22:54:15 TANK [01:45:25.390,075] <inf> tank_sensor: DIAG CIN1=13315 fF (±6, DAC 0)  CIN2=2896 fF (±3, DAC 0)  CIN3=8400 fF (±6, DAC 0)
+22:54:15 GAS GasBee-A v=1 brutto_g=12540 akku=4161 seq=100 flags=0d
+22:54:20 TANK [01:45:30.390,075] <inf> tank_sensor: DIAG CIN1=13308 fF (±6, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8395 fF (±7, DAC 0)
+22:54:23 GAS GasBee-A v=1 brutto_g=12540 akku=4159 seq=102 flags=0d
+22:54:25 TANK [01:45:35.390,075] <inf> tank_sensor: DIAG CIN1=13310 fF (±5, DAC 0)  CIN2=2896 fF (±1, DAC 0)  CIN3=8398 fF (±8, DAC 0)
+22:54:30 TANK [01:45:40.390,045] <inf> tank_sensor: DIAG CIN1=13309 fF (±3, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8400 fF (±2, DAC 0)
+22:54:35 TANK [01:45:45.389,984] <inf> tank_sensor: DIAG CIN1=13308 fF (±3, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8400 fF (±10, DAC 0)
+22:54:39 GAS GasBee-A v=1 brutto_g=12530 akku=4159 seq=105 flags=0d
+22:54:40 TANK [01:45:50.390,075] <inf> tank_sensor: DIAG CIN1=13306 fF (±4, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8400 fF (±10, DAC 0)
+22:54:45 TANK [01:45:55.390,075] <inf> tank_sensor: DIAG CIN1=13304 fF (±7, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8402 fF (±11, DAC 0)
+22:54:50 TANK [01:46:00.390,075] <inf> tank_sensor: DIAG CIN1=13302 fF (±5, DAC 0)  CIN2=2896 fF (±1, DAC 0)  CIN3=8397 fF (±8, DAC 0)
+22:54:51 GAS GasBee-A v=1 brutto_g=12530 akku=4157 seq=107 flags=0d
+22:54:55 TANK [01:46:05.390,075] <inf> tank_sensor: DIAG CIN1=13304 fF (±4, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8399 fF (±5, DAC 0)
+22:54:57 GAS GasBee-A v=1 brutto_g=12530 akku=4162 seq=109 flags=0d
+22:55:00 TANK [01:46:10.390,075] <inf> tank_sensor: DIAG CIN1=13305 fF (±7, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8395 fF (±6, DAC 0)
+22:55:05 TANK [01:46:15.390,075] <inf> tank_sensor: DIAG CIN1=13301 fF (±4, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8396 fF (±10, DAC 0)
+22:55:05 GAS GasBee-A v=1 brutto_g=12540 akku=4158 seq=110 flags=0d
+22:55:10 TANK [01:46:20.390,075] <inf> tank_sensor: DIAG CIN1=13298 fF (±7, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8394 fF (±12, DAC 0)
+22:55:15 TANK [01:46:25.390,075] <inf> tank_sensor: DIAG CIN1=13298 fF (±2, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8395 fF (±8, DAC 0)
+22:55:16 GAS GasBee-A v=1 brutto_g=12530 akku=4161 seq=112 flags=0d
+22:55:20 TANK [01:46:30.390,075] <inf> tank_sensor: DIAG CIN1=13298 fF (±5, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8395 fF (±9, DAC 0)
+22:55:25 TANK [01:46:35.390,075] <inf> tank_sensor: DIAG CIN1=13296 fF (±4, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8401 fF (±6, DAC 0)
+22:55:30 TANK [01:46:40.390,075] <inf> tank_sensor: DIAG CIN1=13293 fF (±3, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8398 fF (±11, DAC 0)
+22:55:35 TANK [01:46:45.390,075] <inf> tank_sensor: DIAG CIN1=13293 fF (±4, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8395 fF (±6, DAC 0)
+22:55:40 TANK [01:46:50.390,075] <inf> tank_sensor: DIAG CIN1=13293 fF (±6, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8397 fF (±7, DAC 0)
+22:55:42 GAS GasBee-A v=1 brutto_g=12530 akku=4161 seq=117 flags=0d
+22:55:45 TANK [01:46:55.390,075] <inf> tank_sensor: DIAG CIN1=13291 fF (±2, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8395 fF (±8, DAC 0)
+22:55:50 TANK [01:47:00.390,075] <inf> tank_sensor: DIAG CIN1=13287 fF (±6, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8394 fF (±5, DAC 0)
+22:55:52 GAS GasBee-A v=1 brutto_g=12540 akku=4157 seq=119 flags=0d
+22:55:55 TANK [01:47:05.390,075] <inf> tank_sensor: DIAG CIN1=13289 fF (±4, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8399 fF (±9, DAC 0)
+22:56:00 TANK [01:47:10.390,075] <inf> tank_sensor: DIAG CIN1=13291 fF (±2, DAC 0)  CIN2=2896 fF (±2, DAC 0)  CIN3=8397 fF (±9, DAC 0)
+22:56:05 TANK [01:47:15.390,075] <inf> tank_sensor: DIAG CIN1=13285 fF (±4, DAC 0)  CIN2=2895 fF (±3, DAC 0)  CIN3=8397 fF (±8, DAC 0)
+22:56:10 TANK [01:47:20.390,075] <inf> tank_sensor: DIAG CIN1=13284 fF (±2, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8396 fF (±7, DAC 0)
+22:56:15 TANK [01:47:25.390,075] <inf> tank_sensor: DIAG CIN1=13285 fF (±4, DAC 0)  CIN2=2895 fF (±3, DAC 0)  CIN3=8393 fF (±6, DAC 0)
+22:56:15 GAS GasBee-A v=1 brutto_g=12530 akku=4166 seq=124 flags=0d
+22:56:20 TANK [01:47:30.390,075] <inf> tank_sensor: DIAG CIN1=13284 fF (±6, DAC 0)  CIN2=2895 fF (±3, DAC 0)  CIN3=8394 fF (±7, DAC 0)
+22:56:21 GAS GasBee-A v=1 brutto_g=12540 akku=4166 seq=125 flags=0d
+22:56:25 TANK [01:47:35.390,075] <inf> tank_sensor: DIAG CIN1=13283 fF (±5, DAC 0)  CIN2=2895 fF (±3, DAC 0)  CIN3=8391 fF (±8, DAC 0)
+22:56:30 TANK [01:47:40.390,075] <inf> tank_sensor: DIAG CIN1=13282 fF (±8, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8391 fF (±6, DAC 0)
+22:56:30 GAS GasBee-A v=1 brutto_g=12540 akku=4161 seq=127 flags=0d
+22:56:35 TANK [01:47:45.390,075] <inf> tank_sensor: DIAG CIN1=13281 fF (±7, DAC 0)  CIN2=2895 fF (±1, DAC 0)  CIN3=8390 fF (±8, DAC 0)
+22:56:40 TANK [01:47:50.390,075] <inf> tank_sensor: DIAG CIN1=13278 fF (±2, DAC 0)  CIN2=2895 fF (±3, DAC 0)  CIN3=8394 fF (±6, DAC 0)
+22:56:40 GAS GasBee-A v=1 brutto_g=12540 akku=4163 seq=129 flags=0d
+22:56:45 TANK [01:47:55.390,075] <inf> tank_sensor: DIAG CIN1=13280 fF (±6, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8392 fF (±13, DAC 0)
+22:56:50 TANK [01:48:00.390,075] <inf> tank_sensor: DIAG CIN1=13277 fF (±7, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8392 fF (±7, DAC 0)
+22:56:51 GAS GasBee-A v=1 brutto_g=12540 akku=4158 seq=131 flags=0d
+22:56:55 TANK [01:48:05.390,075] <inf> tank_sensor: DIAG CIN1=13274 fF (±5, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8392 fF (±12, DAC 0)
+22:57:00 TANK [01:48:10.390,075] <inf> tank_sensor: DIAG CIN1=13273 fF (±7, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8390 fF (±6, DAC 0)
+22:57:05 TANK [01:48:15.390,014] <inf> tank_sensor: DIAG CIN1=13276 fF (±7, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8389 fF (±7, DAC 0)
+22:57:10 TANK [01:48:20.390,106] <inf> tank_sensor: DIAG CIN1=13272 fF (±5, DAC 0)  CIN2=2895 fF (±3, DAC 0)  CIN3=8389 fF (±8, DAC 0)
+22:57:15 TANK [01:48:25.390,075] <inf> tank_sensor: DIAG CIN1=13271 fF (±5, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8385 fF (±15, DAC 0)
+22:57:20 TANK [01:48:30.390,075] <inf> tank_sensor: DIAG CIN1=13269 fF (±3, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8391 fF (±16, DAC 0)
+22:57:25 TANK [01:48:35.390,075] <inf> tank_sensor: DIAG CIN1=13271 fF (±3, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8388 fF (±4, DAC 0)
+22:57:30 TANK [01:48:40.390,075] <inf> tank_sensor: DIAG CIN1=13266 fF (±4, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8395 fF (±10, DAC 0)
+22:57:30 GAS GasBee-A v=1 brutto_g=12540 akku=4159 seq=139 flags=0d
+22:57:33 GAS GasBee-A v=1 brutto_g=12540 akku=4166 seq=140 flags=0d
+22:57:35 TANK [01:48:45.390,075] <inf> tank_sensor: DIAG CIN1=13265 fF (±4, DAC 0)  CIN2=2895 fF (±1, DAC 0)  CIN3=8387 fF (±9, DAC 0)
+22:57:40 TANK [01:48:50.390,075] <inf> tank_sensor: DIAG CIN1=13264 fF (±6, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8388 fF (±10, DAC 0)
+22:57:45 TANK [01:48:55.390,136] <inf> tank_sensor: DIAG CIN1=13265 fF (±5, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8394 fF (±10, DAC 0)
+22:57:50 TANK [01:49:00.390,045] <inf> tank_sensor: DIAG CIN1=13264 fF (±2, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8390 fF (±9, DAC 0)
+22:57:55 TANK [01:49:05.390,014] <inf> tank_sensor: DIAG CIN1=13266 fF (±6, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8387 fF (±10, DAC 0)
+22:58:00 TANK [01:49:10.390,075] <inf> tank_sensor: DIAG CIN1=13260 fF (±4, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8384 fF (±7, DAC 0)
+22:58:05 TANK [01:49:15.390,075] <inf> tank_sensor: DIAG CIN1=13256 fF (±4, DAC 0)  CIN2=2895 fF (±3, DAC 0)  CIN3=8388 fF (±7, DAC 0)
+22:58:10 TANK [01:49:20.390,075] <inf> tank_sensor: DIAG CIN1=13257 fF (±8, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8388 fF (±12, DAC 0)
+22:58:15 TANK [01:49:25.390,075] <inf> tank_sensor: DIAG CIN1=13258 fF (±4, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8385 fF (±8, DAC 0)
+22:58:16 GAS GasBee-A v=1 brutto_g=12540 akku=4164 seq=148 flags=0d
+22:58:20 TANK [01:49:30.390,075] <inf> tank_sensor: DIAG CIN1=13257 fF (±4, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8388 fF (±7, DAC 0)
+22:58:25 TANK [01:49:35.390,075] <inf> tank_sensor: DIAG CIN1=13256 fF (±1, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8387 fF (±5, DAC 0)
+22:58:29 GAS GasBee-A v=1 brutto_g=12540 akku=4163 seq=151 flags=0d
+22:58:30 TANK [01:49:40.390,075] <inf> tank_sensor: DIAG CIN1=13251 fF (±4, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8387 fF (±10, DAC 0)
+22:58:35 TANK [01:49:45.390,075] <inf> tank_sensor: DIAG CIN1=13250 fF (±5, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8389 fF (±6, DAC 0)
+22:58:40 TANK [01:49:50.390,075] <inf> tank_sensor: DIAG CIN1=13250 fF (±5, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8386 fF (±4, DAC 0)
+22:58:45 GAS GasBee-A v=1 brutto_g=12540 akku=4161 seq=154 flags=0d
+22:58:45 TANK [01:49:55.390,075] <inf> tank_sensor: DIAG CIN1=13248 fF (±3, DAC 0)  CIN2=2895 fF (±1, DAC 0)  CIN3=8386 fF (±10, DAC 0)
+22:58:50 TANK [01:50:00.390,075] <inf> tank_sensor: DIAG CIN1=13246 fF (±3, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8385 fF (±9, DAC 0)
+22:58:55 TANK [01:50:05.390,075] <inf> tank_sensor: DIAG CIN1=13244 fF (±2, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8384 fF (±4, DAC 0)
+22:58:56 GAS GasBee-A v=1 brutto_g=12540 akku=4166 seq=156 flags=0d
+22:59:00 GAS GasBee-A v=1 brutto_g=12540 akku=4157 seq=157 flags=0d
+22:59:00 TANK [01:50:10.390,075] <inf> tank_sensor: DIAG CIN1=13242 fF (±2, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8386 fF (±8, DAC 0)
+22:59:05 TANK [01:50:15.390,075] <inf> tank_sensor: DIAG CIN1=13247 fF (±4, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8389 fF (±9, DAC 0)
+22:59:10 TANK [01:50:20.390,075] <inf> tank_sensor: DIAG CIN1=13239 fF (±2, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8388 fF (±4, DAC 0)
+22:59:13 GAS GasBee-A v=1 brutto_g=12540 akku=4154 seq=160 flags=0d
+22:59:15 TANK [01:50:25.390,075] <inf> tank_sensor: DIAG CIN1=13239 fF (±5, DAC 0)  CIN2=2893 fF (±2, DAC 0)  CIN3=8381 fF (±11, DAC 0)
+22:59:20 TANK [01:50:30.390,075] <inf> tank_sensor: DIAG CIN1=13236 fF (±6, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8381 fF (±9, DAC 0)
+22:59:25 TANK [01:50:35.390,075] <inf> tank_sensor: DIAG CIN1=13238 fF (±11, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8389 fF (±11, DAC 0)
+22:59:29 GAS GasBee-A v=1 brutto_g=12540 akku=4158 seq=163 flags=0d
+22:59:30 TANK [01:50:40.390,075] <inf> tank_sensor: DIAG CIN1=13236 fF (±5, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8383 fF (±9, DAC 0)
+22:59:35 TANK [01:50:45.390,075] <inf> tank_sensor: DIAG CIN1=13237 fF (±5, DAC 0)  CIN2=2895 fF (±3, DAC 0)  CIN3=8386 fF (±7, DAC 0)
+22:59:40 TANK [01:50:50.390,075] <inf> tank_sensor: DIAG CIN1=13234 fF (±8, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8386 fF (±10, DAC 0)
+22:59:44 GAS GasBee-A v=1 brutto_g=12540 akku=4157 seq=166 flags=0d
+22:59:45 TANK [01:50:55.390,075] <inf> tank_sensor: DIAG CIN1=13229 fF (±3, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8383 fF (±6, DAC 0)
+22:59:50 TANK [01:51:00.390,075] <inf> tank_sensor: DIAG CIN1=13223 fF (±3, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8383 fF (±10, DAC 0)
+22:59:55 TANK [01:51:05.390,075] <inf> tank_sensor: DIAG CIN1=13225 fF (±4, DAC 0)  CIN2=2895 fF (±2, DAC 0)  CIN3=8378 fF (±6, DAC 0)
+22:59:56 GAS GasBee-A v=1 brutto_g=12540 akku=4157 seq=168 flags=0d
+23:00:00 TANK [01:51:10.390,075] <inf> tank_sensor: DIAG CIN1=13222 fF (±3, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8383 fF (±9, DAC 0)
+23:00:05 TANK [01:51:15.390,075] <inf> tank_sensor: DIAG CIN1=13223 fF (±5, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8381 fF (±5, DAC 0)
+23:00:10 TANK [01:51:20.390,075] <inf> tank_sensor: DIAG CIN1=13219 fF (±3, DAC 0)  CIN2=2894 fF (±1, DAC 0)  CIN3=8382 fF (±6, DAC 0)
+23:00:15 TANK [01:51:25.390,014] <inf> tank_sensor: DIAG CIN1=13219 fF (±5, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8382 fF (±12, DAC 0)
+23:00:20 TANK [01:51:30.390,045] <inf> tank_sensor: DIAG CIN1=13223 fF (±7, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8382 fF (±9, DAC 0)
+23:00:25 TANK [01:51:35.390,075] <inf> tank_sensor: DIAG CIN1=13218 fF (±3, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8380 fF (±6, DAC 0)
+23:00:30 TANK [01:51:40.390,136] <inf> tank_sensor: DIAG CIN1=13216 fF (±5, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8380 fF (±6, DAC 0)
+23:00:35 TANK [01:51:45.390,075] <inf> tank_sensor: DIAG CIN1=13215 fF (±5, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8379 fF (±3, DAC 0)
+23:00:36 GAS GasBee-A v=1 brutto_g=12540 akku=4168 seq=176 flags=0d
+23:00:40 TANK [01:51:50.390,075] <inf> tank_sensor: DIAG CIN1=13214 fF (±10, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8382 fF (±8, DAC 0)
+23:00:45 TANK [01:51:55.390,075] <inf> tank_sensor: DIAG CIN1=13208 fF (±7, DAC 0)  CIN2=2894 fF (±2, DAC 0)  CIN3=8385 fF (±8, DAC 0)

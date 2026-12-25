@@ -40,7 +40,7 @@
         "label": "Flash GasBee nRF (UF2)",
         "detail": "Vorher Reset 2x drücken, dann erscheint das Laufwerk XIAO-SENSE",
         "type": "shell",
-        "command": "uf2=build/gasbee_nrf/zephyr/zephyr.uf2; drv=/media/$USER/XIAO-SENSE; [ -f \"$uf2\" ] || { echo \"$uf2 fehlt – erst bauen.\"; exit 1; }; [ -d \"$drv\" ] || { echo \"$drv nicht gefunden – Reset am XIAO 2x schnell drücken und Task erneut starten.\"; exit 1; }; cp -v \"$uf2\" \"$drv/\" && sync && echo 'Fertig. Der XIAO startet neu, das Laufwerk verschwindet (normal).'",
+        "command": "uf2=build/gasbee_nrf/zephyr/zephyr.uf2; drv=/media/$USER/XIAO-SENSE; [ -d \"$drv\" ] || drv=/run/media/$USER/XIAO-SENSE; [ -f \"$uf2\" ] || { echo \"$uf2 fehlt – erst bauen.\"; exit 1; }; [ -d \"$drv\" ] || { echo \"Laufwerk XIAO-SENSE nicht gefunden – Reset am XIAO 2x schnell drücken und Task erneut starten.\"; exit 1; }; cp -v \"$uf2\" \"$drv/\" && sync && echo 'Fertig. Der XIAO startet neu, das Laufwerk verschwindet (normal).'",
         "options": { "cwd": "${workspaceFolder:GasBee nRF (XIAO nRF52840) - MAIN}" },
         "group": "build",
         "problemMatcher": [],

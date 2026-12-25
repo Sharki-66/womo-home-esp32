@@ -2,7 +2,7 @@
 
 | Revision | Status | Offen |
 |---|---|---|
-| Rev 0.1 (2026-12-13) | Schaltplan fertig: Kopie GasBee-nRF Rev 0.1, HX711-Teil raus, FDC1004 (U2) + TPS22919 (U1) + JP1/JP2 + ESD D1–D5 + J3 rein, vom Nutzer neu gezeichnet und umnummeriert. ERC 0, Netzliste gegen `docs/tankbee/recherche.md` Abschnitt d geprüft. | Platine geroutet (Nutzer), GND-Flächen + Sperrflächen + GND-Vias (2026-12-13), DRC 0 Fehler. **Am 2026-12-13 bestellt** über den Nutzen WoMo-Bees, in Produktion | Inbetriebnahme nach Lieferung, TankBee-Firmware (Anwendung) |
+| Rev 0.1 (2026-12-13) | Schaltplan fertig: Kopie GasBee-nRF Rev 0.1, HX711-Teil raus, FDC1004 (U2) + TPS22919 (U1) + JP1/JP2 + ESD D1–D5 + J3 rein, vom Nutzer neu gezeichnet und umnummeriert. ERC 0, Netzliste gegen `docs/tankbee/recherche.md` Abschnitt d geprüft. | Platine geroutet (Nutzer), GND-Flächen + Sperrflächen + GND-Vias (2026-12-13), DRC 0 Fehler. **Am 2026-12-13 bestellt** über den Nutzen WoMo-Bees, geliefert. Erste Platine läuft (2026-12-25): Lastschalter, I²C, FDC1004 ok | Akku, Ruhestrom, Muster am echten Tank |
 
 ## Bekannte Probleme / Hinweise
 - Wie GasBee: SW1 auf AUS trennt den Akku auch vom Ladechip des XIAO (Laden nur eingeschaltet).

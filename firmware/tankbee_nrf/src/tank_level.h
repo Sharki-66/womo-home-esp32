@@ -22,6 +22,10 @@
 // TODO: nach den ersten Messungen mit Kupferband prüfen.
 #define TANK_CAL_MIN_DELTA_FF  200
 
+#define TANK_CAPDAC_MAX        31      // Datenblatt Tabelle 6-4, 3,125 pF pro Stufe
+// 8 Stufen = 25 pF. Kleiner als der 30 pF breite Messbereich, dadurch springt die Stufe nicht hin und her.
+#define TANK_CAPDAC_STEP       8
+
 typedef struct {
 	int32_t level_low_ff;    // CIN1, LEVEL unten
 	int32_t rl_ff;           // CIN2, Referenz Flüssigkeit
@@ -42,6 +46,15 @@ int32_t tank_raw_to_ff(int32_t raw);
 
 /** true, wenn der Rohwert am Rand des Messbereichs liegt. */
 bool tank_raw_out_of_range(int32_t raw);
+
+/** Offset der CAPDAC-Stufe in fF. */
+int32_t tank_capdac_to_ff(uint8_t capdac);
+
+/**
+ * Passende CAPDAC-Stufe zum Rohwert. Liegt er in ±15 pF, bleibt die Stufe stehen,
+ * sonst geht es einen Schritt weiter (höchstens bis 0 bzw. TANK_CAPDAC_MAX).
+ */
+uint8_t tank_capdac_next(uint8_t capdac, int32_t raw);
 
 bool tank_cal_valid(const tank_cal_t *cal);
 

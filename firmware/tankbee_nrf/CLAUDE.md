@@ -8,6 +8,7 @@ Advertising-Format v1 und GATT-UUIDs aus der README. Gegenstelle am Sensorboard 
 
 ## Entscheidungen (2026-12-24)
 
+- **Messverfahren (2026-12-25):** einzeln gegen GND mit CAPDAC statt Out-of-Phase, weil OoP am Kanister am Anschlag war. Gegenelektrode an GND, SHLD2 frei. Stufenwahl in `tank_capdac_next()`: Schritt 8 = 25 pF, kleiner als der 30 pF breite Bereich, deshalb kein Hin- und Herspringen.
 - **Füllstand:** Summe beider LEVEL-Abschnitte, linear zwischen Leerwert und Referenz. RL nur mitgesendet und mitgespeichert, Kompensation erst nach Messungen.
 - **Kalibrierung:** Leerabgleich + aktueller Stand in Promille, ein gemeinsamer NVS-Eintrag `tankbee/cal`. Tankart unter `tankbee/type`.
 - **Eigene 128-Bit-UUIDs**, damit TankBee und GasBee nicht verwechselt werden.
@@ -18,6 +19,7 @@ Advertising-Format v1 und GATT-UUIDs aus der README. Gegenstelle am Sensorboard 
 
 ## Offen
 
-- Inbetriebnahme (Checkliste in der README)
+- Kalibrierung: LEVEL unten und oben getrennt rechnen (Kanister: 1,0 gegen 1,6 pF/cm), Vorschlag in `docs/tankbee/kanistertest.md`, noch nicht entschieden
+- CAPDAC-Stand auf der Platine testen, übrige Inbetriebnahme (Checkliste in der README)
 - Sensorboard: Scanner, Zuordnung per MAC, Quellenwahl
 - Display: Einrichten, Kalibrier-Assistent, Anzeige

@@ -6,11 +6,13 @@
  *   FDC_EN  → D2 (P0.28), Lastschalter TPS22919, aktiv high
  *   I2C_SDA → D4 (P0.04), I2C_SCL → D5 (P0.05), Pull-ups 4k7 hinter dem Lastschalter
  *
- * Elektroden an J3, Out-of-Phase-Technik (docs/tankbee/recherche.md, b und h):
- *   MEAS1 = CIN1 - CIN4  LEVEL unten
- *   MEAS2 = CIN2 - CIN4  RL (Referenz Flüssigkeit)
- *   MEAS3 = CIN3 - CIN4  LEVEL oben
- *   CIN4 bleibt ohne Elektrode.
+ * Elektroden an J3, einzeln gegen GND mit CAPDAC (docs/tankbee/kanistertest.md):
+ *   MEAS1 = CIN1  LEVEL unten
+ *   MEAS2 = CIN2  RL (Referenz Flüssigkeit)
+ *   MEAS3 = CIN3  LEVEL oben
+ *   Gegenelektrode neben LEVEL an GND (J3 Pin 6), SHLD1 hinter LEVEL.
+ *   SHLD2 (J3 Pin 5) bleibt frei, er ist bei CAPDAC-Messung offen (Datenblatt 6.4.1).
+ *   Die CAPDAC-Stufe wählt die Firmware zur Laufzeit (src/tank_sensor.c).
  * Betrieb ohne Lastschalter (JP1 auftrennen, dann JP2 zulöten): power-gpios weglassen.
  *
  * Akku, Lader und Stromsparen wie GasBee (firmware/gasbee_nrf/app.overlay).
@@ -116,6 +118,6 @@
 		power-on-delay-ms = <5>;
 		measurement-rate = <100>;
 		meas-cha = <FDC1004_CIN1 FDC1004_CIN2 FDC1004_CIN3>;
-		meas-chb = <FDC1004_CIN4 FDC1004_CIN4 FDC1004_CIN4>;
+		meas-chb = <FDC1004_CHB_CAPDAC FDC1004_CHB_CAPDAC FDC1004_CHB_CAPDAC>;
 	};
 };

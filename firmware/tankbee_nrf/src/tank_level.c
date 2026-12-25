@@ -6,7 +6,8 @@
 
 #include "tank_level.h"
 
-#define RAW_LIMIT 8304721   // 99 % von 2^23
+#define RAW_LIMIT 8304721     // 99 % von 2^23
+#define RAW_15PF  (15 << 19)  // Eingangsbereich laut Datenblatt 5.5
 
 static int64_t level_sum(const tank_caps_t *caps)
 {
@@ -27,6 +28,23 @@ int32_t tank_raw_to_ff(int32_t raw)
 bool tank_raw_out_of_range(int32_t raw)
 {
 	return raw >= RAW_LIMIT || raw <= -RAW_LIMIT;
+}
+
+int32_t tank_capdac_to_ff(uint8_t capdac)
+{
+	return (int32_t)capdac * 3125;
+}
+
+uint8_t tank_capdac_next(uint8_t capdac, int32_t raw)
+{
+	if (raw > RAW_15PF) {
+		return capdac + TANK_CAPDAC_STEP > TANK_CAPDAC_MAX ? TANK_CAPDAC_MAX
+								    : capdac + TANK_CAPDAC_STEP;
+	}
+	if (raw < -RAW_15PF) {
+		return capdac < TANK_CAPDAC_STEP ? 0 : capdac - TANK_CAPDAC_STEP;
+	}
+	return capdac;
 }
 
 bool tank_cal_valid(const tank_cal_t *cal)

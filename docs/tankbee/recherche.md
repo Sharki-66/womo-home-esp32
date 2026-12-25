@@ -1,6 +1,6 @@
 # TankBee – Recherche Füllstandssensor Frischwasser (FDC1004)
 
-Stand: 2026-12-10. Vorarbeit, noch keine Hardware und keine Messung. **Die Entscheidungen des Nutzers vom 2026-12-10 stehen in [Abschnitt h](#h-entscheidungen-2026-12-10) und gehen den Empfehlungen in a–g vor.** Alle Zahlen stammen aus den unter [Quellen](#quellen) genannten Dokumenten (Kurzzeichen in eckigen Klammern, z. B. [DS]) oder sind als **Rechnung** gekennzeichnet. Unbekannte Werte sind als **TODO** markiert, mit dem Weg, wie man sie ermittelt (meist [Prüfstand](#f-prüfstand-plan)).
+Stand: 2026-12-10. Vorarbeit, noch keine Hardware und keine Messung. **Die Entscheidungen des Nutzers vom 2026-12-10 stehen in [Abschnitt h](#h-entscheidungen-2026-12-10) und gehen den Empfehlungen in a–g vor.** **Seit 2026-12-25 gilt für das Messverfahren: einzeln gegen GND mit CAPDAC statt Out-of-Phase** ([Kanistertest](kanistertest.md)). Alle Zahlen stammen aus den unter [Quellen](#quellen) genannten Dokumenten (Kurzzeichen in eckigen Klammern, z. B. [DS]) oder sind als **Rechnung** gekennzeichnet. Unbekannte Werte sind als **TODO** markiert, mit dem Weg, wie man sie ermittelt (meist [Prüfstand](#f-prüfstand-plan)).
 
 **Stand 2026-12-13:** Schaltplan und Platine Rev 0.1 fertig (`hardware/schematics/TankBee/TankBee-nRF/`), zusammen mit der GasBee über den Nutzen `hardware/schematics/Nutzen/WoMo-Bees/` bei JLCPCB bestellt.
 
@@ -140,7 +140,7 @@ Umsetzung nach [OOP 3.2, TIDA 4.3]:
 
 ![Anordnung der Elektroden am Tank](img/tankbee_elektroden.png)
 
-Nach [OOP Abb. 5, 6, 8], LEVEL geteilt nach Abschnitt h. Die Platine auf halber Höhe ist ein Vorschlag (kurze Leitungen zu beiden LEVEL-Hälften). Vektorfassung: [tankbee_elektroden.svg](img/tankbee_elektroden.svg).
+Nach [OOP Abb. 5, 6, 8], LEVEL geteilt nach Abschnitt h, Gegenelektrode seit 2026-12-25 an GND statt SHLD2. Die Platine auf halber Höhe ist ein Vorschlag (kurze Leitungen zu beiden LEVEL-Hälften). Vektorfassung: [tankbee_elektroden.svg](img/tankbee_elektroden.svg).
 
 ### Auslegung der Elektroden (TI-Hinweise)
 
@@ -357,6 +357,8 @@ Zusammen 30 von 31 Byte, keine Scan-Response nötig.
 
 ## f) Prüfstand-Plan
 
+Konkreter Klebeplan und Messtabelle: [kanistertest.md](kanistertest.md).
+
 **Aufbau:**
 - Kunststoffkanister, möglichst gleiches Material und ähnliche Wanddicke wie der Frischwassertank (Wanddicke messen und notieren). Höhe möglichst ≥ 30 cm, um den Hub pro cm sicher zu bestimmen.
 - Kupferband-Elektroden nach Abschnitt b (OoP: LEVEL, RL unten, RE oben, SHLD2-Streifen daneben, zweite Lage SHLD1/SHLD2 hinter Isolierband). Breiten und Abstände notieren.
@@ -408,8 +410,8 @@ Vom Nutzer festgelegt. Gehen den Empfehlungen in den Abschnitten a–g vor.
 
 | # (aus g) | Thema | Entscheidung |
 |---|---|---|
-| 1 | Messverfahren | **Out-of-Phase (OoP)** |
-| 2 | Elektroden | **Kupferband, LEVEL in zwei Abschnitten:** unten CIN1, oben CIN3, dazu RL unten an CIN2. **RE entfällt**, Formel mit C_RL(0) statt C_RE (Abschnitt b). CIN4 bleibt ohne Elektrode. Daneben/dahinter die SHLD1/SHLD2-Streifen nach Abschnitt b. Grund: erwarteter Hub über 60 cm (ca. 30 pF, Rechnung) liegt über ±15 pF, ohne Prüfstand ist die Teilung die sichere Wahl. Die Platine legt CIN1–CIN3 und beide Schirme auf J3, die Aufteilung lässt sich am Kupferband ohne neue Platine ändern. |
+| 1 | Messverfahren | ~~Out-of-Phase (OoP)~~ **Geändert 2026-12-25: einzeln gegen GND mit CAPDAC.** OoP war am Kanister am Anschlag. Der Streifen neben LEVEL liegt an GND (J3 Pin 6), SHLD1 bleibt hinter LEVEL, SHLD2 bleibt frei. |
+| 2 | Elektroden | **Kupferband, LEVEL in zwei Abschnitten:** unten CIN1, oben CIN3, dazu RL unten an CIN2. **RE entfällt**, Formel mit C_RL(0) statt C_RE (Abschnitt b). CIN4 bleibt ohne Elektrode. Daneben der GND-Streifen, dahinter SHLD1 (bis 2026-12-25: SHLD2 daneben, für OoP). Grund: erwarteter Hub über 60 cm (ca. 30 pF, Rechnung) liegt über ±15 pF, ohne Prüfstand ist die Teilung die sichere Wahl. Die Platine legt CIN1–CIN3 und beide Schirme auf J3, die Aufteilung lässt sich am Kupferband ohne neue Platine ändern. |
 | 3 | Lastschalter | **TPS22919DCKR**, auf der Platine **überbrückbar** (siehe unten) |
 | 4 | ESD-Schutz | TPD1E05U06 (Empfehlung) |
 | 5 | 1-µF-Kondensator | **C15849** (X5R 50 V 0603, Basic) für C2 und C3 (Schaltplannamen ab 2026-12-13), entschieden 2026-12-10 |
@@ -447,7 +449,7 @@ Bauteilnamen seit dem Umnummerieren im Schaltplan (2026-12-13), **JP1 und JP2 ha
 
 ## i) Elektroden als Leiterplatte (Idee, 2026-12-25)
 
-Spätere Alternative zum Kupferband. **Noch nicht entschieden, erst nach dem Kupferband-Test:** Streifenbreite und Hub pro cm sind noch nicht gemessen. Bis dahin gilt Abschnitt h (Kupferband).
+Spätere Alternative zum Kupferband. **Noch nicht entschieden, erst nach dem Kupferband-Test am echten Tank.** Bis dahin gilt Abschnitt h (Kupferband).
 
 **Grundgedanke:** reiner Elektrodenstreifen ohne Bauteile, Anschluss an J3 der vorhandenen TankBee. Die Elektrodenseite muss plan am Tank kleben, durchgesteckte Pins (XIAO, J3) würden dort stören.
 
@@ -462,7 +464,7 @@ Spätere Alternative zum Kupferband. **Noch nicht entschieden, erst nach dem Kup
 | Option | Vorteile | Nachteile |
 |---|---|---|
 | A: FR4, ein langer Streifen | einfach, formstabil, sägbar | Länge (Fertigung, Versand, TODO Grenzen prüfen), Luftspalt bei gewölbter Wand, nicht für runde Tanks |
-| B: Flex-Leiterplatte | schmiegt sich an, mit der Schere kürzbar, auch für runde Tanks | vermutlich teurer (TODO Preis), Länge begrenzt |
+| B: Flex-Leiterplatte | schmiegt sich an, mit der Schere kürzbar, auch für runde Tanks | **Schirmlast viel zu hoch** (siehe unten), vermutlich teurer (TODO Preis), Länge begrenzt |
 | C: FR4-Module, z. B. 20 cm | kleine Platinen, Länge über die Anzahl | Verbindungen und Lücken an jedem Stoß |
 
 JLCPCB nennt für Flex max. 234 × 490 mm, an anderer Stelle ca. 250 × 500 mm [JLCFLEX, JLCPANEL]. 60 cm gehen dort nicht am Stück:
@@ -471,7 +473,9 @@ JLCPCB nennt für Flex max. 234 × 490 mm, an anderer Stelle ca. 250 × 500 mm [
 - B2: ein Streifen mit ca. 49 cm, ein Teil der Höhe wird nicht erfasst.
 - B3: anderer Fertiger für lange Flex-Leiterplatten (TODO Recherche).
 
-Vorschlag insgesamt: A für ebene Wände, B1 falls der Streifen universell passen soll.
+**Schirmlast (Rechnung, Plattenkondensator ohne Randfeld, 13 mm × 600 mm):** FR4 1,6 mm (εr 4,4) ca. 190 pF, Flex 0,05 mm (εr 3,4) ca. 4700 pF. Erlaubt sind 400 pF [DS 5.5]. Eine vollflächige Flex-Leiterplatte mit SHLD1 auf der Rückseite scheidet damit aus.
+
+Vorschlag insgesamt (2026-12-25): **A, FR4 1,6 mm mit 2 Lagen**, vorn LEVEL und GND-Streifen, hinten SHLD1, Anschluss in der Mitte, ohne RL. Bei gewölbter Wand Kupferband mit ca. 1 mm Abstandsschicht.
 
 ### Tankformen
 
@@ -487,7 +491,7 @@ Vorschlag insgesamt: A für ebene Wände, B1 falls der Streifen universell passe
 
 ### Offene Punkte (TODO)
 
-- Kupferband-Test: Hub pro cm, Streifenbreite, Störfestigkeit. Jeder LEVEL-Abschnitt muss unter 15 pF Hub bleiben
+- Kupferband-Test am echten Tank: Hub pro cm, Streifenbreite, Temperatur. Je LEVEL-Abschnitt höchstens ca. 110 pF (15 pF + CAPDAC 96,875 pF)
 - Prüfen, ob sich die Wand bei vollem Tank wölbt
 - Klebeprobe: 300LSE auf den gereinigten Tank, Haftung nach einigen Tagen prüfen
 - Lagenzahl: Leitungen, die am nassen Bereich vorbeiführen (RL bei B1, CIN3 bei Anschluss unten), müssen geschirmt sein. Vermutlich 4 Lagen, bei Flex dann Biegeradius prüfen

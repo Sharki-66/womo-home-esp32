@@ -32,6 +32,33 @@ int main(void)
 	CHECK(tank_raw_out_of_range((1 << 23) - 1));
 	CHECK(tank_raw_out_of_range(-(1 << 23)));
 
+	// CAPDAC: für jede Kapazität und jede Startstufe zur Ruhe kommen, Ergebnis im Bereich
+	CHECK(tank_capdac_to_ff(0) == 0 && tank_capdac_to_ff(31) == 96875);
+	CHECK(tank_capdac_next(8, 15 << 19) == 8 && tank_capdac_next(8, -(15 << 19)) == 8);
+	for (int32_t ff = 0; ff <= 111000; ff += 250) {
+		for (int start = 0; start <= TANK_CAPDAC_MAX; start++) {
+			uint8_t dac = (uint8_t)start;
+			int steps = 0;
+
+			for (; steps < 10; steps++) {
+				int64_t raw = (int64_t)(ff - tank_capdac_to_ff(dac)) * (1 << 19) / 1000;
+				// Der Chip begrenzt auf ±2^23
+				raw = raw > (1 << 23) - 1 ? (1 << 23) - 1 : raw < -(1 << 23) ? -(1 << 23) : raw;
+				uint8_t next = tank_capdac_next(dac, (int32_t)raw);
+
+				if (next == dac) {
+					CHECK(!tank_raw_out_of_range((int32_t)raw));
+					break;
+				}
+				dac = next;
+			}
+			CHECK(steps <= TANK_CAPDAC_MAX / TANK_CAPDAC_STEP + 1);
+		}
+	}
+	// Über dem Bereich: höchste Stufe, Rohwert am Anschlag
+	CHECK(tank_capdac_next(TANK_CAPDAC_MAX, (1 << 23) - 1) == TANK_CAPDAC_MAX);
+	CHECK(tank_capdac_next(0, -(1 << 23)) == 0);
+
 	tank_cal_t cal = {0};
 	tank_caps_t empty = caps(1500, 800, 700), half = caps(9500, 2800, 700);
 	tank_caps_t full = caps(9500, 2800, 8700);

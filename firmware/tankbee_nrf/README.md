@@ -2,7 +2,7 @@
 
 Misst den Füllstand des Frischwassertanks von außen durch die Kunststoffwand (TI FDC1004, Kupferband-Elektroden) und sendet ihn per BLE-Advertising. MCU ist ein Seeed XIAO nRF52840, Betriebsart und Stromsparen entsprechen der [GasBee](../gasbee_nrf/README.md).
 
-**Stand 2026-12-24:** gebaut mit NCS v3.4.1 ohne Warnungen, Rechnung und Funkformat am PC getestet. Erster Start auf der Platine Rev 0.1 am 2026-12-25: Lastschalter, I²C und FDC1004 funktionieren. Ohne Elektroden ca. 1,90 / 2,07 / 2,57 pF (CIN1/2/3), Streuung ±3–4 fF. **Mit Elektroden noch nicht getestet.** Empfang am Sensorboard und Zuordnung am Display (Einstellungen > Sensoren) sind gebaut (2026-12-25), Test offen. Es zählt die Zuordnung am Display, nicht die Tankart.
+**Stand 2026-12-24:** gebaut mit NCS v3.4.1 ohne Warnungen, Rechnung und Funkformat am PC getestet. Erster Start auf der Platine Rev 0.1 am 2026-12-25: Lastschalter, I²C und FDC1004 funktionieren. Ohne Elektroden ca. 1,90 / 2,07 / 2,57 pF (CIN1/2/3), Streuung ±3–4 fF (damals noch Out-of-Phase). Seit 2026-12-25 misst die Firmware einzeln gegen GND mit CAPDAC, **dieser Stand ist gebaut und am PC getestet, aber noch nicht auf der Platine.** Das Verfahren selbst lief mit der Diagnose-Firmware am [Kanister](../../docs/tankbee/kanistertest.md). Empfang am Sensorboard und Zuordnung am Display (Einstellungen > Sensoren) sind gebaut (2026-12-25), Test offen. Es zählt die Zuordnung am Display, nicht die Tankart.
 
 ## Hardware
 
@@ -20,25 +20,27 @@ Platine Rev 0.1: `hardware/schematics/TankBee/TankBee-nRF/`. Messprinzip und Bau
 | 2 | CIN1 | LEVEL unten |
 | 3 | CIN2 | RL, Referenz Flüssigkeit, ganz unten |
 | 4 | CIN3 | LEVEL oben |
-| 5 | SHLD2 | gegenphasiger Streifen neben den Messelektroden |
-| 6 | GND | – |
+| 5 | SHLD2 | frei |
+| 6 | GND | Gegenelektrode, Streifen neben den Messelektroden |
 
-Gemessen wird Out-of-Phase, jeweils gegen das offene CIN4. Der Messbereich ist ±15 pF pro Kanal.
+Gemessen wird jeder Eingang einzeln gegen GND. Der Chip erfasst ±15 pF um einen Offset (CAPDAC, 32 Stufen zu 3,125 pF), zusammen bis ca. 110 pF pro Kanal. Die Firmware stellt die Stufe je Kanal vor der Messung nach, in Schritten von 8. Solange der Wert im Bereich liegt, bleibt sie stehen. Bei einem Wechsel kann der Wert leicht springen (gemessen: 55 fF zwischen Stufe 0 und 3, ca. 0,5 mm).
+
+SHLD1 braucht ca. 1 mm Abstand zu den Messelektroden (Schirmlast max. 400 pF) und darf nicht an GND liegen. Außen alles isolieren.
 
 ### Kupferband am Tank
 
 ![Anordnung der Elektroden am Tank](../../docs/tankbee/img/tankbee_elektroden.png)
 
-Schematisch, Vektorfassung: [tankbee_elektroden.svg](../../docs/tankbee/img/tankbee_elektroden.svg). Die Streifenbreite b ist noch offen (TODO: Wanddicke messen, Hub pro cm mit einem Probestück bestimmen).
+Schematisch, Vektorfassung: [tankbee_elektroden.svg](../../docs/tankbee/img/tankbee_elektroden.svg). Die Streifenbreite b ist noch offen (TODO: Wanddicke am Tank messen). Am Kanister funktionieren 13 mm.
 
-Klebeplan und Messtabelle für den ersten Test: [Kanistertest](../../docs/tankbee/kanistertest.md).
+Klebeplan und Messwerte: [Kanistertest](../../docs/tankbee/kanistertest.md).
 
 ## Struktur
 
 ```
 src/main.c           Mess-Schleife, NVS, Kalibrierbefehle
-src/tank_sensor.c    FDC1004 messen, 5 Messungen mitteln
-src/tank_level.c     Kalibrierung und Füllstand (ohne Zephyr)
+src/tank_sensor.c    FDC1004 messen, CAPDAC nachstellen, 5 Messungen mitteln
+src/tank_level.c     Kalibrierung, Füllstand, CAPDAC-Wahl (ohne Zephyr)
 src/adv_format.c     Advertising-Format v1 (ohne Zephyr)
 src/ble_tank.c       Advertising und GATT
 src/battery.c        Akku, Ladestatus, USB-Erkennung (Kopie GasBee)
@@ -51,7 +53,7 @@ tests/test_tank.c    PC-Test für tank_level und adv_format
 
 - **Akku:** alle 300 s messen (Testmodus 60 s), danach 10 Pakete im Abstand von 1 s.
 - **USB angesteckt (Konfigurationsmodus):** alle 5 s messen, dauerhaft senden, Schreibbefehle erlaubt.
-- **Fehler:** Ohne FDC1004 wird mit ungültigen Werten und Flag Bit 0 = 0 gesendet. Ist ein LEVEL-Kanal am Rand des Messbereichs, ist der Füllstand ungültig und Bit 4 gesetzt.
+- **Fehler:** Ohne FDC1004 wird mit ungültigen Werten und Flag Bit 0 = 0 gesendet. Reicht für einen LEVEL-Kanal auch die höchste CAPDAC-Stufe nicht, ist der Füllstand ungültig und Bit 4 gesetzt.
 
 ## Advertising-Format v1
 
@@ -85,10 +87,10 @@ UUID-Schema: `0539f384-09fb-4958-9b65-b97998c3be7b` ist der Service, die Charact
 
 ## Kalibrierung
 
-Füllstand = (S − S_leer) / Spanne, mit S = LEVEL unten + LEVEL oben. Das setzt **gleich breites Kupferband in beiden Abschnitten** voraus.
+Füllstand = (S − S_leer) / Spanne, mit S = LEVEL unten + LEVEL oben. Das setzt voraus, dass beide Abschnitte **gleich empfindlich** sind. Am Kanister war das trotz gleich breitem Kupferband nicht so (1,6 gegen 1,0 pF/cm), der Fehler in der Mitte läge dort bei 1,5–2 cm. TODO: Abschnitte getrennt rechnen, siehe [Kanistertest](../../docs/tankbee/kanistertest.md).
 
 1. USB anstecken (Powerbank reicht), mit nRF Connect verbinden.
-2. Tank leer: `01` auf `0539f389`.
+2. Tank leer: `01` auf `0539f389`. **Wasser dabei bis zur Streifen-Unterkante stehen lassen**, nicht ganz entleeren: Ohne zusammenhängendes Wasser liegt der Wert tiefer als die Gerade (Kanister: 31 % statt 19 % bei 5 cm, Rechnung).
 3. Tank füllen, bekannten Stand auf `0539f38a` schreiben. Voll = `E803`, halb voll = `F401`. Je voller, desto genauer.
 4. Kontrolle über `0539f38b`.
 
@@ -127,4 +129,5 @@ gcc -Wall -Wextra -Werror -fsanitize=address,undefined -Isrc tests/test_tank.c \
 - [ ] Hand an isoliertem Kupferband an CIN1, CIN2, CIN3: der jeweilige Wert ändert sich
 - [ ] Anlaufzeit FDC_VDD messen → `power-on-delay-ms` in `app.overlay`
 - [ ] Ruhestrom im Normalbetrieb messen
-- [ ] Kapazitätshub über die Tankhöhe: bleibt jeder Abschnitt unter 15 pF?
+- [ ] Firmware mit CAPDAC flashen: gleiche Werte wie die Diagnose-Firmware?
+- [ ] Kapazität über die Tankhöhe: bleibt jeder Abschnitt unter ca. 110 pF?

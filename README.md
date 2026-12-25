@@ -70,7 +70,7 @@ womo-home-esp32/
 │   ├── display/            ← Firmware für das Touchdisplay
 │   ├── sensorboard/        ← Firmware für das Sensorboard
 │   ├── gasbee_nrf/         ← Funk-Gaswaage (Seeed XIAO nRF52840)
-│   ├── tankbee_nrf/        ← Funk-Füllstand Frischwasser (bisher nur Treiber)
+│   ├── tankbee_nrf/        ← Funk-Füllstand Frischwasser (Kanistertest gemessen, Kalibrierung offen)
 │   └── shared/             ← Gemeinsame Konfiguration, OTA
 ├── hardware/
 │   ├── schematics/          ← Schaltpläne und Platinen (KiCad)

@@ -7,7 +7,7 @@
 <rect x="110.0" y="135.0" width="240.0" height="510.0" fill="#f4f8fb" stroke="#333" stroke-width="1.5" />
 <rect x="111" y="189.4" width="238" height="454.6" fill="#cfe6f6"/>
 <rect x="166.0" y="203.0" width="52.0" height="408.0" fill="#9aa7b4" stroke="#333" stroke-width="1.5" />
-<text x="197.0" y="407.0" font-size="14" font-weight="normal" fill="#222" text-anchor="middle" transform="rotate(-90 197.0 407.0)">SHLD2</text>
+<text x="197.0" y="407.0" font-size="14" font-weight="normal" fill="#222" text-anchor="middle" transform="rotate(-90 197.0 407.0)">GND</text>
 <rect x="242.0" y="410.4" width="52.0" height="200.6" fill="#e07b39" stroke="#333" stroke-width="1.5" />
 <text x="273.0" y="510.7" font-size="14" font-weight="normal" fill="#222" text-anchor="middle" transform="rotate(-90 273.0 510.7)">LEVEL unten · CIN1</text>
 <rect x="242.0" y="203.0" width="52.0" height="200.6" fill="#f2b36b" stroke="#333" stroke-width="1.5" />
@@ -47,10 +47,10 @@
 <rect x="460.0" y="135.0" width="240.0" height="510.0" fill="#f4f8fb" stroke="#333" stroke-width="1.5" />
 <rect x="461" y="189.4" width="238" height="454.6" fill="#cfe6f6"/>
 <rect x="516.0" y="203.0" width="52.0" height="408.0" fill="#9aa7b4" stroke="#333" stroke-width="1.5" />
-<text x="547.0" y="407.0" font-size="14" font-weight="normal" fill="#222" text-anchor="middle" transform="rotate(-90 547.0 407.0)">SHLD2</text>
+<text x="547.0" y="407.0" font-size="14" font-weight="normal" fill="#222" text-anchor="middle" transform="rotate(-90 547.0 407.0)">GND</text>
 <rect x="592.0" y="203.0" width="52.0" height="408.0" fill="#8e7cc3" stroke="#333" stroke-width="1.5" />
 <text x="623.0" y="407.0" font-size="14" font-weight="normal" fill="#222" text-anchor="middle" transform="rotate(-90 623.0 407.0)">SHLD1</text>
-<text x="460" y="667" font-size="13" font-weight="normal" fill="#222" text-anchor="start">dazwischen Paketfolie,</text>
+<text x="460" y="667" font-size="13" font-weight="normal" fill="#222" text-anchor="start">dazwischen ca. 1 mm Abstand,</text>
 <text x="460" y="685" font-size="13" font-weight="normal" fill="#222" text-anchor="start">ringsum überstehend</text>
 <rect x="644" y="382.4" width="40.0" height="8.5" fill="#f2b36b" stroke="#333" stroke-width="1.2"/>
 <rect x="644" y="423.1" width="40.0" height="8.5" fill="#e07b39" stroke="#333" stroke-width="1.2"/>
@@ -70,7 +70,7 @@
 <text x="746" y="466" font-size="12" font-weight="normal" fill="#222" text-anchor="middle">auf halber</text>
 <text x="746" y="481" font-size="12" font-weight="normal" fill="#222" text-anchor="middle">Höhe</text>
 <text x="460" y="703" font-size="13" font-weight="normal" fill="#222" text-anchor="start">Löten nur außen auf den Laschen (Punkte)</text>
-<text x="460" y="721" font-size="13" font-weight="normal" fill="#222" text-anchor="start">SHLD2-Draht (gestrichelt) über der Deckfolie</text>
+<text x="460" y="721" font-size="13" font-weight="normal" fill="#222" text-anchor="start">GND-Draht (gestrichelt) über der Deckfolie</text>
 <text x="790" y="108" font-size="16" font-weight="bold" fill="#222" text-anchor="start">3. Kanister von oben</text>
 <path d="M832 135H998L1040 177V243L998 285H832L790 243V177Z" fill="#cfe6f6" stroke="#333" stroke-width="3"/>
 <line x1="786" y1="247" x2="828" y2="289" stroke="#e07b39" stroke-width="9"/>
@@ -82,20 +82,20 @@
 <rect x="790.0" y="408.0" width="250.0" height="28.0" fill="#ddd" stroke="#333" stroke-width="1.5" />
 <text x="915" y="427" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">Kanisterwand 3 mm</text>
 <rect x="815.0" y="436.0" width="80.0" height="28.0" fill="#9aa7b4" stroke="#333" stroke-width="1.5" />
-<text x="855" y="455" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">SHLD2</text>
+<text x="855" y="455" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">GND</text>
 <rect x="932.0" y="436.0" width="80.0" height="28.0" fill="#e07b39" stroke="#333" stroke-width="1.5" />
 <text x="972" y="455" font-size="12" font-weight="normal" fill="#222" text-anchor="middle">CIN1 / CIN3</text>
 <rect x="790.0" y="464.0" width="250.0" height="18.0" fill="#fff2a8" stroke="#333" stroke-width="1.5" />
-<text x="915" y="477" font-size="12" font-weight="normal" fill="#222" text-anchor="middle">Paketfolie</text>
+<text x="915" y="477" font-size="12" font-weight="normal" fill="#222" text-anchor="middle">Abstandsschicht ca. 1 mm</text>
 <rect x="815.0" y="482.0" width="80.0" height="28.0" fill="#9aa7b4" stroke="#333" stroke-width="1.5" />
-<text x="855" y="501" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">SHLD2</text>
+<text x="855" y="501" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">GND</text>
 <rect x="932.0" y="482.0" width="80.0" height="28.0" fill="#8e7cc3" stroke="#333" stroke-width="1.5" />
 <text x="972" y="501" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">SHLD1</text>
 <rect x="790.0" y="510.0" width="250.0" height="18.0" fill="#fff2a8" stroke="#333" stroke-width="1.5" />
 <text x="915" y="523" font-size="12" font-weight="normal" fill="#222" text-anchor="middle">Paketfolie zum Abdecken</text>
 <text x="790" y="570" font-size="16" font-weight="bold" fill="#222" text-anchor="start">Wichtig</text>
 <text x="790" y="596" font-size="14" font-weight="normal" fill="#222" text-anchor="start">Ohne Luftblasen aufkleben</text>
-<text x="790" y="620" font-size="14" font-weight="normal" fill="#222" text-anchor="start">Beide SHLD2-Streifen verbinden</text>
+<text x="790" y="620" font-size="14" font-weight="normal" fill="#222" text-anchor="start">Beide GND-Streifen verbinden</text>
 <text x="790" y="644" font-size="14" font-weight="normal" fill="#222" text-anchor="start">Kein Kontakt zwischen den Farben</text>
 <text x="790" y="668" font-size="14" font-weight="normal" fill="#222" text-anchor="start">(mit dem Multimeter prüfen)</text>
 <text x="790" y="692" font-size="14" font-weight="normal" fill="#222" text-anchor="start">Drähte nur wenige cm lang</text>
@@ -112,12 +112,12 @@
 <rect x="544.0" y="792.0" width="158.0" height="58.0" fill="#f2b36b" stroke="#333" stroke-width="1.5" />
 <text x="623" y="817" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">4 CIN3</text>
 <text x="623" y="838" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">LEVEL oben</text>
-<rect x="712.0" y="792.0" width="158.0" height="58.0" fill="#9aa7b4" stroke="#333" stroke-width="1.5" />
+<rect x="712.0" y="792.0" width="158.0" height="58.0" fill="#fff" stroke="#333" stroke-width="1.5" />
 <text x="791" y="817" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">5 SHLD2</text>
-<text x="791" y="838" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">beide Streifen</text>
-<rect x="880.0" y="792.0" width="158.0" height="58.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<text x="791" y="838" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">frei</text>
+<rect x="880.0" y="792.0" width="158.0" height="58.0" fill="#9aa7b4" stroke="#333" stroke-width="1.5" />
 <text x="959" y="817" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">6 GND</text>
-<text x="959" y="838" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">frei</text>
+<text x="959" y="838" font-size="13" font-weight="normal" fill="#222" text-anchor="middle">Streifen neben LEVEL</text>
 <text x="40" y="890" font-size="13" font-weight="normal" fill="#555" text-anchor="start">Abweichung vom späteren Tankaufbau: ohne Referenz RL, weil auf 60 mm nur ein Streifenpaar mit ausreichender Lücke passt.</text>
 <text x="40" y="911" font-size="13" font-weight="normal" fill="#555" text-anchor="start">Aufbau nach TI SNOA925, Bild 5. LEVEL ist zusätzlich in zwei Hälften geteilt (eigene Festlegung).</text>
 </svg>
