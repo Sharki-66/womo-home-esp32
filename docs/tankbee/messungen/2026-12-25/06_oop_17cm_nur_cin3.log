@@ -1,0 +1,30 @@
+19:11:01 .2-33fa6a7aac6a ***
+19:11:01 [00:00:00.000,946] <inf> udc_nrf: Initialized
+19:11:01 [00:00:00.001,190] <inf> tankbee: TankBee startet (XIAO nRF52840), Messintervall 60 s
+19:11:01 [00:00:00.001,281] <inf> tankbee: QSPI-Flash in Deep Power-Down
+19:11:01 [00:00:00.001,342] <inf> status_led: Status-LED aktiv (Testmodus)
+19:11:01 [00:00:00.005,218] <inf> udc_nrf: SUSPEND state detected
+19:11:01 [00:00:00.008,026] <inf> fs_nvs: 8 Sectors of 4096 bytes
+19:11:01 [00:00:00.008,056] <inf> fs_nvs: alloc wra: 0, fe8
+19:11:01 [00:00:00.008,056] <inf> fs_nvs: data wra: 0, 0
+19:11:01 [00:00:00.008,117] <inf> tankbee: Kalibrierung: fehlt, leer=0 fF, Spanne=0 fF, Tankart=0
+19:11:01 [00:00:00.008,209] <inf> bt_sdc_hci_driver: SoftDevice Controller build revision:
+19:11:01                                             b4 0b 11 18 91 a8 42 2e  f6 71 c1 84 8c 5e ea 79 |......B. .q...^.y
+19:11:02                b1 32 60 8f                                      [00:00:10.242,065] <inf> tank_sensor: LEVEL unten=1896 fF (±4)  RL=2134 fF (±2)  LEVEL oben=16000 fF (±0)
+19:11:02 [00:00:10.242,065] <wrn> tank_sensor: Messbereich ±15 pF überschritten
+19:11:02 [00:00:10.244,018] <inf> tankbee: Füllstand ungültig | Akku=4159 mV | FDC1004 ok
+19:11:07 [00:00:15.242,065] <inf> tank_sensor: LEVEL unten=1895 fF (±4)  RL=2134 fF (±2)  LEVEL oben=16000 fF (±0)
+19:11:07 [00:00:15.242,065] <wrn> tank_sensor: Messbereich ±15 pF überschritten
+19:11:07 [00:00:15.244,018] <inf> tankbee: Füllstand ungültig | Akku=3764 mV | FDC1004 ok
+19:11:12 [00:00:20.242,065] <inf> tank_sensor: LEVEL unten=1893 fF (±5)  RL=2131 fF (±5)  LEVEL oben=16000 fF (±0)
+19:11:12 [00:00:20.242,065] <wrn> tank_sensor: Messbereich ±15 pF überschritten
+19:11:12 [00:00:20.244,018] <inf> tankbee: Füllstand ungültig | Akku=3761 mV | FDC1004 ok
+19:11:17 [00:00:25.242,065] <inf> tank_sensor: LEVEL unten=1895 fF (±3)  RL=2131 fF (±3)  LEVEL oben=16000 fF (±0)
+19:11:17 [00:00:25.242,065] <wrn> tank_sensor: Messbereich ±15 pF überschritten
+19:11:17 [00:00:25.244,018] <inf> tankbee: Füllstand ungültig | Akku=4158 mV | FDC1004 ok
+19:11:22 [00:00:30.242,065] <inf> tank_sensor: LEVEL unten=1892 fF (±4)  RL=2127 fF (±2)  LEVEL oben=16000 fF (±0)
+19:11:22 [00:00:30.242,065] <wrn> tank_sensor: Messbereich ±15 pF überschritten
+19:11:22 [00:00:30.244,018] <inf> tankbee: Füllstand ungültig | Akku=3761 mV | FDC1004 ok
+19:11:27 [00:00:35.242,065] <inf> tank_sensor: LEVEL unten=1892 fF (±6)  RL=2131 fF (±5)  LEVEL oben=16000 fF (±0)
+19:11:27 [00:00:35.242,065] <wrn> tank_sensor: Messbereich ±15 pF überschritten
+19:11:27 [00:00:35.244,018] <inf> tankbee: Füllstand ungültig | Akku=4161 mV | FDC1004 ok

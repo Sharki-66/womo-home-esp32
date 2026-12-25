@@ -1,0 +1,22 @@
+19:09:02 .2-33fa6a7aac6a ***
+19:09:02 [00:00:00.000,946] <inf> udc_nrf: Initialized
+19:09:02 [00:00:00.001,190] <inf> tankbee: TankBee startet (XIAO nRF52840), Messintervall 60 s
+19:09:02 [00:00:00.001,281] <inf> tankbee: QSPI-Flash in Deep Power-Down
+19:09:02 [00:00:00.001,342] <inf> status_led: Status-LED aktiv (Testmodus)
+19:09:02 [00:00:00.005,187] <inf> udc_nrf: SUSPEND state detected
+19:09:02 [00:00:00.008,026] <inf> fs_nvs: 8 Sectors of 4096 bytes
+19:09:02 [00:00:00.008,026] <inf> fs_nvs: alloc wra: 0, fe8
+19:09:02 [00:00:00.008,056] <inf> fs_nvs: data wra: 0, 0
+19:09:02 [00:00:00.008,087] <inf> tankbee: Kalibrierung: fehlt, leer=0 fF, Spanne=0 fF, Tankart=0
+19:09:02 [00:00:00.008,209] <inf> bt_sdc_hci_driver: SoftDevice Controller build revision:
+19:09:02                                             b4 0b 11 18 91 a8 42 2e  f6 71 c1 84 8c 5e ea 79 |......B. .q...^.y
+19:09:07                b1 32 60 8f                                      [00:00:35.242,065] <inf> tank_sensor: LEVEL unten=1863 fF (±4)  RL=2037 fF (±3)  LEVEL oben=2531 fF (±4)
+19:09:07 [00:00:35.244,018] <inf> tankbee: Füllstand ungültig | Akku=3758 mV | FDC1004 ok
+19:09:12 [00:00:40.242,065] <inf> tank_sensor: LEVEL unten=1864 fF (±4)  RL=2037 fF (±4)  LEVEL oben=2531 fF (±3)
+19:09:12 [00:00:40.244,018] <inf> tankbee: Füllstand ungültig | Akku=4157 mV | FDC1004 ok
+19:09:17 [00:00:45.242,065] <inf> tank_sensor: LEVEL unten=1863 fF (±4)  RL=2037 fF (±3)  LEVEL oben=2530 fF (±3)
+19:09:17 [00:00:45.244,018] <inf> tankbee: Füllstand ungültig | Akku=3758 mV | FDC1004 ok
+19:09:22 [00:00:50.242,065] <inf> tank_sensor: LEVEL unten=1863 fF (±4)  RL=2036 fF (±4)  LEVEL oben=2530 fF (±3)
+19:09:22 [00:00:50.244,018] <inf> tankbee: Füllstand ungültig | Akku=4153 mV | FDC1004 ok
+19:09:27 [00:00:55.242,065] <inf> tank_sensor: LEVEL unten=1863 fF (±3)  RL=2036 fF (±3)  LEVEL oben=2529 fF (±3)
+19:09:27 [00:00:55.244,018] <inf> tankbee: Füllstand ungültig | Akku=3764 mV | FDC1004 ok

@@ -1,0 +1,24 @@
+19:22:22 .2-33fa6a7aac6a ***
+19:22:22 [00:00:00.000,976] <inf> udc_nrf: Initialized
+19:22:22 [00:00:00.001,190] <inf> tankbee: TankBee DIAGNOSE (einzeln gegen GND, CAPDAC) startet (XIAO nRF52840), Messintervall 60 s
+19:22:22 [00:00:00.001,281] <inf> tankbee: QSPI-Flash in Deep Power-Down
+19:22:22 [00:00:00.001,342] <inf> status_led: Status-LED aktiv (Testmodus)
+19:22:22 [00:00:00.005,218] <inf> udc_nrf: SUSPEND state detected
+19:22:22 [00:00:00.008,239] <inf> fs_nvs: 8 Sectors of 4096 bytes
+19:22:22 [00:00:00.008,239] <inf> fs_nvs: alloc wra: 0, fe8
+19:22:22 [00:00:00.008,270] <inf> fs_nvs: data wra: 0, 0
+19:22:22 [00:00:00.008,331] <inf> tankbee: Kalibrierung: fehlt, leer=0 fF, Spanne=0 fF, Tankart=0
+19:22:22 [00:00:00.008,422] <inf> bt_sdc_hci_driver: SoftDevice Controller build revision:
+19:22:22                                             b4 0b 11 18 91 a8 42 2e  f6 71 c1 84 8c 5e ea 79 |......B. .q...^.y
+19:22:22                                             b1 32 60 8f [00:00:10.431,976] <inf> tank_sensor: DIAG CIN1=23543 fF (±121, DAC 3)  CIN2=3967 fF (±4, DAC 0)  CIN3=17478 fF (±110, DAC 3)
+19:22:22 [00:00:10.433,929] <inf> tankbee: Füllstand ungültig | Akku=3764 mV | FDC1004 ok
+19:22:27 [00:00:15.431,976] <inf> tank_sensor: DIAG CIN1=23568 fF (±95, DAC 3)  CIN2=3968 fF (±5, DAC 0)  CIN3=17496 fF (±48, DAC 3)
+19:22:27 [00:00:15.433,929] <inf> tankbee: Füllstand ungültig | Akku=4161 mV | FDC1004 ok
+19:22:32 [00:00:20.431,976] <inf> tank_sensor: DIAG CIN1=23538 fF (±86, DAC 3)  CIN2=3967 fF (±7, DAC 0)  CIN3=17506 fF (±46, DAC 3)
+19:22:32 [00:00:20.433,929] <inf> tankbee: Füllstand ungültig | Akku=3765 mV | FDC1004 ok
+19:22:37 [00:00:25.431,976] <inf> tank_sensor: DIAG CIN1=23582 fF (±64, DAC 3)  CIN2=3967 fF (±9, DAC 0)  CIN3=17502 fF (±57, DAC 3)
+19:22:37 [00:00:25.433,929] <inf> tankbee: Füllstand ungültig | Akku=3762 mV | FDC1004 ok
+19:22:42 [00:00:30.431,976] <inf> tank_sensor: DIAG CIN1=23553 fF (±80, DAC 3)  CIN2=3962 fF (±7, DAC 0)  CIN3=17498 fF (±43, DAC 3)
+19:22:42 [00:00:30.433,929] <inf> tankbee: Füllstand ungültig | Akku=4161 mV | FDC1004 ok
+19:22:47 [00:00:35.431,976] <inf> tank_sensor: DIAG CIN1=23572 fF (±93, DAC 3)  CIN2=3964 fF (±6, DAC 0)  CIN3=17496 fF (±35, DAC 3)
+19:22:47 [00:00:35.433,929] <inf> tankbee: Füllstand ungültig | Akku=3758 mV | FDC1004 ok

@@ -1,0 +1,43 @@
+19:19:48 [00:00:00.000,549] <inf> udc_nrf: Preinit
+19:19:48 *** Booting nRF Connect SDK v3.4.1-b20f8619ba9a ***
+19:19:48 *** Using Zephyr OS v4.4.2-33fa6a7aac6a ***
+19:19:48 [00:00:00.000,946] <inf> udc_nrf: Initialized
+19:19:48 [00:00:00.001,129] <inf> tankbee: TankBee DIAGNOSE (einzeln gegen GND, CAPDAC) startet (XIAO nRF52840), Messintervall 60 s
+19:19:48 [00:00:00.001,220] <inf> tankbee: QSPI-Flash in Deep Power-Down
+19:19:48 [00:00:00.001,281] <inf> status_led: Status-LED aktiv (Testmodus)
+19:19:48 [00:00:00.002,075] <inf> udc_nrf: SUSPEND state detected
+19:19:48 [00:00:00.002,105] <inf> udc_nrf: RESUMING from suspend
+19:19:48 [00:00:00.005,157] <inf> udc_nrf: SUSPEND state detected
+19:19:48 [00:00:00.008,300] <inf> fs_nvs: 8 Sectors of 4096 bytes
+19:19:48 [00:00:00.008,300] <inf> fs_nvs: alloc wra: 0, fe8
+19:19:48 [00:00:00.008,300] <inf> fs_nvs: data wra: 0, 0
+19:19:48 [00:00:00.008,361] <inf> tankbee: Kalibrierung: fehlt, leer=0 fF, Spanne=0 fF, Tankart=0
+19:19:48 [00:00:00.008,483] <inf> bt_sdc_hci_driver: SoftDevice Controller build revision:
+19:19:48                                             b4 0b 11 18 91 a8 42 2e  f6 71 c1 84 8c 5e ea 79 |......B. .q...^.y
+19:19:48                                             b1 32 60 8f                                      |.2`.             
+19:19:48 [00:00:00.011,108] <inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)
+19:19:48 [00:00:00.011,138] <inf> bt_hci_core: HW Variant: nRF52x (0x0002)
+19:19:48 [00:00:00.011,169] <inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 180.4363 Build 1118343448
+19:19:48 [00:00:00.012,054] <inf> bt_hci_core: HCI transport: SDC
+19:19:48 [00:00:00.012,176] <inf> bt_hci_core: Identity: EF:B8:0C:92:E5:D4 (random)
+19:19:48 [00:00:00.012,207] <inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x1080, manufacturer 0x0059
+19:19:48 [00:00:00.012,268] <inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x1080
+19:19:48 [00:00:00.012,695] <inf> ble_tank: BLE GATT Server initialisiert
+19:19:48 [00:00:00.012,725] <inf> tankbee: USB an → Konfigurationsmodus
+19:19:48 [00:00:00.012,725] <inf> ble_tank: Konfigurationsmodus (USB): dauerhaft senden, Kalibrierung freigegeben
+19:19:48 [00:00:00.109,313] <inf> udc_nrf: Reset
+19:19:48 [00:00:00.109,375] <inf> udc_nrf: RESUMING from suspend
+19:19:48 [00:00:00.222,778] <inf> udc_nrf: Reset
+19:19:48 [00:00:00.415,283] <inf> tank_sensor: DIAG CIN1=3467 fF (±3, DAC 0)  CIN2=3666 fF (±2, DAC 0)  CIN3=17397 fF (±33, DAC 3)
+19:19:48 [00:00:00.417,236] <inf> tankbee: Füllstand ungültig | Akku=3764 mV | FDC1004 ok
+19:19:48 [00:00:00.417,968] <inf> ble_tank: Dauersenden gestartet (Konfigurationsmodus)
+19:19:51 [00:00:05.410,980] <inf> tank_sensor: DIAG CIN1=3465 fF (±2, DAC 0)  CIN2=3666 fF (±3, DAC 0)  CIN3=17404 fF (±17, DAC 3)
+19:19:51 [00:00:05.412,933] <inf> tankbee: Füllstand ungültig | Akku=4155 mV | FDC1004 ok
+19:19:56 [00:00:10.410,980] <inf> tank_sensor: DIAG CIN1=3465 fF (±2, DAC 0)  CIN2=3666 fF (±3, DAC 0)  CIN3=17400 fF (±27, DAC 3)
+19:19:56 [00:00:10.412,933] <inf> tankbee: Füllstand ungültig | Akku=3765 mV | FDC1004 ok
+19:20:01 [00:00:15.410,980] <inf> tank_sensor: DIAG CIN1=3466 fF (±2, DAC 0)  CIN2=3666 fF (±2, DAC 0)  CIN3=17399 fF (±25, DAC 3)
+19:20:01 [00:00:15.412,933] <inf> tankbee: Füllstand ungültig | Akku=4137 mV | FDC1004 ok
+19:20:06 [00:00:20.410,980] <inf> tank_sensor: DIAG CIN1=3465 fF (±2, DAC 0)  CIN2=3666 fF (±3, DAC 0)  CIN3=17390 fF (±32, DAC 3)
+19:20:06 [00:00:20.412,933] <inf> tankbee: Füllstand ungültig | Akku=4159 mV | FDC1004 ok
+19:20:11 [00:00:25.410,980] <inf> tank_sensor: DIAG CIN1=3465 fF (±2, DAC 0)  CIN2=3666 fF (±1, DAC 0)  CIN3=17388 fF (±27, DAC 3)
+19:20:11 [00:00:25.412,933] <inf> tankbee: Füllstand ungültig | Akku=3762 mV | FDC1004 ok
