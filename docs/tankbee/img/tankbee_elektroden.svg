@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1010" font-family="DejaVu Sans, Arial, sans-serif"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs><rect width="1120" height="1010" fill="#fff"/>
+<text x="40" y="38" font-size="24" text-anchor="start" fill="#222" font-weight="bold" >TankBee – Kupferband am Frischwassertank</text>
+<text x="40" y="62" font-size="14" text-anchor="start" fill="#555"  >Schematisch, nicht maßstäblich. Anordnung nach TI SNOA925, LEVEL geteilt.</text>
+<text x="40" y="100" font-size="17" text-anchor="start" fill="#222" font-weight="bold" >1. Blick von außen auf die Tankwand (Lage 1, direkt auf dem Tank)</text>
+<rect x="90" y="125" width="640" height="500" fill="#f4f8fb" stroke="#333" stroke-width="1.5" />
+<rect x="92" y="330" width="636" height="293" fill="#cfe6f7" stroke="none" stroke-width="1.5" />
+<text x="106" y="150" font-size="13" text-anchor="start" fill="#555"  >Tankwand (Kunststoff)</text>
+<text x="600" y="605" font-size="13" text-anchor="start" fill="#28628f"  >Wasser</text>
+<rect x="200" y="165" width="56" height="440" fill="#9aa7b5" stroke="#333" stroke-width="1.5" />
+<rect x="280" y="165" width="56" height="214" fill="#f2b36b" stroke="#333" stroke-width="1.5" />
+<rect x="280" y="391" width="56" height="214" fill="#e07b39" stroke="#333" stroke-width="1.5" />
+<rect x="410" y="535" width="56" height="70" fill="#4a9d5b" stroke="#333" stroke-width="1.5" />
+<rect x="490" y="165" width="56" height="440" fill="#9aa7b5" stroke="#333" stroke-width="1.5" />
+<text x="228" y="385" font-size="14" text-anchor="middle" fill="#222"  transform="rotate(-90 228 385)">SHLD2</text>
+<text x="518" y="385" font-size="14" text-anchor="middle" fill="#222"  transform="rotate(-90 518 385)">SHLD2</text>
+<text x="308" y="270" font-size="14" text-anchor="middle" fill="#222"  transform="rotate(-90 308 270)">LEVEL oben · CIN3</text>
+<text x="308" y="500" font-size="14" text-anchor="middle" fill="#222"  transform="rotate(-90 308 500)">LEVEL unten · CIN1</text>
+<text x="438" y="575" font-size="15" text-anchor="middle" fill="#222" font-weight="bold" >RL</text>
+<text x="438" y="592" font-size="12" text-anchor="middle" fill="#222"  >CIN2</text>
+<rect x="410" y="165" width="56" height="365" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="438" y="340" font-size="13" text-anchor="middle" fill="#666"  transform="rotate(-90 438 340)">hier frei lassen</text>
+<rect x="600" y="335" width="100" height="100" fill="#d9ead3" stroke="#333" stroke-width="1.5" />
+<text x="650" y="365" font-size="14" text-anchor="middle" fill="#222" font-weight="bold" >TankBee</text>
+<text x="650" y="385" font-size="13" text-anchor="middle" fill="#222"  >Platine</text>
+<text x="650" y="412" font-size="12" text-anchor="middle" fill="#222"  >J3 zu den</text>
+<text x="650" y="427" font-size="12" text-anchor="middle" fill="#222"  >Elektroden</text>
+<polyline points="165,165 165,605" fill="none" stroke="#333" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="150" y="385" font-size="13" text-anchor="middle" fill="#222"  transform="rotate(-90 150 385)">nutzbare Füllhöhe</text>
+<polyline points="280,609 280,640" fill="none" stroke="#777" stroke-width="1" />
+<polyline points="336,609 336,640" fill="none" stroke="#777" stroke-width="1" />
+<polyline points="282,637 334,637" fill="none" stroke="#333" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="308" y="655" font-size="15" text-anchor="middle" fill="#222" font-weight="bold" >b</text>
+<polyline points="256,609 256,640" fill="none" stroke="#777" stroke-width="1" />
+<text x="262" y="655" font-size="15" text-anchor="middle" fill="#222" font-weight="bold" >a</text>
+<text x="760" y="150" font-size="16" text-anchor="start" fill="#222" font-weight="bold" >Maße</text>
+<text x="760" y="177" font-size="14" text-anchor="start" fill="#222"  >b  alle Streifen gleich breit</text>
+<text x="760" y="204" font-size="14" text-anchor="start" fill="#222"  >a  Abstand = ¼ bis ½ von b</text>
+<text x="760" y="231" font-size="14" text-anchor="start" fill="#222"  >b selbst steht noch nicht fest</text>
+<text x="760" y="258" font-size="14" text-anchor="start" fill="#222"  >(Wanddicke messen, Probestück)</text>
+<text x="760" y="285" font-size="14" text-anchor="start" fill="#222"  ></text>
+<text x="760" y="312" font-size="16" text-anchor="start" fill="#222" font-weight="bold" >Wichtig</text>
+<text x="760" y="339" font-size="14" text-anchor="start" fill="#222"  >RL ganz unten, auf gleicher</text>
+<text x="760" y="366" font-size="14" text-anchor="start" fill="#222"  >Höhe wie die LEVEL-Unterkante</text>
+<text x="760" y="393" font-size="14" text-anchor="start" fill="#222"  >Beide LEVEL-Teile gleich breit</text>
+<text x="760" y="420" font-size="14" text-anchor="start" fill="#222"  >und genau übereinander,</text>
+<text x="760" y="447" font-size="14" text-anchor="start" fill="#222"  >nur ein schmaler Spalt</text>
+<text x="760" y="474" font-size="14" text-anchor="start" fill="#222"  >Streifen dürfen sich nicht</text>
+<text x="760" y="501" font-size="14" text-anchor="start" fill="#222"  >berühren</text>
+<text x="760" y="528" font-size="14" text-anchor="start" fill="#222"  >Ohne Luftblasen aufkleben</text>
+<text x="40" y="705" font-size="17" text-anchor="start" fill="#222" font-weight="bold" >2. Schnitt von oben: zwei Lagen Kupfer</text>
+<rect x="90" y="725" width="560" height="30" fill="#cfe6f7" stroke="#333" stroke-width="1.5" />
+<text x="370" y="746" font-size="14" text-anchor="middle" fill="#222"  >Wasser</text>
+<rect x="90" y="755" width="560" height="24" fill="#dedede" stroke="#333" stroke-width="1.5" />
+<text x="370" y="773" font-size="13" text-anchor="middle" fill="#222"  >Tankwand 3–5 mm</text>
+<rect x="110" y="779" width="105" height="26" fill="#9aa7b5" stroke="#333" stroke-width="1.5" />
+<text x="162" y="797" font-size="13" text-anchor="middle" fill="#222"  >SHLD2</text>
+<rect x="110" y="821" width="105" height="26" fill="#9aa7b5" stroke="#333" stroke-width="1.5" />
+<text x="162" y="839" font-size="13" text-anchor="middle" fill="#222"  >SHLD2</text>
+<rect x="240" y="779" width="105" height="26" fill="#e07b39" stroke="#333" stroke-width="1.5" />
+<text x="292" y="797" font-size="13" text-anchor="middle" fill="#222"  >CIN1 / CIN3</text>
+<rect x="240" y="821" width="105" height="26" fill="#8d7cc3" stroke="#333" stroke-width="1.5" />
+<text x="292" y="839" font-size="13" text-anchor="middle" fill="#222"  >SHLD1</text>
+<rect x="395" y="779" width="105" height="26" fill="#4a9d5b" stroke="#333" stroke-width="1.5" />
+<text x="447" y="797" font-size="13" text-anchor="middle" fill="#222"  >CIN2</text>
+<rect x="395" y="821" width="105" height="26" fill="#8d7cc3" stroke="#333" stroke-width="1.5" />
+<text x="447" y="839" font-size="13" text-anchor="middle" fill="#222"  >SHLD1</text>
+<rect x="525" y="779" width="105" height="26" fill="#9aa7b5" stroke="#333" stroke-width="1.5" />
+<text x="577" y="797" font-size="13" text-anchor="middle" fill="#222"  >SHLD2</text>
+<rect x="525" y="821" width="105" height="26" fill="#9aa7b5" stroke="#333" stroke-width="1.5" />
+<text x="577" y="839" font-size="13" text-anchor="middle" fill="#222"  >SHLD2</text>
+<rect x="90" y="805" width="560" height="16" fill="#fff3b0" stroke="#333" stroke-width="1.5" />
+<text x="370" y="817" font-size="11" text-anchor="middle" fill="#222"  >Isolierung</text>
+<text x="665" y="797" font-size="13" text-anchor="start" fill="#222"  >Lage 1: Messelektroden, am Tank</text>
+<text x="665" y="818" font-size="13" text-anchor="start" fill="#222"  >Isolierschicht</text>
+<text x="665" y="839" font-size="13" text-anchor="start" fill="#222"  >Lage 2: Schirme, außen, immer volle Höhe</text>
+<text x="665" y="860" font-size="13" text-anchor="start" fill="#555"  >(auch hinter der kurzen RL-Elektrode)</text>
+<text x="90" y="873" font-size="13" text-anchor="start" fill="#555"  >Zuletzt alles außen mit Isolierband abdecken.</text>
+<text x="40" y="915" font-size="17" text-anchor="start" fill="#222" font-weight="bold" >3. Anschluss an J3 (Pin 1 = eckiges Lötpad)</text>
+<rect x="90" y="930" width="145" height="58" fill="#8d7cc3" stroke="#333" stroke-width="1.5" />
+<text x="162" y="953" font-size="15" text-anchor="middle" fill="#222" font-weight="bold" >1  SHLD1</text>
+<text x="162" y="975" font-size="13" text-anchor="middle" fill="#222"  >beide Schirme</text>
+<rect x="245" y="930" width="145" height="58" fill="#e07b39" stroke="#333" stroke-width="1.5" />
+<text x="317" y="953" font-size="15" text-anchor="middle" fill="#222" font-weight="bold" >2  CIN1</text>
+<text x="317" y="975" font-size="13" text-anchor="middle" fill="#222"  >LEVEL unten</text>
+<rect x="400" y="930" width="145" height="58" fill="#4a9d5b" stroke="#333" stroke-width="1.5" />
+<text x="472" y="953" font-size="15" text-anchor="middle" fill="#222" font-weight="bold" >3  CIN2</text>
+<text x="472" y="975" font-size="13" text-anchor="middle" fill="#222"  >RL</text>
+<rect x="555" y="930" width="145" height="58" fill="#f2b36b" stroke="#333" stroke-width="1.5" />
+<text x="627" y="953" font-size="15" text-anchor="middle" fill="#222" font-weight="bold" >4  CIN3</text>
+<text x="627" y="975" font-size="13" text-anchor="middle" fill="#222"  >LEVEL oben</text>
+<rect x="710" y="930" width="145" height="58" fill="#9aa7b5" stroke="#333" stroke-width="1.5" />
+<text x="782" y="953" font-size="15" text-anchor="middle" fill="#222" font-weight="bold" >5  SHLD2</text>
+<text x="782" y="975" font-size="13" text-anchor="middle" fill="#222"  >alle vier Streifen</text>
+<rect x="865" y="930" width="145" height="58" fill="#fff" stroke="#333" stroke-width="1.5" />
+<text x="937" y="953" font-size="15" text-anchor="middle" fill="#222" font-weight="bold" >6  GND</text>
+<text x="937" y="975" font-size="13" text-anchor="middle" fill="#222"  >frei</text>
+</svg>

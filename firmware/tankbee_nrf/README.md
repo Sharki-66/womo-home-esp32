@@ -1,0 +1,130 @@
+# TankBee nRF – kapazitiver Funk-Füllstandssensor
+
+Misst den Füllstand des Frischwassertanks von außen durch die Kunststoffwand (TI FDC1004, Kupferband-Elektroden) und sendet ihn per BLE-Advertising. MCU ist ein Seeed XIAO nRF52840, Betriebsart und Stromsparen entsprechen der [GasBee](../gasbee_nrf/README.md).
+
+**Stand 2026-12-24:** gebaut mit NCS v3.4.1 ohne Warnungen, Rechnung und Funkformat am PC getestet. Erster Start auf der Platine Rev 0.1 am 2026-12-25: Lastschalter, I²C und FDC1004 funktionieren. Ohne Elektroden ca. 1,90 / 2,07 / 2,57 pF (CIN1/2/3), Streuung ±3–4 fF. **Mit Elektroden noch nicht getestet.** Das Sensorboard empfängt die TankBee noch nicht, das Display kann sie noch nicht einrichten.
+
+## Hardware
+
+Platine Rev 0.1: `hardware/schematics/TankBee/TankBee-nRF/`. Messprinzip und Bauteile: [Recherche](../../docs/tankbee/recherche.md).
+
+| Signal | XIAO | nRF52840 |
+|---|---|---|
+| FDC_EN (Lastschalter TPS22919) | D2 | P0.28 |
+| I2C_SDA | D4 | P0.04 |
+| I2C_SCL | D5 | P0.05 |
+
+| J3 | Signal | Elektrode |
+|---|---|---|
+| 1 | SHLD1 | Schirm hinter den Messelektroden |
+| 2 | CIN1 | LEVEL unten |
+| 3 | CIN2 | RL, Referenz Flüssigkeit, ganz unten |
+| 4 | CIN3 | LEVEL oben |
+| 5 | SHLD2 | gegenphasiger Streifen neben den Messelektroden |
+| 6 | GND | – |
+
+Gemessen wird Out-of-Phase, jeweils gegen das offene CIN4. Der Messbereich ist ±15 pF pro Kanal.
+
+### Kupferband am Tank
+
+![Anordnung der Elektroden am Tank](../../docs/tankbee/img/tankbee_elektroden.png)
+
+Schematisch, Vektorfassung: [tankbee_elektroden.svg](../../docs/tankbee/img/tankbee_elektroden.svg). Die Streifenbreite b ist noch offen (TODO: Wanddicke messen, Hub pro cm mit einem Probestück bestimmen).
+
+Klebeplan und Messtabelle für den ersten Test: [Kanistertest](../../docs/tankbee/kanistertest.md).
+
+## Struktur
+
+```
+src/main.c           Mess-Schleife, NVS, Kalibrierbefehle
+src/tank_sensor.c    FDC1004 messen, 5 Messungen mitteln
+src/tank_level.c     Kalibrierung und Füllstand (ohne Zephyr)
+src/adv_format.c     Advertising-Format v1 (ohne Zephyr)
+src/ble_tank.c       Advertising und GATT
+src/battery.c        Akku, Ladestatus, USB-Erkennung (Kopie GasBee)
+src/status_led.c     Status-LED im Testmodus (Kopie GasBee, umbenannt)
+drivers/sensor/fdc1004/  Zephyr-Treiber
+tests/test_tank.c    PC-Test für tank_level und adv_format
+```
+
+## Betrieb
+
+- **Akku:** alle 300 s messen (Testmodus 60 s), danach 10 Pakete im Abstand von 1 s.
+- **USB angesteckt (Konfigurationsmodus):** alle 5 s messen, dauerhaft senden, Schreibbefehle erlaubt.
+- **Fehler:** Ohne FDC1004 wird mit ungültigen Werten und Flag Bit 0 = 0 gesendet. Ist ein LEVEL-Kanal am Rand des Messbereichs, ist der Füllstand ungültig und Bit 4 gesetzt.
+
+## Advertising-Format v1
+
+Name `TankBee` im Advertising, Manufacturer Data mit Company-ID 0xFFFF + 14 Byte:
+
+| Byte | Typ | Feld | Ungültig |
+|---|---|---|---|
+| 0 | uint8 | Version = 1 | – |
+| 1 | uint8 | Tankart: 0 nicht eingestellt, 1 Frischwasser, 2 Grauwasser | – |
+| 2–3 | uint16 LE | Füllstand in Promille | 0xFFFF |
+| 4–5 | int16 LE | LEVEL unten in 10 fF | 0x8000 |
+| 6–7 | int16 LE | RL in 10 fF | 0x8000 |
+| 8–9 | int16 LE | LEVEL oben in 10 fF | 0x8000 |
+| 10–11 | uint16 LE | Akku in mV | 0xFFFF |
+| 12 | uint8 | Sequenzzähler, +1 pro Messung | – |
+| 13 | uint8 | Bit 0 FDC1004 ok, 1 lädt, 2 kalibriert, 3 Konfigurationsmodus, 4 Messbereich überschritten | – |
+
+## GATT
+
+UUID-Schema: `0539f384-09fb-4958-9b65-b97998c3be7b` ist der Service, die Characteristics zählen den ersten Block hoch. Schreiben geht nur mit USB.
+
+| UUID beginnt mit | Inhalt | Zugriff |
+|---|---|---|
+| `0539f385` | Füllstand, uint16 Promille | Read, Notify |
+| `0539f386` | LEVEL unten, RL, LEVEL oben, je int32 in fF (nur gültig, wenn Flag Bit 0 gesetzt ist) | Read, Notify |
+| `0539f387` | Akku, uint16 mV | Read, Notify |
+| `0539f388` | Tankart, uint8 0–2 | Read, Write |
+| `0539f389` | Leerabgleich, `01` | Write |
+| `0539f38a` | aktueller Stand, uint16 LE, 100–1000 Promille | Write |
+| `0539f38b` | int32 Leerwert + int32 Spanne in fF, Spanne 0 löscht | Read, Write |
+
+## Kalibrierung
+
+Füllstand = (S − S_leer) / Spanne, mit S = LEVEL unten + LEVEL oben. Das setzt **gleich breites Kupferband in beiden Abschnitten** voraus.
+
+1. USB anstecken (Powerbank reicht), mit nRF Connect verbinden.
+2. Tank leer: `01` auf `0539f389`.
+3. Tank füllen, bekannten Stand auf `0539f38a` schreiben. Voll = `E803`, halb voll = `F401`. Je voller, desto genauer.
+4. Kontrolle über `0539f38b`.
+
+Eine Referenz mit weniger als 200 fF Änderung wird verworfen (Plausibilitätsgrenze, TODO nach den ersten Messungen prüfen). RL wird gesendet und mitgespeichert, aber noch nicht zur Kompensation genutzt.
+
+## Build und Flashen
+
+VS Code: `womo-tankbee.code-workspace` öffnen, Tasks „Build TankBee nRF (Testmodus)“ bzw. „(Normalbetrieb)“, dann Reset zweimal drücken und „Flash TankBee nRF (UF2)“.
+
+Kommandozeile:
+
+```bash
+cd firmware/tankbee_nrf
+~/.vscode/extensions/nordic-semiconductor.nrf-connect-*/platform/nrfutil/bin/nrfutil-sdk-manager \
+  toolchain launch --ncs-version v3.4.1 -- \
+  env ZEPHYR_BASE=$HOME/ncs/v3.4.1/zephyr \
+  west build -p always -b xiao_ble -d build . -- -DEXTRA_CONF_FILE=debug.conf
+```
+
+Ohne `-- -DEXTRA_CONF_FILE=debug.conf` entsteht der Normalbetrieb ohne LED und Log. Log im Testmodus: `tools/tankbee-monitor.sh`.
+
+LED im Testmodus: Blau blinkt = sendet, Blau an = verbunden, Rot = FDC1004 antwortet nicht, Grün 1× = Messung, Grün 3× = Einstellung gespeichert.
+
+PC-Test:
+
+```bash
+gcc -Wall -Wextra -Werror -fsanitize=address,undefined -Isrc tests/test_tank.c \
+    src/tank_level.c src/adv_format.c -o /tmp/test_tank && /tmp/test_tank
+```
+
+## Checkliste erste Inbetriebnahme
+
+- [ ] Ohne Strom: JP1 geschlossen, JP2 offen
+- [ ] Akkupolarität an J2 messen, bevor SW1 eingeschaltet wird
+- [x] Testmodus: FDC1004 antwortet, Rohwerte rauschen leicht (2026-12-25)
+- [ ] Hand an isoliertem Kupferband an CIN1, CIN2, CIN3: der jeweilige Wert ändert sich
+- [ ] Anlaufzeit FDC_VDD messen → `power-on-delay-ms` in `app.overlay`
+- [ ] Ruhestrom im Normalbetrieb messen
+- [ ] Kapazitätshub über die Tankhöhe: bleibt jeder Abschnitt unter 15 pF?

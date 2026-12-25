@@ -2,7 +2,7 @@
 
 Sensortreiber für den TI FDC1004, einen 4-Kanal-Kapazitäts-Digital-Wandler mit I²C. Vorgesehen für den TankBee (Funk-Füllstandssensor Frischwasser, XIAO nRF52840). Hintergrund und Quellen: [docs/tankbee/recherche.md](../../../../../docs/tankbee/recherche.md).
 
-**Status:** Gebaut mit NCS v3.4.1 (Zephyr 4.4.2) für `xiao_ble` am 2026-12-10, ohne Warnungen. **Auf Hardware ungetestet:** Es gibt noch kein FDC1004-Muster.
+**Status:** Gebaut mit NCS v3.4.1 (Zephyr 4.4.2) für `xiao_ble` am 2026-12-10, ohne Warnungen. Auf der TankBee-Platine Rev 0.1 läuft er seit 2026-12-25 (Lastschalterbetrieb, Differenzmessung). CAPDAC, Betrieb ohne Lastschalter und die Genauigkeit sind noch ungeprüft.
 
 ## Inhalt
 
