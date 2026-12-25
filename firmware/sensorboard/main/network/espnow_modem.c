@@ -17,7 +17,7 @@
 
 #include "network/espnow_transport.h"
 #include "network/ruuvi_ble_scanner.h"
-#include "network/gasbee_ble_scanner.h"
+#include "network/bee_ble_scanner.h"
 #include "network/gasbee_gatt_cal.h"
 #include "network/ota_update.h"
 #include "sensors/bno055_sensor.h"
@@ -82,6 +82,7 @@ static void modem_publish_ctrl(void);
 static void modem_publish_imu(void);
 static void modem_publish_bat(void);
 static void modem_publish_tank(void);
+static void modem_publish_tankbee(void);
 static void modem_publish_hx(void);
 static void modem_publish_gas(void);
 static void modem_publish_bme_in(void);
@@ -129,9 +130,6 @@ static int tank_stage_mv_to_percent(int mv, int thr25, int thr50, int thr75, int
     return 0;
 }
 
-// Liest einen Tank je nach konfigurierter Quelle (SENSOR_TANKx_SRC).
-// *src_out = 'V' (Votronic) oder 'S' (Stufensonde). Verbrauchsrate nur bei 'V':
-// 25-%-Sprünge der Stufensonde ergeben keine sinnvolle Rate.
 static bool tank_read_stage(int tank, int *pct_out)
 {
     int mv = 0;
@@ -147,38 +145,59 @@ static bool tank_read_stage(int tank, int *pct_out)
     return true;
 }
 
-static bool tank_read_percent(int tank, int *pct_out, char *src_out)
+typedef struct {
+    bool    ok;
+    double  pct;     // 0–100
+    char    src;     // 'V' Votronic, 'B' TankBee, 'S' Stufensonde
+    int64_t ts_us;   // Zeitpunkt der Messung (Basis der Verbrauchsrate)
+} tank_reading_t;
+
+// Liest einen Tank (1 = Frisch, 2 = Grau) je nach konfigurierter Quelle (SENSOR_TANKx_SRC).
+// AUTO: Votronic → TankBee (zugeordnet, kalibriert, aktuell) → Stufensonde.
+// Verbrauchsrate nicht bei 'S': 25-%-Sprünge ergeben keine sinnvolle Rate.
+static tank_reading_t tank_read(int tank)
 {
     const int src = (tank == 1) ? SENSOR_TANK1_SRC : SENSOR_TANK2_SRC;
     const char *name = (tank == 1) ? "Frisch" : "Grau";
-    *pct_out = 0;
+    tank_reading_t r = { .src = 'V', .ts_us = esp_timer_get_time() };
+    int mv = 0, pct = 0;
+    bool vot_ok = false;
 
-    if (src == SENSOR_TANK_SRC_STAGES) {
-        *src_out = 'S';
-        return tank_read_stage(tank, pct_out);
-    }
+    if (src != SENSOR_TANK_SRC_STAGES) {
+        int ch = (tank == 1) ? SENSOR_TANK1_ADC_CHANNEL : SENSOR_TANK2_ADC_CHANNEL;
+        int min_mv = (tank == 1) ? SENSOR_TANK1_VOTRONIC_MIN_MV : SENSOR_TANK2_VOTRONIC_MIN_MV;
+        vot_ok = (analog_read_mv_avg(ch, &mv, 3) == ESP_OK);
 
-    int mv = 0;
-    int ch = (tank == 1) ? SENSOR_TANK1_ADC_CHANNEL : SENSOR_TANK2_ADC_CHANNEL;
-    bool vot_ok = (analog_read_mv_avg(ch, &mv, 3) == ESP_OK);
-    int min_mv = (tank == 1) ? SENSOR_TANK1_VOTRONIC_MIN_MV : SENSOR_TANK2_VOTRONIC_MIN_MV;
-
-    if (src == SENSOR_TANK_SRC_VOTRONIC || (vot_ok && mv >= min_mv)) {
-        *src_out = 'V';
-        if (!vot_ok) return false;
-        *pct_out = (tank == 1)
-            ? adc_mv_to_percent_cal(mv, SENSOR_TANK1_EMPTY_MV, SENSOR_TANK1_FULL_MV)
-            : adc_mv_to_percent_cal(mv, SENSOR_TANK2_EMPTY_MV, SENSOR_TANK2_FULL_MV);
-        if (src == SENSOR_TANK_SRC_AUTO) {
-            ESP_LOGI(TAG, "TANK-QUELLE %s: Votronic %d mV >= %d -> %d %%", name, mv, min_mv, *pct_out);
+        if (src == SENSOR_TANK_SRC_VOTRONIC || (vot_ok && mv >= min_mv)) {
+            r.ok = vot_ok;
+            if (vot_ok) {
+                r.pct = (tank == 1)
+                    ? adc_mv_to_percent_cal(mv, SENSOR_TANK1_EMPTY_MV, SENSOR_TANK1_FULL_MV)
+                    : adc_mv_to_percent_cal(mv, SENSOR_TANK2_EMPTY_MV, SENSOR_TANK2_FULL_MV);
+                ESP_LOGI(TAG, "TANK-QUELLE %s: Votronic %d mV -> %.0f %%", name, mv, r.pct);
+            }
+            return r;
         }
-        return true;
+
+        // Votronic fehlt oder Tank leer -> TankBee
+        bee_data_t bee;
+        if (bee_ble_scanner_get_fresh(tank == 1 ? BEE_SLOT_TANK_FRESH : BEE_SLOT_TANK_GREY, &bee) &&
+            bee.level_valid) {
+            r.ok    = true;
+            r.src   = 'B';
+            r.pct   = bee.level_permille / 10.0;
+            r.ts_us = bee.timestamp_us;   // neuer Messpunkt nur alle 5 min
+            ESP_LOGI(TAG, "TANK-QUELLE %s: TankBee %.1f %%", name, r.pct);
+            return r;
+        }
+        ESP_LOGI(TAG, "TANK-QUELLE %s: Votronic %d mV < %d, keine TankBee -> Stufensonde",
+                 name, vot_ok ? mv : -1, min_mv);
     }
 
-    // AUTO: Votronic fehlt oder Tank leer -> Stufensonde
-    *src_out = 'S';
-    ESP_LOGI(TAG, "TANK-QUELLE %s: Votronic %d mV < %d -> Stufensonde", name, vot_ok ? mv : -1, min_mv);
-    return tank_read_stage(tank, pct_out);
+    r.src = 'S';
+    r.ok  = tank_read_stage(tank, &pct);
+    r.pct = pct;
+    return r;
 }
 
 static int64_t modem_epoch_ms(void)
@@ -403,6 +422,8 @@ static void modem_publish_all(void)
     modem_publish_bat();
     vTaskDelay(pdMS_TO_TICKS(20));
     modem_publish_tank();
+    vTaskDelay(pdMS_TO_TICKS(20));
+    modem_publish_tankbee();
     vTaskDelay(pdMS_TO_TICKS(20));
     modem_publish_hx();
     vTaskDelay(pdMS_TO_TICKS(20));
@@ -710,8 +731,8 @@ static volatile bool s_ctrl_immediate = false;
  * weil der Ruuvi-Scanner noch keinen Mutex hatte (Core Dump 1.1.6, 2026-12-08). */
 static volatile bool s_sensors_ready = false;
 static volatile bool s_ruuvi_scan_requested = false;
-static volatile bool s_gasbee_scan_requested = false;
-static volatile bool s_gasbee_scan_cfg_only = false;   // nur GasBees im Konfigurationsmodus (Einrichten)
+static volatile bool s_bee_scan_requested[BEE_KIND_COUNT] = {false};
+static volatile bool s_bee_scan_cfg_only[BEE_KIND_COUNT] = {false};   // nur Bees im Konfigurationsmodus (Einrichten)
 
 // Kalibrier-Sitzung je Flasche (Display-Assistent): solange aktiv gilt die Flasche als nc
 // (kein Alarm durch leere Waage / Referenzgewicht) und die Verbrauchsrate ruht.
@@ -786,13 +807,17 @@ static void modem_publish_ctrl(void)
     cJSON_Delete(root);
 }
 
-// Prüfsumme der tatsächlich genutzten GasBee-/Ruuvi-Zuordnung (womo_cfg_sync.h).
+// Prüfsumme der tatsächlich genutzten GasBee-/TankBee-/Ruuvi-Zuordnung (womo_cfg_sync.h).
 // Das Display vergleicht mit seiner Zuordnung und sendet bei Abweichung neu.
 static void modem_publish_cfg(void)
 {
     womo_cfg_mac_t slots[WOMO_CFG_SLOT_COUNT] = {0};
-    slots[WOMO_CFG_GASBEE_A].active      = gasbee_ble_scanner_get_filter(0, slots[WOMO_CFG_GASBEE_A].mac);
-    slots[WOMO_CFG_GASBEE_B].active      = gasbee_ble_scanner_get_filter(1, slots[WOMO_CFG_GASBEE_B].mac);
+    slots[WOMO_CFG_GASBEE_A].active      = bee_ble_scanner_get_filter(BEE_SLOT_GAS_A, slots[WOMO_CFG_GASBEE_A].mac);
+    slots[WOMO_CFG_GASBEE_B].active      = bee_ble_scanner_get_filter(BEE_SLOT_GAS_B, slots[WOMO_CFG_GASBEE_B].mac);
+    for (int i = 0; i < BEE_TANK_SLOTS; i++) {
+        womo_cfg_mac_t *t = &slots[WOMO_CFG_TANKBEE_FRESH + i];
+        t->active = bee_ble_scanner_get_filter((bee_slot_t)(BEE_SLOT_TANK_FRESH + i), t->mac);
+    }
     slots[WOMO_CFG_RUUVI_INDOOR].active  = ruuvi_ble_scanner_get_filter(false, slots[WOMO_CFG_RUUVI_INDOOR].mac);
     slots[WOMO_CFG_RUUVI_OUTDOOR].active = ruuvi_ble_scanner_get_filter(true, slots[WOMO_CFG_RUUVI_OUTDOOR].mac);
     // Inaktive Slots: Getter hat mac nicht beschrieben, Nullen bleiben (CRC ignoriert sie ohnehin)
@@ -1246,10 +1271,10 @@ static void modem_publish_tank(void)
     // Letzte Quelle je Tank: bei Wechsel Rate-Basis neu setzen, sonst zählt der
     // Sprung zwischen den Sensoren als Verbrauch.
     static char s_tank1_src = 0, s_tank2_src = 0;
-    int tank1_pct = 0, tank2_pct = 0;
-    char tank1_src = 'V', tank2_src = 'V';
-    bool tank1_ok = tank_read_percent(1, &tank1_pct, &tank1_src);
-    bool tank2_ok = tank_read_percent(2, &tank2_pct, &tank2_src);
+    const tank_reading_t r1 = tank_read(1), r2 = tank_read(2);
+    const int  tank1_pct = (int)lround(r1.pct), tank2_pct = (int)lround(r2.pct);
+    const char tank1_src = r1.src, tank2_src = r2.src;
+    const bool tank1_ok  = r1.ok,  tank2_ok  = r2.ok;
     if (tank1_src != s_tank1_src) {
         if (s_tank1_src) ESP_LOGW(TAG, "Tank Frisch: Quelle %c -> %c", s_tank1_src, tank1_src);
         s_tank1_state.last_ts_us = 0;
@@ -1260,16 +1285,15 @@ static void modem_publish_tank(void)
         s_tank2_state.last_ts_us = 0;
         s_tank2_src = tank2_src;
     }
-    const bool tank1_rate_ok = (tank1_src == 'V');
-    const bool tank2_rate_ok = (tank2_src == 'V');
+    const bool tank1_rate_ok = (tank1_src != 'S');
+    const bool tank2_rate_ok = (tank2_src != 'S');
 
     // Verbrauchsberechnung Frischwasser (100L, Verbrauch negativ)
-    double tank1_liters = tank1_ok ? (tank1_pct / 100.0) * 100.0 : 0.0;
+    double tank1_liters = tank1_ok ? (r1.pct / 100.0) * 100.0 : 0.0;
     double tank1_rate1h = 0.0, tank1_rate2h = 0.0, tank1_rest_h = 0.0;
-    int64_t now_us = esp_timer_get_time();
     bool tank1_state_changed = false;
     if (tank1_ok && tank1_rate_ok && s_tank1_state.last_ts_us > 0) {
-        double dt_s = (now_us - s_tank1_state.last_ts_us) / 1000000.0;
+        double dt_s = (r1.ts_us - s_tank1_state.last_ts_us) / 1000000.0;
         if (dt_s >= SENSOR_TANK_RATE_MIN_DT_SEC) {
             double dt_h = dt_s / 3600.0;
             double rate = (tank1_liters - s_tank1_state.last_liters) / dt_h;
@@ -1278,12 +1302,12 @@ static void modem_publish_tank(void)
             s_tank1_state.rate2h = s_tank1_state.rate2h * (1.0 - SENSOR_TANK_RATE_ALPHA_2H)
                                  + rate * SENSOR_TANK_RATE_ALPHA_2H;
             s_tank1_state.last_liters = tank1_liters;
-            s_tank1_state.last_ts_us = now_us;
+            s_tank1_state.last_ts_us = r1.ts_us;
             tank1_state_changed = true;
         }
     } else if (tank1_ok && tank1_rate_ok) {
         s_tank1_state.last_liters = tank1_liters;
-        s_tank1_state.last_ts_us = now_us;
+        s_tank1_state.last_ts_us = r1.ts_us;
     }
     if (tank1_rate_ok) {
         tank1_rate1h = s_tank1_state.rate1h;
@@ -1295,11 +1319,11 @@ static void modem_publish_tank(void)
     }
 
     // Füllratenberechnung Grauwasser (92L, Füllung positiv)
-    double tank2_liters = tank2_ok ? (tank2_pct / 100.0) * 92.0 : 0.0;
+    double tank2_liters = tank2_ok ? (r2.pct / 100.0) * 92.0 : 0.0;
     double tank2_rate1h = 0.0, tank2_rate2h = 0.0, tank2_rest_h = 0.0;
     bool tank2_state_changed = false;
     if (tank2_ok && tank2_rate_ok && s_tank2_state.last_ts_us > 0) {
-        double dt_s = (now_us - s_tank2_state.last_ts_us) / 1000000.0;
+        double dt_s = (r2.ts_us - s_tank2_state.last_ts_us) / 1000000.0;
         if (dt_s >= SENSOR_TANK_RATE_MIN_DT_SEC) {
             double dt_h = dt_s / 3600.0;
             double rate = (tank2_liters - s_tank2_state.last_liters) / dt_h;
@@ -1308,12 +1332,12 @@ static void modem_publish_tank(void)
             s_tank2_state.rate2h = s_tank2_state.rate2h * (1.0 - SENSOR_TANK_RATE_ALPHA_2H)
                                  + rate * SENSOR_TANK_RATE_ALPHA_2H;
             s_tank2_state.last_liters = tank2_liters;
-            s_tank2_state.last_ts_us = now_us;
+            s_tank2_state.last_ts_us = r2.ts_us;
             tank2_state_changed = true;
         }
     } else if (tank2_ok && tank2_rate_ok) {
         s_tank2_state.last_liters = tank2_liters;
-        s_tank2_state.last_ts_us = now_us;
+        s_tank2_state.last_ts_us = r2.ts_us;
     }
     if (tank2_rate_ok) {
         tank2_rate1h = s_tank2_state.rate1h;
@@ -1334,7 +1358,7 @@ static void modem_publish_tank(void)
     cJSON_AddNumberToObject(root, "t2", tank2_pct);
     cJSON_AddBoolToObject(root, "nc1", !tank1_ok);
     cJSON_AddBoolToObject(root, "nc2", !tank2_ok);
-    // Aktive Quelle: "V" = Votronic, "S" = Original-Stufensonde
+    // Aktive Quelle: "V" = Votronic, "B" = TankBee, "S" = Original-Stufensonde
     char src_str[2] = {0};
     src_str[0] = tank1_src;
     cJSON_AddStringToObject(root, "s1", src_str);
@@ -1354,6 +1378,49 @@ static void modem_publish_tank(void)
              tank2_src, tank2_pct, tank2_liters, tank2_rate1h, tank2_rate2h, tank2_rest_h);
     
     modem_send_frame("tank", root, false);
+    cJSON_Delete(root);
+}
+
+static volatile bool s_tankbee_cfg_changed = false;   // Zuordnung geändert → auch leeres Frame senden
+
+// Stand der zugeordneten TankBees (Akku, Status, Füllstand). Eigenes Topic, weil das
+// tank-Frame keinen Platz mehr hat. Nur zugeordnete Tanks stehen im Frame; ohne
+// TankBee wird nichts gesendet (nach dem Entfernen einmal ein leeres Frame).
+static void modem_publish_tankbee(void)
+{
+    static const char *const keys[BEE_TANK_SLOTS] = { "fresh", "grey", "black" };
+    cJSON *root = cJSON_CreateObject();
+    if (!root) return;
+    cJSON_AddStringToObject(root, "type", "tankbee");
+
+    bool any = false;
+    for (int i = 0; i < BEE_TANK_SLOTS; i++) {
+        bee_slot_t slot = (bee_slot_t)(BEE_SLOT_TANK_FRESH + i);
+        uint8_t mac[6];
+        if (!bee_ble_scanner_get_filter(slot, mac)) continue;
+        any = true;
+        cJSON *o = cJSON_AddObjectToObject(root, keys[i]);
+        bee_data_t b;
+        unsigned fl = 0;
+        if (bee_ble_scanner_get_fresh(slot, &b)) {
+            fl = WOMO_TANKBEE_FL_PRESENT |
+                 (b.calibrated     ? WOMO_TANKBEE_FL_CALIBRATED : 0) |
+                 (b.charging       ? WOMO_TANKBEE_FL_CHARGING   : 0) |
+                 (b.config_mode    ? WOMO_TANKBEE_FL_USB        : 0) |
+                 (b.sensor_ok      ? WOMO_TANKBEE_FL_SENSOR_OK  : 0) |
+                 (b.range_exceeded ? WOMO_TANKBEE_FL_RANGE      : 0);
+            if (b.level_valid) cJSON_AddNumberToObject(o, "lvl", b.level_permille / 10.0);
+            if (b.battery_valid) {
+                cJSON_AddNumberToObject(o, "mv", b.battery_mv);
+                cJSON_AddNumberToObject(o, "bat", b.battery_pct);
+            }
+        }
+        cJSON_AddNumberToObject(o, "fl", fl);
+    }
+    if (any || s_tankbee_cfg_changed) {
+        s_tankbee_cfg_changed = false;
+        modem_send_frame("tankbee", root, false);
+    }
     cJSON_Delete(root);
 }
 
@@ -1401,11 +1468,12 @@ static size_t s_ruuvi_tx_idx = 0;
 static uint32_t s_ruuvi_tx_sid = 0;
 static bool s_ruuvi_tx_active = false;
 
-static gasbee_scan_entry_t s_gasbee_tx[SENSOR_GASBEE_SCAN_MAX_TAGS];
-static size_t s_gasbee_tx_cnt = 0;
-static size_t s_gasbee_tx_idx = 0;
-static uint32_t s_gasbee_tx_sid = 0;
-static bool s_gasbee_tx_active = false;
+static bee_kind_t s_bee_tx_kind = BEE_KIND_GAS;
+static bee_data_t s_bee_tx[SENSOR_BEE_SCAN_MAX_TAGS];
+static size_t s_bee_tx_cnt = 0;
+static size_t s_bee_tx_idx = 0;
+static uint32_t s_bee_tx_sid = 0;
+static bool s_bee_tx_active = false;
 
 // MSB-first-Notation wie bei der MAC-Filterkonfiguration (addr.val ist LSB-first)
 static void scan_mac_to_str(const uint8_t mac[6], char out[18])
@@ -1434,22 +1502,23 @@ static void ruuvi_scan_start(void)
     s_ruuvi_tx_active = true;
 }
 
-// cfg_only: nur GasBees im Konfigurationsmodus (USB), die gerade senden – für den Einrichten-Assistenten
-static void gasbee_scan_start(bool cfg_only)
+// cfg_only: nur Bees im Konfigurationsmodus (USB), die gerade senden – für den Einrichten-Assistenten
+static void bee_scan_start(bee_kind_t kind, bool cfg_only)
 {
-    s_gasbee_tx_cnt = gasbee_ble_scanner_get_scan_list(s_gasbee_tx, SENSOR_GASBEE_SCAN_MAX_TAGS);
+    s_bee_tx_kind = kind;
+    s_bee_tx_cnt = bee_ble_scanner_get_scan_list(kind, s_bee_tx, SENSOR_BEE_SCAN_MAX_TAGS);
     if (cfg_only) {
         int64_t now = esp_timer_get_time();
         size_t n = 0;
-        for (size_t i = 0; i < s_gasbee_tx_cnt; i++) {
-            bool fresh = (now - s_gasbee_tx[i].last_seen_us) <= (int64_t)SENSOR_GASBEE_CFG_MAX_AGE_S * 1000000LL;
-            if (s_gasbee_tx[i].config_mode && fresh) s_gasbee_tx[n++] = s_gasbee_tx[i];
+        for (size_t i = 0; i < s_bee_tx_cnt; i++) {
+            bool fresh = (now - s_bee_tx[i].last_seen_us) <= (int64_t)SENSOR_BEE_CFG_MAX_AGE_S * 1000000LL;
+            if (s_bee_tx[i].config_mode && fresh) s_bee_tx[n++] = s_bee_tx[i];
         }
-        s_gasbee_tx_cnt = n;
+        s_bee_tx_cnt = n;
     }
-    s_gasbee_tx_idx    = 0;
-    s_gasbee_tx_sid    = ++s_scan_sid;
-    s_gasbee_tx_active = true;
+    s_bee_tx_idx    = 0;
+    s_bee_tx_sid    = ++s_scan_sid;
+    s_bee_tx_active = true;
 }
 
 static void ruuvi_scan_send_next(void)
@@ -1473,20 +1542,23 @@ static void ruuvi_scan_send_next(void)
     s_ruuvi_tx_active = (s_ruuvi_tx_idx < s_ruuvi_tx_cnt);
 }
 
-static void gasbee_scan_send_next(void)
+static void bee_scan_send_next(void)
 {
-    cJSON *root = scan_frame_create("gasbee_scan", s_gasbee_tx_sid, s_gasbee_tx_idx, s_gasbee_tx_cnt);
-    if (root && s_gasbee_tx_idx < s_gasbee_tx_cnt) {
-        const gasbee_scan_entry_t *e = &s_gasbee_tx[s_gasbee_tx_idx];
+    const char *type = (s_bee_tx_kind == BEE_KIND_TANK) ? "tankbee_scan" : "gasbee_scan";
+    cJSON *root = scan_frame_create(type, s_bee_tx_sid, s_bee_tx_idx, s_bee_tx_cnt);
+    if (root && s_bee_tx_idx < s_bee_tx_cnt) {
+        const bee_data_t *e = &s_bee_tx[s_bee_tx_idx];
         char mac_str[18];
         scan_mac_to_str(e->mac, mac_str);
         cJSON_AddStringToObject(root, "mac", mac_str);
         cJSON_AddNumberToObject(root, "rssi", e->rssi);
         if (e->weight_valid)
             cJSON_AddNumberToObject(root, "weight_kg", round2(e->weight_kg));
+        if (e->level_valid)
+            cJSON_AddNumberToObject(root, "lvl", e->level_permille / 10.0);
         if (e->battery_valid) {
             cJSON_AddNumberToObject(root, "batt_mv", e->battery_mv);
-            cJSON_AddNumberToObject(root, "batt_pct", gasbee_battery_pct(e->battery_mv));
+            cJSON_AddNumberToObject(root, "batt_pct", e->battery_pct);
         }
         cJSON_AddBoolToObject(root, "chg", e->charging);
         cJSON_AddBoolToObject(root, "cal", e->calibrated);
@@ -1495,11 +1567,11 @@ static void gasbee_scan_send_next(void)
         cJSON_AddNumberToObject(root, "age_s", (double)((esp_timer_get_time() - e->last_seen_us) / 1000000));
     }
     if (root) {
-        modem_send_frame("gasbee_scan", root, false);
+        modem_send_frame(type, root, false);
         cJSON_Delete(root);
     }
-    s_gasbee_tx_idx++;
-    s_gasbee_tx_active = (s_gasbee_tx_idx < s_gasbee_tx_cnt);
+    s_bee_tx_idx++;
+    s_bee_tx_active = (s_bee_tx_idx < s_bee_tx_cnt);
 }
 
 static void modem_publish_gasbee_cal_result(gasbee_cal_step_t step, int result)
@@ -1536,7 +1608,7 @@ static bool modem_publish_ota(void)
 static bool modem_scan_tx_step(void)
 {
     if (s_ruuvi_tx_active)  { ruuvi_scan_send_next();  return true; }
-    if (s_gasbee_tx_active) { gasbee_scan_send_next(); return true; }
+    if (s_bee_tx_active) { bee_scan_send_next(); return true; }
     return false;
 }
 
@@ -1545,6 +1617,7 @@ static modem_topic_t s_topics[] = {
     { "imu",     WOMO_TOPIC_IMU_INTERVAL_MS,  WOMO_TOPIC_IMU_ECO_INTERVAL_MS,  0, modem_publish_imu     },
     { "bat",     WOMO_TOPIC_BAT_INTERVAL_MS,  WOMO_TOPIC_BAT_ECO_INTERVAL_MS,  0, modem_publish_bat     },
     { "tank",    WOMO_TOPIC_TANK_INTERVAL_MS, WOMO_TOPIC_TANK_ECO_INTERVAL_MS, 0, modem_publish_tank    },
+    { "tankbee", WOMO_TOPIC_TANK_INTERVAL_MS, WOMO_TOPIC_TANK_ECO_INTERVAL_MS, 0, modem_publish_tankbee },
     { "hx",      WOMO_TOPIC_HX_INTERVAL_MS,   WOMO_TOPIC_HX_ECO_INTERVAL_MS,   0, modem_publish_hx      },
     { "gas",     WOMO_TOPIC_GAS_INTERVAL_MS,  WOMO_TOPIC_GAS_ECO_INTERVAL_MS,  0, modem_publish_gas     },
     { "bme_in",  WOMO_TOPIC_BME_INTERVAL_MS,  WOMO_TOPIC_BME_ECO_INTERVAL_MS,  0, modem_publish_bme_in  },
@@ -1599,12 +1672,22 @@ static bool modem_execute_command(const cJSON *root, const char *cmd_str, esp_er
         const cJSON *j_b = cJSON_GetObjectItem(root, "bottle_b_mac");
         const char *mac_a = (cJSON_IsString(j_a) && j_a->valuestring) ? j_a->valuestring : "";
         const char *mac_b = (cJSON_IsString(j_b) && j_b->valuestring) ? j_b->valuestring : "";
-        cmd_err = gasbee_ble_scanner_set_macs(mac_a, mac_b);
+        cmd_err = bee_ble_scanner_set_macs(BEE_KIND_GAS, (const char *const[]){ mac_a, mac_b });
         gas_source_update_hx711();   /* beide Flaschen per GasBee → HX711 aus */
         ESP_LOGI(TAG, "GasBee-Config aktualisiert: A=%s B=%s", mac_a, mac_b);
-    } else if (strcmp(cmd_str, "gasbee_scan_request") == 0) {
-        s_gasbee_scan_cfg_only = cJSON_IsTrue(cJSON_GetObjectItem(root, "cfg_only"));
-        s_gasbee_scan_requested = true;
+    } else if (strcmp(cmd_str, "tankbee_config") == 0) {
+        // Zuordnung TankBee → Tank, fehlendes/leeres Feld = nicht zugeordnet
+        const char *macs[BEE_TANK_SLOTS] = {
+            cJSON_GetStringValue(cJSON_GetObjectItem(root, "fresh_mac")),
+            cJSON_GetStringValue(cJSON_GetObjectItem(root, "grey_mac")),
+            cJSON_GetStringValue(cJSON_GetObjectItem(root, "black_mac")),
+        };
+        cmd_err = bee_ble_scanner_set_macs(BEE_KIND_TANK, macs);
+        s_tankbee_cfg_changed = true;
+    } else if (strcmp(cmd_str, "gasbee_scan_request") == 0 || strcmp(cmd_str, "tankbee_scan_request") == 0) {
+        const bee_kind_t kind = (cmd_str[0] == 't') ? BEE_KIND_TANK : BEE_KIND_GAS;
+        s_bee_scan_cfg_only[kind]  = cJSON_IsTrue(cJSON_GetObjectItem(root, "cfg_only"));
+        s_bee_scan_requested[kind] = true;
     } else if (strcmp(cmd_str, "gasbee_cal_start") == 0 || strcmp(cmd_str, "gasbee_cal_end") == 0) {
         // Kalibrier-Sitzung je Flasche (slot 0 = A, 1 = B): Alarm/Rate für die Dauer aussetzen
         const cJSON *j_slot = cJSON_GetObjectItem(root, "slot");
@@ -1873,9 +1956,11 @@ static void modem_tx_task(void *arg)
             s_ruuvi_scan_requested = false;
             ruuvi_scan_start();
         }
-        if (s_display_ready && s_gasbee_scan_requested) {
-            s_gasbee_scan_requested = false;
-            gasbee_scan_start(s_gasbee_scan_cfg_only);
+        for (int k = 0; s_display_ready && k < BEE_KIND_COUNT; k++) {
+            // Eine laufende Liste erst zu Ende senden (gemeinsamer Puffer beider Bauarten)
+            if (!s_bee_scan_requested[k] || (s_bee_tx_active && s_bee_tx_kind != (bee_kind_t)k)) continue;
+            s_bee_scan_requested[k] = false;
+            bee_scan_start((bee_kind_t)k, s_bee_scan_cfg_only[k]);
         }
         bool scan_sent = s_display_ready && (modem_publish_ota() || modem_scan_tx_step());
 
@@ -2045,29 +2130,30 @@ esp_err_t espnow_modem_get_snapshot(char **json_out)
 
     // tank ──────────────────────────────────────────────────────────────
     {
-        int mv = 0;
+        // Gleiche Quellenwahl wie im tank-Topic
         cJSON *j = cJSON_AddObjectToObject(root, "tank");
-        bool t1_ok = (analog_read_mv_avg(SENSOR_TANK1_ADC_CHANNEL, &mv, 3) == ESP_OK);
-        int  t1_pct = t1_ok ? adc_mv_to_percent_cal(mv, SENSOR_TANK1_EMPTY_MV, SENSOR_TANK1_FULL_MV) : 0;
-        cJSON_AddNumberToObject(j, "t1",       t1_pct);
-        cJSON_AddBoolToObject(j,   "nc1",      !t1_ok);
-        double t1_l = t1_ok ? (t1_pct / 100.0) * 100.0 : 0.0;
-        cJSON_AddNumberToObject(j, "t1_l",     round2(t1_l));
-        cJSON_AddNumberToObject(j, "t1_rate2h", round2(s_tank1_state.rate2h));
-        double t1_rest = (s_tank1_state.rate2h < -0.1 && t1_l > 0.0)
-                         ? t1_l / (-s_tank1_state.rate2h) : 0.0;
-        cJSON_AddNumberToObject(j, "t1_rest_h", round2(t1_rest));
+        const tank_reading_t r1 = tank_read(1), r2 = tank_read(2);
+        char src_str[2] = {0};
 
-        bool t2_ok = (analog_read_mv_avg(SENSOR_TANK2_ADC_CHANNEL, &mv, 3) == ESP_OK);
-        int  t2_pct = t2_ok ? adc_mv_to_percent_cal(mv, SENSOR_TANK2_EMPTY_MV, SENSOR_TANK2_FULL_MV) : 0;
-        cJSON_AddNumberToObject(j, "t2",       t2_pct);
-        cJSON_AddBoolToObject(j,   "nc2",      !t2_ok);
-        double t2_l = t2_ok ? (t2_pct / 100.0) * 92.0 : 0.0;
+        double t1_l = r1.ok ? (r1.pct / 100.0) * 100.0 : 0.0;
+        double t1_rate = (r1.src != 'S') ? s_tank1_state.rate2h : 0.0;
+        cJSON_AddNumberToObject(j, "t1",       lround(r1.pct));
+        cJSON_AddBoolToObject(j,   "nc1",      !r1.ok);
+        src_str[0] = r1.src;
+        cJSON_AddStringToObject(j, "s1",       src_str);
+        cJSON_AddNumberToObject(j, "t1_l",     round2(t1_l));
+        cJSON_AddNumberToObject(j, "t1_rate2h", round2(t1_rate));
+        cJSON_AddNumberToObject(j, "t1_rest_h", round2((t1_rate < -0.1 && t1_l > 0.0) ? t1_l / -t1_rate : 0.0));
+
+        double t2_l = r2.ok ? (r2.pct / 100.0) * 92.0 : 0.0;
+        double t2_rate = (r2.src != 'S') ? s_tank2_state.rate2h : 0.0;
+        cJSON_AddNumberToObject(j, "t2",       lround(r2.pct));
+        cJSON_AddBoolToObject(j,   "nc2",      !r2.ok);
+        src_str[0] = r2.src;
+        cJSON_AddStringToObject(j, "s2",       src_str);
         cJSON_AddNumberToObject(j, "t2_l",     round2(t2_l));
-        cJSON_AddNumberToObject(j, "t2_rate2h", round2(s_tank2_state.rate2h));
-        double t2_rest = (s_tank2_state.rate2h > 0.1)
-                         ? (92.0 - t2_l) / s_tank2_state.rate2h : 0.0;
-        cJSON_AddNumberToObject(j, "t2_rest_h", round2(t2_rest));
+        cJSON_AddNumberToObject(j, "t2_rate2h", round2(t2_rate));
+        cJSON_AddNumberToObject(j, "t2_rest_h", round2((t2_rate > 0.1) ? (92.0 - t2_l) / t2_rate : 0.0));
     }
 
     // hx + gas ──────────────────────────────────────────────────────────

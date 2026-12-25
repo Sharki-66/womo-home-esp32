@@ -13,11 +13,10 @@
  */
 
 #include "gas_source.h"
-#include "network/gasbee_ble_scanner.h"
+#include "network/bee_ble_scanner.h"
 #include "sensor_config.h"
 
 #include <esp_log.h>
-#include <esp_timer.h>
 #include <string.h>
 
 static const char *TAG = "gas_src";
@@ -25,14 +24,11 @@ static const char *TAG = "gas_src";
 static gas_src_t s_last_src = GAS_SRC_NONE;
 
 // GasBee-Slot in Kanal A/B übertragen. Gibt true zurück, wenn der Slot aktuell ist.
-static bool bee_to_channel(int slot, int64_t now, float *kg, bool *valid,
+static bool bee_to_channel(bee_slot_t slot, float *kg, bool *valid,
                            int64_t *ts, gas_bee_info_t *info)
 {
-    gasbee_snapshot_t s;
-    gasbee_ble_scanner_get(slot, &s);
-
-    // timestamp_us/now in µs, STALE_MS in ms → umrechnen
-    if (!s.valid || (now - s.timestamp_us) > SENSOR_GASBEE_STALE_MS * 1000LL) return false;
+    bee_data_t s;
+    if (!bee_ble_scanner_get_fresh(slot, &s)) return false;
 
     info->present       = true;
     info->battery_valid = s.battery_valid;
@@ -61,9 +57,8 @@ void gas_source_get_snapshot(gas_source_snapshot_t *out)
         out->w   = hx;
     } else {
         // 2. GasBee (BLE)
-        int64_t now = esp_timer_get_time();
-        bool a = bee_to_channel(0, now, &out->w.kg_a, &out->w.valid_a, &out->w.timestamp_us, &out->bee_a);
-        bool b = bee_to_channel(1, now, &out->w.kg_b, &out->w.valid_b, &out->w.timestamp_us, &out->bee_b);
+        bool a = bee_to_channel(BEE_SLOT_GAS_A, &out->w.kg_a, &out->w.valid_a, &out->w.timestamp_us, &out->bee_a);
+        bool b = bee_to_channel(BEE_SLOT_GAS_B, &out->w.kg_b, &out->w.valid_b, &out->w.timestamp_us, &out->bee_b);
         out->src = (a || b) ? GAS_SRC_GASBEE : GAS_SRC_NONE;
     }
 
@@ -85,6 +80,7 @@ const char *gas_source_name(gas_src_t src)
 void gas_source_update_hx711(void)
 {
     uint8_t mac[6];
-    bool both = gasbee_ble_scanner_get_filter(0, mac) && gasbee_ble_scanner_get_filter(1, mac);
+    bool both = bee_ble_scanner_get_filter(BEE_SLOT_GAS_A, mac) &&
+                bee_ble_scanner_get_filter(BEE_SLOT_GAS_B, mac);
     hx711_app_set_disabled(both);
 }

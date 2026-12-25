@@ -30,6 +30,7 @@ Bedienung des digitalen Cockpits im Wohnmobil: was jede Anzeige bedeutet, was je
 | **Display** (7-Zoll-Touch, ESP32-S3) | Anzeige und Bedienung – alles in diesem Handbuch |
 | **Sensorboard** (ESP32-S3) | misst Tanks, Batterien, Gas, Luft, Neigung; schaltet 12-V-Bordnetz, Multimedia und das Display |
 | **GasBee** (bis zu 2) | Funk-Gaswaage unter der Gasflasche, mit Akku |
+| **TankBee** (bis zu 3) | Funk-Füllstandssensor außen am Tank (Frisch, Grau, Fäkal), mit Akku |
 | **Ruuvi-Tag** (bis zu 2) | Funk-Thermometer innen/außen, falls kein Kabelsensor angeschlossen ist |
 | **Router RUTX11** | WLAN-Hotspot im Fahrzeug, Internet über LTE oder Campingplatz-WLAN, GPS |
 
@@ -64,7 +65,7 @@ TODO(Hardware): Lage der Touch-Fläche (Sensorboard GPIO6) im Fahrzeug beschreib
 | 4 | **Wettersymbol** | aktuelles Wetter am Standort | **Tippen** öffnet die [5-Tage-Vorhersage](#6-wetter) |
 | 5 | **Luftwerte außen** | Luftdruck mit Trendpfeil, Feuchte, Temperatur | – |
 | 6 | **Frischwasser-Werte** | Liter, Verbrauch in L/h (negativ = Verbrauch), Restlaufzeit in Stunden. Mit den Original-Tanksonden des Fahrzeugs bleiben Verbrauch und Restlaufzeit bei 0 | – |
-| 7 | **Tanks** Frisch / Grau | Füllstand in %. Hinter dem Namen steht, welcher Sensor misst: **[V]** = Votronic-Sensor (stufenlos), **[S]** = Original-Tanksonde des Fahrzeugs (nur 0/25/50/75/100 %). Der Votronic hat Vorrang; meldet er nichts (nicht angeschlossen oder Tank leer), gilt die Original-Sonde. Ein leerer Tank und eine abgezogene Sonde sehen gleich aus (0 %). Farbe nach [Grenzwerten](#grenzwerte) | – |
+| 7 | **Tanks** Frisch / Grau | Füllstand in %. Hinter dem Namen steht, welcher Sensor misst: **[V]** = Votronic-Sensor (stufenlos), **[B]** = Funksensor TankBee (stufenlos, neuer Wert alle 5 Minuten), **[S]** = Original-Tanksonde des Fahrzeugs (nur 0/25/50/75/100 %). Der Votronic hat Vorrang; meldet er nichts (nicht angeschlossen oder Tank leer), gilt die TankBee, zuletzt die Original-Sonde. Ein leerer Tank und eine abgezogene Sonde sehen gleich aus (0 %). Farbe nach [Grenzwerten](#grenzwerte) | – |
 | 8 | **220 V** (Blitz) | Landstrom: gelb = vorhanden, grau = nicht vorhanden | nur Anzeige |
 | 9 | **Luftwerte innen** | Feuchte, Temperatur; mit Luftgütesensor zusätzlich bVOC, CO2 und IAQ (grün/orange/rot), über dem IAQ der Kalibrierstand „Kal. 0/3“ bis „Kal. 3/3“ (orange = IAQ noch unsicher, grün = voll kalibriert) | **Lange drücken** wechselt reihum: alle Werte → Luft als Text → nur Feuchte und Temperatur. Die Ansicht bleibt nach dem Ausschalten erhalten |
 | 10 | **Gas-Werte** | „Gas (V)“ bzw. „(H)“ = gerade benutzte Flasche vorne/hinten, Restgas in kg, Verbrauch in g/h, Restlaufzeit in Stunden. „nc“ = keine Messung | – |
@@ -136,6 +137,7 @@ Die Statuszeile (Nr. 18) zeigt **„Status: OK“** oder die wichtigste Meldung 
 | Tarif | Mobilfunk-Tarif läuft ab oder ist abgelaufen |
 | Daten | Mobilfunk-Restvolumen unter Grenzwert |
 | GasBee | Akku einer Gaswaage unter 10 % oder Laden unter 0 °C |
+| TankBee | Akku eines Tanksensors unter 10 % |
 | Druck … / … | Die beiden Luftdrucksensoren (innen und außen) weichen mehr als 0,5 hPa von ihrem üblichen Abstand ab, 10 Minuten lang – ein Sensor misst vermutlich falsch. Den üblichen Abstand lernt das Display in den ersten 24 Stunden (bis dahin meldet es erst ab 2 hPa) und nach jeder neuen Ruuvi-Zuordnung neu. Nur mit zwei echten Drucksensoren |
 
 **So funktionieren Meldungen:**
@@ -218,6 +220,8 @@ Für Gasflaschen, Frischwasser und Grauwasser je ein Wert für **Warnung** und *
 - **Temperatur (Ruuvi-Tag)**, Innen und Außen: zeigt den zugeordneten Ruuvi-Tag mit Batteriespannung, darunter seine Wettersensoren („Temp · Feuchte · Druck“, ohne Drucksensor „Temp · Feuchte“). **Scan** sucht Tags in der Nähe (siehe [Ruuvi-Tag zuordnen](#ruuvi-tag-zuordnen)), **×** entfernt die Zuordnung. „Bus-Sensor aktiv (Vorrang)“ = ein Kabelsensor ist angeschlossen, der Ruuvi wird nicht gebraucht.
 - **Gaswaage (GasBee)**, Flasche A (vorne) und B (hinten): Zustand der Gaswaage mit Akku. **Einrichten** startet den [Assistenten](#gaswaage-gasbee-einrichten), **×** entfernt die Zuordnung. „Kabelwaage aktiv (Vorrang)“ = eine Waage am Kabel ist angeschlossen und hat Vorrang.
 
+- **Tanksensor (TankBee)**, Frisch, Grau und Fäkal (nach unten wischen): Füllstand und Akku. **Einrichten** startet den [Assistenten](#tanksensor-tankbee-einrichten), **×** entfernt die Zuordnung. Der Fäkaltank wird nur hier angezeigt, nicht auf dem Hauptbildschirm.
+
 ### LTE
 
 ![LTE / Mobilfunk-Tarif](img/einst-lte.png)
@@ -297,6 +301,18 @@ Einstellungen → Sensoren → bei Flasche A oder B **Einrichten**.
 Hinweise: Akku der Gaswaage **nicht unter 0 °C laden**. Eine unkalibrierte Waage zeigt keinen Gasstand. Während des Assistenten löst die Flasche keinen Gas-Alarm aus.
 
 TODO(Bild): „Gaswaage gefunden“, Schritt 1 und Schritt 2.
+
+### Tanksensor (TankBee) einrichten
+
+Einstellungen → Sensoren → nach unten wischen → bei Frisch, Grau oder Fäkal **Einrichten**.
+
+1. **Tanksensor per USB-Kabel mit Strom verbinden** (eine Powerbank genügt), nur den Sensor für diesen Tank.
+2. „Tanksensor gefunden“ → **Übernehmen**. War er schon einem anderen Tank zugeordnet, wird er umgehängt.
+3. **OK**, USB-Kabel abziehen.
+
+Ein nicht kalibrierter Sensor zeigt „kein Füllstand“, der Hauptbildschirm nutzt so lange die Original-Sonde. Kalibriert wird derzeit mit der App nRF Connect (siehe [TankBee-Anleitung](../../firmware/tankbee_nrf/README.md#kalibrierung)).
+
+TODO(Bild): Abschnitt „Tanksensor“ und „Tanksensor gefunden“.
 
 ### Ruuvi-Tag zuordnen
 

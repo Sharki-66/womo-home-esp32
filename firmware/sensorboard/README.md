@@ -14,6 +14,7 @@ ESP-IDF v5.5.2 · ESP32-S3-WROOM-1 (N16R8)
 | **GasBee** | BLE-Gaswaage (`firmware/gasbee_nrf`), bis zu 2× (Flasche A/B) – passiver Scan, Advertising-Format v1, nur wenn kein HX711-Modul am Kabel | BLE |
 | **INA226** | Strom-/Leistungsmessung Eigenverbrauch Sensorboard-/Display-Einheit (Vbus 0–36V, ±81,92mV Shunt) | I2C 0x40 |
 | **Batterien** | 2× ADC mit Spannungsteiler | Kfz=GPIO4, Board=GPIO5 |
+| **TankBee** | BLE-Füllstandssensor (`firmware/tankbee_nrf`), bis zu 3× (Frisch/Grau/Fäkal) – passiver Scan, Advertising-Format v1 | BLE |
 | **Tanks** | 2× Votronic kapazitiv (0–1V) | Frisch=GPIO1 (100L), Grau=GPIO2 (92L); ab Rev 0.6 an J9/J10 |
 | **Tanksonden alt** (ab Rev 0.6) | 2× Schaudt-LT-45x-Sonde (4 Edelstahl-Elektroden) über Widerstandsnetz, 0/25/50/75/100 % | Frisch J2=GPIO10, Grau J3=GPIO9 |
 | **RTC** | PCF8523 – Echtzeituhr | I2C 0x68 |
@@ -39,7 +40,7 @@ ESP-IDF v5.5.2 · ESP32-S3-WROOM-1 (N16R8)
 Alle Batterie-/Sense-Kanäle: **100 kΩ / 22 kΩ** Teiler → Faktor 122/22.
 - Batterien: 12V → ~2,17V am ADC (BZV55B3V3 Zener-Schutz)
 - Tanks: Votronic 0–1V → direkt am ADC, 0–1000 mV = 0–100%. Ab Rev 0.6: 4k7 in Reihe, BZV55B3V3 am ADC, 100k nach GND, Sensorversorgung +12V an J9/J10 Pin 1
-- Tanksonden alt (ab Rev 0.6): Pull-up 10k an 3,3V, Stufenwiderstände 1k/2k2/4k7/10k an Pin 1–4 (= Voll/3/4/1/2/1/4 laut Datenblatt LT 45x), Pin 5 = Basis/GND, 10k zum ADC. Quelle pro Tank per `SENSOR_TANK1_SRC`/`SENSOR_TANK2_SRC`: VOTRONIC, STAGES oder AUTO (Standard): Votronic hat Vorrang ab `SENSOR_TANKx_VOTRONIC_MIN_MV` (50 mV, leerer Tank misst 7 mV), darunter (Votronic fehlt oder leer) gilt die Stufensonde; Log `TANK-QUELLE`, Wechsel setzt die Rate-Basis zurück; Stufenschwellen `SENSOR_TANKx_STAGE_*_MV` (Startwerte gerechnet, im Fahrzeug einmessen, Log `TANK-STUFE`). Bei Stufensonde keine Verbrauchsrate (`*_rate*`, `*_rest_h` = 0), leer und nicht gesteckt sind nicht unterscheidbar.
+- Tanksonden alt (ab Rev 0.6): Pull-up 10k an 3,3V, Stufenwiderstände 1k/2k2/4k7/10k an Pin 1–4 (= Voll/3/4/1/2/1/4 laut Datenblatt LT 45x), Pin 5 = Basis/GND, 10k zum ADC. Quelle pro Tank per `SENSOR_TANK1_SRC`/`SENSOR_TANK2_SRC`: VOTRONIC, STAGES oder AUTO (Standard): Votronic hat Vorrang ab `SENSOR_TANKx_VOTRONIC_MIN_MV` (50 mV, leerer Tank misst 7 mV), darunter (Votronic fehlt oder leer) gilt eine zugeordnete, kalibrierte TankBee mit aktuellen Daten, zuletzt die Stufensonde; Log `TANK-QUELLE`, Wechsel setzt die Rate-Basis zurück; Stufenschwellen `SENSOR_TANKx_STAGE_*_MV` (Startwerte gerechnet, im Fahrzeug einmessen, Log `TANK-STUFE`). Bei Stufensonde keine Verbrauchsrate (`*_rate*`, `*_rest_h` = 0), leer und nicht gesteckt sind nicht unterscheidbar.
 - Nicht angeschlossen: < 1V → `nc=true`
 
 ## ESP-NOW-Protokoll (Topic-basiert)
@@ -52,7 +53,7 @@ Ein JSON-Frame pro ESP-NOW-Paket, max. 250 Byte (`WOMO_ESPNOW_MAX_PAYLOAD`). Kan
 | `ctrl` | 2 s (Eco 10 s) | `pwr_on` (12V-Sense GPIO14, s. u.), `radio_on`, `ac_present`, `uptime`, `heap`, `ssid` (verbundenes WLAN, leer = keins); optional: `eco` (nur `true`), `rtc_bat_low`, `rtc_bat_switched`, `rssi`, `wifi_trial` |
 | `imu` | 2 s | `yaw_deg`, `pitch_deg`, `roll_deg`, `hdg`, `cal:{sys,gyro,acc,mag}`, `calibrated`, `ts` |
 | `bat` | 5 s | `b1`, `b2` (Volt), `nc1`, `nc2` |
-| `tank` | 10 s | `t1`, `t2` (%), `nc1`, `nc2`, `t1_l`, `t2_l` (Liter), `t1_rate1h`, `t1_rate2h`, `t1_rest_h`, `t2_rate1h`, `t2_rate2h`, `t2_rest_h` `s1`, `s2` (aktive Quelle `"V"` Votronic / `"S"` Stufensonde; bei `"S"`: `t1`/`t2` nur 0/25/50/75/100, Rate-Felder 0) |
+| `tank` | 10 s | `t1`, `t2` (%), `nc1`, `nc2`, `t1_l`, `t2_l` (Liter), `t1_rate1h`, `t1_rate2h`, `t1_rest_h`, `t2_rate1h`, `t2_rate2h`, `t2_rest_h` `s1`, `s2` (aktive Quelle `"V"` Votronic / `"B"` TankBee / `"S"` Stufensonde; bei `"S"`: `t1`/`t2` nur 0/25/50/75/100, Rate-Felder 0) |
 | `hx` | 10 s | `src` (`hx`/`ble`/`none`), `a`, `b` (kg, optional), `sum` (optional), `nc`, `ts`; nur bei `src:"ble"` je Flasche `batt_a_mv`/`batt_a_pct`, `chg_a`, `cal_a`, `cfg_a` (nur wenn an USB/Konfigurationsmodus, analog `_b`) |
 | `gas` | 10 s | `src`, `active`, `net`, `rate1h`, `rate2h`, `rest_h`, `net_a`, `net_b`, `cap_kg`, `pct`, `pct_a`, `pct_b` |
 | `bme_in` | 10 s | `chip` (`bme680`/`bme280`/`bme260`/`ruuvi`), `addr`?, `temp_c`, `rh_pct`, `press_hpa`, `ts`; BME680 zusätzlich: `gas_kohm`? (wenn Gas gültig) sowie `iaq`, `iaq_acc` (0–3), `eco2_ppm`, `bvoc_ppm` – erst nach BSEC-Burn-in (fehlen während der Stabilisierung); bei Ruuvi-Fallback zusätzlich `batt_mv`? |
@@ -61,14 +62,16 @@ Ein JSON-Frame pro ESP-NOW-Paket, max. 250 Byte (`WOMO_ESPNOW_MAX_PAYLOAD`). Kan
 | `ruuvi_scan` | nur auf Anfrage | ein Frame pro Tag: `sid`, `idx`, `cnt` (0 = keiner) + `mac`, `rssi`, `temp_c`, `has_pressure`, `age_s` – alle gesehenen Ruuvi-Tags (ungefiltert), Antwort auf `cmd:"ruuvi_scan_request"` |
 | `gasbee_scan` | nur auf Anfrage | ein Frame pro GasBee: `sid`, `idx`, `cnt` (0 = keine) + `mac`, `rssi`, `weight_kg`, `batt_mv`, `batt_pct`, `chg`, `cal`, `cfg`, `bee_seq`, `age_s` – alle gesehenen GasBees (ungefiltert), Antwort auf `cmd:"gasbee_scan_request"` |
 | `gasbee_cal_result` | nach `gasbee_cal` | `step` (`zero`/`ref`), `ok`, `err` (0 ok, > 0 ATT-Fehler der GasBee, < 0 Sensorboard-Fehler, s. `gasbee_gatt_cal.h`), `msg` |
-| `cfg` | 10 s (Eco 60 s) | `crc` – CRC-32 über die genutzte Gerätezuordnung (GasBee A/B, Ruuvi innen/außen, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config` + `ruuvi_config` neu (höchstens alle `WOMO_CFG_SYNC_RETRY_MS`); `fw` = eigene Firmware-Version (OTA-Vergleich im Display); `rst` = Startgrund (`poweron`, `sleep`, `sw`, `panic`, `wdt`, `brownout`, `ext`, `usb`, `other`) |
+| `tankbee` | 10 s (Eco 60 s), nur mit zugeordneter TankBee | je zugeordnetem Tank ein Objekt `fresh`/`grey`/`black`: `lvl` (%, nur wenn gültig), `mv`, `bat` (%), `fl` (Bitfeld `WOMO_TANKBEE_FL_*` in `womo_config.h`: 1 aktuelle Daten, 2 kalibriert, 4 lädt, 8 USB, 16 Sensor ok, 32 Messbereich überschritten; 0 = keine aktuellen Daten) |
+| `tankbee_scan` | nur auf Anfrage | wie `gasbee_scan`, statt `weight_kg` der Füllstand `lvl` (%), Antwort auf `tankbee_scan_request` |
+| `cfg` | 10 s (Eco 60 s) | `crc` – CRC-32 über die genutzte Gerätezuordnung (GasBee A/B, Ruuvi innen/außen, bei Belegung TankBee Frisch/Grau/Fäkal, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config`, `ruuvi_config` und `tankbee_config` neu (höchstens alle `WOMO_CFG_SYNC_RETRY_MS`); `fw` = eigene Firmware-Version (OTA-Vergleich im Display); `rst` = Startgrund (`poweron`, `sleep`, `sw`, `panic`, `wdt`, `brownout`, `ext`, `usb`, `other`) |
 | `ota` | bei Änderung | Stand des Firmware-Updates nach `cmd:"ota_start"`: `state` (`run`/`done`/`error`), `pct` (0–100, -1 = Größe unbekannt), `err` (`no_wifi`, `http`, `version`, `verify`, `flash`, `no_mem`) – `done` = geprüft, Neustart folgt |
 
 **Ruuvi-MAC-Konfiguration:** Display → Sensorboard `cmd:"ruuvi_config"` (`indoor_mac`, `outdoor_mac`) setzt den MAC-Filter des Ruuvi-BLE-Scanners zur Laufzeit und persistiert ihn in NVS (`ruuvi_cfg`); leer = Slot deaktiviert. Kein Compile-Time-Default mehr.
 
 ### GasBee BLE (Gaswaage, Advertising-Format v1)
 
-Quelle der Vorgabe: `firmware/gasbee_nrf` (XIAO nRF52840). Das Sensorboard **scannt passiv** (`gasbee_ble_scanner.c`). Verbunden wird nur zur Kalibrierung, wenn die GasBee an USB hängt (`gasbee_gatt_cal.c`).
+Quelle der Vorgabe: `firmware/gasbee_nrf` (XIAO nRF52840). Das Sensorboard **scannt passiv** (`bee_ble_scanner.c`, gemeinsam mit der TankBee). Verbunden wird nur zur Kalibrierung, wenn die GasBee an USB hängt (`gasbee_gatt_cal.c`).
 
 - GasBee misst alle 5 min (Testmodus: 1 min) und sendet danach 10 Advertising-Pakete im 1-s-Abstand, alle mit derselben `seq`. Ausgewertet wird nur das erste Paket einer neuen `seq` (jede `seq` ≠ der letzten gilt als neu).
 - Erkennung: Complete Local Name `"GasBee"` + Manufacturer Data mit Company-ID `0xFFFF` (SIG-reserviert für Tests/interne Nutzung) und Format-Version 1. Unbekannte Version → Paket verwerfen.
@@ -82,7 +85,7 @@ Quelle der Vorgabe: `firmware/gasbee_nrf` (XIAO nRF52840). Das Sensorboard **sca
 | 5 | uint8 | Sequenzzähler, +1 pro Messzyklus (255 → 0) | – |
 | 6 | uint8 | Flags: Bit 0 HX711 ok, Bit 1 Akku lädt, Bit 2 kalibriert, Bit 3 Konfigurationsmodus (USB angesteckt, Sekundentakt, Messung alle 5 s, verbindbar), Bit 4–7 reserviert (ignoriert) | – |
 
-Tara, Voll-Referenz, Netto, Füllstand und Verbrauchsrate berechnet das Sensorboard genau wie beim Kabel-HX711. Akku-% per LiPo-Kennlinie `SENSOR_GASBEE_LIPO_CURVE` (TODO: am echten Akku verifizieren). Veraltet nach `SENSOR_GASBEE_STALE_MS` (2 Zyklen + Sendefenster) ohne neue `seq`.
+Tara, Voll-Referenz, Netto, Füllstand und Verbrauchsrate berechnet das Sensorboard genau wie beim Kabel-HX711. Akku-% per LiPo-Kennlinie `SENSOR_BEE_LIPO_CURVE` (TODO: am echten Akku verifizieren). Veraltet nach `SENSOR_BEE_STALE_MS` (2 Zyklen + Sendefenster) ohne neue `seq`.
 
 **Quellenwahl (`sensors/gas_source.c`):** Beide Flaschen einer GasBee zugeordnet → HX711 aus (keine Messung, keine Fehlermeldungen). Sonst: HX711-Modul am Kabel vorhanden (DOUT antwortet) → HX711 liefert A+B (Vorrang). Sonst GasBee A/B, sofern aktuell. Sonst `nc`. Eine fehlende Wägezelle bei vorhandenem HX711-Modul ist nicht erkennbar – dieser Mischbetrieb ist nicht vorgesehen. Beim Wechsel HX711 ↔ GasBee wird die Basis der Verbrauchsrate neu gesetzt.
 
@@ -90,9 +93,11 @@ Tara, Voll-Referenz, Netto, Füllstand und Verbrauchsrate berechnet das Sensorbo
 
 **Verbrauch über Ausschalt-Lücken:** Ausschalt-Lücke: `gas_state` speichert Netto A/B mit Uhrzeit (RTC/NTP) und Quelle; beim ersten Messwert nach dem Boot wird der mittlere Verbrauch über die Lücke direkt als `rate1h`/`rate2h` übernommen (gleiche Quelle, Lücke ≤ `SENSOR_GAS_GAP_MAX_S` = 1 Tag, Abnahme ≥ `SENSOR_GAS_ACTIVE_EPS_KG`), sonst Raten auf 0 und neue Basis.
 
+**TankBee (Füllstand, bis zu 3×: Frisch, Grau, Fäkal):** Format in `firmware/tankbee_nrf/README.md`, Empfang im selben Scanner wie die GasBee (gleicher Takt, gleiche Veraltung). Zuordnung per `cmd:"tankbee_config"` (`fresh_mac`, `grey_mac`, `black_mac`, leer = nicht zugeordnet), Suche per `cmd:"tankbee_scan_request"` (optional `cfg_only`). Der Füllstand gilt nur kalibriert und mit Sensor-Flag. Rang bei Frisch und Grau: Votronic, TankBee, Stufensonde (`tank_read()` in `espnow_modem.c`); fällt die TankBee aus, übernimmt die Stufensonde. Fäkal kommt nur von der TankBee und steht nur im Topic `tankbee`. Die Verbrauchsrate rechnet bei `"B"` nur mit neuen Messungen (alle 5 min). Die Tankart im Advertising wird nicht ausgewertet, es zählt die MAC. Kalibrierung vorerst per nRF Connect.
+
 **GasBee-MAC-Konfiguration:** Display → Sensorboard `cmd:"gasbee_config"` (`bottle_a_mac`, `bottle_b_mac`), NVS `gasbee_cfg`; leer = Slot deaktiviert. `cmd:"gasbee_scan_request"` → Antwort-Topic `gasbee_scan`.
 
-**Abgleich der Zuordnung (seit 2026-11-30):** Das Display ist Quelle der Wahrheit für GasBee- und Ruuvi-Zuordnung. Das Sensorboard meldet im Topic `cfg` eine CRC-32 über die aktiven MAC-Filter (`firmware/shared/womo_cfg_sync.h`); weicht sie von der des Displays ab, sendet das Display `gasbee_config` + `ruuvi_config` erneut. Ein neues oder neu geflashtes Sensorboard bekommt seine Zuordnung so automatisch.
+**Abgleich der Zuordnung (seit 2026-11-30):** Das Display ist Quelle der Wahrheit für GasBee-, TankBee- und Ruuvi-Zuordnung. Das Sensorboard meldet im Topic `cfg` eine CRC-32 über die aktiven MAC-Filter (`firmware/shared/womo_cfg_sync.h`); weicht sie von der des Displays ab, sendet das Display `gasbee_config`, `ruuvi_config` und `tankbee_config` erneut. Ein neues oder neu geflashtes Sensorboard bekommt seine Zuordnung so automatisch.
 
 **Einrichten und Kalibrieren (Display-Assistent):** Der Nutzer tippt bei Flasche A/B auf „Einrichten“ und steckt die GasBee an USB. Das Display fragt alle 2 s `gasbee_scan_request` mit `cfg_only` ab; nur GasBees mit Bit 3 (an USB) werden gemeldet, fremde GasBees in Reichweite bleiben außen vor. Genau eine gefunden → Zuordnung per `gasbee_config`. Kalibrierung: `gasbee_cal_start` (Flasche `nc`, kein Alarm durch leere Waage), `gasbee_cal` `zero` (0x2B11 = 01), `gasbee_cal` `ref` mit `g` (0x2B12 = uint32 LE Gramm), `gasbee_cal_end`. `gasbee_gatt_cal.c` verbindet gezielt per MAC (Adresstyp aus der Scan-Liste), sucht Service `4a5b6c7d-8e9f-0a1b-2c3d-4e5f60718293` und die Characteristic per UUID, schreibt und trennt sofort. Timeout `SENSOR_GASBEE_CAL_TIMEOUT_MS`. Der Write bestätigt nur das Format; das Display prüft den Erfolg am Advertising (Bit 2 = 1, mindestens 2 Messzyklen nach dem Write, Gewicht ±1 % bzw. ±50 g zur Eingabe).
 
@@ -173,6 +178,7 @@ Die ELF-Datei muss exakt zur laufenden Version passen: per USB geflasht → `bui
 | `wifi_cfg` | `ssid`, `pass` | WLAN-Zugangsdaten (RUTX11) |
 | `ruuvi_cfg` | `indoor_mac`, `outdoor_mac` | MAC-Filter Ruuvi-BLE-Scanner (vom Display konfiguriert) |
 | `gasbee_cfg` | `bottle_a_mac`, `bottle_b_mac` | Zuordnung GasBee → Flasche A/B (vom Display konfiguriert) |
+| `tankbee_cfg` | `fresh_mac`, `grey_mac`, `black_mac` | Zuordnung TankBee → Frisch/Grau/Fäkal (vom Display konfiguriert) |
 
 > **INA226 Kalibrierung:** `SENSOR_INA226_SHUNT_MOHM` in `sensor_config.h` auf den verbauten Shunt-Widerstand (mΩ) setzen. `SENSOR_INA226_MAX_CURRENT_A` bestimmt die Auflösung (Current_LSB = MAX_CURRENT / 32768 A). Maximale Shuntspannung: ±81,92 mV → I_max = 81,92 mV / R_shunt. Die Library `k0i05/esp_ina226` liest Shunt- und Stromregister ohne Vorzeichen; `ina226_fix_sign()` in `ina226_sensor.c` korrigiert das.
 
@@ -200,7 +206,7 @@ main/
 │   ├── espnow_transport    ESP-NOW-Transport, Kopplung + Verschlüsselung
 │   ├── ble_manager         NimBLE-Stack, passiver Scan, Advertising-Dispatch
 │   ├── ruuvi_ble_scanner   Ruuvi DF5 (Innen/Außen)
-│   ├── gasbee_ble_scanner  GasBee Advertising v1 (Flasche A/B)
+│   ├── bee_ble_scanner     GasBee + TankBee Advertising v1
 │   ├── gasbee_gatt_cal     GATT-Client nur für die GasBee-Kalibrierung (USB-Modus)
 │   ├── ota_update          Firmware-Update per HTTPS (GitHub Release), Rollback-Schutz
 │   └── wifi/

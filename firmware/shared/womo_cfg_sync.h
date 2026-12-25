@@ -9,10 +9,10 @@
  * @brief Abgleich der Gerätezuordnung zwischen Display und Sensorboard.
  *
  * Das Display ist die einzige Quelle der Wahrheit für die Zuordnung
- * GasBee → Flasche A/B und Ruuvi → innen/außen. Das Sensorboard meldet im
+ * GasBee → Flasche A/B, TankBee → Frisch/Grau/Fäkal und Ruuvi → innen/außen. Das Sensorboard meldet im
  * Topic "cfg" eine Prüfsumme über die Zuordnung, die es tatsächlich nutzt.
  * Weicht sie von der Prüfsumme des Displays ab, sendet das Display
- * "gasbee_config" und "ruuvi_config" erneut (höchstens alle
+ * "gasbee_config", "ruuvi_config" und "tankbee_config" erneut (höchstens alle
  * WOMO_CFG_SYNC_RETRY_MS). Damit heilt sich jede Abweichung selbst –
  * Board-Tausch, Neu-Flashen, verlorenes Frame, NVS-Fehler.
  *
@@ -35,8 +35,15 @@ typedef enum {
     WOMO_CFG_GASBEE_B,
     WOMO_CFG_RUUVI_INDOOR,
     WOMO_CFG_RUUVI_OUTDOOR,
+    WOMO_CFG_TANKBEE_FRESH,
+    WOMO_CFG_TANKBEE_GREY,
+    WOMO_CFG_TANKBEE_BLACK,
     WOMO_CFG_SLOT_COUNT
 } womo_cfg_slot_t;
+
+/** Slots bis Firmware 1.1.7. Die TankBee-Slots zählen nur mit, wenn einer davon
+ *  belegt ist – sonst wären alte und neue Firmware während eines Updates nie gleich. */
+#define WOMO_CFG_BASE_SLOT_COUNT WOMO_CFG_TANKBEE_FRESH
 
 typedef struct {
     bool    active;   /**< false = Slot nicht belegt (leer oder ungültig) */
@@ -55,15 +62,17 @@ static inline void womo_cfg_parse_mac(const char *s, womo_cfg_mac_t *out)
     }
 }
 
-/** CRC-32 über alle Slots (je 1 Byte aktiv + 6 Byte MAC, inaktiv = Nullen). */
+/** CRC-32 über alle Slots, s. WOMO_CFG_BASE_SLOT_COUNT (je 1 Byte aktiv + 6 Byte MAC, inaktiv = Nullen). */
 static inline uint32_t womo_cfg_crc(const womo_cfg_mac_t slots[WOMO_CFG_SLOT_COUNT])
 {
     uint8_t buf[WOMO_CFG_SLOT_COUNT * 7];
+    int used = WOMO_CFG_BASE_SLOT_COUNT;
     memset(buf, 0, sizeof(buf));
     for (int i = 0; i < WOMO_CFG_SLOT_COUNT; i++) {
         if (!slots[i].active) continue;
+        if (i >= WOMO_CFG_BASE_SLOT_COUNT) used = WOMO_CFG_SLOT_COUNT;
         buf[i * 7] = 1;
         memcpy(&buf[i * 7 + 1], slots[i].mac, 6);
     }
-    return esp_rom_crc32_le(0, buf, sizeof(buf));
+    return esp_rom_crc32_le(0, buf, (uint32_t)used * 7);
 }

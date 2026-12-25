@@ -15,7 +15,7 @@
 #include "power_mode.h"
 #include "sensor_config.h"
 #include "network/ble_manager.h"
-#include "network/gasbee_ble_scanner.h"
+#include "network/bee_ble_scanner.h"
 #include "network/ruuvi_ble_scanner.h"
 #include "network/wifi/sensor_wifi.h"
 #include "sensors/bno055_sensor.h"
@@ -114,7 +114,7 @@ bool power_mode_tick(bool ac_present)
     bno055_app_set_suspended(eco);
 #endif
 #if SENSOR_ECO_BLE_WINDOWS
-    bool scan = !eco || gasbee_ble_scanner_burst_expected(now) || ruuvi_window_open(now);
+    bool scan = !eco || bee_ble_scanner_burst_expected(now) || ruuvi_window_open(now);
     ble_manager_set_scan_enabled(scan);
 #endif
     return changed;

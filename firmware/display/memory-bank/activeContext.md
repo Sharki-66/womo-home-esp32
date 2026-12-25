@@ -6,6 +6,9 @@ Erledigte Themen stehen nicht mehr hier, sondern im Git-Verlauf. Bleibende Entsc
 
 ## Aktuell
 
+### TankBee zuordnen (2026-12-25, gebaut, ungetestet)
+Einstellungen > Sensoren: Abschnitt TankBee mit Frisch/Grau/Fäkal, Einrichten per USB, Status und Akku. Quelle am Tank `[B]`. Akkuwarnung als eigene Fehlerquelle. Test in `progress.md`.
+
 ### RTC-Batterie: Anzeige und Bit-Fehler (2026-12-23, ungetestet)
 System-Tab zeigt „OK (> 2,5 V)“ statt nur „OK“ (`STR_TIME_BATT_OK`). Der PCF8523 im Sensorboard misst keine Spannung, er meldet nur BLF (typ. 2,5 V, NXP-Datenblatt Rev. 7, 8.5.3; die alten Kommentare mit ~1,2 V waren falsch). Im Sensorboard lagen BSF/BLF auf Bit 4/3 statt 3/2 (Datenblatt Tabelle 9) → „schwach“ meldete die Umschaltung, „war ohne Strom“ kam nie. Behoben in `rtc_pcf8523.c`, BSF wird beim Start gemerkt. Test in `progress.md`.
 
@@ -28,7 +31,7 @@ Gemeinsame QWERTZ-Tastatur `gui/womo_keyboard.c` mit Einmal-Shift, Passwort-Auge
 Rev B (3,6 mm, 8 Schrauben, PETG) ist konstruiert, Druck und Einbau stehen aus. Danach die Touchfläche am schwarzen Rand prüfen. Details: `hardware/3D-Druck/README.md`.
 
 ## Als Nächstes geplant
-- TankBee am Display: Kalibrier-Assistent leer/voll analog GasBee (`gbw_*`), Quelle „Funk“ am Frischwasser-Widget. Voraussetzung: Empfang im Sensorboard und Tank-Format v1 (`docs/tankbee/recherche.md`, Abschnitte e und h). Die Platine ist bestellt.
+- TankBee: Kalibrier-Assistent (leer + Referenz) über Sensorboard/GATT, nach dem Elektroden-Test. Fäkal auf der Hauptseite erst, wenn dort ein Sensor sitzt.
 - Weitere Punkte: Backlog in `progress.md`.
 
 ## Hinweise für die Arbeit

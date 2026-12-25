@@ -14,7 +14,7 @@ Advertising-Format v1 und GATT-UUIDs aus der README. Gegenstelle am Sensorboard 
 - **battery.c und status_led.c sind Kopien** der GasBee, damit deren laufende Firmware unberührt bleibt. Fehlerkorrekturen in beiden Projekten nachziehen.
 - **Kalibrieraufträge** werden vor der Messung geholt. Ein Auftrag, der während einer Messung eintrifft, gilt für die nächste.
 - `tank_level.c` und `adv_format.c` ohne Zephyr halten, damit `tests/test_tank.c` am PC läuft.
-- **Vorrang am Sensorboard (geplant):** Votronic vor TankBee vor Stufensonde.
+- **Vorrang am Sensorboard:** Votronic vor TankBee vor Stufensonde.
 
 ## Offen
 

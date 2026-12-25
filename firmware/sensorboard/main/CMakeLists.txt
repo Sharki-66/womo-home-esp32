@@ -16,7 +16,7 @@ idf_component_register(
         "sensors/ina226_sensor.c"
         "time/time_sync.c"
         "network/ble_manager.c"
-        "network/gasbee_ble_scanner.c"
+        "network/bee_ble_scanner.c"
         "network/gasbee_gatt_cal.c"
         "sensors/gas_source.c"
         "network/ruuvi_ble_scanner.c"

@@ -1,6 +1,6 @@
 # GasBee nRF – BLE-Gaswaage auf Seeed XIAO nRF52840
 
-Ersatz für [firmware/gasbee](../gasbee/) (ESP32-C3). Wiegt die Gasflasche mit einer Wägezelle über einen HX711 und sendet Bruttogewicht, Akkuspannung und Status per **BLE-Advertising (Format v1)**. Das Sensorboard empfängt das per passivem Scan und verbindet sich nur zur Kalibrierung (Messwerte: `firmware/sensorboard/main/network/gasbee_ble_scanner.c`, dann `sensors/gas_source.c` ins Gas-Topic). Den GATT-Service des ESP32-C3-GasBee gibt es weiterhin, für die Kalibrierung durch das Sensorboard (`gasbee_gatt_cal.c`, nur an USB), für andere Clients wie Handy-Apps und für den Tare-Befehl.
+Ersatz für [firmware/gasbee](../gasbee/) (ESP32-C3). Wiegt die Gasflasche mit einer Wägezelle über einen HX711 und sendet Bruttogewicht, Akkuspannung und Status per **BLE-Advertising (Format v1)**. Das Sensorboard empfängt das per passivem Scan und verbindet sich nur zur Kalibrierung (Messwerte: `firmware/sensorboard/main/network/bee_ble_scanner.c`, dann `sensors/gas_source.c` ins Gas-Topic). Den GATT-Service des ESP32-C3-GasBee gibt es weiterhin, für die Kalibrierung durch das Sensorboard (`gasbee_gatt_cal.c`, nur an USB), für andere Clients wie Handy-Apps und für den Tare-Befehl.
 
 ## Hardware
 
@@ -251,7 +251,7 @@ Unterschied zum ESP32-C3-GasBee: Dort setzte Tare die Tara nur auf 0 und machte 
 - [x] Erster Test auf Hardware (2026-10-17): UF2-Flash, USB-Log, NVS und Advertising „GasBee" laufen. Ohne HX711 kommt „HX711 nicht bereit … retry".
 - [x] HX711 angeschlossen, liefert Rohwerte (2026-10-17)
 - [x] Empfang am Sensorboard per GATT, erster Test (2026-10-17). Inzwischen überholt.
-- [x] Empfang am Sensorboard per Advertising v1, passiver Scan über `gasbee_ble_scanner` und `gas_source` ins Gas-Topic (2026-10-17)
+- [x] Empfang am Sensorboard per Advertising v1, passiver Scan über `bee_ble_scanner` und `gas_source` ins Gas-Topic (2026-10-17)
 - [x] Akkubetrieb ohne USB funktioniert (2026-10-17)
 - [x] Advertising-Format v1 auf Hardware empfangen (Laptop-Scan), seq im 60-s-Takt (2026-10-17)
 - [x] Akkuspannung: Multimeter 4,025 V, GasBee 4,003 V, −0,55 %, keine Korrektur nötig (2026-10-18)

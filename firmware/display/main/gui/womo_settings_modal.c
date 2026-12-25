@@ -51,6 +51,7 @@ static const char *TAG = "settings_modal";
 #define NVS_AP_NS    "womo_ap_cfg"
 #define NVS_RUUVI_NS  WOMO_NVS_RUUVI_NS
 #define NVS_GASBEE_NS WOMO_NVS_GASBEE_NS
+#define NVS_TANKBEE_NS WOMO_NVS_TANKBEE_NS
 #define MAX_AP_SCAN   16
 #define AP_TASK_STACK 4096
 #define AP_TASK_PRIO  5
@@ -95,7 +96,8 @@ static lv_obj_t *s_time_info_lbl   = NULL;
 /* Sensoren-Tab: übersetzbare Labels (Zeilennamen 0=Innen, 1=Außen, 2=Flasche A, 3=Flasche B) */
 static lv_obj_t *s_ruuvi_title_lbl  = NULL;
 static lv_obj_t *s_gasbee_title_lbl = NULL;
-static lv_obj_t *s_sens_row_lbl[4]  = {NULL};
+static lv_obj_t *s_tankbee_title_lbl = NULL;
+static lv_obj_t *s_sens_row_lbl[7]  = {NULL};
 
 /* LTE-Tab: Mobilfunk-Tarif (Werte in womo_tariff, hier nur Anzeige) */
 static struct {
@@ -218,6 +220,14 @@ static lv_obj_t   *s_gasbee_lbl[2]       = {NULL, NULL};  /* 0=A, 1=B */
 static lv_obj_t   *s_gasbee_scan_btn[2]  = {NULL, NULL};  /* Button "Einrichten" */
 static char        s_gasbee_mac[2][18]   = {"", ""};
 
+/* ── TankBee (BLE-Füllstandssensor): Zuordnung Frisch/Grau/Fäkal, Index WOMO_TANKBEE_* ── */
+static lv_obj_t   *s_tankbee_lbl[WOMO_TANKBEE_COUNT]      = {NULL};
+static lv_obj_t   *s_tankbee_scan_btn[WOMO_TANKBEE_COUNT] = {NULL};
+static char        s_tankbee_mac[WOMO_TANKBEE_COUNT][18]  = {"", "", ""};
+static const womo_string_id_t s_tankbee_name[WOMO_TANKBEE_COUNT] = {
+    STR_TANK_FRESH, STR_TANK_GREY, STR_TANK_BLACK
+};
+
 /* Abholfach für Ergebnisse aus dem ESP-NOW-RX- bzw. esp_timer-Task. Ausgewertet wird
  * nur im LVGL-Task (s_rtc_poll_timer) – kein lvgl_port_lock() in fremden Tasks. */
 static portMUX_TYPE s_inbox_lock = portMUX_INITIALIZER_UNLOCKED;
@@ -233,7 +243,8 @@ static bool        s_gbcal_inbox_ok    = false;
 static int         s_gbcal_inbox_err   = 0;
 static lv_timer_t *s_rtc_poll_timer    = NULL;   /* 100 ms, nur solange das Modal offen ist */
 
-/* Zustand des GasBee-Einrichten-Assistenten (Ablauf siehe gbw_render) */
+/* Zustand des Einrichten-Assistenten für GasBee und TankBee (Ablauf siehe gbw_render).
+ * TankBee nutzt nur SEARCH, NOT_FOUND, FOUND und DONE. */
 typedef enum {
     GBW_OFF = 0,
     GBW_SEARCH,       /* wartet auf genau eine Gaswaage im Konfigurationsmodus */
@@ -250,8 +261,9 @@ typedef enum {
 } gbw_state_t;
 
 static gbw_state_t s_gbw_state = GBW_OFF;
-static int         s_gbw_slot = 0;            /* 0 = A, 1 = B */
-static womo_gasbee_scan_entry_t s_gbw_cand;   /* gefundene Gaswaage */
+#define GBW_SLOT_TANK  2                      /* ab hier TankBee: 2 = Frisch, 3 = Grau, 4 = Fäkal */
+static int         s_gbw_slot = 0;            /* 0 = Flasche A, 1 = Flasche B, sonst GBW_SLOT_TANK + n */
+static womo_gasbee_scan_entry_t s_gbw_cand;   /* gefundene Gaswaage bzw. TankBee */
 static uint32_t    s_gbw_t0 = 0;              /* Beginn des aktuellen Zustands (lv_tick) */
 static uint32_t    s_gbw_last_poll = 0;
 static bool        s_gbw_session = false;     /* gasbee_cal_start gesendet */
@@ -371,6 +383,35 @@ static esp_err_t gasbee_cfg_save(const char *mac_a, const char *mac_b)
     nvs_close(h);
     womo_sensorboard_cfg_sync_reload();
     return ESP_OK;
+}
+
+static const char *const s_tankbee_nvs_key[WOMO_TANKBEE_COUNT] = { "fresh_mac", "grey_mac", "black_mac" };
+
+static void tankbee_cfg_load(void)
+{
+    nvs_handle_t h;
+    bool open = (nvs_open(NVS_TANKBEE_NS, NVS_READONLY, &h) == ESP_OK);
+    for (int i = 0; i < WOMO_TANKBEE_COUNT; i++) {
+        size_t len = sizeof(s_tankbee_mac[i]);
+        if (!open || nvs_get_str(h, s_tankbee_nvs_key[i], s_tankbee_mac[i], &len) != ESP_OK) {
+            s_tankbee_mac[i][0] = '\0';
+        }
+    }
+    if (open) nvs_close(h);
+}
+
+static esp_err_t tankbee_cfg_save(void)
+{
+    nvs_handle_t h;
+    esp_err_t err = nvs_open(NVS_TANKBEE_NS, NVS_READWRITE, &h);
+    if (err != ESP_OK) return err;
+    for (int i = 0; i < WOMO_TANKBEE_COUNT && err == ESP_OK; i++) {
+        err = nvs_set_str(h, s_tankbee_nvs_key[i], s_tankbee_mac[i]);
+    }
+    if (err == ESP_OK) err = nvs_commit(h);
+    nvs_close(h);
+    womo_sensorboard_cfg_sync_reload();
+    return err;
 }
 
 /* ── Locale-Callback ────────────────────────────────────────── */
@@ -598,6 +639,11 @@ static void settings_locale_cb(void)
     set_label_str(s_sens_row_lbl[1],  STR_SENS_OUTDOOR);
     set_label_str(s_sens_row_lbl[2],  STR_SENS_BOTTLE_A);
     set_label_str(s_sens_row_lbl[3],  STR_SENS_BOTTLE_B);
+    set_label_str(s_tankbee_title_lbl, STR_SENS_TANKBEE_SECTION);
+    for (int i = 0; i < WOMO_TANKBEE_COUNT; i++) {
+        set_label_str(s_sens_row_lbl[4 + i], s_tankbee_name[i]);
+        set_btn_str(s_tankbee_scan_btn[i], STR_SENS_SETUP_BTN);
+    }
     set_btn_str(s_ruuvi_scan_btn_in,  STR_SENS_SCAN_BTN);
     set_btn_str(s_ruuvi_scan_btn_out, STR_SENS_SCAN_BTN);
     set_btn_str(s_gasbee_scan_btn[0], STR_SENS_SETUP_BTN);
@@ -856,7 +902,10 @@ static void close_modal(void)
     s_pair_btn_lbl     = NULL;
     s_ruuvi_title_lbl  = NULL;
     s_gasbee_title_lbl = NULL;
-    for (int i = 0; i < 4; i++) s_sens_row_lbl[i] = NULL;
+    s_tankbee_title_lbl = NULL;
+    memset(s_sens_row_lbl, 0, sizeof(s_sens_row_lbl));
+    memset(s_tankbee_lbl, 0, sizeof(s_tankbee_lbl));
+    memset(s_tankbee_scan_btn, 0, sizeof(s_tankbee_scan_btn));
     memset(&s_lte, 0, sizeof(s_lte));
     s_ap_keyboard      = NULL;
     s_ap_saved_lbl     = NULL;
@@ -2218,13 +2267,73 @@ static void gasbee_clear_cb(lv_event_t *e)
     rtc_tab_set_status(womo_locale_get_string(STR_GASBEE_REMOVED));
 }
 
-/* ── GasBee: Einrichten-Assistent ───────────────────────────────
+/* ── TankBee: Status und Zuordnung ──────────────────────────── */
+
+static void tankbee_refresh_labels(void)
+{
+    womo_sensor_data_t sd = {0};
+    bool have_sd = womo_sensorboard_get_latest_data(&sd);
+    /* Topic bleibt ohne Zuordnung aus → alte Werte nicht stehen lassen */
+    bool topic_ok = have_sd && sd.tankbee_topic_rx_us > 0 &&
+                    (esp_timer_get_time() - sd.tankbee_topic_rx_us) < 3LL * WOMO_TOPIC_TANK_ECO_INTERVAL_MS * 1000;
+
+    for (int i = 0; i < WOMO_TANKBEE_COUNT; i++) {
+        if (!s_tankbee_lbl[i]) continue;
+        const __typeof__(sd.tankbee[0]) *b = &sd.tankbee[i];
+        char buf[96];
+        lv_color_t col = lv_color_hex(0x333333);
+        if (s_tankbee_mac[i][0] == '\0') {
+            snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_GASBEE_NOT_SET));
+            col = lv_color_hex(0x888888);
+        } else if (!topic_ok || !b->present) {
+            snprintf(buf, sizeof(buf), "%s", womo_locale_get_string(STR_TANKBEE_NO_DATA));
+        } else {
+            char level[24], batt[40];
+            if (!b->sensor_ok)       snprintf(level, sizeof(level), "%s", womo_locale_get_string(STR_TANKBEE_NO_SENSOR));
+            else if (b->level_valid) snprintf(level, sizeof(level), "%.0f %%", (double)b->level_pct);
+            else                     snprintf(level, sizeof(level), "%s", womo_locale_get_string(STR_TANKBEE_NO_LEVEL));
+            if (b->batt_valid) {
+                snprintf(batt, sizeof(batt), womo_locale_get_string(STR_SENS_BATT_FMT), b->batt_pct);
+            } else {
+                snprintf(batt, sizeof(batt), "%s", womo_locale_get_string(STR_SENS_BATT_UNKNOWN));
+            }
+            snprintf(buf, sizeof(buf), "%s  %s%s%s%s", level, batt,
+                     b->charging    ? womo_locale_get_string(STR_SENS_BATT_CHARGING) : "",
+                     b->calibrated  ? "" : womo_locale_get_string(STR_GASBEE_NOT_CAL),
+                     b->config_mode ? womo_locale_get_string(STR_GASBEE_USB) : "");
+            bool batt_low = b->batt_valid && b->batt_pct < THRESH_GASBEE_BATT_LOW_PCT && !b->charging;
+            col = (!b->level_valid || batt_low) ? lv_color_hex(0xC62828) : lv_color_hex(0x2E7D32);
+        }
+        lv_obj_set_style_text_color(s_tankbee_lbl[i], col, 0);
+        lv_label_set_text(s_tankbee_lbl[i], buf);
+    }
+}
+
+static void tankbee_apply_config(void)
+{
+    esp_err_t err = tankbee_cfg_save();
+    if (err != ESP_OK) ESP_LOGE(TAG, "TankBee-Zuordnung speichern fehlgeschlagen: %s", esp_err_to_name(err));
+    womo_sensorboard_send_tankbee_config(s_tankbee_mac[WOMO_TANKBEE_FRESH], s_tankbee_mac[WOMO_TANKBEE_GREY],
+                                         s_tankbee_mac[WOMO_TANKBEE_BLACK]);
+    tankbee_refresh_labels();
+}
+
+static void tankbee_clear_cb(lv_event_t *e)
+{
+    int tank = (int)(intptr_t)lv_event_get_user_data(e);
+    s_tankbee_mac[tank][0] = '\0';
+    tankbee_apply_config();
+    rtc_tab_set_status(womo_locale_get_string(STR_TANKBEE_REMOVED));
+}
+
+/* ── Einrichten-Assistent (GasBee und TankBee) ───────────────────────────────
  *
  * Der Nutzer tippt bei Flasche A/B auf "Einrichten" und steckt die Gaswaage an USB.
  * Nur eine Gaswaage an USB sendet mit Flag "Konfigurationsmodus" (Bit 3) – das
  * Sensorboard meldet auf gasbee_scan_request mit cfg_only nur diese. Dadurch ist
  * keine MAC-Auswahl nötig, auch nicht mit fremden Gaswaagen in Reichweite.
  * Danach optional Kalibrierung (Nullpunkt + Referenzgewicht) per Sensorboard/GATT.
+ * TankBee läuft genauso (tankbee_scan_request), bisher ohne Kalibrierung am Display.
  */
 
 #define GBW_SEARCH_TIMEOUT_MS  60000   /* so lange auf eine Gaswaage an USB warten */
@@ -2238,6 +2347,8 @@ static void gasbee_clear_cb(lv_event_t *e)
 
 
 static void gbw_render(void);
+
+static bool gbw_is_tank(void) { return s_gbw_slot >= GBW_SLOT_TANK; }
 
 static void gbw_set_state(gbw_state_t st)
 {
@@ -2273,6 +2384,7 @@ static void gbw_finish(void)
     gbw_close_popup();
     s_gbw_state = GBW_OFF;
     gasbee_refresh_labels();
+    tankbee_refresh_labels();
 }
 
 static const char *gbw_err_text(int err)
@@ -2336,6 +2448,14 @@ static void gbw_send_ref(void)
 /* Gefundene Gaswaage der Flasche zuordnen (von der anderen Flasche ggf. entfernen) */
 static void gbw_assign(void)
 {
+    if (gbw_is_tank()) {
+        for (int i = 0; i < WOMO_TANKBEE_COUNT; i++) {
+            if (strcmp(s_tankbee_mac[i], s_gbw_cand.mac) == 0) s_tankbee_mac[i][0] = '\0';
+        }
+        snprintf(s_tankbee_mac[s_gbw_slot - GBW_SLOT_TANK], sizeof(s_tankbee_mac[0]), "%s", s_gbw_cand.mac);
+        tankbee_apply_config();
+        return;
+    }
     int other = 1 - s_gbw_slot;
     if (strcmp(s_gasbee_mac[other], s_gbw_cand.mac) == 0) s_gasbee_mac[other][0] = '\0';
     snprintf(s_gasbee_mac[s_gbw_slot], sizeof(s_gasbee_mac[0]), "%s", s_gbw_cand.mac);
@@ -2358,7 +2478,10 @@ static void gbw_btn_cb(lv_event_t *e)
             else          gbw_finish();
             break;
         case GBW_FOUND:
-            if (btn == 1) {
+            if (btn == 1 && gbw_is_tank()) {
+                gbw_assign();
+                gbw_set_state(GBW_DONE);
+            } else if (btn == 1) {
                 if (strcmp(s_gasbee_mac[s_gbw_slot], s_gbw_cand.mac) == 0) {
                     gbw_start_cal();              /* schon zugeordnet → Kalibrieren */
                 } else {
@@ -2411,6 +2534,54 @@ static lv_obj_t *gbw_add_btn(lv_obj_t *row, const char *text, int id, bool prima
     return b;
 }
 
+/* Text und Buttons der TankBee-Zustände. b1 = Hauptaktion (rechts), b2 = links */
+static void gbw_tank_content(char *text, size_t text_sz, const char **b1, const char **b2)
+{
+    const int tank = s_gbw_slot - GBW_SLOT_TANK;
+    const char *name = womo_locale_get_string(s_tankbee_name[tank]);
+
+    switch (s_gbw_state) {
+        case GBW_SEARCH:
+            snprintf(text, text_sz, "%s", womo_locale_get_string(STR_TBW_SEARCH));
+            *b2 = womo_locale_get_string(STR_GBW_BTN_CANCEL);
+            break;
+        case GBW_NOT_FOUND:
+            snprintf(text, text_sz, "%s", womo_locale_get_string(STR_TBW_NOT_FOUND));
+            *b1 = womo_locale_get_string(STR_GBW_BTN_AGAIN);
+            *b2 = womo_locale_get_string(STR_GBW_BTN_CLOSE);
+            break;
+        case GBW_FOUND: {
+            char batt[24] = "", level[24] = "";
+            if (s_gbw_cand.batt_valid) snprintf(batt, sizeof(batt), womo_locale_get_string(STR_SENS_BATT_FMT), s_gbw_cand.batt_pct);
+            if (s_gbw_cand.level_valid) snprintf(level, sizeof(level), "   %.0f %%", (double)s_gbw_cand.level_pct);
+            int owner = -1;
+            for (int i = 0; i < WOMO_TANKBEE_COUNT; i++) {
+                if (strcmp(s_tankbee_mac[i], s_gbw_cand.mac) == 0) owner = i;
+            }
+            if (owner == tank) {
+                snprintf(text, text_sz, womo_locale_get_string(STR_TBW_FOUND_SAME_FMT), batt, level, name);
+                *b2 = womo_locale_get_string(STR_GBW_BTN_CLOSE);
+                break;
+            }
+            if (owner >= 0) {
+                snprintf(text, text_sz, womo_locale_get_string(STR_TBW_FOUND_MOVE_FMT), batt, level,
+                         womo_locale_get_string(s_tankbee_name[owner]), name);
+            } else {
+                snprintf(text, text_sz, womo_locale_get_string(STR_TBW_FOUND_NEW_FMT), batt, level, name);
+            }
+            *b1 = womo_locale_get_string(STR_GBW_BTN_APPLY);
+            *b2 = womo_locale_get_string(STR_GBW_BTN_CANCEL);
+            break;
+        }
+        case GBW_DONE:
+        default:
+            snprintf(text, text_sz, womo_locale_get_string(STR_TBW_DONE_FMT),
+                     s_gbw_cand.calibrated ? "" : womo_locale_get_string(STR_TBW_CAL_HINT));
+            *b1 = womo_locale_get_string(STR_GBW_BTN_OK);
+            break;
+    }
+}
+
 /* Popup für den aktuellen Zustand neu aufbauen */
 static void gbw_render(void)
 {
@@ -2423,7 +2594,8 @@ static void gbw_render(void)
     bool input = false;
     const char bottle = (char)('A' + s_gbw_slot);
 
-    switch (s_gbw_state) {
+    if (gbw_is_tank()) gbw_tank_content(text, sizeof(text), &b1, &b2);
+    else switch (s_gbw_state) {
         case GBW_SEARCH:
             snprintf(text, sizeof(text), womo_locale_get_string(STR_GBW_SEARCH_FMT),
                      womo_locale_get_string(STR_GBW_COLD_HINT));
@@ -2509,7 +2681,12 @@ static void gbw_render(void)
     lv_obj_move_foreground(s_gbw_popup);
 
     lv_obj_t *title = lv_label_create(s_gbw_popup);
-    lv_label_set_text_fmt(title, womo_locale_get_string(STR_GBW_TITLE_FMT), bottle);
+    if (gbw_is_tank()) {
+        lv_label_set_text_fmt(title, womo_locale_get_string(STR_TBW_TITLE_FMT),
+                              womo_locale_get_string(s_tankbee_name[s_gbw_slot - GBW_SLOT_TANK]));
+    } else {
+        lv_label_set_text_fmt(title, womo_locale_get_string(STR_GBW_TITLE_FMT), bottle);
+    }
     lv_obj_set_style_text_font(title, &lv_font_montserrat_16_german, 0);
 
     s_gbw_text = lv_label_create(s_gbw_popup);
@@ -2556,13 +2733,14 @@ static void gbw_on_scan(const womo_gasbee_scan_entry_t *entries, size_t count)
         size_t usb = 0;
         const womo_gasbee_scan_entry_t *hit = NULL;
         for (size_t i = 0; i < count; i++) {
+            if (entries[i].is_tank != gbw_is_tank()) continue;
             if (entries[i].config_mode) { usb++; hit = &entries[i]; }
         }
         if (usb == 1) {
             s_gbw_cand = *hit;
             gbw_set_state(GBW_FOUND);
         } else if (usb > 1 && s_gbw_text) {
-            lv_label_set_text(s_gbw_text, womo_locale_get_string(STR_GBW_MULTI_USB));
+            lv_label_set_text(s_gbw_text, womo_locale_get_string(gbw_is_tank() ? STR_TBW_MULTI_USB : STR_GBW_MULTI_USB));
         }
     } else if (s_gbw_state == GBW_ZERO || s_gbw_state == GBW_REF) {
         /* Werte der Gaswaage aktuell halten (bee_seq als Bezug für die Prüfung) */
@@ -2630,7 +2808,8 @@ static void gbw_tick(void)
     if (polling && (s_gbw_last_poll == 0 || lv_tick_elaps(s_gbw_last_poll) >= GBW_POLL_MS)) {
         s_gbw_last_poll = lv_tick_get();
         if (s_gbw_last_poll == 0) s_gbw_last_poll = 1;
-        womo_sensorboard_send_gasbee_setup_scan();
+        if (gbw_is_tank()) womo_sensorboard_send_tankbee_setup_scan();
+        else               womo_sensorboard_send_gasbee_setup_scan();
     }
 
     switch (s_gbw_state) {
@@ -2728,9 +2907,26 @@ static void rtc_poll_timer_cb(lv_timer_t *t)
     if (lv_tick_elaps(last_label_refresh) >= 2000) {
         last_label_refresh = lv_tick_get();
         gasbee_refresh_labels();
+        tankbee_refresh_labels();
         ap_update_sb_label();
         pair_status_refresh();
     }
+}
+
+static void gbw_open(int slot)
+{
+    if (s_gbw_state != GBW_OFF) return;
+    s_gbw_slot = slot;
+    memset(&s_gbw_cand, 0, sizeof(s_gbw_cand));
+    s_gbw_ref_g = 0;
+    s_gbw_msg[0] = '\0';
+    rtc_tab_set_status("");
+    gbw_set_state(GBW_SEARCH);
+}
+
+static void tankbee_scan_btn_cb(lv_event_t *e)
+{
+    gbw_open(GBW_SLOT_TANK + (int)(intptr_t)lv_event_get_user_data(e));
 }
 
 static void gasbee_scan_btn_cb(lv_event_t *e)
@@ -2741,14 +2937,7 @@ static void gasbee_scan_btn_cb(lv_event_t *e)
         rtc_tab_set_status(womo_locale_get_string(STR_GASBEE_WIRED_NO_SETUP));
         return;
     }
-    if (s_gbw_state != GBW_OFF) return;
-
-    s_gbw_slot = (int)(intptr_t)lv_event_get_user_data(e);
-    memset(&s_gbw_cand, 0, sizeof(s_gbw_cand));
-    s_gbw_ref_g = 0;
-    s_gbw_msg[0] = '\0';
-    rtc_tab_set_status("");
-    gbw_set_state(GBW_SEARCH);
+    gbw_open((int)(intptr_t)lv_event_get_user_data(e));
 }
 
 /* Eine Konfigurationszeile: Label, MAC/Status, Aktions-Button (btn_text), Löschen-Button */
@@ -2847,8 +3036,10 @@ static void build_tab_sensoren(lv_obj_t *tab)
 {
     make_tab_base(tab);
 
-    /* Layout (Tab nicht scrollbar, ~300 px nutzbar): Ruuvi ab y 0, GasBee ab y 106,
-     * gemeinsame Statuszeile y 212 – Rest frei für weitere Sensoren. */
+    /* Layout: Ruuvi ab y 0, GasBee ab y 106, gemeinsame Statuszeile y 212, TankBee ab
+     * y 234. Sichtbar sind ~300 px, daher als einziger Tab senkrecht scrollbar. */
+    lv_obj_add_flag(tab, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scroll_dir(tab, LV_DIR_VER);
 
     /* Ruuvi-Tag: MAC per Scan auswählen, Batteriespannung anzeigen (nur belegt,
      * wenn statt eines verkabelten BME280/680 ein Ruuvi-BLE-Tag im Einsatz ist) */
@@ -2896,8 +3087,19 @@ static void build_tab_sensoren(lv_obj_t *tab)
     lv_obj_set_pos(s_ruuvi_status_lbl, 0, 212);
     lv_obj_set_width(s_ruuvi_status_lbl, MODAL_W - 2 * PAD);
 
+    /* TankBee: Funk-Füllstandssensor je Tank. Rang am Sensorboard: Votronic, TankBee,
+     * Stufensonde. Fäkal gibt es nur hier in den Einstellungen, nicht auf der Hauptseite. */
+    tankbee_cfg_load();
+    s_tankbee_title_lbl = make_section_title(tab, 0, 234, MODAL_W - 2 * PAD, STR_SENS_TANKBEE_SECTION);
+    for (int i = 0; i < WOMO_TANKBEE_COUNT; i++) {
+        s_tankbee_scan_btn[i] = make_cfg_row(tab, 278 + 30 * i, s_tankbee_name[i], &s_sens_row_lbl[4 + i],
+                                             &s_tankbee_lbl[i], STR_SENS_SETUP_BTN, 90,
+                                             tankbee_scan_btn_cb, tankbee_clear_cb, (void *)(intptr_t)i);
+    }
+
     ruuvi_refresh_labels();
     gasbee_refresh_labels();
+    tankbee_refresh_labels();
     womo_sensorboard_set_ruuvi_scan_callback(ruuvi_scan_result_cb, NULL);
     womo_sensorboard_set_gasbee_scan_callback(gasbee_scan_result_cb, NULL);
     womo_sensorboard_set_gasbee_cal_result_callback(gasbee_cal_result_cb, NULL);

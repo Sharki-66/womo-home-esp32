@@ -234,10 +234,11 @@
 //   STAGES   = nur Original-Elektrodensonde an J2/J3 (GPIO10/9), 0/25/50/75/100 %,
 //              Verbrauchsrate/Restzeit werden nicht berechnet (gesendet als 0)
 //   AUTO     = Votronic hat Vorrang: liegt der Votronic-Eingang über
-//              SENSOR_TANKx_VOTRONIC_MIN_MV, gilt der Votronic-Wert, sonst die
+//              SENSOR_TANKx_VOTRONIC_MIN_MV, gilt der Votronic-Wert, sonst eine
+//              zugeordnete TankBee mit aktuellem Füllstand, sonst die
 //              Stufensonde (Votronic fehlt oder Tank leer). "Nicht gesteckt" und
 //              "leer" sind elektrisch nicht unterscheidbar (100k nach GND ≈ 0 V).
-// Die aktive Quelle steht im tank-Topic als s1/s2 ("V"/"S") und am Display.
+// Die aktive Quelle steht im tank-Topic als s1/s2 ("V"/"B"/"S") und am Display.
 #define SENSOR_TANK_SRC_VOTRONIC 0
 #define SENSOR_TANK_SRC_STAGES   1
 #define SENSOR_TANK_SRC_AUTO     2
@@ -454,21 +455,21 @@
 #define SENSOR_PM_DFS_ENABLE          1      // Takt dynamisch MIN..MAX, immer (ohne Light Sleep)
 #define SENSOR_PM_CPU_MAX_MHZ         240
 #define SENSOR_PM_CPU_MIN_MHZ         80
-#define SENSOR_ECO_BLE_WINDOWS        1      // BLE-Scan nur in Fenstern (GasBee-Takt, Ruuvi)
+#define SENSOR_ECO_BLE_WINDOWS        1      // BLE-Scan nur in Fenstern (GasBee-/TankBee-Takt, Ruuvi)
 #define SENSOR_ECO_WIFI_OFF           1      // WLAN zum Router trennen (kein Web-Dashboard/NTP)
 #define SENSOR_ECO_IMU_SUSPEND        1      // BNO055 in Suspend
 #define SENSOR_ECO_SLOW_TOPICS        1      // Topics mit WOMO_TOPIC_*_ECO_INTERVAL_MS
 // Ohne hb vom Display so lange (ms) → zurück in den Normalmodus
 #define SENSOR_ECO_REQUEST_TIMEOUT_MS 10000
 
-// GasBee-Takt (gasbee_ble_scanner.c): Intervall aus dem Abstand zweier Bursts gelernt.
-// Fenster: erwarteter Burst − PRE bis + SENSOR_GASBEE_BURST_S + POST. Nach MISS_MAX
+// Takt von GasBee und TankBee (bee_ble_scanner.c): Intervall aus dem Abstand zweier Bursts gelernt.
+// Fenster: erwarteter Burst − PRE bis + SENSOR_BEE_BURST_S + POST. Nach MISS_MAX
 // verpassten Fenstern Dauer-Scan, bis wieder ein Burst kommt.
-#define SENSOR_ECO_GASBEE_PRE_S       5
-#define SENSOR_ECO_GASBEE_POST_S      5
-#define SENSOR_ECO_GASBEE_MISS_MAX    2
-#define SENSOR_ECO_GASBEE_CYCLE_MIN_S 15     // Bereich wie CONFIG_GASBEE_MEASURE_INTERVAL_S
-#define SENSOR_ECO_GASBEE_CYCLE_MAX_S 3600
+#define SENSOR_ECO_BEE_PRE_S       5
+#define SENSOR_ECO_BEE_POST_S      5
+#define SENSOR_ECO_BEE_MISS_MAX    2
+#define SENSOR_ECO_BEE_CYCLE_MIN_S 15     // Bereich wie CONFIG_GASBEE_/CONFIG_TANKBEE_MEASURE_INTERVAL_S
+#define SENSOR_ECO_BEE_CYCLE_MAX_S 3600
 
 // Ruuvi: alle PERIOD ein Fenster, endet vorzeitig, sobald alle konfigurierten Tags da waren.
 // TODO(messung): WINDOW an den echten Ruuvi-Sendeabstand anpassen – im Normalbetrieb
@@ -477,27 +478,34 @@
 #define SENSOR_ECO_RUUVI_WINDOW_S     5
 
 // ====================================================================================
-// GasBee BLE (Gaswaage, firmware/gasbee_nrf) – Advertising-Format v1
+// Bees: GasBee (Gaswaage, firmware/gasbee_nrf) und TankBee (Füllstand,
+// firmware/tankbee_nrf) – Advertising-Format v1, gemeinsamer Empfang in bee_ble_scanner.c
 // Kein Verbindungsaufbau: Daten kommen ausschließlich aus dem Advertising
-// (Name "GasBee" + Manufacturer Data, Company-ID 0xFFFF). Format siehe README.
-// Zuordnung Flasche A/B per MAC – konfiguriert über Display (Einstellungen >
-// RTC / Temp / Gas), per cmd "gasbee_config" übertragen und hier in NVS persistiert.
-// Vorrang: Ist das HX711-Modul am Kabel vorhanden, liefert es A+B, GasBee wird ignoriert.
+// (Name + Manufacturer Data, Company-ID 0xFFFF). Format siehe README.
+// Zuordnung (Flasche A/B, Tank Frisch/Grau/Fäkal) per MAC – konfiguriert am Display
+// (Einstellungen > Sensoren), per cmd "gasbee_config" / "tankbee_config" übertragen
+// und hier in NVS persistiert.
+// Vorrang Gas: Ist das HX711-Modul am Kabel vorhanden, liefert es A+B, GasBee wird ignoriert.
+// Vorrang Tank: Votronic, dann TankBee, dann Stufensonde (Fäkal: nur TankBee).
 // ====================================================================================
 #define SENSOR_GASBEE_NVS_NAMESPACE  "gasbee_cfg"
 #define SENSOR_GASBEE_NVS_KEY_A      "bottle_a_mac"
 #define SENSOR_GASBEE_NVS_KEY_B      "bottle_b_mac"
-#define SENSOR_GASBEE_COMPANY_ID     0xFFFF  // SIG-reserviert für Tests/interne Nutzung
-#define SENSOR_GASBEE_FORMAT_VERSION 1
-#define SENSOR_GASBEE_CYCLE_S        300     // Messzyklus GasBee (5 min; Testmodus GasBee: 60)
-#define SENSOR_GASBEE_BURST_S        10      // Sendefenster pro Zyklus (10 Pakete × 1 s)
-// Ohne neue seq für > 2 Zyklen (+ Sendefenster) gilt die Flasche als nicht verbunden
-#define SENSOR_GASBEE_STALE_MS       ((2 * SENSOR_GASBEE_CYCLE_S + SENSOR_GASBEE_BURST_S) * 1000LL)
-#define SENSOR_GASBEE_SCAN_MAX_TAGS  8       // Max. Einträge in der Scan-Liste ans Display
-#define SENSOR_GASBEE_SCAN_MAX_AGE_S (SENSOR_GASBEE_CYCLE_S + 60) // Scan-Liste: mind. 1 Zyklus halten
+#define SENSOR_TANKBEE_NVS_NAMESPACE "tankbee_cfg"
+#define SENSOR_TANKBEE_NVS_KEY_FRESH "fresh_mac"
+#define SENSOR_TANKBEE_NVS_KEY_GREY  "grey_mac"
+#define SENSOR_TANKBEE_NVS_KEY_BLACK "black_mac"
+#define SENSOR_BEE_COMPANY_ID     0xFFFF  // SIG-reserviert für Tests/interne Nutzung
+#define SENSOR_BEE_FORMAT_VERSION 1
+#define SENSOR_BEE_CYCLE_S        300     // Messzyklus GasBee/TankBee (5 min; Testmodus: 60)
+#define SENSOR_BEE_BURST_S        10      // Sendefenster pro Zyklus (10 Pakete × 1 s)
+// Ohne neue seq für > 2 Zyklen (+ Sendefenster) gilt die Bee als nicht verbunden
+#define SENSOR_BEE_STALE_MS       ((2 * SENSOR_BEE_CYCLE_S + SENSOR_BEE_BURST_S) * 1000LL)
+#define SENSOR_BEE_SCAN_MAX_TAGS  8       // Max. Einträge in der Scan-Liste ans Display
+#define SENSOR_BEE_SCAN_MAX_AGE_S (SENSOR_BEE_CYCLE_S + 60) // Scan-Liste: mind. 1 Zyklus halten
 // Einrichten am Display: nur GasBees im Konfigurationsmodus (USB, sendet jede Sekunde),
 // die innerhalb dieser Zeit gesehen wurden, gelten als "angesteckt"
-#define SENSOR_GASBEE_CFG_MAX_AGE_S  5
+#define SENSOR_BEE_CFG_MAX_AGE_S  5
 // Kalibrierung per GATT (gasbee_gatt_cal.c): Verbinden + Discovery + Write, danach trennen
 #define SENSOR_GASBEE_CAL_TIMEOUT_MS 15000
 // Kalibrier-Sitzung (Display-Assistent): Flasche gilt solange als nc (kein Alarm, keine Rate).
@@ -508,7 +516,7 @@
 // Quelle: verbreitete 1S-LiPo-Ruhespannungstabelle (RC-/Maker-Community), NICHT gemessen.
 // TODO(kalibrierung): Am echten GasBee-Akku verifizieren – Akku vollladen, unter
 // Normalbetrieb entladen und mV-Werte gegen entnommene Kapazität aufzeichnen.
-#define SENSOR_GASBEE_LIPO_CURVE { \
+#define SENSOR_BEE_LIPO_CURVE { \
     {4200, 100}, {4150, 95}, {4110, 90}, {4080, 85}, {4020, 80}, {3980, 75}, \
     {3950,  70}, {3910, 65}, {3870, 60}, {3850, 55}, {3840, 50}, {3820, 45}, \
     {3800,  40}, {3790, 35}, {3770, 30}, {3750, 25}, {3730, 20}, {3710, 15}, \
@@ -528,7 +536,7 @@
 #define LOG_LEVEL_HX711          ESP_LOG_WARN
 #define LOG_LEVEL_INA226         ESP_LOG_WARN    // ina226 Strom-/Leistungsmessung (DEBUG)
 #define LOG_LEVEL_BLE_MANAGER    ESP_LOG_INFO    // temporär INFO für Ruuvi-Scan-Fehlersuche
-#define LOG_LEVEL_GASBEE_BLE     ESP_LOG_INFO    // temporär INFO: Erkennung GasBee nRF (XIAO) prüfen
+#define LOG_LEVEL_BEE_BLE        ESP_LOG_INFO    // temporär INFO: Empfang GasBee/TankBee prüfen
 #define LOG_LEVEL_GASBEE_CAL     ESP_LOG_INFO    // Kalibrierung per GATT (selten, immer protokollieren)
 #define LOG_LEVEL_GAS_SOURCE     ESP_LOG_INFO    // Wechsel der Gas-Quelle (HX711/GasBee) – selten
 #define LOG_LEVEL_RUUVI_BLE      ESP_LOG_WARN    // für Außensensor-Fehlersuche vorübergehend ESP_LOG_INFO

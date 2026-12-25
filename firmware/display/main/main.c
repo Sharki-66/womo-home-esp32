@@ -281,12 +281,14 @@ typedef enum {
     SENSOR_ERR_SRC_DATA,   // Mobilfunk-Restvolumen unter Schwelle (womo_tariff)
     SENSOR_ERR_SRC_GASBEE, // GasBee-Akku unter 10 % bzw. Laden unter 0 °C
     SENSOR_ERR_SRC_PRESS,  // zwei Drucksensoren weichen vom gelernten Versatz ab (womo_press_check)
+    SENSOR_ERR_SRC_TANKBEE, // TankBee-Akku unter 10 %
     SENSOR_ERR_SRC_MAX
 } sensor_err_src_t;
 
 static const womo_string_id_t sensor_err_src_str[SENSOR_ERR_SRC_MAX] = {
     STR_ERR_SRC_GAS, STR_ERR_SRC_FRESH, STR_ERR_SRC_GREY, STR_ERR_SRC_BAT, STR_ERR_SRC_LINK,
-    STR_ERR_SRC_IAQ, STR_ERR_SRC_TARIFF, STR_ERR_SRC_DATA, STR_ERR_SRC_GASBEE, STR_ERR_SRC_PRESS
+    STR_ERR_SRC_IAQ, STR_ERR_SRC_TARIFF, STR_ERR_SRC_DATA, STR_ERR_SRC_GASBEE, STR_ERR_SRC_PRESS,
+    STR_ERR_SRC_TANKBEE
 };
 
 // Tarif- und GasBee-Quellen zeigen Termin, Prozent bzw. Grund statt eines festen Namens (Text aus womo_locale)
@@ -1476,7 +1478,7 @@ static void screen_event_handler(lv_event_t * e)
 }
 
 // Tank-Beschriftung "Frisch [V]" / "Grau [S]": aktive Quelle vom Sensorboard
-// (V = Votronic, S = Original-Stufensonde, 0 = unbekannt → nur Name).
+// (V = Votronic, B = TankBee, S = Original-Stufensonde, 0 = unbekannt → nur Name).
 static char s_tank1_src_shown = 0;
 static char s_tank2_src_shown = 0;
 
@@ -2659,6 +2661,28 @@ gas_done:
             sensor_err_states[SENSOR_ERR_SRC_GASBEE].acked = WOMO_STATUS_OK;
         }
         s_prev_gasbee_mask = mask;
+    }
+
+    // TankBee-Akku: Warnung unter THRESH_GASBEE_BATT_LOW_PCT (gleicher Akku-Typ), nicht am Laden
+    if (snapshot.tankbee_topic_rx_us > 0 &&
+        (now_us - snapshot.tankbee_topic_rx_us) < 3LL * WOMO_TOPIC_TANK_ECO_INTERVAL_MS * 1000) {
+        static const womo_string_id_t names[WOMO_TANKBEE_COUNT] = { STR_TANK_FRESH, STR_TANK_GREY, STR_TANK_BLACK };
+        static uint8_t s_prev_tankbee_mask = 0;
+        uint8_t mask = 0;
+        char reason[24];
+        for (int i = 0; i < WOMO_TANKBEE_COUNT; i++) {
+            const __typeof__(snapshot.tankbee[0]) *b = &snapshot.tankbee[i];
+            if (!b->present || !b->batt_valid || b->charging || b->batt_pct >= THRESH_GASBEE_BATT_LOW_PCT) continue;
+            if (!mask) {
+                snprintf(reason, sizeof(reason), womo_locale_get_string(STR_TANKBEE_SRC_BATT_LOW),
+                         womo_locale_get_string(names[i]), (unsigned)b->batt_pct);
+            }
+            mask |= (uint8_t)(1u << i);
+        }
+        if (mask) sensor_err_raise(SENSOR_ERR_SRC_TANKBEE, WOMO_STATUS_WARNING, reason);
+        // Weiterer Tank mit leerem Akku meldet trotz Quittierung erneut
+        if (mask & ~s_prev_tankbee_mask) sensor_err_states[SENSOR_ERR_SRC_TANKBEE].acked = WOMO_STATUS_OK;
+        s_prev_tankbee_mask = mask;
     }
 
     // Sensor-Fehler-Stapel: Latching + Debounce

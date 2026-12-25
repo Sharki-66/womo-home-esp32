@@ -13,7 +13,7 @@ Ersatz für `firmware/gasbee` (ESP32-C3). Details zu Hardware, Protokoll und Kal
 ## Verbindliche Schnittstelle (nicht ändern ohne Sensorboard-Anpassung)
 
 **Advertising-Format v1** (Hauptweg, passiver Scan): Beschreibung in der README, Abschnitt „Advertising-Format v1". Manufacturer Data 0xFFFF + 7 Byte: Version, Bruttogewicht int16 in 10 g, Akku uint16 mV, seq, Flags. Ein Burst aus 10 Paketen à 1 s pro Messzyklus.
-- Gegenstelle: `firmware/sensorboard/main/network/gasbee_ble_scanner.c`. Sie scannt nur passiv und verbindet sich nie. Erkannt wird über den exakten Namen `GasBee` (6 Byte, im Advertising selbst), Company-ID 0xFFFF und Version 1. Die Zuordnung zu Flasche A/B läuft über die MAC, die im Sensorboard-NVS steht.
+- Gegenstelle: `firmware/sensorboard/main/network/bee_ble_scanner.c`. Sie scannt nur passiv und verbindet sich nie. Erkannt wird über den exakten Namen `GasBee` (6 Byte, im Advertising selbst), Company-ID 0xFFFF und Version 1. Die Zuordnung zu Flasche A/B läuft über die MAC, die im Sensorboard-NVS steht.
 - Weiterverarbeitung: `sensors/gas_source.c` ins Gas-Topic, getestet am 2026-10-17.
 
 GATT (Kalibrierung durch das Sensorboard per `gasbee_gatt_cal.c`, nur an USB; sonst andere Clients wie Handy-Apps und Tare-Befehl):

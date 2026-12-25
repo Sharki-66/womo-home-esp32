@@ -24,7 +24,7 @@
 - **Uhrzeit**: Label mit fester Breite (breiteste Ziffer "dd:dd:dd"), linksbündig → HH:MM springt nicht mehr im Sekundentakt (2026-12-05, auf Hardware geprüft)
 
 ### Error-Stack
-- 9 Fehlerquellen (Gas, Frisch, Grau, Batterie, Sensorboard-Link, IAQ, Tarif, Daten, GasBee-Akku) mit Latching, Debounce (ok_streak 6 = 3 s) und Acknowledge
+- 11 Fehlerquellen (Gas, Frisch, Grau, Batterie, Sensorboard-Link, IAQ, Tarif, Daten, GasBee-Akku, Druck, TankBee-Akku) mit Latching, Debounce (ok_streak 6 = 3 s) und Acknowledge
 - Buzzer-Triggerung bei neuen unacknowledged Alarmen
 - Widget-Farben folgen `.current` (Echtzeit, unabhängig von Latch/Ack)
 
@@ -202,7 +202,15 @@
   - Verworfen am 2026-10-26: ESP-NOW-Empfangsfenster bzw. WLAN-Eingriffe am Display (Datenverlust, laut Sensorboard-Messung nur ≈ 0,1 W durch WLAN-Trennung, Funk empfängt für ESP-NOW dauernd). WLAN wird nicht angefasst.
 - **ESP-NOW Wiederholungsschutz:** Ob CCMP bei ESP-NOW aufgezeichnete Frames abweist, ist nicht dokumentiert. Option: Sensorboard nimmt Kommandos nur mit steigender `seq` an (Display-`seq` müsste dafür einen Neustart überdauern). Noch nicht entschieden.
 
-- **TankBee am Display (2026-12-13 geplant)**: Kalibrier-Assistent leer/voll analog GasBee (`gbw_*`), Quelle „Funk“ am Frischwasser-Widget. Voraussetzung: Sensorboard-Empfang und Tank-Format v1 (`docs/tankbee/recherche.md` Abschnitte e und h). Platine bestellt 2026-12-13.
+- **TankBee testen (2026-12-25, beide Boards zusammen flashen):**
+  - Einrichten je Tank mit TankBee an USB, Umhängen auf anderen Tank, Entfernen
+  - Kalibrierte TankBee ohne Votronic → `[B]`, mit Votronic → `[V]`; TankBee aus → nach ca. 10 min `[S]`
+  - Unkalibrierte TankBee → „kein Füllstand“, Tank bleibt auf `[S]`
+  - Sensorboard neu starten: Zuordnung bleibt; Zuordnung im Sensorboard gelöscht → kommt über `cfg` zurück
+  - Eco-Modus: Pakete kommen weiter an (Log `bee_ble`)
+  - GasBee nach dem Umbau des Scanners: Gewicht, Einrichten, Kalibrieren
+  - Sensoren-Tab scrollt, Texte DE/EN passen in die Zeilen
+- **TankBee später:** Kalibrier-Assistent leer/Referenz per GATT, Fäkal auf der Hauptseite
 - **Montage flach**: Klemmrahmen Rev B drucken (PETG) und einbauen, Touchfläche am schwarzen Rand prüfen (`hardware/3D-Druck/Display-Halter-flach/`). Nach Änderungen am Modell: Zeichnungs-PDF, Kartenbilder und GLB der Website neu erzeugen (`website/README.md`).
 - **Kalibrierungs-UI**: NVS-Layer + Web-UI für HX711/Batterie/Tank-Kalibrierung (heute alles hardcodiert in `sensor_config.h`)
 - **GasBee-Status im Hauptbildschirm**: Akku/Quelle bisher nur im Einstellungs-Tab „Sensoren“ sichtbar (2026-10-17), nicht am Gas-Widget

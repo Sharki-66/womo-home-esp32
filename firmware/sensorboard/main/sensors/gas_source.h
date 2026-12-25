@@ -14,7 +14,7 @@
  *   0. Beide Flaschen per GasBee zugeordnet → HX711 aus (gas_source_update_hx711)
  *   1. HX711-Modul am Kabel vorhanden (valid_a || valid_b) → HX711 liefert A+B (Vorrang)
  *   2. sonst GasBee (BLE, per MAC Flasche A/B zugeordnet), wenn nicht veraltet
- *      (SENSOR_GASBEE_STALE_MS seit der letzten neuen seq)
+ *      (SENSOR_BEE_STALE_MS seit der letzten neuen seq)
  *   3. sonst keine Quelle (alle Kanäle ungültig → nc)
  *
  * Das HX711-Modul wird über DOUT erkannt (Pull-up, Timeout ohne Modul). Eine

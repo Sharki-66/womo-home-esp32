@@ -3,7 +3,7 @@ tags: [uebersicht, tankbee]
 ---
 # TankBee
 
-Kapazitiver Füllstandssensor Frischwasser (TI FDC1004) auf Seeed XIAO nRF52840, soll per BLE an das [[Sensorboard]] senden.
+Kapazitiver Füllstandssensor Frischwasser (TI FDC1004) auf Seeed XIAO nRF52840, sendet per BLE an das [[Sensorboard]] (Empfang gebaut 2026-12-25, Test offen).
 
 - [[docs/tankbee/recherche|Recherche]] – Datenblatt, Elektroden, Schaltung, Advertising-Format, Prüfstand
 - Firmware: bisher nur der Treiber, [[firmware/tankbee_nrf/drivers/sensor/fdc1004/README|FDC1004-Treiber]]

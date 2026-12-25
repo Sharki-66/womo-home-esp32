@@ -60,9 +60,17 @@
 #define WOMO_TOPIC_GAS_ECO_INTERVAL_MS      60000
 #define WOMO_TOPIC_BME_ECO_INTERVAL_MS      60000
 
+// Topic "tankbee": Status je Tank als Bitfeld "fl" (0 = zugeordnet, aber keine aktuellen Daten)
+#define WOMO_TANKBEE_FL_PRESENT             0x01    // aktuelle Daten vorhanden
+#define WOMO_TANKBEE_FL_CALIBRATED          0x02
+#define WOMO_TANKBEE_FL_CHARGING            0x04
+#define WOMO_TANKBEE_FL_USB                 0x08    // Konfigurationsmodus
+#define WOMO_TANKBEE_FL_SENSOR_OK           0x10    // FDC1004 ok
+#define WOMO_TANKBEE_FL_RANGE               0x20    // Messbereich überschritten
+
 // Abgleich der Gerätezuordnung (womo_cfg_sync.h): Sensorboard meldet die
-// Prüfsumme seiner GasBee-/Ruuvi-Zuordnung im Topic "cfg", Display sendet bei
-// Abweichung gasbee_config + ruuvi_config erneut, höchstens alle RETRY_MS.
+// Prüfsumme seiner GasBee-/TankBee-/Ruuvi-Zuordnung im Topic "cfg", Display sendet bei
+// Abweichung gasbee_config, ruuvi_config und tankbee_config erneut, höchstens alle RETRY_MS.
 #define WOMO_TOPIC_CFG_INTERVAL_MS          10000
 #define WOMO_TOPIC_CFG_ECO_INTERVAL_MS      60000
 #define WOMO_CFG_SYNC_RETRY_MS              30000

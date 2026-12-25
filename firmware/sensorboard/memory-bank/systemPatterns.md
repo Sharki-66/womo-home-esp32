@@ -22,7 +22,7 @@
 15. bme680_app_start()        – BME680 + BME280 + BSEC
 16. hx711_app_start()         – Wägezellen (Gas)
 17. ina226_app_start()        – Strom-/Leistungsmessung
-18. ble_manager_init() + gasbee_ble_scanner_init() + gasbee_gatt_cal_init() + ruuvi_ble_scanner_init() – passiver BLE-Scan, GATT nur zur GasBee-Kalibrierung
+18. ble_manager_init() + bee_ble_scanner_init() + gasbee_gatt_cal_init() + ruuvi_ble_scanner_init() – passiver BLE-Scan, GATT nur zur GasBee-Kalibrierung
 19. vTaskDelay(1000ms)        – BNO055 braucht kurze Pause
 20. bno055_app_start()        – IMU
 21. espnow_modem_set_sensors_ready() – Topics frei (espnow_modem_init() läuft schon direkt nach sensor_wifi_init(), Schritt 11)
@@ -58,7 +58,7 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
 | `ctrl` | 2 s | `pwr_on` (12V-Sense GPIO14, s. Abschnitt „12V Bordnetz"), `radio_on`, `ac_present`, `uptime`, `heap` (ehemals `hb`), `ssid`, optional `eco` (nur `true`), `rtc_bat_low`, `rtc_bat_switched`, `rssi`, `wifi_trial` |
 | `imu` | 2 s | `yaw_deg`, `pitch_deg`, `roll_deg`, `hdg`, `cal`, `calibrated` |
 | `bat` | 5 s | `b1`, `b2` (V), `nc1`, `nc2` |
-| `tank` | 10 s | `t1`, `t2` (%), `t1_l`, `t2_l` (L), Rate-Felder; `s1`/`s2` = aktive Quelle `"V"` Votronic (GPIO1/2, stufenlos) oder `"S"` Original-Elektrodensonde (GPIO10/9, 0/25/50/75/100 %, Rate-Felder = 0); `SENSOR_TANKx_SRC` VOTRONIC/STAGES/AUTO, AUTO (Standard): Votronic hat Vorrang ab `SENSOR_TANKx_VOTRONIC_MIN_MV` (50 mV, leerer Tank misst 7 mV), darunter (Votronic fehlt oder leer) gilt die Stufensonde, Quellwechsel setzt Rate-Basis zurück |
+| `tank` | 10 s | `t1`, `t2` (%), `t1_l`, `t2_l` (L), Rate-Felder; `s1`/`s2` = aktive Quelle `"V"` Votronic (GPIO1/2, stufenlos), `"B"` TankBee oder `"S"` Original-Elektrodensonde (GPIO10/9, 0/25/50/75/100 %, Rate-Felder = 0); `SENSOR_TANKx_SRC` VOTRONIC/STAGES/AUTO, AUTO (Standard): Votronic hat Vorrang ab `SENSOR_TANKx_VOTRONIC_MIN_MV` (50 mV, leerer Tank misst 7 mV), darunter (Votronic fehlt oder leer) gilt die Stufensonde, Quellwechsel setzt Rate-Basis zurück |
 | `hx` | 10 s | `src` (`hx`/`ble`/`none`), `a`, `b` (kg), `sum`, `nc`; bei `src:"ble"` `batt_a_mv`, `batt_a_pct`, `chg_a`, `cal_a`, `cfg_a` (nur wenn an USB/Konfigurationsmodus, analog `_b`) |
 | `gas` | 10 s | `src`, `active`, `net`, `rate1h`, `rate2h`, `rest_h`, ... |
 | `bme_in` | 10 s | `chip` (`bme680`/`bme280`/`bme260`/`ruuvi`), `addr`, `temp_c`, `rh_pct`, `press_hpa`, `ts`; nur BME680: `gas_kohm` (wenn Gas gültig) sowie – erst wenn BSEC einen IAQ-Wert liefert (nach Burn-in) – `iaq`, `iaq_acc` (0–3), `eco2_ppm`, `bvoc_ppm`; Ruuvi-Fallback zusätzlich `batt_mv` |
@@ -67,14 +67,16 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
 | `ruuvi_scan` | nur auf Anfrage | ein Frame pro Tag: `sid`, `idx`, `cnt` (0 = keiner) + `mac`, `rssi`, `temp_c`, `has_pressure`, `age_s` – alle gesehenen Ruuvi-Tags (ungefiltert), Antwort auf `cmd:"ruuvi_scan_request"` |
 | `gasbee_scan` | nur auf Anfrage | ein Frame pro GasBee: `sid`, `idx`, `cnt` (0 = keine) + `mac`, `rssi`, `weight_kg`, `batt_mv`, `batt_pct`, `chg`, `cal`, `cfg`, `bee_seq`, `age_s` – alle gesehenen GasBees (ungefiltert), Antwort auf `cmd:"gasbee_scan_request"` |
 | `gasbee_cal_result` | nach `gasbee_cal` | `step` (`zero`/`ref`), `ok`, `err` (0 ok, > 0 ATT-Fehler der GasBee, < 0 Sensorboard-Fehler, s. `gasbee_gatt_cal.h`), `msg` |
-| `cfg` | 10 s (Eco 60 s) | `crc` – CRC-32 über die genutzte Gerätezuordnung (GasBee A/B, Ruuvi innen/außen, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config` + `ruuvi_config` neu (höchstens alle `WOMO_CFG_SYNC_RETRY_MS`); `fw` = eigene Firmware-Version (OTA-Vergleich im Display); `rst` = Startgrund (`poweron`, `sleep`, `sw`, `panic`, `wdt`, `brownout`, `ext`, `usb`, `other`) |
+| `tankbee` | 10 s (Eco 60 s), nur mit zugeordneter TankBee | je zugeordnetem Tank ein Objekt `fresh`/`grey`/`black`: `lvl` (%, nur wenn gültig), `mv`, `bat` (%), `fl` (Bitfeld `WOMO_TANKBEE_FL_*` in `womo_config.h`: 1 aktuelle Daten, 2 kalibriert, 4 lädt, 8 USB, 16 Sensor ok, 32 Messbereich überschritten; 0 = keine aktuellen Daten) |
+| `tankbee_scan` | nur auf Anfrage | wie `gasbee_scan`, statt `weight_kg` der Füllstand `lvl` (%), Antwort auf `tankbee_scan_request` |
+| `cfg` | 10 s (Eco 60 s) | `crc` – CRC-32 über die genutzte Gerätezuordnung (GasBee A/B, Ruuvi innen/außen, bei Belegung TankBee Frisch/Grau/Fäkal, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config`, `ruuvi_config` und `tankbee_config` neu (höchstens alle `WOMO_CFG_SYNC_RETRY_MS`); `fw` = eigene Firmware-Version (OTA-Vergleich im Display); `rst` = Startgrund (`poweron`, `sleep`, `sw`, `panic`, `wdt`, `brownout`, `ext`, `usb`, `other`) |
 | `ota` | bei Änderung | Stand des Firmware-Updates nach `cmd:"ota_start"`: `state` (`run`/`done`/`error`), `pct` (0–100, -1 = Größe unbekannt), `err` (`no_wifi`, `http`, `version`, `verify`, `flash`, `no_mem`) – `done` = geprüft, Neustart folgt |
 
 ## Energiesparen (hal/power_mode.c)
 
 - Immer: dynamische Taktanpassung 80–240 MHz (`esp_pm_configure`, `light_sleep_enable = false` – Light Sleep würde ESP-NOW-Empfang und BLE-Scan lückenhaft machen).
 - Eco = `hb.eco` vom Display (Hintergrundlicht aus) **und** kein Landstrom. `power_mode_tick()` läuft alle 100 ms im TX-Task und gleicht den Soll-Zustand ab (idempotente Setter, keine Flankenlogik):
-  - `ble_manager_set_scan_enabled()`: Scan nur, wenn `gasbee_ble_scanner_burst_expected()` oder Ruuvi-Fenster offen. Innerhalb der Fenster bleibt das Tastverhältnis 100 % (bei 30/50 ms kamen nur 2/10 GasBee-Pakete an).
+  - `ble_manager_set_scan_enabled()`: Scan nur, wenn `bee_ble_scanner_burst_expected()` oder Ruuvi-Fenster offen. Innerhalb der Fenster bleibt das Tastverhältnis 100 % (bei 30/50 ms kamen nur 2/10 GasBee-Pakete an).
   - GasBee-Takt: Bezug = erstes Paket einer neuen seq, Intervall = Abstand / seq-Differenz (zählt verpasste Bursts mit), plausibel 15–3600 s, sonst unbekannt. Konfigurationsmodus (USB) → unbekannt. Fenster −5 s … +15 s um den erwarteten Burst, nach 2 verpassten Fenstern Dauer-Scan bis zur nächsten seq.
   - Ruuvi: alle 60 s ein Fenster (max. `SENSOR_ECO_RUUVI_WINDOW_S`), endet sobald alle konfigurierten Tags ein Paket geliefert haben.
   - `sensor_wifi_set_paused()`: trennt, keine Reconnects, setzt den zuletzt verbundenen Kanal fest (ESP-NOW). Nicht während `wifi_trial`.
@@ -120,17 +122,19 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
 - Kabel-Sensor (BME680/BME280) hat Vorrang; Ruuvi wird in `espnow_modem.c` (`modem_publish_bme_in/out`) nur als Fallback genutzt
 - Felder: `temp_c`, `humidity_pct`, `pressure_hpa` (nur wenn `has_pressure`), `battery_mv` (nur wenn `battery_valid`, Byte 15-16 des DF5-Payloads, 11-Bit + 1600mV Offset)
 
-### GasBee BLE Scanner (gasbee_ble_scanner.c) + Gas-Quelle (gas_source.c)
+### Bee-Scanner für GasBee und TankBee (bee_ble_scanner.c) + Gas-Quelle (gas_source.c)
 - Advertising-Format v1 der GasBee (`firmware/gasbee_nrf`), Spezifikation in `README.md`: Name „GasBee“, Company-ID 0xFFFF, Version 1, Bruttogewicht (10 g), Akku-mV, `seq`, Flags
 - Kein Connect, kein GATT; Scan passiv (`ble_manager`, `SENSOR_BLE_SCAN_ITVL/WINDOW`), `filter_duplicates=0`
 - Pro Messzyklus 10 Pakete mit gleicher `seq` → nur erstes Paket einer neuen `seq` übernommen; Paketzahl pro `seq` wird als Koexistenz-Diagnose geloggt
-- Zwei Slots (Flasche A/B) per MAC, `cmd:"gasbee_config"`, NVS `gasbee_cfg`, leer = deaktiviert (Muster wie Ruuvi)
+- TankBee (seit 2026-12-25): drei Slots Frisch/Grau/Fäkal, `cmd:"tankbee_config"`, NVS `tankbee_cfg`. `tank_read()` wählt Votronic → TankBee → Stufensonde. Akku/Status im eigenen Topic `tankbee`, weil das `tank`-Frame mit ca. 230 Byte voll ist
+- TankBee-Slots zählen in der `cfg`-CRC nur mit, wenn einer belegt ist (sonst gälten alte und neue Firmware beim Update als abweichend)
+- GasBee: zwei Slots (Flasche A/B) per MAC, `cmd:"gasbee_config"`, NVS `gasbee_cfg`, leer = deaktiviert (Muster wie Ruuvi)
 - Zuordnung für Nutzer über Bit 3 (USB): Display-Assistent fragt `gasbee_scan_request` mit `cfg_only` ab, keine MAC-Auswahl
-- Abgleich (seit 2026-11-30): Topic `cfg` meldet CRC-32 über die aktiven Filter (GasBee A/B + Ruuvi innen/außen, Getter `*_get_filter`, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config` + `ruuvi_config` neu. Anlass: neues Sensorboard bekam die Zuordnung nie, weil der Assistent bei schon zugeordneter MAC nur kalibriert
+- Abgleich (seit 2026-11-30): Topic `cfg` meldet CRC-32 über die aktiven Filter (GasBee A/B + Ruuvi innen/außen, bei Belegung TankBee, Getter `*_get_filter`, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config`, `ruuvi_config` und `tankbee_config` neu. Anlass: neues Sensorboard bekam die Zuordnung nie, weil der Assistent bei schon zugeordneter MAC nur kalibriert
 - Kalibrierung: `gasbee_gatt_cal.c` (einziger Connection-Handler des BLE-Managers), Ergebnis asynchron → Frame `gasbee_cal_result` aus dem TX-Task. Während `gasbee_cal_start`…`_end` ist die Flasche `nc` und die Verbrauchsrate ruht (sonst Gas-Alarm/falsche Rate durch leere Waage bzw. Referenzgewicht)
-- Veraltet nach `SENSOR_GASBEE_STALE_MS` (2 Zyklen + Sendefenster) ohne neue `seq`
+- Veraltet nach `SENSOR_BEE_STALE_MS` (2 Zyklen + Sendefenster) ohne neue `seq`
 - **Scan-Listen (`ruuvi_scan`/`gasbee_scan`):** Ein Frame pro Gerät (`sid`/`idx`/`cnt`), ein Frame pro Durchlauf des TX-Tasks (100 ms, Round-Robin setzt dann aus). Grund: Die Liste als ein Frame überschritt mit 2 GasBees `WOMO_ESPNOW_MAX_PAYLOAD` (250 Byte). Die Liste zeigt bewusst **alle** Geräte (bis `SENSOR_*_SCAN_MAX_TAGS` = 8), die Zuordnung erfolgt explizit per MAC (Stellplatz mit Nachbarfahrzeugen).
-- Akku-% per LiPo-Tabelle `SENSOR_GASBEE_LIPO_CURVE` (linear interpoliert, noch nicht am Akku verifiziert)
+- Akku-% per LiPo-Tabelle `SENSOR_BEE_LIPO_CURVE` (linear interpoliert, noch nicht am Akku verifiziert)
 - `gas_source_get_snapshot()`: HX711-Modul vorhanden (`valid_a || valid_b`) → HX711 (Vorrang); sonst GasBee A→Kanal A, B→Kanal B; sonst nc. Alle Gas-Publisher (`hx`, `gas`, Web-Snapshot) nutzen nur noch diese Funktion. Fehlende Wägezelle bei vorhandenem Modul ist nicht erkennbar (Mischbetrieb nicht vorgesehen).
 - **nc vs. leer (`gas`-Topic `nc_a`/`nc_b`):** GasBee: `nc` nur, wenn keine aktuellen Werte kommen (veraltet, HX711-Fehler-Flag oder **unkalibriert**); gültiger Wert unter `SENSOR_GAS_NO_BOTTLE_THRESHOLD_KG` (1 kg, keine Flasche auf der Waage) = **leer** → `pct_a` 0, Gas-Alarm im Display. HX711 am Kabel: unter Schwelle weiterhin `nc` (abgesteckte Wägezelle sonst nicht erkennbar). Leere Waage wird weder als aktive Flasche gewählt noch als Voll-Referenz übernommen.
 - Wechsel HX711 ↔ GasBee setzt die Rate-Basis zurück (`last_ts_us = 0`), Voll-Referenzen bleiben

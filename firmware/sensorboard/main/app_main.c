@@ -29,7 +29,7 @@
 #include "network/ota_update.h"
 #include "esp_core_dump.h"
 #include "network/ble_manager.h"
-#include "network/gasbee_ble_scanner.h"
+#include "network/bee_ble_scanner.h"
 #include "network/gasbee_gatt_cal.h"
 #include "network/ruuvi_ble_scanner.h"
 #include "hal/deep_sleep.h"
@@ -54,7 +54,7 @@ static void sensor_log_init(void)
     esp_log_level_set("hx711_app",    LOG_LEVEL_HX711);
     esp_log_level_set("ina226",       LOG_LEVEL_INA226);
     esp_log_level_set("ble_manager",   LOG_LEVEL_BLE_MANAGER);
-    esp_log_level_set("gasbee_ble",   LOG_LEVEL_GASBEE_BLE);
+    esp_log_level_set("bee_ble",   LOG_LEVEL_BEE_BLE);
     esp_log_level_set("gasbee_cal",   LOG_LEVEL_GASBEE_CAL);
     esp_log_level_set("gas_src",      LOG_LEVEL_GAS_SOURCE);
     esp_log_level_set("ruuvi_ble",    LOG_LEVEL_RUUVI_BLE);
@@ -314,13 +314,13 @@ void app_main(void)
         ESP_LOGW(TAG, "BLE Manager nicht gestartet (err=%s)", esp_err_to_name(ble_err));
     }
 
-    // GasBee BLE Scanner (passiv, Advertising-Format v1 – registriert sich beim BLE-Manager)
-    esp_err_t gasbee_err = gasbee_ble_scanner_init();
-    if (gasbee_err != ESP_OK) {
-        ESP_LOGW(TAG, "GasBee Scanner nicht gestartet (err=%s)", esp_err_to_name(gasbee_err));
+    // Bee-Scanner für GasBee und TankBee (passiv, Advertising-Format v1 – registriert sich beim BLE-Manager)
+    esp_err_t bee_err = bee_ble_scanner_init();
+    if (bee_err != ESP_OK) {
+        ESP_LOGW(TAG, "Bee-Scanner nicht gestartet (err=%s)", esp_err_to_name(bee_err));
     }
 
-    // HX711 (Gaswaage am Kabel) nach dem GasBee-Scanner: sind beide Flaschen einer
+    // HX711 (Gaswaage am Kabel) nach dem Bee-Scanner: sind beide Flaschen einer
     // GasBee zugeordnet, bleibt er aus (keine Präsenzprüfung, keine Fehlermeldungen)
     gas_source_update_hx711();
     esp_err_t hx_err = hx711_app_start();

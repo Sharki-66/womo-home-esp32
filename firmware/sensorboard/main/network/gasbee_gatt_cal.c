@@ -20,7 +20,7 @@
  */
 
 #include "gasbee_gatt_cal.h"
-#include "gasbee_ble_scanner.h"
+#include "bee_ble_scanner.h"
 #include "ble_manager.h"
 #include "sensor_config.h"
 
@@ -215,10 +215,10 @@ int gasbee_gatt_cal_start(const char *mac, gasbee_cal_step_t step, uint32_t gram
     if (!mac || !s_timeout) return GASBEE_CAL_ERR_ARG;
     if (step == GASBEE_CAL_STEP_REF && (grams == 0 || grams > CAL_REF_MAX_G)) return GASBEE_CAL_ERR_ARG;
 
-    gasbee_scan_entry_t e;
-    if (!gasbee_ble_scanner_find(mac, &e)) return GASBEE_CAL_ERR_NOT_FOUND;
+    bee_data_t e;
+    if (!bee_ble_scanner_find(BEE_KIND_GAS, mac, &e)) return GASBEE_CAL_ERR_NOT_FOUND;
     int64_t age_us = esp_timer_get_time() - e.last_seen_us;
-    if (!e.config_mode || age_us > (int64_t)SENSOR_GASBEE_CFG_MAX_AGE_S * 1000000LL) {
+    if (!e.config_mode || age_us > (int64_t)SENSOR_BEE_CFG_MAX_AGE_S * 1000000LL) {
         return GASBEE_CAL_ERR_NOT_FOUND;
     }
 

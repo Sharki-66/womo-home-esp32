@@ -31,8 +31,8 @@ Beide Flaschen per GasBee zugeordnet → HX711 aus (`gas_source_update_hx711`), 
 - Gaswaage-Stecker (JST XH, Pin 1–4 = E+/E−/A−/A+, `hardware/Gaswaage/Gaswaage_Verdrahtung.pdf`) gegen J8 im Schaltplan prüfen.
 - BNO055: Auf der Platine vom 2026-05 fehlte er im I2C-Scan. Ob er auf Rev 0.6 antwortet, ist hier nicht festgehalten.
 
-### GasBee-nRF und TankBee (Platinen Rev 0.1)
-Am 2026-12-13 als gemeinsamer Nutzen bei JLCPCB bestellt (`hardware/schematics/Nutzen/WoMo-Bees/`). GasBee: Empfang wie bisher (Advertising v1). TankBee: Sensorboard-Seite nicht begonnen. Geplant: Tank-Advertising-Format v1 (Entwurf `docs/tankbee/recherche.md` Abschnitt e), Empfang analog `gasbee_ble_scanner`, Quellenvorrang Votronic vor TankBee vor Stufensonde (Abschnitt h).
+### TankBee-Empfang (2026-12-25, gebaut, Hardware-Test offen)
+Gemeinsamer Scanner `bee_ble_scanner.c` für GasBee und TankBee (ersetzt `gasbee_ble_scanner.c`), bis zu 3 TankBees (Frisch/Grau/Fäkal). Rang laut Nutzer: Votronic, TankBee, Stufensonde (Stabsonden sind immer angeschlossen). Neues Topic `tankbee`, Zuordnung am Display. `/api/data` nutzt jetzt dieselbe Quellenwahl wie das `tank`-Topic. Decoder, Takt und CRC am PC geprüft. Offen: Test mit echter TankBee, GasBee nach dem Umbau gegenprüfen, Kalibrierung per GATT vom Display (nach dem Elektroden-Test).
 
 ## Aufräumen (offen)
 Reste der Ruuvi-Fehlersuche von 2026-08: `TODO(debug, …)` in `network/ruuvi_ble_scanner.c`, `network/espnow_modem.c` und `network/ble_manager.c`. Prüfen und entfernen (Code-Änderung, Build nötig).

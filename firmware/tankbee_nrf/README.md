@@ -2,7 +2,7 @@
 
 Misst den Füllstand des Frischwassertanks von außen durch die Kunststoffwand (TI FDC1004, Kupferband-Elektroden) und sendet ihn per BLE-Advertising. MCU ist ein Seeed XIAO nRF52840, Betriebsart und Stromsparen entsprechen der [GasBee](../gasbee_nrf/README.md).
 
-**Stand 2026-12-24:** gebaut mit NCS v3.4.1 ohne Warnungen, Rechnung und Funkformat am PC getestet. Erster Start auf der Platine Rev 0.1 am 2026-12-25: Lastschalter, I²C und FDC1004 funktionieren. Ohne Elektroden ca. 1,90 / 2,07 / 2,57 pF (CIN1/2/3), Streuung ±3–4 fF. **Mit Elektroden noch nicht getestet.** Das Sensorboard empfängt die TankBee noch nicht, das Display kann sie noch nicht einrichten.
+**Stand 2026-12-24:** gebaut mit NCS v3.4.1 ohne Warnungen, Rechnung und Funkformat am PC getestet. Erster Start auf der Platine Rev 0.1 am 2026-12-25: Lastschalter, I²C und FDC1004 funktionieren. Ohne Elektroden ca. 1,90 / 2,07 / 2,57 pF (CIN1/2/3), Streuung ±3–4 fF. **Mit Elektroden noch nicht getestet.** Empfang am Sensorboard und Zuordnung am Display (Einstellungen > Sensoren) sind gebaut (2026-12-25), Test offen. Es zählt die Zuordnung am Display, nicht die Tankart.
 
 ## Hardware
 

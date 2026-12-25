@@ -810,16 +810,35 @@ esp_err_t womo_sensorboard_send_gasbee_scan_request(void)
     return err;
 }
 
-esp_err_t womo_sensorboard_send_gasbee_setup_scan(void)
+static esp_err_t sb_send_setup_scan(const char *cmd)
 {
     cJSON *root = cJSON_CreateObject();
     if (!root) return ESP_ERR_NO_MEM;
-    cJSON_AddStringToObject(root, "cmd", "gasbee_scan_request");
+    cJSON_AddStringToObject(root, "cmd", cmd);
     cJSON_AddBoolToObject(root, "cfg_only", true);
-    esp_err_t err = sb_send_frame(root, "gasbee_scan_request");
+    esp_err_t err = sb_send_frame(root, cmd);
     cJSON_Delete(root);
     if (err != ESP_OK) {
-        ESP_LOGW(TAG, "gasbee_scan_request (cfg_only) senden fehlgeschlagen: %s", esp_err_to_name(err));
+        ESP_LOGW(TAG, "%s (cfg_only) senden fehlgeschlagen: %s", cmd, esp_err_to_name(err));
+    }
+    return err;
+}
+
+esp_err_t womo_sensorboard_send_gasbee_setup_scan(void)  { return sb_send_setup_scan("gasbee_scan_request"); }
+esp_err_t womo_sensorboard_send_tankbee_setup_scan(void) { return sb_send_setup_scan("tankbee_scan_request"); }
+
+esp_err_t womo_sensorboard_send_tankbee_config(const char *fresh_mac, const char *grey_mac, const char *black_mac)
+{
+    cJSON *root = cJSON_CreateObject();
+    if (!root) return ESP_ERR_NO_MEM;
+    cJSON_AddStringToObject(root, "cmd", "tankbee_config");
+    cJSON_AddStringToObject(root, "fresh_mac", fresh_mac ? fresh_mac : "");
+    cJSON_AddStringToObject(root, "grey_mac",  grey_mac  ? grey_mac  : "");
+    cJSON_AddStringToObject(root, "black_mac", black_mac ? black_mac : "");
+    esp_err_t err = sb_send_frame(root, "tankbee_config");
+    cJSON_Delete(root);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "TankBee-Config senden fehlgeschlagen: %s", esp_err_to_name(err));
     }
     return err;
 }
@@ -1073,7 +1092,7 @@ esp_err_t womo_sensorboard_send_ota_start(const char *version)
 // ── Abgleich der Gerätezuordnung mit dem Sensorboard ──────────────────
 // Das Display ist die Quelle der Wahrheit (NVS, Einstellungsdialog). Das
 // Sensorboard meldet im Topic "cfg" die Prüfsumme seiner Zuordnung; weicht sie
-// ab, werden gasbee_config + ruuvi_config erneut gesendet. Läuft im ESP-NOW-
+// ab, werden gasbee_config, ruuvi_config und tankbee_config erneut gesendet. Läuft im ESP-NOW-
 // Empfangstask (interner Stack, NVS-Zugriff erlaubt).
 
 static char             s_cfg_mac[WOMO_CFG_SLOT_COUNT][18];
@@ -1097,6 +1116,9 @@ static void sb_cfg_load(void)
     sb_cfg_nvs_get(WOMO_NVS_GASBEE_NS, "bottle_b_mac", s_cfg_mac[WOMO_CFG_GASBEE_B],      sizeof(s_cfg_mac[0]));
     sb_cfg_nvs_get(WOMO_NVS_RUUVI_NS,  "indoor_mac",   s_cfg_mac[WOMO_CFG_RUUVI_INDOOR],  sizeof(s_cfg_mac[0]));
     sb_cfg_nvs_get(WOMO_NVS_RUUVI_NS,  "outdoor_mac",  s_cfg_mac[WOMO_CFG_RUUVI_OUTDOOR], sizeof(s_cfg_mac[0]));
+    sb_cfg_nvs_get(WOMO_NVS_TANKBEE_NS, "fresh_mac",   s_cfg_mac[WOMO_CFG_TANKBEE_FRESH], sizeof(s_cfg_mac[0]));
+    sb_cfg_nvs_get(WOMO_NVS_TANKBEE_NS, "grey_mac",    s_cfg_mac[WOMO_CFG_TANKBEE_GREY],  sizeof(s_cfg_mac[0]));
+    sb_cfg_nvs_get(WOMO_NVS_TANKBEE_NS, "black_mac",   s_cfg_mac[WOMO_CFG_TANKBEE_BLACK], sizeof(s_cfg_mac[0]));
 
     womo_cfg_mac_t slots[WOMO_CFG_SLOT_COUNT];
     for (int i = 0; i < WOMO_CFG_SLOT_COUNT; i++) {
@@ -1129,6 +1151,8 @@ static void sb_cfg_sync_check(uint32_t remote_crc)
              remote_crc, s_cfg_crc);
     womo_sensorboard_send_gasbee_config(s_cfg_mac[WOMO_CFG_GASBEE_A], s_cfg_mac[WOMO_CFG_GASBEE_B]);
     womo_sensorboard_send_ruuvi_config(s_cfg_mac[WOMO_CFG_RUUVI_INDOOR], s_cfg_mac[WOMO_CFG_RUUVI_OUTDOOR]);
+    womo_sensorboard_send_tankbee_config(s_cfg_mac[WOMO_CFG_TANKBEE_FRESH], s_cfg_mac[WOMO_CFG_TANKBEE_GREY],
+                                         s_cfg_mac[WOMO_CFG_TANKBEE_BLACK]);
 }
 
 static void espnow_frame_received_cb(const char *json_str)
@@ -1628,8 +1652,8 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
         topic_handled = true;
         ack_success = true;
     }
-    else if (strcmp(frame_kind, "gasbee_scan") == 0) {
-        // Ein Frame pro GasBee: sid, idx, cnt + Felder des Eintrags
+    else if (strcmp(frame_kind, "gasbee_scan") == 0 || strcmp(frame_kind, "tankbee_scan") == 0) {
+        // Ein Frame pro Bee: sid, idx, cnt + Felder des Eintrags
         cJSON *sid = cJSON_GetObjectItem(root, "sid");
         cJSON *idx = cJSON_GetObjectItem(root, "idx");
         cJSON *cnt = cJSON_GetObjectItem(root, "cnt");
@@ -1645,6 +1669,10 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
                 cJSON *age_s    = cJSON_GetObjectItem(root, "age_s");
                 snprintf(e.mac, sizeof(e.mac), "%s", mac->valuestring);
                 e.rssi         = cJSON_IsNumber(rssi) ? (int8_t)rssi->valueint : 0;
+                cJSON *lvl     = cJSON_GetObjectItem(root, "lvl");
+                e.is_tank      = (frame_kind[0] == 't');
+                e.level_valid  = cJSON_IsNumber(lvl);
+                e.level_pct    = e.level_valid ? (float)lvl->valuedouble : 0.0f;
                 e.weight_valid = cJSON_IsNumber(weight);
                 e.weight_kg    = e.weight_valid ? (float)weight->valuedouble : 0.0f;
                 e.batt_valid   = cJSON_IsNumber(batt_mv);
@@ -1690,6 +1718,38 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
             s_gasbee_cal_callback(zero_step, ok, code, text, s_gasbee_cal_user_data);
         }
     }
+    else if (strcmp(frame_kind, "tankbee") == 0) {
+        static const char *const keys[WOMO_TANKBEE_COUNT] = { "fresh", "grey", "black" };
+        if (xSemaphoreTake(s_data_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
+            memset(s_latest_data.tankbee, 0, sizeof(s_latest_data.tankbee));
+            for (int i = 0; i < WOMO_TANKBEE_COUNT; i++) {
+                const cJSON *o = cJSON_GetObjectItem(root, keys[i]);
+                if (!cJSON_IsObject(o)) continue;   // nicht zugeordnet
+                __typeof__(s_latest_data.tankbee[0]) *b = &s_latest_data.tankbee[i];
+                const cJSON *fl  = cJSON_GetObjectItem(o, "fl");
+                const cJSON *lvl = cJSON_GetObjectItem(o, "lvl");
+                const cJSON *mv  = cJSON_GetObjectItem(o, "mv");
+                const cJSON *bat = cJSON_GetObjectItem(o, "bat");
+                const int f = cJSON_IsNumber(fl) ? fl->valueint : 0;
+                b->assigned    = true;
+                b->present     = (f & WOMO_TANKBEE_FL_PRESENT) != 0;
+                b->calibrated  = (f & WOMO_TANKBEE_FL_CALIBRATED) != 0;
+                b->charging    = (f & WOMO_TANKBEE_FL_CHARGING) != 0;
+                b->config_mode = (f & WOMO_TANKBEE_FL_USB) != 0;
+                b->sensor_ok   = (f & WOMO_TANKBEE_FL_SENSOR_OK) != 0;
+                b->level_valid = cJSON_IsNumber(lvl);
+                b->level_pct   = b->level_valid ? (float)lvl->valuedouble : 0.0f;
+                b->batt_valid  = cJSON_IsNumber(mv) && cJSON_IsNumber(bat);
+                b->batt_mv     = b->batt_valid ? (uint16_t)mv->valueint : 0;
+                b->batt_pct    = b->batt_valid ? (uint8_t)bat->valueint : 0;
+            }
+            s_latest_data.tankbee_topic_rx_us = esp_timer_get_time();
+            notify_snapshot = s_latest_data;
+            xSemaphoreGive(s_data_mutex);
+        }
+        topic_handled = true;
+        ack_success = true;
+    }
     else if (strcmp(frame_kind, "tank") == 0) {
         if (xSemaphoreTake(s_data_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
             s_latest_data.tank.valid = true;
@@ -1718,7 +1778,7 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
             if (t2_rate1h && cJSON_IsNumber(t2_rate1h)) s_latest_data.tank.tank2_rate1h = (float)t2_rate1h->valuedouble;
             if (t2_rate2h && cJSON_IsNumber(t2_rate2h)) s_latest_data.tank.tank2_rate2h = (float)t2_rate2h->valuedouble;
             if (t2_rest_h && cJSON_IsNumber(t2_rest_h)) s_latest_data.tank.tank2_rest_h = (float)t2_rest_h->valuedouble;
-            // Aktive Tank-Quelle ("V"/"S"), fehlt bei älterer Sensorboard-Firmware
+            // Aktive Tank-Quelle ("V"/"B"/"S"), fehlt bei älterer Sensorboard-Firmware
             cJSON *s1 = cJSON_GetObjectItem(root, "s1");
             cJSON *s2 = cJSON_GetObjectItem(root, "s2");
             s_latest_data.tank.tank1_src = (cJSON_IsString(s1) && s1->valuestring) ? s1->valuestring[0] : 0;
