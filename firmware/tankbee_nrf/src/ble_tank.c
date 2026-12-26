@@ -64,12 +64,14 @@ static ssize_t read_type(struct bt_conn *conn, const struct bt_gatt_attr *attr,
 static ssize_t read_cal(struct bt_conn *conn, const struct bt_gatt_attr *attr,
 			void *buf, uint16_t len, uint16_t offset)
 {
-	int32_t empty, span;
-	uint8_t val[8];
+	ble_tank_cal_t cal;
+	uint8_t val[16];
 
-	s_ops->cal_get(&empty, &span);
-	sys_put_le32((uint32_t)empty, &val[0]);
-	sys_put_le32((uint32_t)span, &val[4]);
+	s_ops->cal_get(&cal);
+	sys_put_le32((uint32_t)cal.low_empty_ff, &val[0]);
+	sys_put_le32((uint32_t)cal.high_empty_ff, &val[4]);
+	sys_put_le32((uint32_t)cal.low_span_ff, &val[8]);
+	sys_put_le32((uint32_t)cal.high_span_ff, &val[12]);
 	return bt_gatt_attr_read(conn, attr, buf, len, offset, val, sizeof(val));
 }
 
@@ -120,38 +122,44 @@ static ssize_t write_cal_empty(struct bt_conn *conn, const struct bt_gatt_attr *
 	return len;
 }
 
-static ssize_t write_cal_ref(struct bt_conn *conn, const struct bt_gatt_attr *attr,
-			     const void *buf, uint16_t len, uint16_t offset, uint8_t flags)
+static ssize_t write_cal_full(struct bt_conn *conn, const struct bt_gatt_attr *attr,
+			      const void *buf, uint16_t len, uint16_t offset, uint8_t flags)
 {
 	ssize_t err = write_check(len, offset, 2);
 
 	if (err) {
 		return err;
 	}
-	uint16_t permille = sys_get_le16(buf);
-
-	if (permille < TANKBEE_CAL_REF_MIN_PERMILLE || permille > 1000) {
+	// Nur ganz voll: Ein Teilstand sagt nichts über den Hub des oberen Abschnitts
+	if (sys_get_le16(buf) != 1000) {
 		return BT_GATT_ERR(BT_ATT_ERR_VALUE_NOT_ALLOWED);
 	}
-	s_ops->cal_reference(permille);
+	s_ops->cal_full();
 	return len;
 }
 
 static ssize_t write_cal(struct bt_conn *conn, const struct bt_gatt_attr *attr,
 			 const void *buf, uint16_t len, uint16_t offset, uint8_t flags)
 {
-	ssize_t err = write_check(len, offset, 8);
+	ssize_t err = write_check(len, offset, 16);
 
 	if (err) {
 		return err;
 	}
-	int32_t empty = (int32_t)sys_get_le32(buf);
-	int32_t span  = (int32_t)sys_get_le32((const uint8_t *)buf + 4);
+	const uint8_t *p = buf;
+	const ble_tank_cal_t cal = {
+		.low_empty_ff  = (int32_t)sys_get_le32(&p[0]),
+		.high_empty_ff = (int32_t)sys_get_le32(&p[4]),
+		.low_span_ff   = (int32_t)sys_get_le32(&p[8]),
+		.high_span_ff  = (int32_t)sys_get_le32(&p[12]),
+	};
+	bool clear = cal.low_span_ff == 0 && cal.high_span_ff == 0;
 
-	if (span != 0 && span < TANK_CAL_MIN_DELTA_FF) {
+	if (!clear && (cal.low_span_ff < TANK_CAL_MIN_DELTA_FF ||
+		       cal.high_span_ff < TANK_CAL_MIN_DELTA_FF)) {
 		return BT_GATT_ERR(BT_ATT_ERR_VALUE_NOT_ALLOWED);
 	}
-	s_ops->cal_set(empty, span);
+	s_ops->cal_set(&cal);
 	return len;
 }
 
@@ -178,7 +186,7 @@ BT_GATT_SERVICE_DEFINE(s_svc,
 	BT_GATT_CHARACTERISTIC(UUID(TANKBEE_UUID_TYPE), RD | WR, P_RD | P_WR,
 			       read_type, write_type, NULL),
 	BT_GATT_CHARACTERISTIC(UUID(TANKBEE_UUID_CAL_EMPTY), WR, P_WR, NULL, write_cal_empty, NULL),
-	BT_GATT_CHARACTERISTIC(UUID(TANKBEE_UUID_CAL_REF), WR, P_WR, NULL, write_cal_ref, NULL),
+	BT_GATT_CHARACTERISTIC(UUID(TANKBEE_UUID_CAL_FULL), WR, P_WR, NULL, write_cal_full, NULL),
 	BT_GATT_CHARACTERISTIC(UUID(TANKBEE_UUID_CAL_VALUES), RD | WR, P_RD | P_WR,
 			       read_cal, write_cal, NULL),
 );

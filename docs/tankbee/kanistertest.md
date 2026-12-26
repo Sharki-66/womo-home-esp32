@@ -3,7 +3,7 @@ tags: [tankbee, test]
 ---
 # TankBee – Kupferband-Test am Kanister
 
-Stand: 2026-12-25. Messreihe 1 ohne Schirme und Handtest mit Schirm gemessen, Messreihe 2 (Füllkurve mit Schirm) gemessen. **Messverfahren: einzeln gegen GND mit CAPDAC** statt Out-of-Phase, Begründung unter Auswertung. Grundlagen: [Recherche](recherche.md) Abschnitte b und f, Aufbau am späteren Tank: [tankbee_elektroden.svg](img/tankbee_elektroden.svg).
+Stand: 2026-12-26. Aufbau 1 ist fertig gemessen, dabei fiel ein Firmware-Fehler beim CAPDAC-Wechsel auf (Messreihe 3). Als Nächstes wird Aufbau 2 geklebt. Messreihe 1 ohne Schirme und Handtest mit Schirm gemessen, Messreihe 2 (Füllkurve mit Schirm) gemessen. **Messverfahren: einzeln gegen GND mit CAPDAC** statt Out-of-Phase, Begründung unter Auswertung. Grundlagen: [Recherche](recherche.md) Abschnitte b und f, Aufbau am späteren Tank: [tankbee_elektroden.svg](img/tankbee_elektroden.svg).
 
 **Ziel:** Hub pro cm, Linearität und Störfestigkeit bestimmen, daraus die Streifenbreite für den echten Tank festlegen.
 
@@ -19,45 +19,63 @@ Vektorfassung: [kanistertest_aufbau.svg](img/kanistertest_aufbau.svg).
 | Klebefläche | eine Schräge, 60 mm breit (einzige Fläche, die von oben bis unten gerade ist) |
 | Material Kanister | milchig durchscheinend, Prägung „PER“ (vermutlich Herstellername). TODO: Zahl im Recycling-Dreieck ablesen |
 | Wanddicke | 2,5–3 mm, nur am Einfüllstutzen messbar. An der Schräge evtl. dünner (TODO: leeren Kanister wiegen, ca. 300 g je mm, **Rechnung**) |
+| Gerade Fläche | 1–28 cm ab Kanisterboden, darunter und darüber je ca. 1 cm Bogen |
 | Breite Kupferband b | 13 mm |
 | Lücke a | 6 mm (TI: ¼ bis ½ von b = 3,25–6,5 mm) |
-| Isolierschicht LEVEL–SHLD1 | ca. 1 mm Gummi-Klebeschicht, Material unbekannt. Vorher Paketfolie, ca. 0,07 mm (**Rechnung** aus 460 pF CIN1–SHLD1), zu dünn |
+| Isolierschicht LEVEL–SHLD1, Aufbau 2 | Moosgummi 1,5 mm, 2 Bahnen zu 30 mm, Widerstand nicht messbar |
+| Isolierschicht LEVEL–SHLD1, Aufbau 1 | ca. 1 mm Gummi-Klebeschicht, Material unbekannt. Vorher Paketfolie, ca. 0,07 mm (**Rechnung** aus 460 pF CIN1–SHLD1), zu dünn |
 | Abdeckung außen | Paketfolie über Lage 2 |
 | Firmwarestand | Vorversuche Testmodus 2026-12-24 (Out-of-Phase), Messreihen und Handtest mit Diagnose-Version (einzeln gegen GND, CAPDAC mit Bereichssuche, [Patch und Protokolle](messungen/2026-12-25/README.md)) |
 
 **Ohne RL:** Vier Streifen zu 13 mm lassen auf 60 mm nur je 2,7 mm Lücke (**Rechnung**), zu wenig nach TI. Deshalb nur ein Paar aus LEVEL und Gegenelektrode, angeordnet wie in SNOA925 Bild 5. Die Firmware nutzt RL bisher nicht zur Berechnung. CIN2 bleibt offen, der RL-Wert im Log ist dann ohne Bedeutung. RL ließe sich später als zweites Paar auf einer anderen Schräge testen.
 
+### Maße von Aufbau 1 und Aufbau 2
+
+Höhen ab Kanisterboden. Die Messreihen 1 bis 3 und der Handtest gehören zu Aufbau 1.
+
+| | Aufbau 1 (nachgemessen 2026-12-26) | Aufbau 2 (geplant) |
+|---|---|---|
+| Streifen gesamt | 2,5–25,5 cm | 1,0–27,7 cm (267 mm) |
+| LEVEL unten | geplant 118 mm | 1,00–14,15 cm (131,5 mm) |
+| Spalt | geplant 4 mm | 14,15–14,55 cm (4 mm) |
+| LEVEL oben | geplant 118 mm | 14,55–27,70 cm (131,5 mm) |
+
+Beide LEVEL-Hälften müssen gleich lang sein, so rechnet die Firmware. Streifen am Stück aufkleben, von beiden Enden 131,5 mm anzeichnen und die 4 mm dazwischen herausnehmen. TODO: Unter- und Oberkante nach dem Kleben messen, sie sind 0 % und 100 %.
+
 ### Lage 1, direkt auf dem Kanister
 
-„Von links“ = ab linker Kante der Schräge, von außen gesehen. Höhe 0 = Unterkante der Streifen, ca. 2 cm über dem Boden (tatsächliches Maß notieren).
+Maße von Aufbau 2, Höhe 0 = Unterkante der Streifen.
+
+„Von links“ = ab linker Kante der Schräge, von außen gesehen.
 
 | Streifen | von links | Höhe | J3 |
 |---|---|---|---|
-| GND (Gegenelektrode) | 14–27 mm | 0–240 mm | 6 |
-| LEVEL unten (CIN1) | 33–46 mm | 0–118 mm | 2 |
-| LEVEL oben (CIN3) | 33–46 mm | 122–240 mm | 4 |
+| GND (Gegenelektrode) | 14–27 mm | 0–267 mm | 6 |
+| LEVEL unten (CIN1) | 33–46 mm | 0–131,5 mm | 2 |
+| LEVEL oben (CIN3) | 33–46 mm | 135,5–267 mm | 4 |
 
 ### Laschen für den Anschluss
 
-Abgriff in der Mitte (ca. 12 cm Höhe), damit alle Drähte kurz bleiben. Laschen ca. 5 mm breit und 10 mm lang, beim Zuschneiden gleich mit ausschneiden (aufgeklebtes Band hat oft schlechten Kontakt).
+Abgriff in der Mitte (ca. 13 cm Höhe), damit alle Drähte kurz bleiben. Laschen ca. 5 mm breit und 10 mm lang, beim Zuschneiden gleich mit ausschneiden (aufgeklebtes Band hat oft schlechten Kontakt).
 
 | Lasche | Seite | Höhe (Mitte) |
 |---|---|---|
-| CIN3, unteres Ende von LEVEL oben | rechts | ca. 132 mm |
-| SHLD1 (Lage 2) | rechts | ca. 120 mm, auf Höhe des Spalts |
-| CIN1, oberes Ende von LEVEL unten | rechts | ca. 108 mm |
-| GND, Lage 1 und Lage 2 übereinander | links | ca. 120 mm |
+| CIN3, unteres Ende von LEVEL oben | rechts | ca. 145 mm |
+| SHLD1 (Lage 2) | rechts | ca. 133 mm, auf Höhe des Spalts |
+| CIN1, oberes Ende von LEVEL unten | rechts | ca. 122 mm |
+| GND, Lage 1 und Lage 2 übereinander | links | ca. 133 mm |
 
 ### Isolierschicht und Lage 2
 
 > **Achtung:** SHLD1 nicht nur mit Paketfolie auf LEVEL kleben. Gemessen wurden so ca. 885 pF Last am Schirmtreiber (erlaubt 400 pF). Mit ca. 1 mm Abstand funktioniert die Messung (siehe Handtest), die Last wurde dabei nicht nachgemessen.
 > SHLD1 gehört an J3 Pin 1, **nicht an GND**: An GND steigt die Summe von 47 auf 83 pF.
 
-- Abstandsschicht (ca. 1 mm) lückenlos und blasenfrei über Lage 1, ringsum überstehend. Vorher Kanten des Kupferbands glatt streichen.
-- Lage 2 deckungsgleich darüber, beide Streifen 0–240 mm: GND über GND (J3 Pin 6), SHLD1 über beiden LEVEL-Hälften (J3 Pin 1).
+- Abstandsschicht (Moosgummi, Bahn 1 von 0–30 mm, Bahn 2 von 30–60 mm ab linker Kante, ohne Zug aufkleben) lückenlos und blasenfrei über Lage 1, ringsum überstehend. Vorher Kanten des Kupferbands glatt streichen.
+- Lage 2 deckungsgleich darüber, beide Streifen 0–267 mm: GND über GND (J3 Pin 6), SHLD1 über beiden LEVEL-Hälften (J3 Pin 1).
 - Die äußeren ca. 5 mm der Laschen bleiben zum Löten frei von Folie.
 - Zuletzt alles mit Paketfolie abdecken, Lötstellen nach dem Prüfen ebenfalls. **Kein blankes Kupfer offen lassen**, Berühren verfälscht die Messung um mehrere Zentimeter.
-- Bandbedarf ca. 1 m (**Rechnung**).
+- Bandbedarf ca. 1,1 m (**Rechnung**: 4 × 27 cm, dazu die Laschen).
+- Kontrolle bei abgezogenem J3: SHLD1 gegen beide LEVEL-Streifen zusammen unter 400 pF.
 
 ### Herkunft der Angaben
 
@@ -133,6 +151,23 @@ Nicht verwendet: Ablesung „6,5 cm“ bei 13 450 g. Nach dem Gewicht waren es c
 | 6 | 14,50 | 8,48 | 22,97 |
 | 5 (nach 8 min Stillstand) | 13,22 | 8,38 | 21,61 |
 
+### Messreihe 3 (Kalibrierung und Kontrolle, neue Firmware)
+
+2026-12-26, Aufbau 1, Firmware mit getrennter Streifenrechnung, CAPDAC in 8er-Schritten. Leerabgleich bei 2,5 cm, Vollabgleich bei 29 cm (Oberkante 25,5 cm). Dazwischen wurde J3 abgezogen und der Kanister bewegt. Höhen abgelesen, Werte nach Wartezeit, [Protokolle](messungen/2026-12-26/README.md).
+
+| Höhe (cm) | Waage (g) | LEVEL unten (fF) | Stufe | LEVEL oben (fF) | Stufe | Anzeige | Wartezeit |
+|---|---|---|---|---|---|---|---|
+| 2,5 (Abgleich) | – | 8 150 | 0 | 7 228 | 0 | 0 % | ca. 3 h |
+| 29 (Abgleich) | – | 19 679 | 8 | 23 511 | 8 | 100 % | 4 min |
+| 19,6–19,7 | – | 19 548 | 8 | 14 526 | 8 | 71,9 % = 19,0 cm | 33 min |
+| 17,7 | 16 810 | 19 406 | 8 | 10 292 | 8 | 58,2 % = 15,9 cm | 9 min |
+| 14,0 | 15 820 | 19 264 | 8 | 8 487 | 0 | 52,1 % = 14,5 cm | 3 h |
+| 10,0 | 14 390 | 15 256 | 8 | 7 652 | 0 | 32,1 % = 9,9 cm | 24 min |
+| 4,6, vor dem Stufenwechsel | 12 540 | 10 018 | 8 | 7 406 | 0 | 8,6 % = 4,5 cm | 4 min |
+| 4,6, nach dem Stufenwechsel | 12 540 | 11 607 | 0 | 7 388 | 0 | 15,5 % = 6,1 cm | 31 min |
+
+Nach dem Gewicht (Vergleich mit Messreihe 2) waren es bei „17,7 cm“ eher ca. 17,0 cm.
+
 ### Handtest (Kanister voll, 29,4 cm ab Boden, Wasser über den Streifen)
 
 Mittel aus je 3–4 Messungen. Änderung in mm mit 1,16 pF/cm aus Messreihe 1 (**Rechnung**). In Messreihe 2 lag die Steigung je nach Streifen bei 1,0–1,6 pF/cm, die Größenordnung bleibt.
@@ -163,13 +198,23 @@ Vergleich mit falsch angeschlossenem Schirm (SHLD1 an GND, SHLD2 offen): CIN1 40
 ### Messreihe 2
 
 - **Die beiden Streifen sind unterschiedlich empfindlich:** LEVEL oben ca. 1,6 pF/cm (15–25 cm), LEVEL unten ca. 1,0 pF/cm (5–12 cm). Ursache unbekannt (TODO: Klebung, Luftspalte, Wanddicke und Streifenbreite oben und unten vergleichen).
-- **Folge für die Kalibrierung:** Die Firmware rechnet linear mit der Summe. Bei Abgleich mit 5 cm und voll läge die Anzeige in der Mitte ca. 1,5–2 cm zu tief (**Rechnung**).
-- **Vorschlag, noch nicht umgesetzt:** jeden Streifen einzeln zwischen seinem Leer- und Vollwert rechnen und nach Länge gewichten. Mit denselben Messwerten bleiben im Mittel höchstens ca. 8 mm Fehler, einzelne Messungen bis 14 mm (**Rechnung**, nachträglich an derselben Messreihe). Braucht den Abgleich bei ganz voll, ein Teilstand reicht nicht.
+- **Folge für die Kalibrierung:** Die Firmware rechnete bis 2026-12-25 linear mit der Summe. Bei Abgleich mit 5 cm und voll läge die Anzeige in der Mitte ca. 1,5–2 cm zu tief (**Rechnung**).
+- **Umgesetzt 2026-12-26:** jeden Streifen einzeln zwischen seinem Leer- und Vollwert rechnen und nach Länge gewichten. Mit denselben Messwerten bleiben im Mittel höchstens ca. 8 mm Fehler, einzelne Messungen bis 14 mm (**Rechnung**, nachträglich an derselben Messreihe). Braucht den Abgleich bei ganz voll, ein Teilstand reicht nicht.
 - **Oberkante der Streifen:** Der Knick liegt bei ca. 24,5 cm statt der geplanten 26 cm. TODO: nachmessen.
 - **Übergang:** Zwischen 12 und 14 cm wird die Kurve flacher (ca. 1 pF/cm), aber ohne Sprung.
 - **Wasserfilm:** Beim langsamen Ablassen klein, nach dem Stillstand sank die Summe in 8 min nur um ca. 0,15 pF (1–2 mm).
 - **CAPDAC-Wechsel:** drei Umschaltungen, Sprünge von 0,06 bis 0,13 pF einschließlich der normalen Änderung (höchstens ca. 1 mm).
 - **Nicht gemessen:** Bereich unter 5 cm und Leerwert für diesen Aufbau.
+
+### Messreihe 3
+
+- **Fehler beim CAPDAC-Wechsel:** Beim Wechsel von Stufe 8 auf 0 springt der Messwert ohne Pegeländerung um **+1,9 pF** (LEVEL oben, 16:04 Uhr, beim Ablassen) und **+2,3 pF** (LEVEL unten, 20:37 Uhr, Gewicht unverändert). Das sind 1–2 cm. Die Stufe 8 verschiebt den Messbereich also um etwa 27 statt 25 pF.
+- **In Schritten von 3 trat das nicht auf:** Die Diagnose-Firmware vom 2026-12-25 (Stufen 0, 3, 6) hatte nur Sprünge von 0,06–0,13 pF. Dazu passt, dass die Vollwerte von heute mit +2,27 pF Korrektur (21,9 / 25,8 pF) fast genau denen aus Messreihe 2 entsprechen (21,8 / 25,7 pF). Ursache im Chip unbekannt.
+- **Folge:** Die Kalibrierung vom 2026-12-26 ist unbrauchbar, weil der Leerwert mit Stufe 0 und der Vollwert mit Stufe 8 gemessen wurde. Die guten Werte bei 10 und 4,6 cm (vor dem Wechsel) waren Zufall: Der Stufenfehler hat den Wasserfilm ausgeglichen.
+- **Nachgerechnet mit +2,27 pF für Stufe 8 (Rechnung):** 19,8 / 17,1 / 14,4 / 10,6 / 5,5 cm statt abgelesen 19,65 / 17,7 (nach Gewicht 17,0) / 14,0 / 10,0 / 4,6 cm. Es bleiben also 0,1 bis 0,9 cm zu viel, vermutlich durch den Wasserfilm.
+- **Wasserfilm:** Nach schnellem Ablassen (29 auf 19,7 cm in ca. 10 s) zeigte der Sensor anfangs 3 cm zu viel, nach ca. 10 min war der größte Teil weg. Bei 2,5 cm sank LEVEL unten über etwa 3 h noch um 1,5 pF.
+- **Keine Ursachen:** Schiefstand (Höhe auf beiden Seiten gleich) und eine nahe Masseleitung (Weglegen änderte nur ca. 0,1 pF).
+- **Korrektur 2026-12-26:** Die Firmware schaltet jetzt in 3er-Schritten (gebaut, noch nicht geflasht). TODO: Sprünge an Aufbau 2 prüfen, danach neu kalibrieren.
 
 ### Handtest und Messverfahren
 

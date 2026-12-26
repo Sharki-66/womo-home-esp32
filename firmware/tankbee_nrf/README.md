@@ -2,7 +2,7 @@
 
 Misst den Füllstand des Frischwassertanks von außen durch die Kunststoffwand (TI FDC1004, Kupferband-Elektroden) und sendet ihn per BLE-Advertising. MCU ist ein Seeed XIAO nRF52840, Betriebsart und Stromsparen entsprechen der [GasBee](../gasbee_nrf/README.md).
 
-**Stand 2026-12-24:** gebaut mit NCS v3.4.1 ohne Warnungen, Rechnung und Funkformat am PC getestet. Erster Start auf der Platine Rev 0.1 am 2026-12-25: Lastschalter, I²C und FDC1004 funktionieren. Ohne Elektroden ca. 1,90 / 2,07 / 2,57 pF (CIN1/2/3), Streuung ±3–4 fF (damals noch Out-of-Phase). Seit 2026-12-25 misst die Firmware einzeln gegen GND mit CAPDAC, **dieser Stand ist gebaut und am PC getestet, aber noch nicht auf der Platine.** Das Verfahren selbst lief mit der Diagnose-Firmware am [Kanister](../../docs/tankbee/kanistertest.md). Empfang am Sensorboard und Zuordnung am Display (Einstellungen > Sensoren) sind gebaut (2026-12-25), Test offen. Es zählt die Zuordnung am Display, nicht die Tankart.
+**Stand 2026-12-24:** gebaut mit NCS v3.4.1 ohne Warnungen, Rechnung und Funkformat am PC getestet. Erster Start auf der Platine Rev 0.1 am 2026-12-25: Lastschalter, I²C und FDC1004 funktionieren. Ohne Elektroden ca. 1,90 / 2,07 / 2,57 pF (CIN1/2/3), Streuung ±3–4 fF (damals noch Out-of-Phase). Seit 2026-12-25 misst die Firmware einzeln gegen GND mit CAPDAC, **seit 2026-12-26 läuft dieser Stand auf der Platine, aber noch mit 8er-Schritten beim CAPDAC (Fehler, siehe Hardware). Die Korrektur auf 3er-Schritte ist gebaut, noch nicht geflasht.** Das Verfahren selbst lief mit der Diagnose-Firmware am [Kanister](../../docs/tankbee/kanistertest.md). Empfang am Sensorboard und Zuordnung am Display (Einstellungen > Sensoren) sind gebaut (2026-12-25), Test offen. Es zählt die Zuordnung am Display, nicht die Tankart.
 
 ## Hardware
 
@@ -23,7 +23,7 @@ Platine Rev 0.1: `hardware/schematics/TankBee/TankBee-nRF/`. Messprinzip und Bau
 | 5 | SHLD2 | frei |
 | 6 | GND | Gegenelektrode, Streifen neben den Messelektroden |
 
-Gemessen wird jeder Eingang einzeln gegen GND. Der Chip erfasst ±15 pF um einen Offset (CAPDAC, 32 Stufen zu 3,125 pF), zusammen bis ca. 110 pF pro Kanal. Die Firmware stellt die Stufe je Kanal vor der Messung nach, in Schritten von 8. Solange der Wert im Bereich liegt, bleibt sie stehen. Bei einem Wechsel kann der Wert leicht springen (gemessen: 55 fF zwischen Stufe 0 und 3, ca. 0,5 mm).
+Gemessen wird jeder Eingang einzeln gegen GND. Der Chip erfasst ±15 pF um einen Offset (CAPDAC, 32 Stufen zu 3,125 pF), zusammen bis ca. 110 pF pro Kanal. Die Firmware stellt die Stufe je Kanal vor der Messung nach, in Schritten von 3 (0, 3, 6 …). Solange der Wert im Bereich liegt, bleibt sie stehen. Beim Wechsel springt der Wert um höchstens 0,13 pF (Stufen 0/3/6, ca. 1 mm). 8er-Schritte sprangen um ca. 2 pF (1–2 cm) und wurden deshalb am 2026-12-26 ersetzt. TODO: Stufen über 9 prüfen, siehe [Messreihe 3](../../docs/tankbee/kanistertest.md#messreihe-3).
 
 SHLD1 braucht ca. 1 mm Abstand zu den Messelektroden (Schirmlast max. 400 pF) und darf nicht an GND liegen. Außen alles isolieren.
 
@@ -82,19 +82,21 @@ UUID-Schema: `0539f384-09fb-4958-9b65-b97998c3be7b` ist der Service, die Charact
 | `0539f387` | Akku, uint16 mV | Read, Notify |
 | `0539f388` | Tankart, uint8 0–2 | Read, Write |
 | `0539f389` | Leerabgleich, `01` | Write |
-| `0539f38a` | aktueller Stand, uint16 LE, 100–1000 Promille | Write |
-| `0539f38b` | int32 Leerwert + int32 Spanne in fF, Spanne 0 löscht | Read, Write |
+| `0539f38a` | Vollabgleich, uint16 LE, nur 1000 (`E803`) | Write |
+| `0539f38b` | 4 × int32 LE in fF: Leerwert unten, Leerwert oben, Spanne unten, Spanne oben. Beide Spannen 0 löscht | Read, Write |
 
 ## Kalibrierung
 
-Füllstand = (S − S_leer) / Spanne, mit S = LEVEL unten + LEVEL oben. Das setzt voraus, dass beide Abschnitte **gleich empfindlich** sind. Am Kanister war das trotz gleich breitem Kupferband nicht so (1,6 gegen 1,0 pF/cm), der Fehler in der Mitte läge dort bei 1,5–2 cm. TODO: Abschnitte getrennt rechnen, siehe [Kanistertest](../../docs/tankbee/kanistertest.md).
+Jeder LEVEL-Abschnitt wird für sich zwischen seinem Leer- und Vollwert gerechnet (auf 0–100 % begrenzt), der Füllstand ist das Mittel beider Abschnitte. Die Abschnitte müssen **gleich lang** sein (`TANK_LOW_SHARE_PERMILLE`), dürfen aber unterschiedlich empfindlich sein, wie am [Kanister](../../docs/tankbee/kanistertest.md) (1,6 gegen 1,0 pF/cm). 0 % ist die Streifen-Unterkante, 100 % die Oberkante.
 
 1. USB anstecken (Powerbank reicht), mit nRF Connect verbinden.
-2. Tank leer: `01` auf `0539f389`. **Wasser dabei bis zur Streifen-Unterkante stehen lassen**, nicht ganz entleeren: Ohne zusammenhängendes Wasser liegt der Wert tiefer als die Gerade (Kanister: 31 % statt 19 % bei 5 cm, Rechnung).
-3. Tank füllen, bekannten Stand auf `0539f38a` schreiben. Voll = `E803`, halb voll = `F401`. Je voller, desto genauer.
-4. Kontrolle über `0539f38b`.
+2. Leer: Wasser **bis zur Streifen-Unterkante** stehen lassen, nicht ganz entleeren. Ohne zusammenhängendes Wasser liegt der Wert zu tief (Kanister, Messreihe 1). Warten, bis die Werte stehen, dann `01` auf `0539f389`.
+3. Voll: Wasser bis über die Streifen-Oberkante, warten, dann `E803` auf `0539f38a`. Ein Teilstand wird abgelehnt, weil er nichts über den oberen Abschnitt aussagt.
+4. Kontrolle über `0539f38b` und an zwei bis drei bekannten Höhen.
 
-Eine Referenz mit weniger als 200 fF Änderung wird verworfen (Plausibilitätsgrenze, TODO nach den ersten Messungen prüfen). RL wird gesendet und mitgespeichert, aber noch nicht zur Kompensation genutzt.
+Der Vollabgleich wird verworfen, wenn sich einer der Abschnitte um weniger als 200 fF geändert hat (Plausibilitätsgrenze, TODO nach den ersten Messungen prüfen). RL wird gesendet und mitgespeichert, aber noch nicht zur Kompensation genutzt.
+
+Seit 2026-12-26 hat der NVS-Eintrag ein neues Format. Eine ältere Kalibrierung wird beim Start ignoriert, dann neu kalibrieren.
 
 ## Build und Flashen
 
@@ -129,5 +131,5 @@ gcc -Wall -Wextra -Werror -fsanitize=address,undefined -Isrc tests/test_tank.c \
 - [ ] Hand an isoliertem Kupferband an CIN1, CIN2, CIN3: der jeweilige Wert ändert sich
 - [ ] Anlaufzeit FDC_VDD messen → `power-on-delay-ms` in `app.overlay`
 - [ ] Ruhestrom im Normalbetrieb messen
-- [ ] Firmware mit CAPDAC flashen: gleiche Werte wie die Diagnose-Firmware?
+- [ ] Firmware mit CAPDAC: gleiche Werte wie die Diagnose-Firmware? Mit 8er-Schritten nein (2026-12-26), mit 3er-Schritten noch prüfen
 - [ ] Kapazität über die Tankhöhe: bleibt jeder Abschnitt unter ca. 110 pF?

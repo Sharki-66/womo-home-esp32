@@ -441,7 +441,7 @@ Bauteilnamen seit dem Umnummerieren im Schaltplan (2026-12-13), **JP1 und JP2 ha
 
 - Wanddicke an der Klebestelle messen (Nutzer, Punkt 12)
 - Elektrodenmaße (Breite, Abstände, Höhe der Abschnitte, Isolierschicht): am Kupferband festlegen, Platine hängt nicht davon ab
-- Erledigt (2026-12-24): GATT-UUIDs, Kalibrierung (leer + aktueller Stand in Promille) und Füllstandsrechnung (Summe beider LEVEL-Abschnitte, linear), siehe `firmware/tankbee_nrf/README.md`
+- Erledigt (2026-12-24): GATT-UUIDs, Kalibrierung (leer + aktueller Stand in Promille) und Füllstandsrechnung (Summe beider LEVEL-Abschnitte, linear), siehe `firmware/tankbee_nrf/README.md`. Seit 2026-12-26: Abgleich leer/voll, Abschnitte getrennt gerechnet
 - RL-Kompensation: nach den ersten Messungen entscheiden, RL wird gesendet und bei der Kalibrierung mitgespeichert
 - Treiber-Beispiel `samples/fdc1004_beispiel/app.overlay` von RE auf LEVEL oben umstellen (Konfiguration ist dieselbe, nur die Bedeutung von CIN3 ändert sich)
 
@@ -456,7 +456,7 @@ Spätere Alternative zum Kupferband. **Noch nicht entschieden, erst nach dem Kup
 ### Kürzen auf die Tankhöhe
 
 - Gekürzt wird nur am oberen Ende (LEVEL oben, CIN3), RL sitzt unten.
-- Die Firmware rechnet mit der Summe beider LEVEL-Abschnitte. Bei gleicher Streifenbreite bleibt sie linear, nach dem Kürzen neu kalibrieren.
+- Die Firmware rechnet beide LEVEL-Abschnitte getrennt und setzt gleiche Länge voraus. Werden sie durch das Kürzen ungleich lang, den Anteil `TANK_LOW_SHARE_PERMILLE` anpassen. Danach neu kalibrieren.
 - Schnittmarken (z. B. alle 5 cm), an denen das Kupfer nur über schmale Stege weiterläuft (weniger Kurzschlussgefahr durch Grat). Keine V-Nut (schwächt den Streifen). Schnittkante entgraten und versiegeln.
 
 ### Optionen

@@ -16,8 +16,6 @@
 // Messintervall: CONFIG_TANKBEE_MEASURE_INTERVAL_S (Kconfig, 300 s, debug.conf 60 s)
 
 // ── Kalibrierung ─────────────────────────────────────────────────────────────
-#define TANKBEE_CAL_REF_MIN_PERMILLE   100   // Referenzstand mind. 10 %, darunter zu ungenau
-
 #define TANKBEE_SETTINGS_SUBTREE       "tankbee"
 #define TANKBEE_SETTINGS_KEY_CAL       "cal"
 #define TANKBEE_SETTINGS_KEY_TYPE      "type"
@@ -35,8 +33,8 @@
 #define TANKBEE_UUID_BAT_MV            TANKBEE_UUID(3)  // uint16 mV, Read/Notify
 #define TANKBEE_UUID_TYPE              TANKBEE_UUID(4)  // uint8 Tankart, Read/Write
 #define TANKBEE_UUID_CAL_EMPTY         TANKBEE_UUID(5)  // uint8 0x01, Write
-#define TANKBEE_UUID_CAL_REF           TANKBEE_UUID(6)  // uint16 Promille, Write
-#define TANKBEE_UUID_CAL_VALUES        TANKBEE_UUID(7)  // int32 leer + int32 Spanne (fF), Read/Write
+#define TANKBEE_UUID_CAL_FULL          TANKBEE_UUID(6)  // uint16 = 1000 (Promille), Write
+#define TANKBEE_UUID_CAL_VALUES        TANKBEE_UUID(7)  // 4 × int32 fF: leer unten/oben, Spanne unten/oben, Read/Write
 
 #define TANKBEE_BLE_ADV_INTERVAL_MS    1000
 #define TANKBEE_ADV_BURST_COUNT        10

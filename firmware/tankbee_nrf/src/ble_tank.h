@@ -13,15 +13,23 @@
 
 #include "adv_format.h"
 
+/** Kalibrierwerte in der Reihenfolge der GATT-Characteristic, in fF */
+typedef struct {
+	int32_t low_empty_ff;
+	int32_t high_empty_ff;
+	int32_t low_span_ff;
+	int32_t high_span_ff;
+} ble_tank_cal_t;
+
 /**
  * Befehle über GATT. Laufen im BT-Kontext: nur übernehmen und die Mess-Schleife
  * wecken, nicht messen und nicht ins Flash schreiben.
  */
 typedef struct {
 	void (*cal_empty)(void);
-	void (*cal_reference)(uint16_t permille);
-	void (*cal_set)(int32_t empty_ff, int32_t span_ff);   // span_ff = 0 → löschen
-	void (*cal_get)(int32_t *empty_ff, int32_t *span_ff);
+	void (*cal_full)(void);
+	void (*cal_set)(const ble_tank_cal_t *val);   // beide Spannen 0 → löschen
+	void (*cal_get)(ble_tank_cal_t *val);
 	void (*type_set)(uint8_t type);
 	uint8_t (*type_get)(void);
 } ble_tank_ops_t;

@@ -41,10 +41,9 @@ static uint8_t    s_type;
 
 typedef struct {
 	bool     empty;
-	uint16_t ref_permille;   // 0 = kein Auftrag
+	bool     full;
 	bool     set;
-	int32_t  set_empty_ff;
-	int32_t  set_span_ff;
+	ble_tank_cal_t set_val;
 	bool     type;
 	uint8_t  type_value;
 } request_t;
@@ -86,8 +85,9 @@ static void config_load(void)
 	if (err) {
 		LOG_ERR("Settings laden fehlgeschlagen err=%d", err);
 	}
-	LOG_INF("Kalibrierung: %s, leer=%d fF, Spanne=%d fF, Tankart=%u",
-		tank_cal_valid(&s_cal) ? "ok" : "fehlt", s_cal.empty_ff, s_cal.span_ff, s_type);
+	LOG_INF("Kalibrierung: %s, leer unten/oben=%d/%d fF, Spanne unten/oben=%d/%d fF, Tankart=%u",
+		tank_cal_valid(&s_cal) ? "ok" : "fehlt", s_cal.low_empty_ff, s_cal.high_empty_ff,
+		s_cal.low_span_ff, s_cal.high_span_ff, s_type);
 }
 
 // Erst speichern, dann übernehmen: Flag "kalibriert" bedeutet, dass die Werte im NVS stehen
@@ -102,7 +102,8 @@ static bool cal_store(const tank_cal_t *cal)
 	K_SPINLOCK(&s_lock) {
 		s_cal = *cal;
 	}
-	LOG_INF("Kalibrierung gespeichert: leer=%d fF, Spanne=%d fF", cal->empty_ff, cal->span_ff);
+	LOG_INF("Kalibrierung gespeichert: leer unten/oben=%d/%d fF, Spanne unten/oben=%d/%d fF",
+		cal->low_empty_ff, cal->high_empty_ff, cal->low_span_ff, cal->high_span_ff);
 	return true;
 }
 
@@ -116,29 +117,30 @@ static void on_cal_empty(void)
 	k_sem_give(&s_wake);
 }
 
-static void on_cal_reference(uint16_t permille)
+static void on_cal_full(void)
 {
 	K_SPINLOCK(&s_lock) {
-		s_req.ref_permille = permille;
+		s_req.full = true;
 	}
 	k_sem_give(&s_wake);
 }
 
-static void on_cal_set(int32_t empty_ff, int32_t span_ff)
+static void on_cal_set(const ble_tank_cal_t *val)
 {
 	K_SPINLOCK(&s_lock) {
 		s_req.set = true;
-		s_req.set_empty_ff = empty_ff;
-		s_req.set_span_ff = span_ff;
+		s_req.set_val = *val;
 	}
 	k_sem_give(&s_wake);
 }
 
-static void on_cal_get(int32_t *empty_ff, int32_t *span_ff)
+static void on_cal_get(ble_tank_cal_t *val)
 {
 	K_SPINLOCK(&s_lock) {
-		*empty_ff = s_cal.empty_ff;
-		*span_ff = s_cal.span_ff;
+		val->low_empty_ff  = s_cal.low_empty_ff;
+		val->high_empty_ff = s_cal.high_empty_ff;
+		val->low_span_ff   = s_cal.low_span_ff;
+		val->high_span_ff  = s_cal.high_span_ff;
 	}
 }
 
@@ -157,12 +159,12 @@ static uint8_t on_type_get(void)
 }
 
 static const ble_tank_ops_t s_ops = {
-	.cal_empty     = on_cal_empty,
-	.cal_reference = on_cal_reference,
-	.cal_set       = on_cal_set,
-	.cal_get       = on_cal_get,
-	.type_set      = on_type_set,
-	.type_get      = on_type_get,
+	.cal_empty = on_cal_empty,
+	.cal_full  = on_cal_full,
+	.cal_set   = on_cal_set,
+	.cal_get   = on_cal_get,
+	.type_set  = on_type_set,
+	.type_get  = on_type_get,
 };
 
 // ── Befehle ausführen (Mess-Schleife) ────────────────────────────────────────
@@ -184,12 +186,14 @@ static bool apply_direct(const request_t *req)
 		}
 	}
 	if (req->set) {
-		tank_cal_t cal = {0};   // Spanne 0 → alles gelöscht
+		tank_cal_t cal = {0};   // Spannen 0 → alles gelöscht
 
-		if (req->set_span_ff != 0) {
-			cal.empty_ff  = req->set_empty_ff;
-			cal.span_ff   = req->set_span_ff;
-			cal.empty_set = 1;
+		if (req->set_val.low_span_ff != 0) {
+			cal.low_empty_ff  = req->set_val.low_empty_ff;
+			cal.high_empty_ff = req->set_val.high_empty_ff;
+			cal.low_span_ff   = req->set_val.low_span_ff;
+			cal.high_span_ff  = req->set_val.high_span_ff;
+			cal.empty_set     = 1;
 		}
 		done |= cal_store(&cal);
 	}
@@ -200,7 +204,7 @@ static bool apply_measured(const request_t *req, bool usable, const tank_caps_t 
 {
 	bool done = false;
 
-	if (!req->empty && !req->ref_permille) {
+	if (!req->empty && !req->full) {
 		return false;
 	}
 	if (!usable) {
@@ -213,14 +217,13 @@ static bool apply_measured(const request_t *req, bool usable, const tank_caps_t 
 		tank_cal_set_empty(&cal, caps);
 		done |= cal_store(&cal);
 	}
-	if (req->ref_permille) {
+	if (req->full) {
 		tank_cal_t cal = s_cal;
 
-		if (tank_cal_set_reference(&cal, caps, req->ref_permille)) {
+		if (tank_cal_set_full(&cal, caps)) {
 			done |= cal_store(&cal);
 		} else {
-			LOG_ERR("Referenz %u Promille verworfen: Leerabgleich fehlt oder zu wenig Änderung",
-				req->ref_permille);
+			LOG_ERR("Vollabgleich verworfen: Leerabgleich fehlt oder zu wenig Änderung");
 		}
 	}
 	return done;
