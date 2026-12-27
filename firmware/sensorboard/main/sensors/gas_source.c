@@ -41,7 +41,7 @@ static bool bee_to_channel(bee_slot_t slot, float *kg, bool *valid,
     // Unkalibriert ist der Wert kein echtes Gewicht → wie fehlender Wert (nc)
     *valid = s.weight_valid && s.calibrated;
     *kg    = *valid ? s.weight_kg : 0.0f;
-    if (s.timestamp_us > *ts) *ts = s.timestamp_us;
+    *ts = s.timestamp_us;
     return true;
 }
 
@@ -55,10 +55,12 @@ void gas_source_get_snapshot(gas_source_snapshot_t *out)
     if (hx711_app_get_snapshot(&hx) == ESP_OK && (hx.valid_a || hx.valid_b)) {
         out->src = GAS_SRC_HX711;
         out->w   = hx;
+        out->ts_a = out->ts_b = hx.timestamp_us;
     } else {
         // 2. GasBee (BLE)
-        bool a = bee_to_channel(BEE_SLOT_GAS_A, &out->w.kg_a, &out->w.valid_a, &out->w.timestamp_us, &out->bee_a);
-        bool b = bee_to_channel(BEE_SLOT_GAS_B, &out->w.kg_b, &out->w.valid_b, &out->w.timestamp_us, &out->bee_b);
+        bool a = bee_to_channel(BEE_SLOT_GAS_A, &out->w.kg_a, &out->w.valid_a, &out->ts_a, &out->bee_a);
+        bool b = bee_to_channel(BEE_SLOT_GAS_B, &out->w.kg_b, &out->w.valid_b, &out->ts_b, &out->bee_b);
+        out->w.timestamp_us = (out->ts_a > out->ts_b) ? out->ts_a : out->ts_b;
         out->src = (a || b) ? GAS_SRC_GASBEE : GAS_SRC_NONE;
     }
 

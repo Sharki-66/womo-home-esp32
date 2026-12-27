@@ -55,7 +55,7 @@ Ein JSON-Frame pro ESP-NOW-Paket, max. 250 Byte (`WOMO_ESPNOW_MAX_PAYLOAD`). Kan
 | `bat` | 5 s | `b1`, `b2` (Volt), `nc1`, `nc2` |
 | `tank` | 10 s | `t1`, `t2` (%), `nc1`, `nc2`, `t1_l`, `t2_l` (Liter), `t1_rate1h`, `t1_rate2h`, `t1_rest_h`, `t2_rate1h`, `t2_rate2h`, `t2_rest_h` `s1`, `s2` (aktive Quelle `"V"` Votronic / `"B"` TankBee / `"S"` Stufensonde; bei `"S"`: `t1`/`t2` nur 0/25/50/75/100, Rate-Felder 0) |
 | `hx` | 10 s | `src` (`hx`/`ble`/`none`), `a`, `b` (kg, optional), `sum` (optional), `nc`, `ts`; nur bei `src:"ble"` je Flasche `batt_a_mv`/`batt_a_pct`, `chg_a`, `cal_a`, `cfg_a` (nur wenn an USB/Konfigurationsmodus, analog `_b`) |
-| `gas` | 10 s | `src`, `active`, `net`, `rate1h`, `rate2h`, `rest_h`, `net_a`, `net_b`, `cap_kg`, `pct`, `pct_a`, `pct_b` |
+| `gas` | 10 s | `src`, `active` (0 Vorne, 1 Hinten, 2 beide, -1 keine), `sw?` (Flasche gewechselt), `leak?` (Leckverdacht), `net` (Restgas), `rate1h`, `rate2h`, `rest_h`, `net_a`, `net_b`, `cap_kg`, `pct`, `pct_a`, `pct_b` |
 | `bme_in` | 10 s | `chip` (`bme680`/`bme280`/`bme260`/`ruuvi`), `addr`?, `temp_c`, `rh_pct`, `press_hpa`, `ts`; BME680 zusätzlich: `gas_kohm`? (wenn Gas gültig) sowie `iaq`, `iaq_acc` (0–3), `eco2_ppm`, `bvoc_ppm` – erst nach BSEC-Burn-in (fehlen während der Stabilisierung); bei Ruuvi-Fallback zusätzlich `batt_mv`? |
 | `bme_out` | 10 s | `chip`, `addr`?, `temp_c`, `rh_pct`, `press_hpa`, `ts`, `press_trend_state`?, `press_trend_hpa_h`?, `gas_kohm`? (wenn Gas gültig); **kein `iaq`/`eco2`/`bvoc` für den Außensensor**; bei Ruuvi-Fallback zusätzlich `batt_mv`? |
 | `elec` | 1 s | `v_bus` (V), `i_a` (A), `p_w` (W), `v_shunt_mv` (mV), `ts`; `nc=true` wenn INA226 nicht gefunden |
@@ -91,7 +91,9 @@ Tara, Voll-Referenz, Netto, Füllstand und Verbrauchsrate berechnet das Sensorbo
 
 **nc vs. leer (`gas`-Topic `nc_a`/`nc_b`):** GasBee: `nc` nur, wenn keine aktuellen Werte kommen (veraltet, HX711-Fehler-Flag oder **unkalibriert**); gültiger Wert unter `SENSOR_GAS_NO_BOTTLE_THRESHOLD_KG` (1 kg, keine Flasche auf der Waage) = **leer** → `pct_a` 0, Gas-Alarm im Display. HX711 am Kabel: unter Schwelle weiterhin `nc` (abgesteckte Wägezelle sonst nicht erkennbar). Leere Waage wird weder als aktive Flasche gewählt noch als Voll-Referenz übernommen.
 
-**Verbrauch über Ausschalt-Lücken:** Ausschalt-Lücke: `gas_state` speichert Netto A/B mit Uhrzeit (RTC/NTP) und Quelle; beim ersten Messwert nach dem Boot wird der mittlere Verbrauch über die Lücke direkt als `rate1h`/`rate2h` übernommen (gleiche Quelle, Lücke ≤ `SENSOR_GAS_GAP_MAX_S` = 1 Tag, Abnahme ≥ `SENSOR_GAS_ACTIVE_EPS_KG`), sonst Raten auf 0 und neue Basis.
+**Gasentnahme je Flasche (`sensors/gas_usage.c`, seit 2026-12-26):** Die Abnahme jeder Flasche wird aufsummiert, bis `SENSOR_GAS_ACTIVE_EPS_KG` (50 g) fehlen, bestätigt durch zwei Messungen. Daraus folgen Verbrauch je Flasche und `active` (zuletzt benutzte Flasche, im NVS). Gibt die andere Flasche Gas ab, kommt 10 min lang `sw`. Drei Wechsel in 24 h (V, H, V, H) heißen: beide nehmen ab → `leak`, `active` 2 (Umschaltung im Fahrzeug nur von Hand). `leak` endet 6 h nach dem letzten Wechsel oder mit `gas_bottle_replace`. Sprünge ab 1 kg und über 5 kg/h gelten als Flaschentausch. `net`, `pct` und `rest_h` rechnen nur mit dem Gas, `net_a`/`net_b` sind brutto. Kein Ersatz für einen Gaswarner.
+
+**Verbrauch über Ausschalt-Lücken:** Bezugsgewichte, Raten und Wechsel stehen mit Uhrzeit im NVS (`gas_state`/`gas2`, bei Ereignis und alle 30 min). Nach dem Start läuft die Rechnung weiter, wenn die Lücke höchstens `SENSOR_GAS_GAP_MAX_S` (1 Tag) lang ist, sonst mit neuem Bezug.
 
 **TankBee (Füllstand, bis zu 3×: Frisch, Grau, Fäkal):** Format in `firmware/tankbee_nrf/README.md`, Empfang im selben Scanner wie die GasBee (gleicher Takt, gleiche Veraltung). Zuordnung per `cmd:"tankbee_config"` (`fresh_mac`, `grey_mac`, `black_mac`, leer = nicht zugeordnet), Suche per `cmd:"tankbee_scan_request"` (optional `cfg_only`). Der Füllstand gilt nur kalibriert und mit Sensor-Flag. Rang bei Frisch und Grau: Votronic, TankBee, Stufensonde (`tank_read()` in `espnow_modem.c`); fällt die TankBee aus, übernimmt die Stufensonde. Fäkal kommt nur von der TankBee und steht nur im Topic `tankbee`. Die Verbrauchsrate rechnet bei `"B"` nur mit neuen Messungen (alle 5 min). Die Tankart im Advertising wird nicht ausgewertet, es zählt die MAC. Kalibrierung vorerst per nRF Connect.
 
@@ -173,7 +175,7 @@ Die ELF-Datei muss exakt zur laufenden Version passen: per USB geflasht → `bui
 | `bno055` | `calib`, `pr_zero` | Kalibrierungsoffsets, Pressure-Zero |
 | `bme680` | `press_hist` | Luftdruck-Historie (96 Samples / 24h) |
 | `bsec` | `state_in_<addr>_v<n>` | BSEC IAQ State (sensorspezifisch, z.B. `state_in_77_v4`) |
-| `gas_state` | `gas` | Gasverbrauch (Raten, Voll-Referenzen, letzter Wert mit Uhrzeit + Quelle) |
+| `gas_state` | `gas2` | Voll-Referenzen, Bezugsgewichte, Raten, letzte Flaschenwechsel mit Uhrzeit. Alter Schlüssel `gas` wird nur für die Voll-Referenzen gelesen |
 | `tank_state` | `tank1`, `tank2` | Tank-Verbrauchsraten |
 | `wifi_cfg` | `ssid`, `pass` | WLAN-Zugangsdaten (RUTX11) |
 | `ruuvi_cfg` | `indoor_mac`, `outdoor_mac` | MAC-Filter Ruuvi-BLE-Scanner (vom Display konfiguriert) |
@@ -200,6 +202,7 @@ main/
 │   ├── bno055_sensor       IMU + Kalibrierung
 │   ├── hx711_sensor        Wägezellen (Gas, Kabel)
 │   ├── gas_source          Quellenwahl Gasgewicht: HX711 (Vorrang) oder GasBee
+│   ├── gas_usage           Gasentnahme je Flasche, Wechsel und Leckverdacht
 │   └── ina226_sensor       INA226 Strom-/Leistungsmessung Eigenverbrauch
 ├── network/
 │   ├── espnow_modem        JSON-Serialisierung aller Topics, Kommandos, ACK, Steuerlogik

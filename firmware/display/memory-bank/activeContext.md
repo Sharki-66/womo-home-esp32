@@ -6,6 +6,12 @@ Erledigte Themen stehen nicht mehr hier, sondern im Git-Verlauf. Bleibende Entsc
 
 ## Aktuell
 
+### Gasentnahme und Leckverdacht (2026-12-26, ungebaut, ungetestet)
+Vorher galt immer die vordere Flasche als aktiv, Verbrauch hinten ging verloren. Jetzt je Flasche im Sensorboard (`sensors/gas_usage.c`, am PC simuliert), Anzeige V / H / V+H, Warnung bei Wechsel, Alarm bei beiden. Test in `progress.md`.
+
+### Statuszeile: Zähler und Wert (2026-12-26, ungebaut, ungetestet)
+„+N“ steht hinter der Klammer (`sensor_detail_more`), der Grund zeigt den aktuellen Wert statt des Auslösewerts, die Stufe bleibt gelatcht. Test in `progress.md`.
+
 ### TankBee zuordnen (2026-12-25, gebaut, ungetestet)
 Einstellungen > Sensoren: Abschnitt TankBee mit Frisch/Grau/Fäkal, Einrichten per USB, Status und Akku. Quelle am Tank `[B]`. Akkuwarnung als eigene Fehlerquelle. Test in `progress.md`.
 

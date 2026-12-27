@@ -32,11 +32,13 @@
 #include "nvs.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "freertos/semphr.h"
 #include "sensor_config.h"
 #include "hal/deep_sleep.h"
 #include "hal/power_mode.h"
 #include "sensors/bme680_sensor.h"
 #include "sensors/gas_source.h"
+#include "sensors/gas_usage.h"
 #include "sensors/ina226_sensor.h"
 #include "sensors/analog_sensor.h"
 #include "time/time_sync.h"
@@ -212,6 +214,11 @@ static int64_t modem_epoch_ms(void)
 static double round2(double v)
 {
     return nearbyint(v * 100.0) / 100.0;
+}
+
+static double round3(double v)
+{
+    return nearbyint(v * 1000.0) / 1000.0;
 }
 
 static double ts_us_to_epoch_ms(int64_t ts_us)
@@ -447,20 +454,9 @@ static int64_t s_pwr_pulse_us = 0;  /* Zeitpunkt des letzten Relais-Pulses (Grac
 static bool s_power_gpio_inited = false;
 static volatile bool s_shutdown_pending = false;
 
-// Gas-Verbrauchsstate (mit NVS-Persistenz)
-typedef struct {
-    double last_net_a;
-    double last_net_b;
-    int64_t last_ts_us;     // Laufzeit (esp_timer) – nur innerhalb eines Boots gültig
-    double rate1h;
-    double rate2h;
-    float ref_full_a;   // Gewicht bei Flaschenwechsel Kanal A (0 = nicht gesetzt → Fallback auf TARE)
-    float ref_full_b;   // Gewicht bei Flaschenwechsel Kanal B (0 = nicht gesetzt → Fallback auf TARE)
-    int64_t last_epoch_s;   // Uhrzeit (UTC) von last_net_a/b, 0 = unbekannt – für Lücken über Neustarts
-    int32_t last_src;       // gas_src_t von last_net_a/b
-} gas_state_t;
-
-// Altes NVS-Layout (bis 2026-10) – wird beim Laden migriert
+// Gas: Voll-Referenzen und Entnahme je Flasche (mit NVS-Persistenz)
+// Altes NVS-Layout (Schlüssel "gas", bis 1.1.7) – nur noch für die Voll-Referenzen gelesen.
+// Die 48-Byte-Fassung davor beginnt gleich.
 typedef struct {
     double last_net_a;
     double last_net_b;
@@ -471,98 +467,82 @@ typedef struct {
     float ref_full_b;
 } gas_state_v1_t;
 
-static gas_state_t s_gas_state = {0};
-static bool s_gas_gap_pending = false;  // erster Messwert nach Boot → Lücke seit NVS-Stand auswerten
-static int s_gas_active_override = SENSOR_GAS_ACTIVE_DEFAULT; // -1 = auto
-static bool s_ref_pending_a = false;  // nächste HX711-Messung als Voll-Referenz A speichern
-static bool s_ref_pending_b = false;  // nächste HX711-Messung als Voll-Referenz B speichern
+typedef struct {
+    float           ref_full[2];   // Gewicht bei Flaschenwechsel (0 = nicht gesetzt → Fallback auf TARE)
+    int32_t         src;           // gas_src_t der gespeicherten Gewichte
+    int32_t         reserved;
+    gas_usage_nvs_t usage;
+} gas_state_v2_t;
 
-#define GAS_NVS_NAMESPACE "gas_state"
-#define GAS_NVS_KEY       "gas"
+static SemaphoreHandle_t s_gas_mutex = NULL;      // schützt alles Folgende (TX-Task, HTTP, Kommandos)
+static StaticSemaphore_t s_gas_mutex_buf;
+static gas_usage_t s_gas_usage;
+static float   s_gas_ref_full[2] = {0};
+static int32_t s_gas_ref_src = GAS_SRC_NONE;      // Quelle der Bezugsgewichte
+static int64_t s_gas_ref_req_us[2] = {0, 0};      // Flasche gewechselt: erste Messung danach = Voll-Referenz
+static int64_t s_gas_saved_us = 0;
+
+#define GAS_NVS_NAMESPACE  "gas_state"
+#define GAS_NVS_KEY_OLD    "gas"
+#define GAS_NVS_KEY        "gas2"
+
+// Uhrzeit (UTC, s); 0 wenn die Systemzeit (RTC/NTP) nicht gültig ist
+static double gas_epoch_now(void)
+{
+    time_sync_status_t st;
+    if (time_sync_get_status(&st) != ESP_OK || !st.system_time_valid) return 0.0;
+    return ts_us_to_epoch_ms(esp_timer_get_time()) / 1000.0;
+}
 
 static void gas_state_load_from_nvs(void)
 {
+    gas_usage_init(&s_gas_usage);
     nvs_handle_t handle;
     if (nvs_open(GAS_NVS_NAMESPACE, NVS_READONLY, &handle) != ESP_OK) return;
-    size_t size = 0;
-    if (nvs_get_blob(handle, GAS_NVS_KEY, NULL, &size) == ESP_OK) {
-        if (size == sizeof(gas_state_t)) {
-            nvs_get_blob(handle, GAS_NVS_KEY, &s_gas_state, &size);
-        } else if (size == sizeof(gas_state_v1_t)) {
-            // Altes Layout ohne Uhrzeit: Raten + Voll-Referenzen übernehmen
-            gas_state_v1_t v1 = {0};
-            if (nvs_get_blob(handle, GAS_NVS_KEY, &v1, &size) == ESP_OK) {
-                s_gas_state = (gas_state_t){
-                    .last_net_a = v1.last_net_a, .last_net_b = v1.last_net_b,
-                    .rate1h = v1.rate1h, .rate2h = v1.rate2h,
-                    .ref_full_a = v1.ref_full_a, .ref_full_b = v1.ref_full_b,
-                };
-                ESP_LOGI(TAG, "Gas-State aus altem NVS-Layout migriert");
-            }
+
+    gas_state_v2_t v2;
+    size_t size = sizeof(v2);
+    if (nvs_get_blob(handle, GAS_NVS_KEY, &v2, &size) == ESP_OK && size == sizeof(v2)) {
+        s_gas_ref_full[0] = v2.ref_full[0];
+        s_gas_ref_full[1] = v2.ref_full[1];
+        s_gas_ref_src     = v2.src;
+        gas_usage_import(&s_gas_usage, esp_timer_get_time() / 1e6, gas_epoch_now(), &v2.usage);
+    } else {
+        uint8_t old[96];
+        size = sizeof(old);
+        if (nvs_get_blob(handle, GAS_NVS_KEY_OLD, old, &size) == ESP_OK && size >= sizeof(gas_state_v1_t)) {
+            gas_state_v1_t v1;
+            memcpy(&v1, old, sizeof(v1));
+            s_gas_ref_full[0] = v1.ref_full_a;
+            s_gas_ref_full[1] = v1.ref_full_b;
+            ESP_LOGI(TAG, "Voll-Referenzen aus altem NVS-Layout übernommen");
         }
     }
     nvs_close(handle);
-    // Laufzeit-Zeitstempel stammt aus dem vorigen Boot → unbrauchbar
-    s_gas_state.last_ts_us = 0;
-    s_gas_gap_pending = true;
 }
 
 static void gas_state_save_to_nvs(void)
 {
+    s_gas_saved_us = esp_timer_get_time();
+    gas_state_v2_t v2 = { .ref_full = { s_gas_ref_full[0], s_gas_ref_full[1] }, .src = s_gas_ref_src };
+    gas_usage_export(&s_gas_usage, s_gas_saved_us / 1e6, gas_epoch_now(), &v2.usage);
+
     nvs_handle_t handle;
     if (nvs_open(GAS_NVS_NAMESPACE, NVS_READWRITE, &handle) != ESP_OK) return;
-    nvs_set_blob(handle, GAS_NVS_KEY, &s_gas_state, sizeof(gas_state_t));
+    nvs_set_blob(handle, GAS_NVS_KEY, &v2, sizeof(v2));
     nvs_commit(handle);
     nvs_close(handle);
 }
 
-// Laufzeit-Zeitstempel → Uhrzeit (UTC, s); 0 wenn die Systemzeit (RTC/NTP) nicht gültig ist
-static int64_t gas_ts_to_epoch_s(int64_t ts_us)
+// Zugriff auf den Gasstand; lädt ihn beim ersten Mal, damit kein Kommando einen leeren Stand speichert
+static void gas_lock(void)
 {
-    time_sync_status_t st;
-    if (ts_us <= 0 || time_sync_get_status(&st) != ESP_OK || !st.system_time_valid) return 0;
-    return (int64_t)(ts_us_to_epoch_ms(ts_us) / 1000.0);
-}
-
-// Erster Messwert nach dem Boot: mittleren Verbrauch über die Ausschalt-Lücke bilden.
-// Setzt in jedem Fall die neue Basis und speichert den State.
-static void gas_bridge_gap(gas_src_t src, int active, double net_a, double net_b,
-                           int64_t ts_us, int64_t epoch_s)
-{
-    const int64_t dt = epoch_s - s_gas_state.last_epoch_s;
-    const double d_a = net_a - s_gas_state.last_net_a;
-    const double d_b = net_b - s_gas_state.last_net_b;
-    const double d_active = (active == 0) ? d_a : (active == 1) ? d_b : (d_a + d_b);
-
-    const char *why = NULL;
-    if (s_gas_state.last_epoch_s <= 0)              why = "kein gespeicherter Zeitstempel";
-    else if (epoch_s <= 0)                          why = "Uhrzeit ungültig";
-    else if (s_gas_state.last_src != (int32_t)src)  why = "andere Gas-Quelle";
-    else if (dt < 0)                                why = "Uhrzeit inkonsistent";
-    else if (dt < SENSOR_GAS_RATE_MIN_DT_SEC)       why = NULL;  // kurzer Neustart: Raten behalten
-    else if (dt > SENSOR_GAS_GAP_MAX_S)             why = "Lücke zu lang";
-    else if (d_active > -SENSOR_GAS_ACTIVE_EPS_KG)  why = "kein Verbrauch / Gewicht gestiegen";
-
-    if (why) {
-        ESP_LOGI(TAG, "Gas-Lücke nicht überbrückt (%s, dt=%lld s): Raten zurückgesetzt",
-                 why, (long long)dt);
-        s_gas_state.rate1h = 0.0;
-        s_gas_state.rate2h = 0.0;
-    } else if (dt >= SENSOR_GAS_RATE_MIN_DT_SEC) {
-        // Mittelwert über Stunden → direkt als Rate übernehmen, nicht per EMA verdünnen
-        double rate = (-d_active) / (double)dt * 3600.0;
-        s_gas_state.rate1h = rate;
-        s_gas_state.rate2h = rate;
-        ESP_LOGI(TAG, "Gas-Lücke %.1f h überbrückt: %.2f kg → %.3f kg/h",
-                 (double)dt / 3600.0, -d_active, rate);
+    static bool s_loaded = false;
+    xSemaphoreTake(s_gas_mutex, portMAX_DELAY);
+    if (!s_loaded) {
+        gas_state_load_from_nvs();
+        s_loaded = true;
     }
-
-    s_gas_state.last_net_a   = net_a;
-    s_gas_state.last_net_b   = net_b;
-    s_gas_state.last_ts_us   = ts_us;
-    s_gas_state.last_epoch_s = epoch_s;
-    s_gas_state.last_src     = (int32_t)src;
-    gas_state_save_to_nvs();
 }
 
 // Tank-Verbrauchsstate (mit NVS-Persistenz)
@@ -1083,174 +1063,164 @@ static void modem_publish_hx(void)
     cJSON_Delete(root);
 }
 
-static void modem_publish_gas(void)
-{
-    static bool s_gas_nvs_loaded = false;
-    if (!s_gas_nvs_loaded) {
-        gas_state_load_from_nvs();
-        s_gas_nvs_loaded = true;
-    }
+// Ausgewerteter Gasstand für gas-Topic und Web-Dashboard
+typedef struct {
+    gas_src_t src;
+    int    active;        // 0 = Vorne, 1 = Hinten, 2 = beide (Leckverdacht), -1 = keine Flasche
+    bool   switched;      // andere Flasche als bisher gibt Gas ab (SENSOR_GAS_SWITCH_HOLD_S)
+    bool   leak;          // beide Flaschen nehmen nebeneinander ab
+    bool   nc[2];
+    bool   empty[2];
+    double kg[2];         // Bruttogewicht
+    double pct[2];
+    double net;           // Restgas der aktiven Flasche(n) in kg
+    double net_pct;
+    double rate1h, rate2h;
+    double rest_h;
+} gas_view_t;
 
+static void gas_compute(gas_view_t *v)
+{
+    memset(v, 0, sizeof(*v));
+    if (!s_sensors_ready) {   // Web-Abruf während des Starts: Waagen und Zuordnung noch nicht geladen
+        v->active = -1;
+        v->nc[0] = v->nc[1] = true;
+        return;
+    }
     gas_source_snapshot_t gs;
     gas_source_get_snapshot(&gs);
-    const hx711_snapshot_t hx = gs.w;
+    v->src = gs.src;
 
-    // Quellenwechsel HX711 <-> GasBee: Rate-Basis neu aufsetzen, sonst entsteht
-    // aus dem Sprung zwischen zwei Waagen ein falscher Verbrauch. Voll-Referenzen bleiben.
-    static gas_src_t s_rate_src = GAS_SRC_NONE;
-    if (gs.src != GAS_SRC_NONE) {
-        if (s_rate_src != GAS_SRC_NONE && s_rate_src != gs.src) {
-            ESP_LOGI(TAG, "Gas-Quelle gewechselt (%s → %s): Rate-Basis zurückgesetzt",
-                     gas_source_name(s_rate_src), gas_source_name(gs.src));
-            s_gas_state.last_ts_us = 0;
+    gas_lock();
+
+    const bool    valid[2] = { gs.w.valid_a, gs.w.valid_b };
+    const double  kg[2]    = { gs.w.kg_a, gs.w.kg_b };
+    const int64_t ts[2]    = { gs.ts_a, gs.ts_b };
+    const double  now      = esp_timer_get_time() / 1e6;
+    const bool    bee      = (gs.src == GAS_SRC_GASBEE);
+    bool dirty = false;
+
+    // Andere Waage (HX711 <-> GasBee): der Sprung zwischen zwei Waagen ist kein Verbrauch
+    if (gs.src != GAS_SRC_NONE && s_gas_ref_src != (int32_t)gs.src) {
+        if (s_gas_ref_src != GAS_SRC_NONE) {
+            ESP_LOGI(TAG, "Gas-Quelle gewechselt (%s → %s): Bezugsgewichte zurückgesetzt",
+                     gas_source_name((gas_src_t)s_gas_ref_src), gas_source_name(gs.src));
         }
-        s_rate_src = gs.src;
+        gas_usage_reset_bottle(&s_gas_usage, 0);
+        gas_usage_reset_bottle(&s_gas_usage, 1);
+        s_gas_ref_src = (int32_t)gs.src;
     }
-
-    const double fill_kg = SENSOR_GAS_FILL_KG;
-    const double tare_kg = SENSOR_GAS_TARE_KG;  // Fallback wenn keine Voll-Referenz gesetzt
-    const double no_bottle_thr = SENSOR_GAS_NO_BOTTLE_THRESHOLD_KG;
-
-    double net_a = hx.valid_a ? hx.kg_a : 0.0;
-    double net_b = hx.valid_b ? hx.kg_b : 0.0;
-
-    // Unter Schwellwert = keine Flasche auf der Waage. GasBee: gültiger Wert → „leer“ (0 %),
-    // nc nur ohne Werte. HX711: fehlende Wägezelle nicht erkennbar → unter Schwelle = nc.
-    const bool bee = (gs.src == GAS_SRC_GASBEE);
-    bool empty_a = hx.valid_a && net_a < no_bottle_thr;
-    bool empty_b = hx.valid_b && net_b < no_bottle_thr;
-    // Kalibrier-Sitzung: Flasche als nc melden (leere Waage/Referenzgewicht ≠ Gasstand)
-    const bool cal_a = gas_cal_active(0);
-    const bool cal_b = gas_cal_active(1);
-    bool nc_a = !hx.valid_a || (!bee && empty_a) || cal_a;
-    bool nc_b = !hx.valid_b || (!bee && empty_b) || cal_b;
-
-    // Voll-Referenz erfassen (erste Messung nach Flaschenwechsel)
-    bool nvs_dirty = false;
-    if (s_ref_pending_a && !nc_a && !empty_a) {
-        s_gas_state.ref_full_a = (float)net_a;
-        s_ref_pending_a = false;
-        nvs_dirty = true;
-        ESP_LOGI(TAG, "Voll-Referenz A gesetzt: %.2f kg", net_a);
+    // Andere GasBee zugeordnet: ebenso, nur für diese Flasche
+    static uint8_t s_mac[2][6];
+    static bool    s_mac_known = false;
+    for (int i = 0; i < 2; i++) {
+        uint8_t mac[6] = {0};
+        if (!bee_ble_scanner_get_filter(i == 0 ? BEE_SLOT_GAS_A : BEE_SLOT_GAS_B, mac)) memset(mac, 0, sizeof(mac));
+        if (s_mac_known && bee && memcmp(mac, s_mac[i], sizeof(mac)) != 0) gas_usage_reset_bottle(&s_gas_usage, i);
+        memcpy(s_mac[i], mac, sizeof(mac));
     }
-    if (s_ref_pending_b && !nc_b && !empty_b) {
-        s_gas_state.ref_full_b = (float)net_b;
-        s_ref_pending_b = false;
-        nvs_dirty = true;
-        ESP_LOGI(TAG, "Voll-Referenz B gesetzt: %.2f kg", net_b);
-    }
-    if (nvs_dirty) gas_state_save_to_nvs();
+    s_mac_known = true;
 
-    int active = (s_gas_active_override >= 0) ? s_gas_active_override : SENSOR_GAS_ACTIVE_DEFAULT;
-    if (active < 0) {
-        if (!nc_a && !empty_a) active = 0;
-        else if (!nc_b && !empty_b) active = 1;
-    }
+    gas_usage_in_t in[2];
+    for (int i = 0; i < 2; i++) {
+        v->kg[i] = valid[i] ? kg[i] : 0.0;
+        // Unter Schwellwert = keine Flasche auf der Waage. GasBee: gültiger Wert → „leer“ (0 %),
+        // nc nur ohne Werte. HX711: fehlende Wägezelle nicht erkennbar → unter Schwelle = nc.
+        v->empty[i] = valid[i] && v->kg[i] < SENSOR_GAS_NO_BOTTLE_THRESHOLD_KG;
+        // Kalibrier-Sitzung: Flasche als nc melden (leere Waage/Referenzgewicht ≠ Gasstand)
+        const bool cal = gas_cal_active(i);
+        v->nc[i] = !valid[i] || (!bee && v->empty[i]) || cal;
+        if (cal || v->empty[i]) gas_usage_reset_bottle(&s_gas_usage, i);
 
-    double net = (active == 0) ? net_a : (active == 1) ? net_b : 0.0;
+        in[i] = (gas_usage_in_t){ .ok = !v->nc[i] && !v->empty[i], .kg = v->kg[i], .t = ts[i] / 1e6 };
 
-    // Füllstandsberechnung: referenzbasiert wenn Voll-Referenz gesetzt, sonst Fallback auf Tara
-    double pct = 0.0, pct_a = 0.0, pct_b = 0.0;
-    if (fill_kg > 0.0) {
-        double leer_a = (s_gas_state.ref_full_a > 0.0f) ? s_gas_state.ref_full_a - fill_kg : tare_kg;
-        double leer_b = (s_gas_state.ref_full_b > 0.0f) ? s_gas_state.ref_full_b - fill_kg : tare_kg;
-        pct_a = nc_a ? 0.0 : ((net_a - leer_a) / fill_kg) * 100.0;
-        pct_b = nc_b ? 0.0 : ((net_b - leer_b) / fill_kg) * 100.0;
-        if (active == 0) pct = pct_a;
-        else if (active == 1) pct = pct_b;
-    }
-    if (pct_a < 0.0) pct_a = 0.0; else if (pct_a > 100.0) pct_a = 100.0;
-    if (pct_b < 0.0) pct_b = 0.0; else if (pct_b > 100.0) pct_b = 100.0;
-    if (pct < 0.0) pct = 0.0; else if (pct > 100.0) pct = 100.0;
-
-    // Verbrauchsraten berechnen (EMA-geglättet)
-    const int64_t epoch_s = gas_ts_to_epoch_s(hx.timestamp_us);
-    if (s_gas_gap_pending && gs.src != GAS_SRC_NONE && hx.timestamp_us > 0) {
-        s_gas_gap_pending = false;
-        gas_bridge_gap(gs.src, active, net_a, net_b, hx.timestamp_us, epoch_s);
-    }
-    double rate1h = s_gas_state.rate1h;
-    double rate2h = s_gas_state.rate2h;
-    if (cal_a || cal_b) {
-        // Gewichtssprünge der Kalibrierung sind kein Verbrauch → nach Ende neue Basis
-        s_gas_state.last_ts_us = 0;
-    } else if (s_gas_state.last_ts_us != 0 && hx.timestamp_us > s_gas_state.last_ts_us) {
-        double dt_s = (double)(hx.timestamp_us - s_gas_state.last_ts_us) / 1e6;
-        if (dt_s >= SENSOR_GAS_RATE_MIN_DT_SEC) {
-            double d_a = net_a - s_gas_state.last_net_a;
-            double d_b = net_b - s_gas_state.last_net_b;
-            double d_active = (active == 0) ? d_a : (active == 1) ? d_b : (d_a + d_b);
-            double eps = SENSOR_GAS_ACTIVE_EPS_KG;
-
-            if (s_gas_active_override < 0) {
-                if ((d_a < -eps) && !(d_b < -eps)) active = 0;
-                else if ((d_b < -eps) && !(d_a < -eps)) active = 1;
-            }
-
-            if (d_active <= -eps) {
-                // Nur echte Verbräuche über der Schwelle glätten
-                double rate_kg_per_h = (-d_active) / dt_s * 3600.0;
-                rate1h = rate1h * (1.0 - SENSOR_GAS_RATE_ALPHA_1H) + rate_kg_per_h * SENSOR_GAS_RATE_ALPHA_1H;
-                rate2h = rate2h * (1.0 - SENSOR_GAS_RATE_ALPHA_2H) + rate_kg_per_h * SENSOR_GAS_RATE_ALPHA_2H;
+        // Flasche gewechselt: nur eine Messung nach dem Kommando zählt. Eine ältere (GasBee
+        // misst alle 5 min) gehört noch zur alten Flasche.
+        if (s_gas_ref_req_us[i] != 0) {
+            if (in[i].ok && ts[i] > s_gas_ref_req_us[i]) {
+                s_gas_ref_full[i]   = (float)v->kg[i];
+                s_gas_ref_req_us[i] = 0;
+                dirty = true;
+                ESP_LOGI(TAG, "Voll-Referenz %c gesetzt: %.2f kg", 'A' + i, v->kg[i]);
             } else {
-                // Bei Rauschen/Zuordnung oder Füllung langsam gegen 0 ausblenden
-                rate1h *= (1.0 - SENSOR_GAS_RATE_ALPHA_1H);
-                rate2h *= (1.0 - SENSOR_GAS_RATE_ALPHA_2H);
+                in[i].ok = false;
             }
-
-            if (rate1h < 0.0) rate1h = 0.0;
-            if (rate2h < 0.0) rate2h = 0.0;
-
-            s_gas_state.last_net_a  = net_a;
-            s_gas_state.last_net_b  = net_b;
-            s_gas_state.last_ts_us  = hx.timestamp_us;
-            s_gas_state.last_epoch_s = epoch_s;
-            s_gas_state.last_src    = (int32_t)gs.src;
-            s_gas_state.rate1h      = rate1h;
-            s_gas_state.rate2h      = rate2h;
-            gas_state_save_to_nvs();
         }
-    } else if (s_gas_state.last_ts_us == 0 && hx.timestamp_us > 0) {
-        s_gas_state.last_net_a = net_a;
-        s_gas_state.last_net_b = net_b;
-        s_gas_state.last_ts_us = hx.timestamp_us;
-        s_gas_state.last_epoch_s = epoch_s;
-        s_gas_state.last_src   = (int32_t)gs.src;
-        rate1h = 0.0;
-        rate2h = 0.0;
     }
 
-    double rest_h = 0.0;
-    double rate_for_rest = (rate2h > 0.0) ? rate2h : rate1h;
-    if (rate_for_rest > 0.0001) {
-        if (active == 0) rest_h = net_a / rate_for_rest;
-        else if (active == 1) rest_h = net_b / rate_for_rest;
-        else rest_h = (net_a + net_b) / rate_for_rest;
+    const int    last_before = s_gas_usage.last;
+    const bool   leak_before = s_gas_usage.leak;
+    dirty |= gas_usage_update(&s_gas_usage, in, now);
+    if (last_before >= 0 && s_gas_usage.last != last_before) {
+        ESP_LOGW(TAG, "Gas: jetzt gibt Flasche %c Gas ab (vorher %c)", 'A' + s_gas_usage.last, 'A' + last_before);
     }
+    if (s_gas_usage.leak != leak_before) {
+        if (s_gas_usage.leak) ESP_LOGE(TAG, "GASLECK-VERDACHT: beide Flaschen nehmen ab");
+        else                  ESP_LOGI(TAG, "Gasleck-Verdacht beendet");
+    }
+    if (dirty || esp_timer_get_time() - s_gas_saved_us > SENSOR_GAS_SAVE_INTERVAL_S * 1000000LL) {
+        gas_state_save_to_nvs();
+    }
+
+    v->switched = gas_usage_switched(&s_gas_usage, now);
+    v->leak     = s_gas_usage.leak;
+    gas_usage_rates(&s_gas_usage, now, &v->rate1h, &v->rate2h);
+
+    // Angezeigte Flasche: zuletzt benutzte; fehlt sie oder ist noch keine bekannt, die vorhandene
+    const bool there[2] = { !v->nc[0] && !v->empty[0], !v->nc[1] && !v->empty[1] };
+    v->active = s_gas_usage.last;
+    if (v->active < 0 || !there[v->active]) v->active = there[0] ? 0 : there[1] ? 1 : -1;
+    if (v->leak) v->active = 2;
+
+    // Restgas und Füllstand: referenzbasiert wenn Voll-Referenz gesetzt, sonst Fallback auf Tara
+    const double fill = SENSOR_GAS_FILL_KG;
+    int n = 0;
+    for (int i = 0; i < 2; i++) {
+        const double leer = (s_gas_ref_full[i] > 0.0f) ? s_gas_ref_full[i] - fill : SENSOR_GAS_TARE_KG;
+        const double gas  = there[i] ? fmax(0.0, v->kg[i] - leer) : 0.0;
+        v->pct[i] = fmin(100.0, gas / fill * 100.0);
+        if (v->active == i || v->active == 2) {
+            v->net += gas;
+            n++;
+        }
+    }
+    if (n > 0) v->net_pct = fmin(100.0, v->net / (fill * n) * 100.0);
+    const double rate = (v->rate2h > 0.0) ? v->rate2h : v->rate1h;
+    if (rate > 0.001) v->rest_h = v->net / rate;
+    xSemaphoreGive(s_gas_mutex);
+}
+
+static void modem_publish_gas(void)
+{
+    gas_view_t v;
+    gas_compute(&v);
 
     cJSON *root = cJSON_CreateObject();
     if (!root) return;
     cJSON_AddStringToObject(root, "type", "gas");
-    cJSON_AddStringToObject(root, "src", gas_source_name(gs.src));
-    cJSON_AddNumberToObject(root, "active", active);
-    cJSON_AddNumberToObject(root, "net", round2(net));
-    cJSON_AddNumberToObject(root, "rate1h", round2(rate1h));
-    cJSON_AddNumberToObject(root, "rate2h", round2(rate2h));
-    cJSON_AddNumberToObject(root, "rest_h", round2(rest_h));
-    cJSON_AddNumberToObject(root, "net_a", round2(net_a));
-    cJSON_AddNumberToObject(root, "net_b", round2(net_b));
-    cJSON_AddNumberToObject(root, "cap_kg", round2(fill_kg));
-    cJSON_AddNumberToObject(root, "pct", round2(pct));
-    cJSON_AddNumberToObject(root, "pct_a", round2(pct_a));
-    cJSON_AddNumberToObject(root, "pct_b", round2(pct_b));
-    if (nc_a) cJSON_AddBoolToObject(root, "nc_a", true);
-    if (nc_b) cJSON_AddBoolToObject(root, "nc_b", true);
+    cJSON_AddStringToObject(root, "src", gas_source_name(v.src));
+    cJSON_AddNumberToObject(root, "active", v.active);
+    // Vor den übrigen Werten: Warnung/Leckverdacht nur, wenn aktiv (Frame max. 250 Byte)
+    if (v.switched) cJSON_AddBoolToObject(root, "sw", true);
+    if (v.leak)     cJSON_AddBoolToObject(root, "leak", true);
+    cJSON_AddNumberToObject(root, "net", round2(v.net));
+    cJSON_AddNumberToObject(root, "rate1h", round3(v.rate1h));
+    cJSON_AddNumberToObject(root, "rate2h", round3(v.rate2h));
+    cJSON_AddNumberToObject(root, "rest_h", nearbyint(v.rest_h * 10.0) / 10.0);
+    cJSON_AddNumberToObject(root, "net_a", round2(v.kg[0]));
+    cJSON_AddNumberToObject(root, "net_b", round2(v.kg[1]));
+    cJSON_AddNumberToObject(root, "cap_kg", round2(SENSOR_GAS_FILL_KG));
+    cJSON_AddNumberToObject(root, "pct", nearbyint(v.net_pct * 10.0) / 10.0);
+    cJSON_AddNumberToObject(root, "pct_a", nearbyint(v.pct[0] * 10.0) / 10.0);
+    cJSON_AddNumberToObject(root, "pct_b", nearbyint(v.pct[1] * 10.0) / 10.0);
+    if (v.nc[0]) cJSON_AddBoolToObject(root, "nc_a", true);
+    if (v.nc[1]) cJSON_AddBoolToObject(root, "nc_b", true);
 
-    ESP_LOGI(TAG, "GAS[%s]: active=%d, %.2f kg (%.0f%%), A=%.2f kg%s, B=%.2f kg%s, rate=%.3f/%.3f kg/h, rest=%.1f h",
-             gas_source_name(gs.src), active, net, pct,
-             net_a, nc_a ? " (nc)" : empty_a ? " (leer)" : "",
-             net_b, nc_b ? " (nc)" : empty_b ? " (leer)" : "",
-             rate1h, rate2h, rest_h);
+    ESP_LOGI(TAG, "GAS[%s]: active=%d%s, Rest %.2f kg (%.0f%%), A=%.3f kg%s, B=%.3f kg%s, rate=%.3f/%.3f kg/h, rest=%.1f h",
+             gas_source_name(v.src), v.active, v.leak ? " LECK?" : v.switched ? " (Wechsel)" : "", v.net, v.net_pct,
+             v.kg[0], v.nc[0] ? " (nc)" : v.empty[0] ? " (leer)" : "",
+             v.kg[1], v.nc[1] ? " (nc)" : v.empty[1] ? " (leer)" : "",
+             v.rate1h, v.rate2h, v.rest_h);
 
     modem_send_frame("gas", root, false);
     cJSON_Delete(root);
@@ -1696,7 +1666,7 @@ static bool modem_execute_command(const cJSON *root, const char *cmd_str, esp_er
             bool start = (strcmp(cmd_str, "gasbee_cal_start") == 0);
             s_gas_cal_until_us[slot] = start
                 ? esp_timer_get_time() + (int64_t)SENSOR_GASBEE_CAL_SESSION_MAX_S * 1000000LL : 0;
-            s_gas_state.last_ts_us = 0;   // Rate-Basis neu aufsetzen
+            // Bezugsgewicht verwirft gas_compute(), solange die Sitzung läuft
             ESP_LOGI(TAG, "GasBee-Kalibrierung Flasche %c: %s", 'A' + slot, start ? "Start" : "Ende");
         } else {
             cmd_err = ESP_ERR_INVALID_ARG;
@@ -1722,31 +1692,34 @@ static bool modem_execute_command(const cJSON *root, const char *cmd_str, esp_er
         }
     } else if (strcmp(cmd_str, "tare_a") == 0 || strcmp(cmd_str, "tare_b") == 0) {
         ESP_LOGI(TAG, "Tare command: %s", cmd_str);
-        s_gas_state = (gas_state_t){0};
+        gas_lock();
+        gas_usage_init(&s_gas_usage);
+        s_gas_ref_full[0] = s_gas_ref_full[1] = 0.0f;
         gas_state_save_to_nvs();
+        xSemaphoreGive(s_gas_mutex);
     } else if (strcmp(cmd_str, "gas_bottle_replace") == 0) {
         const cJSON *slot    = cJSON_GetObjectItem(root, "slot");
         const cJSON *channel = cJSON_GetObjectItem(root, "channel");
         const char *chan = (cJSON_IsString(channel) && channel->valuestring) ? channel->valuestring : "";
         int slot_idx = cJSON_IsNumber(slot) ? (int)slot->valuedouble : -1;
 
-        int override = -1;
-        if (slot_idx == 0 || (chan && (chan[0] == 'a' || chan[0] == 'A'))) {
-            override = 0;
-        } else if (slot_idx == 1 || (chan && (chan[0] == 'b' || chan[0] == 'B'))) {
-            override = 1;
-        }
+        // Nur die getauschte Flasche zurücksetzen (ohne Angabe beide). Welche Flasche benutzt
+        // wird, ergibt sich weiter aus dem Gewicht – getauscht wird meist die leere Reserve.
+        bool rep_a = (slot_idx == 0 || chan[0] == 'a' || chan[0] == 'A');
+        bool rep_b = !rep_a && (slot_idx == 1 || chan[0] == 'b' || chan[0] == 'B');
+        if (!rep_a && !rep_b) rep_a = rep_b = true;
 
-        s_gas_active_override = override;
-        // Alte Referenzen beibehalten bis neue Messung vorliegt, EMA zurücksetzen
-        gas_state_t reset = {.ref_full_a = s_gas_state.ref_full_a, .ref_full_b = s_gas_state.ref_full_b};
-        s_gas_state = reset;
+        gas_lock();
+        const int64_t req_us = esp_timer_get_time();
+        for (int i = 0; i < 2; i++) {
+            if (!(i == 0 ? rep_a : rep_b)) continue;
+            gas_usage_reset_bottle(&s_gas_usage, i);
+            s_gas_ref_req_us[i] = req_us;   // alte Referenz gilt, bis eine neue Messung vorliegt
+        }
+        gas_usage_clear_changes(&s_gas_usage);
         gas_state_save_to_nvs();
-        // Nächste gültige HX711-Messung als Voll-Referenz für den jeweiligen Kanal speichern
-        if (override == 0 || override < 0) s_ref_pending_a = true;
-        if (override == 1 || override < 0) s_ref_pending_b = true;
-        ESP_LOGI(TAG, "Gas bottle replace: slot=%d channel=%s -> active_override=%d, ref pending: A=%d B=%d",
-                 slot_idx, chan, override, s_ref_pending_a, s_ref_pending_b);
+        xSemaphoreGive(s_gas_mutex);
+        ESP_LOGI(TAG, "Gasflasche gewechselt: slot=%d channel=%s -> A=%d B=%d", slot_idx, chan, rep_a, rep_b);
     } else if (strcmp(cmd_str, "pwr_12v_on") == 0) {
         s_pwr_on_state = true;
         cmd_err = modem_set_12v_power(true);
@@ -2009,6 +1982,8 @@ esp_err_t espnow_modem_init(void)
         return ESP_OK;
     }
 
+    s_gas_mutex = xSemaphoreCreateMutexStatic(&s_gas_mutex_buf);
+
     esp_err_t err = espnow_transport_init();
     if (err != ESP_OK) {
         return err;
@@ -2187,54 +2162,23 @@ esp_err_t espnow_modem_get_snapshot(char **json_out)
         if (hx.valid_a) cJSON_AddNumberToObject(jh, "a", round2(hx.kg_a));
         if (hx.valid_b) cJSON_AddNumberToObject(jh, "b", round2(hx.kg_b));
 
-        const double fill_kg = SENSOR_GAS_FILL_KG;
-        const double tare_kg = SENSOR_GAS_TARE_KG;
-        const double no_bottle_thr = SENSOR_GAS_NO_BOTTLE_THRESHOLD_KG;
-        double net_a = hx.valid_a ? hx.kg_a : 0.0;
-        double net_b = hx.valid_b ? hx.kg_b : 0.0;
-        // Gleiche Regel wie im gas-Topic: GasBee unter Schwelle = leer, nicht nc
-        const bool bee = (gs.src == GAS_SRC_GASBEE);
-        bool empty_a = hx.valid_a && net_a < no_bottle_thr;
-        bool empty_b = hx.valid_b && net_b < no_bottle_thr;
-        bool nc_a = !hx.valid_a || (!bee && empty_a) || gas_cal_active(0);
-        bool nc_b = !hx.valid_b || (!bee && empty_b) || gas_cal_active(1);
-
+        gas_view_t v;
+        gas_compute(&v);
         cJSON *jg = cJSON_AddObjectToObject(root, "gas");
-        cJSON_AddBoolToObject(jg, "nc",   nc_a && nc_b);
-        cJSON_AddBoolToObject(jg, "nc_a", nc_a);
-        cJSON_AddBoolToObject(jg, "nc_b", nc_b);
-        if (!(nc_a && nc_b)) {
-            int active = (s_gas_active_override >= 0)
-                         ? s_gas_active_override : SENSOR_GAS_ACTIVE_DEFAULT;
-            if (active < 0) {
-                if (!nc_a && !empty_a) active = 0;
-                else if (!nc_b && !empty_b) active = 1;
-            }
-            double net = (active == 0) ? net_a : (active == 1) ? net_b : 0.0;
-            double pct = 0.0, pct_a = 0.0, pct_b = 0.0;
-            if (fill_kg > 0.0) {
-                double leer_a = (s_gas_state.ref_full_a > 0.0f) ? s_gas_state.ref_full_a - fill_kg : tare_kg;
-                double leer_b = (s_gas_state.ref_full_b > 0.0f) ? s_gas_state.ref_full_b - fill_kg : tare_kg;
-                pct_a = nc_a ? 0.0 : ((net_a - leer_a) / fill_kg) * 100.0;
-                pct_b = nc_b ? 0.0 : ((net_b - leer_b) / fill_kg) * 100.0;
-                pct   = (active == 0) ? pct_a : (active == 1) ? pct_b : 0.0;
-            }
-            if (pct_a < 0.0) { pct_a = 0.0; } else if (pct_a > 100.0) { pct_a = 100.0; }
-            if (pct_b < 0.0) { pct_b = 0.0; } else if (pct_b > 100.0) { pct_b = 100.0; }
-            if (pct   < 0.0) { pct   = 0.0; } else if (pct   > 100.0) { pct   = 100.0; }
-            double leer_active = (active == 0)
-                ? ((s_gas_state.ref_full_a > 0.0f) ? s_gas_state.ref_full_a - fill_kg : tare_kg)
-                : ((s_gas_state.ref_full_b > 0.0f) ? s_gas_state.ref_full_b - fill_kg : tare_kg);
-            double rest_h = (s_gas_state.rate2h > 0.05 && net > leer_active)
-                            ? (net - leer_active) / s_gas_state.rate2h : 0.0;
-            cJSON_AddNumberToObject(jg, "active", active);
-            cJSON_AddNumberToObject(jg, "net",    round2(net));
-            cJSON_AddNumberToObject(jg, "pct",    round2(pct));
-            cJSON_AddNumberToObject(jg, "pct_a",  round2(pct_a));
-            cJSON_AddNumberToObject(jg, "pct_b",  round2(pct_b));
-            cJSON_AddNumberToObject(jg, "rate1h", round2(s_gas_state.rate1h));
-            cJSON_AddNumberToObject(jg, "rate2h", round2(s_gas_state.rate2h));
-            cJSON_AddNumberToObject(jg, "rest_h", round2(rest_h));
+        cJSON_AddBoolToObject(jg, "nc",   v.nc[0] && v.nc[1]);
+        cJSON_AddBoolToObject(jg, "nc_a", v.nc[0]);
+        cJSON_AddBoolToObject(jg, "nc_b", v.nc[1]);
+        cJSON_AddBoolToObject(jg, "sw",   v.switched);
+        cJSON_AddBoolToObject(jg, "leak", v.leak);
+        if (!(v.nc[0] && v.nc[1])) {
+            cJSON_AddNumberToObject(jg, "active", v.active);
+            cJSON_AddNumberToObject(jg, "net",    round2(v.net));
+            cJSON_AddNumberToObject(jg, "pct",    round2(v.net_pct));
+            cJSON_AddNumberToObject(jg, "pct_a",  round2(v.pct[0]));
+            cJSON_AddNumberToObject(jg, "pct_b",  round2(v.pct[1]));
+            cJSON_AddNumberToObject(jg, "rate1h", round3(v.rate1h));
+            cJSON_AddNumberToObject(jg, "rate2h", round3(v.rate2h));
+            cJSON_AddNumberToObject(jg, "rest_h", round2(v.rest_h));
         }
     }
 

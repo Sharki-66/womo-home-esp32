@@ -1585,6 +1585,8 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
             cJSON *nc_a  = cJSON_GetObjectItem(root, "nc_a");
             cJSON *nc_b  = cJSON_GetObjectItem(root, "nc_b");
             if (cJSON_IsNumber(active)) s_latest_data.gas.active_idx = (int8_t)active->valueint;
+            s_latest_data.gas.switched = cJSON_IsTrue(cJSON_GetObjectItem(root, "sw"));
+            s_latest_data.gas.leak     = cJSON_IsTrue(cJSON_GetObjectItem(root, "leak"));
             s_latest_data.gas.nc_a = cJSON_IsTrue(nc_a);
             s_latest_data.gas.nc_b = cJSON_IsTrue(nc_b);
             if (cJSON_IsNumber(net))    s_latest_data.gas.net_kg = (float)net->valuedouble;

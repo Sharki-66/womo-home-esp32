@@ -24,7 +24,7 @@
 - **Uhrzeit**: Label mit fester Breite (breiteste Ziffer "dd:dd:dd"), linksbündig → HH:MM springt nicht mehr im Sekundentakt (2026-12-05, auf Hardware geprüft)
 
 ### Error-Stack
-- 11 Fehlerquellen (Gas, Frisch, Grau, Batterie, Sensorboard-Link, IAQ, Tarif, Daten, GasBee-Akku, Druck, TankBee-Akku) mit Latching, Debounce (ok_streak 6 = 3 s) und Acknowledge
+- 12 Fehlerquellen (Gasentnahme/Leck, Gas, Frisch, Grau, Batterie, Sensorboard-Link, IAQ, Tarif, Daten, GasBee-Akku, Druck, TankBee-Akku) mit Latching, Debounce (ok_streak 6 = 3 s) und Acknowledge
 - Buzzer-Triggerung bei neuen unacknowledged Alarmen
 - Widget-Farben folgen `.current` (Echtzeit, unabhängig von Latch/Ack)
 
@@ -202,6 +202,15 @@
   - Verworfen am 2026-10-26: ESP-NOW-Empfangsfenster bzw. WLAN-Eingriffe am Display (Datenverlust, laut Sensorboard-Messung nur ≈ 0,1 W durch WLAN-Trennung, Funk empfängt für ESP-NOW dauernd). WLAN wird nicht angefasst.
 - **ESP-NOW Wiederholungsschutz:** Ob CCMP bei ESP-NOW aufgezeichnete Frames abweist, ist nicht dokumentiert. Option: Sensorboard nimmt Kommandos nur mit steigender `seq` an (Display-`seq` müsste dafür einen Neustart überdauern). Noch nicht entschieden.
 
+- **Gasentnahme / Leckverdacht testen (2026-12-26, beide Boards zusammen flashen, erst mit Gewichten):**
+  - Zwischen den Schritten je mindestens zwei Messungen abwarten (GasBee 5 min), je Schritt 60 bis 500 g wegnehmen (ab 1 kg gilt es als Flaschentausch)
+  - Vorne zweimal → „Gas (V)“, keine Meldung; dann Hinten → „Gas: jetzt Hinten?“
+  - Weiter Vorne, dann Hinten → „GASLECK? V+H“ mit Ton, auch wenn schon ein anderer Alarm ansteht
+  - „Flasche gewechselt?“ → Leckverdacht endet, benutzte Flasche bleibt
+  - Neustart Sensorboard: benutzte Flasche und Voll-Referenzen bleiben
+  - Ruhende Flaschen über Nacht: Schwankung im Log `GAS[…]`, danach `SENSOR_GAS_ACTIVE_EPS_KG` festlegen
+- **Statuszeile testen (2026-12-26):** Anzahl weiterer Meldungen hinter der Klammer („Fehler (Wasser 19%) +3“), Wert läuft mit, Stufe bleibt bis zum Quittieren
+- **Frischwasser 0 % bei tatsächlich 19 % klären:** Zeitpunkt im Meldungsprotokoll; direkt nach dem Start → Verdacht Votronic kurz < 50 mV, Sensorboard fällt auf die offene Stufensonde zurück (Log `Tank Frisch: Quelle S -> V`)
 - **TankBee testen (2026-12-25, beide Boards zusammen flashen):**
   - Einrichten je Tank mit TankBee an USB, Umhängen auf anderen Tank, Entfernen
   - Kalibrierte TankBee ohne Votronic → `[B]`, mit Votronic → `[V]`; TankBee aus → nach ca. 10 min `[S]`

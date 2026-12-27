@@ -54,6 +54,8 @@ typedef struct {
 typedef struct {
     gas_src_t        src;
     hx711_snapshot_t w;      // Gewichte A/B (valid_a/b, kg_a/b, timestamp_us); raw_* nur bei HX711
+    int64_t          ts_a;   // Messzeitpunkt je Flasche (µs) – GasBees senden unabhängig voneinander
+    int64_t          ts_b;
     gas_bee_info_t   bee_a;
     gas_bee_info_t   bee_b;
 } gas_source_snapshot_t;

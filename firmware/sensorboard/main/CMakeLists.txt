@@ -19,6 +19,7 @@ idf_component_register(
         "network/bee_ble_scanner.c"
         "network/gasbee_gatt_cal.c"
         "sensors/gas_source.c"
+        "sensors/gas_usage.c"
         "network/ruuvi_ble_scanner.c"
         "network/ota_update.c"
     INCLUDE_DIRS

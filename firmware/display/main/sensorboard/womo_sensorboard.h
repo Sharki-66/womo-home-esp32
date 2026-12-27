@@ -58,13 +58,15 @@ typedef struct {
         bool valid;
         bool nc_a;           // true: keine Flasche auf Kanal A (Gewicht < Schwellwert)
         bool nc_b;           // true: keine Flasche auf Kanal B (Gewicht < Schwellwert)
-        int8_t active_idx;   // 0=A/Vorne, 1=B/Hinten
-        float net_kg;        // Netto der aktiven Flasche
+        int8_t active_idx;   // 0=A/Vorne, 1=B/Hinten, 2=beide (Leckverdacht), -1=keine
+        bool switched;       // Feld "sw": andere Flasche als bisher gibt Gas ab (nach Wechsel 10 min)
+        bool leak;           // Feld "leak": beide Flaschen nehmen ab → Verdacht auf Gasleck
+        float net_kg;        // Restgas der aktiven Flasche(n), ohne Flaschengewicht
         float rate_kgph_1h;  // Verbrauch kg/h (1h-Glättung)
         float rate_kgph_2h;  // Verbrauch kg/h (2h-Glättung)
         float rest_hours;    // Restlaufzeit in Stunden
-        float net_a_kg;      // Netto Flasche A
-        float net_b_kg;      // Netto Flasche B
+        float net_a_kg;      // Gewicht Flasche A brutto
+        float net_b_kg;      // Gewicht Flasche B brutto
         float cap_kg;        // Nennfüllmenge je Flasche (z. B. 11.0)
         float pct;           // Füllstand aktive Flasche (0-100%, swap-bereinigt)
         float pct_a;         // Füllstand Flasche A

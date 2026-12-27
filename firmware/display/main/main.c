@@ -271,7 +271,9 @@ static womo_status_level_t system_status_sensor_level = WOMO_STATUS_OK;
 #define SENSOR_ERR_OK_DEBOUNCE  6   // 6 Ticks × 500 ms = 3 s stabile Erholung nötig
 
 typedef enum {
-    SENSOR_ERR_SRC_GAS = 0,
+    SENSOR_ERR_SRC_GASUSE = 0, // Entnahme: andere Flasche (Warnung) / beide = Gasleck? (Alarm).
+                               // Muss vorn stehen: bei gleicher Stufe zeigt die Statuszeile die erste Quelle
+    SENSOR_ERR_SRC_GAS,
     SENSOR_ERR_SRC_FRESH,
     SENSOR_ERR_SRC_GREY,
     SENSOR_ERR_SRC_BAT,
@@ -286,6 +288,7 @@ typedef enum {
 } sensor_err_src_t;
 
 static const womo_string_id_t sensor_err_src_str[SENSOR_ERR_SRC_MAX] = {
+    STR_ERR_SRC_GASUSE,
     STR_ERR_SRC_GAS, STR_ERR_SRC_FRESH, STR_ERR_SRC_GREY, STR_ERR_SRC_BAT, STR_ERR_SRC_LINK,
     STR_ERR_SRC_IAQ, STR_ERR_SRC_TARIFF, STR_ERR_SRC_DATA, STR_ERR_SRC_GASBEE, STR_ERR_SRC_PRESS,
     STR_ERR_SRC_TANKBEE
@@ -298,7 +301,8 @@ static char sensor_err_gasbee_text[24] = "";
 
 // Grund des aktuellen Alarms je Quelle (z. B. "Gas Vorne 8%", "Tank: keine Daten"),
 // sensor_err_reason_tick wird pro Tick neu gefüllt, sensor_err_reason hält den Grund
-// des gelatchten Alarms bis zur Erholung (siehe Latch-Schleife).
+// für die Statuszeile: aktueller Wert, solange die Meldung ansteht, danach der letzte
+// bis zur Quittierung (siehe Latch-Schleife).
 static char sensor_err_reason_tick[SENSOR_ERR_SRC_MAX][24];
 static char sensor_err_reason[SENSOR_ERR_SRC_MAX][24];
 
@@ -340,7 +344,8 @@ static womo_status_level_t s_gas_status[2] = {WOMO_STATUS_OK, WOMO_STATUS_OK};
 static uint8_t s_gas_fill[2] = {0, 0};
 static womo_status_level_t s_tank_status[2] = {WOMO_STATUS_OK, WOMO_STATUS_OK};
 static int sensor_err_display_idx = -1;
-static char sensor_detail_text[40] = "";  // Name (max. 23, Tarif-Texte) + "+N"
+static char sensor_detail_text[40] = "";  // Grund bzw. Name der angezeigten Meldung (max. 23)
+static int sensor_detail_more = 0;        // Anzahl weiterer offener Meldungen, steht als "+N" hinter der Klammer
 static portMUX_TYPE system_status_spinlock = portMUX_INITIALIZER_UNLOCKED;
 
 // Sensorboard-Daten-Callback
@@ -1187,12 +1192,17 @@ static void system_status_apply(bool force_label_update)
 
     if (resolved_source == SYSTEM_STATUS_SOURCE_SENSOR && sensor_detail_text[0] != '\0') {
         char buf[96];
+        char more[16] = "";
+        if (sensor_detail_more > 0) {
+            snprintf(more, sizeof(more), " +%d", sensor_detail_more);
+        }
         snprintf(buf,
                  sizeof(buf),
-                 "%s %s (%s)",
+                 "%s %s (%s)%s",
                  womo_locale_get_string(STR_STATUS),
                  womo_locale_get_string(status_level_to_locale_id(resolved)),
-                 sensor_detail_text);
+                 sensor_detail_text,
+                 more);
         status_label_apply_text(buf);
     } else if (detail_valid) {
         if (force_label_update || level_changed || detail_changed) {
@@ -2252,7 +2262,8 @@ static void ui_update_timer_cb(lv_timer_t *timer)
             }
 
             char buf[96];
-            const char *flasche = active_a ? "V" : (active_b ? "H" : "--");
+            const char *flasche = (snapshot.gas.active_idx == 2) ? "V+H" :
+                                  active_a ? "V" : (active_b ? "H" : "--");
             if (!isfinite(net)) net = NAN;
             if (!isfinite(rate)) rate = NAN;
             if (!isfinite(rest)) rest = NAN;
@@ -2260,7 +2271,7 @@ static void ui_update_timer_cb(lv_timer_t *timer)
             // Refresh nur bei Änderungen, um LVGL-Last klein zu halten
             bool changed = (snapshot.gas.active_idx != last_active_idx) ||
                            (!isnan(net) && (!isfinite(last_net_kg) || fabsf(net - last_net_kg) > 0.05f)) ||
-                           (!isnan(rate) && (!isfinite(last_rate) || fabsf(rate - last_rate) > 0.01f)) ||
+                           (!isnan(rate) && (!isfinite(last_rate) || fabsf(rate - last_rate) > 0.001f)) ||
                            (!isnan(rest) && (!isfinite(last_rest) || fabsf(rest - last_rest) > 0.05f));
 
             if (changed) {
@@ -2299,6 +2310,30 @@ gas_done:
                      (unsigned)s_gas_fill[i]);
             sensor_err_raise(SENSOR_ERR_SRC_GAS, s_gas_status[i], reason);
         }
+    }
+
+    // Gasentnahme: umgeschaltet wird von Hand. Gibt die andere Flasche Gas ab → Warnung
+    // (selbst umgeschaltet?), nehmen beide ab → Verdacht auf Gasleck. Auswertung im Sensorboard.
+    bool gas_leak_new = false;
+    if (snapshot.gas.valid) {
+        static int8_t s_switch_idx = -1;       // gemeldete Flasche, -1 = keine Meldung
+        static bool s_leak_prev = false;
+        if (snapshot.gas.leak) {
+            sensor_err_raise(SENSOR_ERR_SRC_GASUSE, WOMO_STATUS_ERROR,
+                             womo_locale_get_string(STR_ERR_REASON_GAS_LEAK));
+        } else if (snapshot.gas.switched && (snapshot.gas.active_idx == 0 || snapshot.gas.active_idx == 1)) {
+            char reason[24];
+            snprintf(reason, sizeof(reason), womo_locale_get_string(STR_ERR_REASON_GAS_SWITCH),
+                     womo_locale_get_string(snapshot.gas.active_idx == 0 ? STR_GAS_FRONT : STR_GAS_REAR));
+            sensor_err_raise(SENSOR_ERR_SRC_GASUSE, WOMO_STATUS_WARNING, reason);
+            // Erneuter Wechsel meldet trotz Quittierung wieder
+            if (s_switch_idx >= 0 && s_switch_idx != snapshot.gas.active_idx) {
+                sensor_err_states[SENSOR_ERR_SRC_GASUSE].acked = WOMO_STATUS_OK;
+            }
+        }
+        s_switch_idx = snapshot.gas.switched ? snapshot.gas.active_idx : -1;
+        gas_leak_new = snapshot.gas.leak && !s_leak_prev;
+        s_leak_prev  = snapshot.gas.leak;
     }
 
     // Tank summary (Frischwasser: Verbrauch L/h, Restlaufzeit)
@@ -2725,9 +2760,12 @@ gas_done:
             if (sensor_err_states[_si].current > sensor_err_states[_si].latched) {
                 sensor_err_states[_si].latched = sensor_err_states[_si].current;
             }
-            // Grund des gelatchten Levels für die Statuszeile merken
-            if (sensor_err_states[_si].current >= sensor_err_states[_si].latched &&
-                sensor_err_reason_tick[_si][0]) {
+            // Aktuellen Grund für die Statuszeile merken, auch wenn die Stufe inzwischen unter
+            // der gelatchten liegt (sonst bliebe z. B. "Wasser 0%" bei 19 % stehen)
+            // Ausnahme Gasleck: der Text darf nicht durch einen späteren Flaschenwechsel verschwinden.
+            if (sensor_err_reason_tick[_si][0] &&
+                (_si != SENSOR_ERR_SRC_GASUSE ||
+                 sensor_err_states[_si].current >= sensor_err_states[_si].latched)) {
                 memcpy(sensor_err_reason[_si], sensor_err_reason_tick[_si], sizeof(sensor_err_reason[_si]));
             }
         } else {
@@ -2768,17 +2806,13 @@ gas_done:
 
     if (stack_pending > 0) {
         sensor_err_display_idx = stack_show_idx;
-        if (stack_pending > 1) {
-            snprintf(sensor_detail_text, sizeof(sensor_detail_text), "%s+%d",
-                     sensor_err_src_label(stack_show_idx), stack_pending - 1);
-        } else {
-            snprintf(sensor_detail_text, sizeof(sensor_detail_text), "%s",
-                     sensor_err_src_label(stack_show_idx));
-        }
+        snprintf(sensor_detail_text, sizeof(sensor_detail_text), "%s", sensor_err_src_label(stack_show_idx));
+        sensor_detail_more = stack_pending - 1;
         system_status_apply_sensor_level(stack_max);
     } else {
         sensor_err_display_idx = -1;
         sensor_detail_text[0] = '\0';
+        sensor_detail_more = 0;
         if (system_status_sensor_level != WOMO_STATUS_OK) {
             system_status_apply_sensor_level(WOMO_STATUS_OK);
         }
@@ -2787,7 +2821,8 @@ gas_done:
     // Buzzer: steigende Flanke → lokaler Ton (direkt, kein Sensorboard-Kommando)
     {
         static womo_status_level_t s_prev_stack_max = WOMO_STATUS_OK;
-        if (stack_max > s_prev_stack_max) {
+        // Gasleck immer melden, auch wenn schon ein anderer Alarm unquittiert ansteht
+        if (stack_max > s_prev_stack_max || gas_leak_new) {
             if (stack_max >= WOMO_STATUS_ERROR) {
                 display_buzzer_alarm();
             } else {
@@ -4286,17 +4321,13 @@ static void status_label_event_cb(lv_event_t *event)
 
     if (pending_count > 0) {
         sensor_err_display_idx = next_idx;
-        if (pending_count > 1) {
-            snprintf(sensor_detail_text, sizeof(sensor_detail_text), "%s+%d",
-                     sensor_err_src_label(next_idx), pending_count - 1);
-        } else {
-            snprintf(sensor_detail_text, sizeof(sensor_detail_text), "%s",
-                     sensor_err_src_label(next_idx));
-        }
+        snprintf(sensor_detail_text, sizeof(sensor_detail_text), "%s", sensor_err_src_label(next_idx));
+        sensor_detail_more = pending_count - 1;
         system_status_apply_sensor_level(stack_max);
     } else {
         sensor_err_display_idx = -1;
         sensor_detail_text[0] = '\0';
+        sensor_detail_more = 0;
         system_status_apply_sensor_level(WOMO_STATUS_OK);
     }
 

@@ -228,6 +228,9 @@ typedef enum {
     STR_ERR_REASON_NO_DATA,
     STR_ERR_REASON_PCT,
     STR_ERR_REASON_GAS_PCT,
+    STR_ERR_SRC_GASUSE,
+    STR_ERR_REASON_GAS_SWITCH,
+    STR_ERR_REASON_GAS_LEAK,
     // GasBee-Akku (Fehler-Stapel, Tab Sensoren, Einrichten-Assistent)
     STR_GASBEE_SRC_BATT_LOW,
     STR_GASBEE_SRC_COLD_CHARGE,

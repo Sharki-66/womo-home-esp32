@@ -6,6 +6,9 @@ Erledigte Themen stehen im Git-Verlauf. Feste Abläufe und Entscheidungen: `syst
 
 ## Aktuell
 
+### Gasentnahme je Flasche, Leckverdacht (2026-12-26, ungebaut, ungetestet)
+`sensors/gas_usage.c` ersetzt die alte Rate/`active`-Logik in `espnow_modem.c`. Topic `gas` neu mit `sw`/`leak`, `net` ist jetzt Restgas. Testliste: `firmware/display/memory-bank/progress.md`.
+
 ### PCF8523: Bits BSF/BLF falsch (2026-12-23, behoben, ungetestet)
 `rtc_pcf8523.c` las BSF auf Bit 4 (unbenutzt) und BLF auf Bit 3 (= BSF), laut NXP-Datenblatt Rev. 7, Tabelle 9 BSF = Bit 3, BLF = Bit 2. Jetzt richtig; BSF wird beim Start gemerkt (`s_bsf_at_boot`) und dann gelöscht, BLF ist nur lesbar und wird nicht mehr „quittiert“. Schwelle BLF typ. 2,5 V (nicht ~1,2 V). Test: `firmware/display/memory-bank/progress.md`.
 
