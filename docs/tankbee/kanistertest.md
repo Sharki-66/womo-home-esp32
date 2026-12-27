@@ -3,7 +3,7 @@ tags: [tankbee, test]
 ---
 # TankBee – Kupferband-Test am Kanister
 
-Stand: 2026-12-26. Aufbau 1 ist fertig gemessen, dabei fiel ein Firmware-Fehler beim CAPDAC-Wechsel auf (Messreihe 3). Als Nächstes wird Aufbau 2 geklebt. Messreihe 1 ohne Schirme und Handtest mit Schirm gemessen, Messreihe 2 (Füllkurve mit Schirm) gemessen. **Messverfahren: einzeln gegen GND mit CAPDAC** statt Out-of-Phase, Begründung unter Auswertung. Grundlagen: [Recherche](recherche.md) Abschnitte b und f, Aufbau am späteren Tank: [tankbee_elektroden.svg](img/tankbee_elektroden.svg).
+Stand: 2026-12-27, **Kalibrierung zurückgestellt**, weil das System ins Wohnmobil umgezogen ist. Aufbau 1 ist fertig gemessen, dabei fiel ein Firmware-Fehler beim CAPDAC-Wechsel auf (Messreihe 3). Aufbau 2 ist geklebt und hat nur den Leerabgleich ([Stand und Fortsetzung](#aufbau-2-stand-und-fortsetzung)). Messreihe 1 ohne Schirme und Handtest mit Schirm gemessen, Messreihe 2 (Füllkurve mit Schirm) gemessen. **Messverfahren: einzeln gegen GND mit CAPDAC** statt Out-of-Phase, Begründung unter Auswertung. Grundlagen: [Recherche](recherche.md) Abschnitte b und f, Aufbau am späteren Tank: [tankbee_elektroden.svg](img/tankbee_elektroden.svg).
 
 **Ziel:** Hub pro cm, Linearität und Störfestigkeit bestimmen, daraus die Streifenbreite für den echten Tank festlegen.
 
@@ -33,14 +33,14 @@ Vektorfassung: [kanistertest_aufbau.svg](img/kanistertest_aufbau.svg).
 
 Höhen ab Kanisterboden. Die Messreihen 1 bis 3 und der Handtest gehören zu Aufbau 1.
 
-| | Aufbau 1 (nachgemessen 2026-12-26) | Aufbau 2 (geplant) |
+| | Aufbau 1 (nachgemessen 2026-12-26) | Aufbau 2 (geklebt 2026-12-26) |
 |---|---|---|
-| Streifen gesamt | 2,5–25,5 cm | 1,0–27,7 cm (267 mm) |
-| LEVEL unten | geplant 118 mm | 1,00–14,15 cm (131,5 mm) |
-| Spalt | geplant 4 mm | 14,15–14,55 cm (4 mm) |
-| LEVEL oben | geplant 118 mm | 14,55–27,70 cm (131,5 mm) |
+| Streifen gesamt | 2,5–25,5 cm | **1,5–28,4 cm gemessen**, geplant 1,0–27,7 cm (267 mm) |
+| LEVEL unten | geplant 118 mm | geplant 131,5 mm |
+| Spalt | geplant 4 mm | Mitte bei 15 cm gemessen, geplant 4 mm |
+| LEVEL oben | geplant 118 mm | geplant 131,5 mm |
 
-Beide LEVEL-Hälften müssen gleich lang sein, so rechnet die Firmware. Streifen am Stück aufkleben, von beiden Enden 131,5 mm anzeichnen und die 4 mm dazwischen herausnehmen. TODO: Unter- und Oberkante nach dem Kleben messen, sie sind 0 % und 100 %.
+Beide LEVEL-Hälften müssen gleich lang sein, so rechnet die Firmware. Streifen am Stück aufkleben, von beiden Enden 131,5 mm anzeichnen und die 4 mm dazwischen herausnehmen. Bei Aufbau 2 sind 1,5 cm = 0 % und 28,4 cm = 100 %. Die Mitte des Spalts liegt bei 15 cm, beide Hälften sind also gleich lang.
 
 ### Lage 1, direkt auf dem Kanister
 
@@ -168,6 +168,30 @@ Nicht verwendet: Ablesung „6,5 cm“ bei 13 450 g. Nach dem Gewicht waren es c
 
 Nach dem Gewicht (Vergleich mit Messreihe 2) waren es bei „17,7 cm“ eher ca. 17,0 cm.
 
+### Aufbau 2: Stand und Fortsetzung
+
+Leerabgleich am 2026-12-27 um 00:06 Uhr bei 1,5 cm, Firmware mit 3er-Schritten, [Protokoll](messungen/2026-12-26/README.md).
+
+| Zeitpunkt | LEVEL unten (fF) | LEVEL oben (fF) | Stufen |
+|---|---|---|---|
+| 26.12., 22:05, kurz nach dem Absenken | 10 317 | 7 545 | 0 / 0 |
+| 26.12., 23:27 | 7 712 | 7 417 | 0 / 0 |
+| 27.12., 00:06, **Leerabgleich** | 7 626 | 7 499 | 3 / 6 |
+| 27.12., 09:58 | 7 539 | 7 499 | 3 / 6 |
+
+- Über Nacht sank LEVEL unten um 87 fF (unter 1 mm), LEVEL oben blieb gleich, kein Stufenwechsel. Der Wasserfilm brauchte nach dem Absenken rund 2 h, bis der Wert ruhig war.
+- **Der TankBee ist nicht gültig kalibriert:** Gespeichert sind der neue Leerwert und die alten Spannen von Aufbau 1 (11 529 / 16 283 fF). Er meldet trotzdem „kalibriert“ und einen falschen Füllstand. Bis zum Vollabgleich nicht verwenden oder die Kalibrierung löschen (16 Nullbytes auf `0539f38b`, nur am USB).
+- **Votronic-Sensor:** Er steckte bei Aufbau 1 im Kanister und war an 12 V angeschlossen, sein Einfluss ist nicht gemessen. Im Fahrzeug sitzt entweder TankBee oder Votronic im Tank, deshalb beim Kalibrieren weglassen.
+- **Schaudt-Stufensonde:** Sie bleibt im Fahrzeug immer als Backup im Tank. Ihre blanken Elektroden verbinden das Wasser mit der Bordmasse. Der Einfluss auf den TankBee ist nicht gemessen.
+
+Fortsetzung:
+
+1. Wasser auf die Streifen-Unterkante (1,5 cm), mindestens 2 h warten, Leerabgleich wiederholen, falls J3 abgezogen oder der Kanister bewegt wurde.
+2. Schaudt-Sonde oder blanke Elektrode im Wasser testen, ohne und mit Verbindung zu Masse.
+3. Ohne J3 abzuziehen auf mindestens 29 cm füllen (Oberkante 28,4 cm), Stufenwechsel im Log auf Sprünge prüfen, Vollabgleich.
+4. Langsam ablassen, Kontrollpunkte bei ca. 22, 15 (soll 50 %) und 8 cm, je ca. 30 min warten. Gewicht mit der GasBee mitschreiben.
+5. Kurz im Akkubetrieb messen: Weicht der Wert vom USB-Betrieb ab?
+
 ### Handtest (Kanister voll, 29,4 cm ab Boden, Wasser über den Streifen)
 
 Mittel aus je 3–4 Messungen. Änderung in mm mit 1,16 pF/cm aus Messreihe 1 (**Rechnung**). In Messreihe 2 lag die Steigung je nach Streifen bei 1,0–1,6 pF/cm, die Größenordnung bleibt.
@@ -214,7 +238,7 @@ Vergleich mit falsch angeschlossenem Schirm (SHLD1 an GND, SHLD2 offen): CIN1 40
 - **Nachgerechnet mit +2,27 pF für Stufe 8 (Rechnung):** 19,8 / 17,1 / 14,4 / 10,6 / 5,5 cm statt abgelesen 19,65 / 17,7 (nach Gewicht 17,0) / 14,0 / 10,0 / 4,6 cm. Es bleiben also 0,1 bis 0,9 cm zu viel, vermutlich durch den Wasserfilm.
 - **Wasserfilm:** Nach schnellem Ablassen (29 auf 19,7 cm in ca. 10 s) zeigte der Sensor anfangs 3 cm zu viel, nach ca. 10 min war der größte Teil weg. Bei 2,5 cm sank LEVEL unten über etwa 3 h noch um 1,5 pF.
 - **Keine Ursachen:** Schiefstand (Höhe auf beiden Seiten gleich) und eine nahe Masseleitung (Weglegen änderte nur ca. 0,1 pF).
-- **Korrektur 2026-12-26:** Die Firmware schaltet jetzt in 3er-Schritten (gebaut, noch nicht geflasht). TODO: Sprünge an Aufbau 2 prüfen, danach neu kalibrieren.
+- **Korrektur 2026-12-26:** Die Firmware schaltet jetzt in 3er-Schritten (geflasht am 2026-12-26). TODO: Sprünge an Aufbau 2 beim Füllen prüfen, danach neu kalibrieren.
 
 ### Handtest und Messverfahren
 

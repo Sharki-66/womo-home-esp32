@@ -2,7 +2,7 @@
 
 Misst den Füllstand des Frischwassertanks von außen durch die Kunststoffwand (TI FDC1004, Kupferband-Elektroden) und sendet ihn per BLE-Advertising. MCU ist ein Seeed XIAO nRF52840, Betriebsart und Stromsparen entsprechen der [GasBee](../gasbee_nrf/README.md).
 
-**Stand 2026-12-24:** gebaut mit NCS v3.4.1 ohne Warnungen, Rechnung und Funkformat am PC getestet. Erster Start auf der Platine Rev 0.1 am 2026-12-25: Lastschalter, I²C und FDC1004 funktionieren. Ohne Elektroden ca. 1,90 / 2,07 / 2,57 pF (CIN1/2/3), Streuung ±3–4 fF (damals noch Out-of-Phase). Seit 2026-12-25 misst die Firmware einzeln gegen GND mit CAPDAC, **seit 2026-12-26 läuft dieser Stand auf der Platine, aber noch mit 8er-Schritten beim CAPDAC (Fehler, siehe Hardware). Die Korrektur auf 3er-Schritte ist gebaut, noch nicht geflasht.** Das Verfahren selbst lief mit der Diagnose-Firmware am [Kanister](../../docs/tankbee/kanistertest.md). Empfang am Sensorboard und Zuordnung am Display (Einstellungen > Sensoren) sind gebaut (2026-12-25), Test offen. Es zählt die Zuordnung am Display, nicht die Tankart.
+**Stand 2026-12-24:** gebaut mit NCS v3.4.1 ohne Warnungen, Rechnung und Funkformat am PC getestet. Erster Start auf der Platine Rev 0.1 am 2026-12-25: Lastschalter, I²C und FDC1004 funktionieren. Ohne Elektroden ca. 1,90 / 2,07 / 2,57 pF (CIN1/2/3), Streuung ±3–4 fF (damals noch Out-of-Phase). Seit 2026-12-25 misst die Firmware einzeln gegen GND mit CAPDAC, **seit 2026-12-26 läuft dieser Stand auf der Platine, seit dem Abend mit 3er-Schritten beim CAPDAC (siehe Hardware).** Die Kalibrierung ist seit 2026-12-27 zurückgestellt, der gemeldete Füllstand ist bis dahin falsch ([Stand](../../docs/tankbee/kanistertest.md#aufbau-2-stand-und-fortsetzung)). Das Verfahren selbst lief mit der Diagnose-Firmware am [Kanister](../../docs/tankbee/kanistertest.md). Empfang am Sensorboard und Zuordnung am Display (Einstellungen > Sensoren) sind gebaut (2026-12-25), Test offen. Es zählt die Zuordnung am Display, nicht die Tankart.
 
 ## Hardware
 
@@ -122,6 +122,24 @@ PC-Test:
 gcc -Wall -Wextra -Werror -fsanitize=address,undefined -Isrc tests/test_tank.c \
     src/tank_level.c src/adv_format.c -o /tmp/test_tank && /tmp/test_tank
 ```
+
+## Bekannter Defekt: Akkuweg am ersten XIAO (2026-12-26)
+
+Der erste TankBee lädt seinen Akku nicht und meldet eine falsche Akkuspannung. Es liegt nicht an der Software, GasBee und TankBee messen gleich.
+
+| Beobachtung | Wert |
+|---|---|
+| Akku allein (abgezogen) | 3,97 V |
+| Meldung am USB | springt zwischen ca. 3,76 und 4,16 V (27 / 95 %), nie „lädt“ |
+| Meldung nur mit Akku | 0 mV, der TankBee läuft trotzdem, 3,3 V sind da |
+| SW1 aus, USB an, mittlerer Pin von SW1 | ca. 0,2 V (offen), erwartet 3,8–4,2 V |
+
+Vermutung nach dem Seeed-Schaltplan v1.1: Vom BAT-Pad gehen zwei Wege ab, zu Q1 (Versorgung, in Ordnung) und zum Laderegler mit Spannungsteiler (unterbrochen). Unter dem XIAO noch nicht nachgemessen.
+
+- **Folge:** Der Akku wird am USB nicht geladen und läuft leer. Die Akkuanzeige am Display ist falsch, die Akkuwarnung kann fälschlich auslösen.
+- **Reparatur (offen):** XIAO tauschen oder den Plus-Draht zusätzlich mit dem Ausgang des Ladereglers verbinden.
+- **Ersatz-XIAO mit abgerissenem Minus-Pad:** voraussichtlich brauchbar, weil BAT− laut Schaltplan auf GND liegt und über die Stiftleiste verbunden ist. Durchgang vorher messen.
+- **Idee für die Firmware (nicht entschieden):** ohne Akku am Laderegler „ungültig“ statt eines Prozentwerts senden.
 
 ## Checkliste erste Inbetriebnahme
 

@@ -1,8 +1,8 @@
 # Active Context – TankBee-nRF Hardware (KiCad)
 
-Stand: 2026-12-26
+Stand: 2026-12-27
 
-Platinen geliefert. Die Firmware (`firmware/tankbee_nrf/`) läuft im Testmodus auf der ersten Platine: Lastschalter, I²C und FDC1004 ok. Kupferband-Test am 10-l-Kanister: Füllkurve und Handtest gemessen (`docs/tankbee/kanistertest.md`), die unterschiedliche Empfindlichkeit der beiden LEVEL-Streifen gleicht die Firmware seit 2026-12-26 aus (getrennte Rechnung). Messverfahren seit 2026-12-25: einzeln gegen GND mit CAPDAC. Gegenelektrode an J3 Pin 6 (GND), SHLD1 an Pin 1, Pin 5 (SHLD2) frei. Die Platine passt dafür unverändert. Nächste Schritte: Firmware mit korrigiertem CAPDAC-Wechsel flashen (Kanistertest, Messreihe 3), Kupferband-Aufbau 2 kleben und kalibrieren, Muster am echten Tank.
+Platinen geliefert. Die Firmware (`firmware/tankbee_nrf/`) läuft im Testmodus auf der ersten Platine: Lastschalter, I²C und FDC1004 ok. Kupferband-Test am 10-l-Kanister: Füllkurve und Handtest gemessen (`docs/tankbee/kanistertest.md`), die unterschiedliche Empfindlichkeit der beiden LEVEL-Streifen gleicht die Firmware seit 2026-12-26 aus (getrennte Rechnung). Messverfahren seit 2026-12-25: einzeln gegen GND mit CAPDAC. Gegenelektrode an J3 Pin 6 (GND), SHLD1 an Pin 1, Pin 5 (SHLD2) frei. Die Platine passt dafür unverändert. Firmware mit korrigiertem CAPDAC-Wechsel ist geflasht, Kupferband-Aufbau 2 geklebt. **Kalibrierung zurückgestellt**, das System ist ins Wohnmobil umgezogen. Nächste Schritte: Kalibrierung fortsetzen (`docs/tankbee/kanistertest.md`), Akkuweg am XIAO reparieren (`firmware/tankbee_nrf/README.md`, „Bekannter Defekt“), Muster am echten Tank.
 
 Idee für später (nicht entschieden): Elektroden als kürzbare Leiterplatte statt Kupferband, siehe `docs/tankbee/recherche.md` Abschnitt i. Erst nach dem Kupferband-Test.
 

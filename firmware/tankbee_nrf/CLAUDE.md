@@ -19,7 +19,9 @@ Advertising-Format v1 und GATT-UUIDs aus der README. Gegenstelle am Sensorboard 
 
 ## Offen
 
-- 3er-Schritte beim CAPDAC flashen, Sprünge im Log prüfen (auch Stufen über 9), dann Aufbau 2 am Kanister neu kalibrieren
+- **Zurückgestellt (2026-12-27):** Aufbau 2 am Kanister fertig kalibrieren, dabei die 3er-Schritte beim CAPDAC auf Sprünge prüfen (auch Stufen über 9). Leerwert ist gespeichert, Vollwert fehlt, der gemeldete Füllstand ist falsch. Fortsetzung: `docs/tankbee/kanistertest.md`
+- Akkuweg am ersten XIAO defekt (README, „Bekannter Defekt“): Akku wird nicht geladen, Akkuanzeige falsch
+- Einfluss der Schaudt-Stufensonde (bleibt immer im Tank) auf die Messung testen
 - Übrige Inbetriebnahme (Checkliste in der README)
 - Sensorboard: Scanner, Zuordnung per MAC, Quellenwahl
 - Display: Einrichten, Kalibrier-Assistent, Anzeige

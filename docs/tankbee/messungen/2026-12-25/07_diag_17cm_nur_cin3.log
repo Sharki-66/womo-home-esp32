@@ -19,7 +19,7 @@
 19:19:48 [00:00:00.011,138] <inf> bt_hci_core: HW Variant: nRF52x (0x0002)
 19:19:48 [00:00:00.011,169] <inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 180.4363 Build 1118343448
 19:19:48 [00:00:00.012,054] <inf> bt_hci_core: HCI transport: SDC
-19:19:48 [00:00:00.012,176] <inf> bt_hci_core: Identity: EF:B8:0C:92:E5:D4 (random)
+19:19:48 [00:00:00.012,176] <inf> bt_hci_core: Identity: xx:xx:xx:xx:xx:xx (random)
 19:19:48 [00:00:00.012,207] <inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x1080, manufacturer 0x0059
 19:19:48 [00:00:00.012,268] <inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x1080
 19:19:48 [00:00:00.012,695] <inf> ble_tank: BLE GATT Server initialisiert
