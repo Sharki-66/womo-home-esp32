@@ -2154,6 +2154,23 @@ esp_err_t espnow_modem_get_snapshot(char **json_out)
         cJSON_AddNumberToObject(j, "t2_l",     round2(t2_l));
         cJSON_AddNumberToObject(j, "t2_rate2h", round2(t2_rate));
         cJSON_AddNumberToObject(j, "t2_rest_h", round2((t2_rate > 0.1) ? (92.0 - t2_l) / t2_rate : 0.0));
+
+        // Rohspannungen beider Sensoren, unabhängig von der aktiven Quelle
+        // (Einmessen von FULL_MV und Stufenschwellen, nur im Web-JSON)
+        const struct { const char *key; int ch; } raw[] = {
+            { "v1_mv",  SENSOR_TANK1_ADC_CHANNEL },
+            { "v2_mv",  SENSOR_TANK2_ADC_CHANNEL },
+#if SENSOR_BOARD_REV >= 6
+            { "st1_mv", SENSOR_TANK1_STAGE_ADC_CHANNEL },
+            { "st2_mv", SENSOR_TANK2_STAGE_ADC_CHANNEL },
+#endif
+        };
+        for (size_t i = 0; i < sizeof(raw) / sizeof(raw[0]); i++) {
+            int raw_mv = 0;
+            if (analog_read_mv_avg(raw[i].ch, &raw_mv, 3) == ESP_OK) {
+                cJSON_AddNumberToObject(j, raw[i].key, raw_mv);
+            }
+        }
     }
 
     // hx + gas ──────────────────────────────────────────────────────────

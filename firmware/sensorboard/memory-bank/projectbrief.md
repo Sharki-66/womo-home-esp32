@@ -20,7 +20,7 @@ Das Sensorboard ist das sensorische Herzstück des digitalen Wohnmobil-Cockpits.
 | Deep-Sleep + Touch-Wakeup | ✅ |
 | NTP + RTC-Sync (PCF8523) | ✅ |
 | INA226 Strom-/Leistungsmessung Eigenverbrauch Sensorboard/Display | ✅ |
-| Original-Tanksonden LT 45x (4 Edelstahl-Elektroden) | ✅ Firmware (2026-12-04), Schwellen noch einmessen |
+| Original-Tanksonden LT 45x (4 Edelstahl-Elektroden) | ✅ Eingemessen (2026-12-27), Grau vorläufig |
 | NVS-Layer für Kalibrierung (HX711/Bat/Tank per Web-UI) | ❌ TODO |
 
 ## Hardware-Übersicht

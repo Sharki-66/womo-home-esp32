@@ -184,9 +184,13 @@
 #define SENSOR_TANK2_CAL_OFFSET_MV 0
 
 // Tank-Prozent-Mapping pro Kanal (EMPTY_MV..FULL_MV => 0..100%)
-// Frischwasser-Referenz: voll bei ca. 1005 mV gemessen.
+// Frischwasser: Votronic Tankelektrode 15-50 K (Art. 5545), Skala auf 50 cm (Maximum).
+// Signal laut Anleitung 0..2,2 V = 0..100 % der eingestellten Wassertiefe.
+// Voll-Wert im Fahrzeug gemessen (2026-12-27): voller Tank = 84..85 % von 2200 mV,
+// also ca. 1860 mV. TODO(messung): mit v1_mv aus /api/data bei vollem Tank bestätigen.
+// Der Sensor misst die Höhe, nicht die Liter (Radkastentank mit tieferem Pumpenteil).
 #define SENSOR_TANK1_EMPTY_MV 0
-#define SENSOR_TANK1_FULL_MV 1000
+#define SENSOR_TANK1_FULL_MV 1860
 #define SENSOR_TANK2_EMPTY_MV 0
 #define SENSOR_TANK2_FULL_MV 1000
 
@@ -198,7 +202,7 @@
 //   Pin 1 = Voll, Pin 2 = 3/4, Pin 3 = 1/2, Pin 4 = 1/4, Pin 5 = Basis (ST2.6 n.c.)
 // Die Sonden sind Edelstahl-Elektroden (Nutzer, 2026-12-04): das Wasser verbindet
 // Basis mit allen eingetauchten Stufen-Elektroden (kumulativ). Zwischen Elektrode und
-// Basis liegt der Wasserwiderstand (TODO(messung): Größenordnung im Fahrzeug messen).
+// Basis liegt der Wasserwiderstand (im Fahrzeug grob einige 10 kΩ, 2026-12-27).
 //
 // Schaltung Rev 6 (Netzliste geprüft 2026-12-04, Molex Micro-Fit J2/J3, Pin 5 = GND):
 //   Frischwasser J2 ("Wassertank LT45x")  → GPIO10 (ADC1_CH9)
@@ -217,10 +221,10 @@
 // Rechnerische Knotenspannung bei 0 Ω Wasserwiderstand (Pull-up 10k gegen die
 // Parallelschaltung der eingetauchten Stufen):
 //   leer ≈ 3300 mV (ADC sättigt bei ~3100), 1/4 = 1650, 1/2 = 799, 3/4 = 380,
-//   voll = 177 mV. Schwellen = Mitte zwischen benachbarten Stufen.
+//   voll = 177 mV (nur mit Drahtbrücken, für echtes Wasser gelten die Messwerte unten).
 // Wasserwiderstand liegt in Reihe → reale Spannungen höher als gerechnet.
-// TODO(messung): Mit echter Sonde je Stufe die mV aus dem Log ("TANK-STUFE") notieren
-// und die Schwellen unten anpassen. Test ohne Sonde: Brücken J2/J3 Pin 4..1 → Pin 5.
+// Drahtbrücken taugen deshalb nicht mehr zum Prüfen der Stufen (jede Brücke von
+// Pin 1..4 nach Pin 5 zeigt schon 100 %).
 //
 // Grenzen:
 //   - "Leer" und "Sonde nicht gesteckt" sind elektrisch gleich (alles offen) → kein nc.
@@ -252,7 +256,7 @@
 
 // AUTO: Mindestspannung am Votronic-Eingang, ab der der Votronic gilt.
 // Messung Nutzer 2026-12-04: leerer 10-l-Kanister = 7 mV am Sensor.
-// 50 mV ≈ 5 % (bei 0..1000 mV) liegt sicher über Leerwert + ADC-Rauschen.
+// 50 mV (≈ 3 % bei 0..1860 mV, 5 % bei 0..1000 mV) liegt sicher über Leerwert + ADC-Rauschen.
 // TODO(messung): ADC-Wert bei abgezogenem Votronic aus dem Log (TANK-QUELLE) notieren.
 #define SENSOR_TANK1_VOTRONIC_MIN_MV 50
 #define SENSOR_TANK2_VOTRONIC_MIN_MV 50
@@ -261,15 +265,20 @@
 #define SENSOR_TANK2_STAGE_ADC_CHANNEL 8   // GPIO9  (J3 Grauwasser)
 
 // Stufenschwellen (mV am ADC): Messwert UNTER der Schwelle = Stufe erreicht.
-// Startwerte = Mitte der gerechneten Stufenspannungen, TODO(messung) s. o.
-#define SENSOR_TANK1_STAGE_25_MV  2400
-#define SENSOR_TANK1_STAGE_50_MV  1200
-#define SENSOR_TANK1_STAGE_75_MV   590
-#define SENSOR_TANK1_STAGE_100_MV  280
-#define SENSOR_TANK2_STAGE_25_MV  2400
-#define SENSOR_TANK2_STAGE_50_MV  1200
-#define SENSOR_TANK2_STAGE_75_MV   590
-#define SENSOR_TANK2_STAGE_100_MV  280
+// Eingemessen im Fahrzeug 2026-12-27/28 (Füllen und Ablassen, /api/data st1_mv/st2_mv):
+//   Frisch: Voll 1651..1719, 3/4 1740..1911, 1/2 1957..2235, 1/4 2395..2526, leer 3129
+//   Grau:   Voll nicht erreicht, 3/4 1842..2039, 1/2 2016..2320, 1/4 2408..2766, leer 3129
+// Grau ist vorläufig: Werte wandern bei stehendem Wasser um fast 200 mV (vermutlich
+// Belag, Tank lange nicht gereinigt), 1/2 und 3/4 überschneiden sich.
+// TODO(messung): Grau nach der Tankreinigung neu einmessen, Schwelle "Voll" ist geschätzt.
+#define SENSOR_TANK1_STAGE_25_MV  2800
+#define SENSOR_TANK1_STAGE_50_MV  2300
+#define SENSOR_TANK1_STAGE_75_MV  1930
+#define SENSOR_TANK1_STAGE_100_MV 1730
+#define SENSOR_TANK2_STAGE_25_MV  2800
+#define SENSOR_TANK2_STAGE_50_MV  2360
+#define SENSOR_TANK2_STAGE_75_MV  1980
+#define SENSOR_TANK2_STAGE_100_MV 1790
 
 // ====================================================================================
 // Board Power / Multimedia GPIOs (LBE-Steuerung über bistabiles Relais)
