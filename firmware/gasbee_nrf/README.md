@@ -237,6 +237,9 @@ Auf **0x2B13** 8 Byte schreiben: int32 Offset und float32 Scale, beide LE. Mit S
 |---|---|---|---|---|---|
 | 1 | F7:8A:BE:C9:83:CB | −294304 | 0.0000395471 | `6082FBFF60DF2538` | 2026-10-18: leer −0,64 kg, 14,285 kg → 13,805 kg (mit Startwerten ESP32-C3) |
 | 2 | E5:DC:C9:7D:C4:27 | – | – | – | 2026-10-19 über das Display kalibriert. Die Werte stehen nur im NVS, bei Bedarf über 0x2B13 auslesen. |
+| vorne (Flasche A) | E6:ED:… | 288059 | −0.0000390661 | `3B650400DBDA23B8` | 2026-12-27 im Wohnmobil: Nullpunkt neu gemessen, Vorzeichen von Scale gedreht (Rohwert sinkt bei Last). Volle Flasche: 24,14 kg, gerechnet 24,1 kg (13,1 kg Leergewicht + 11 kg Gas). Keine Gegenprobe mit gewogenem Referenzgewicht. |
+
+Die Kalibrierung liegt auf der Platine, gehört aber zur Wägezelle. Nach dem Tausch von Platine, Wägezelle oder Aderbelegung neu kalibrieren.
 
 Die Startwerte in `gasbee_config.h` sind die von GasBee 1. Die Tara (Nullpunkt mit Flaschenhalter) und die Feinkalibrierung übernimmt das Sensorboard.
 
