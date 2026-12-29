@@ -283,26 +283,39 @@ static void ruuvi_on_adv(const struct ble_gap_disc_desc *disc)
 
 // ── Public API ────────────────────────────────────────────────────────────
 
+// Snapshot kopieren; ohne Empfang seit SENSOR_RUUVI_STALE_S ungültig (sonst würde der
+// letzte Wert unbegrenzt weitergesendet). Ausfall und Rückkehr je einmal ins Log.
+// Mutex-Wartezeit 50 ms: ein "nicht bekommen" hieße am Display kurz "--".
+static void snapshot_get(const ruuvi_snapshot_t *slot, bool *stale, const char *name,
+                         ruuvi_snapshot_t *out)
+{
+    memset(out, 0, sizeof(*out));
+    if (mutex_take(pdMS_TO_TICKS(50)) != pdTRUE) return;
+    *out = *slot;
+    const bool was_stale = *stale;
+    const bool is_stale  = out->valid &&
+        (esp_timer_get_time() - out->timestamp_us) > (int64_t)SENSOR_RUUVI_STALE_S * 1000000LL;
+    *stale = is_stale;
+    xSemaphoreGive(s_mutex);
+
+    if (is_stale) {
+        memset(out, 0, sizeof(*out));
+        if (!was_stale) ESP_LOGW(TAG, "%s: seit %d s kein Empfang, Wert ungültig", name, SENSOR_RUUVI_STALE_S);
+    } else if (was_stale && out->valid) {
+        ESP_LOGW(TAG, "%s: Empfang wieder da", name);
+    }
+}
+
 void ruuvi_ble_scanner_get_indoor(ruuvi_snapshot_t *out)
 {
-    if (!out) return;
-    if (mutex_take(pdMS_TO_TICKS(10)) == pdTRUE) {
-        *out = s_indoor;
-        xSemaphoreGive(s_mutex);
-    } else {
-        memset(out, 0, sizeof(*out));
-    }
+    static bool s_stale = false;
+    if (out) snapshot_get(&s_indoor, &s_stale, "Innen", out);
 }
 
 void ruuvi_ble_scanner_get_outdoor(ruuvi_snapshot_t *out)
 {
-    if (!out) return;
-    if (mutex_take(pdMS_TO_TICKS(10)) == pdTRUE) {
-        *out = s_outdoor;
-        xSemaphoreGive(s_mutex);
-    } else {
-        memset(out, 0, sizeof(*out));
-    }
+    static bool s_stale = false;
+    if (out) snapshot_get(&s_outdoor, &s_stale, "Außen", out);
 }
 
 bool ruuvi_ble_scanner_all_seen_since(int64_t since_us)

@@ -462,6 +462,9 @@
 #define SENSOR_RUUVI_NVS_KEY_OUTDOOR "outdoor_mac"
 #define SENSOR_RUUVI_SCAN_MAX_TAGS   8     // Max. Einträge in der Scan-Liste ans Display
 #define SENSOR_RUUVI_SCAN_MAX_AGE_S  60    // Tags älter als das fliegen aus der Scan-Liste
+// So lange ohne Empfang gilt der letzte Wert noch, danach "kein Sensor" (Display zeigt "--").
+// Eco: ein Suchfenster pro SENSOR_ECO_RUUVI_PERIOD_S, also ca. 5 verpasste Fenster.
+#define SENSOR_RUUVI_STALE_S         300
 
 // ====================================================================================
 // BLE-Scan (ble_manager, gemeinsam für Ruuvi + GasBee)

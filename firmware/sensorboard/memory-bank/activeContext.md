@@ -6,6 +6,9 @@ Erledigte Themen stehen im Git-Verlauf. Feste Abläufe und Entscheidungen: `syst
 
 ## Aktuell
 
+### Ruuvi-Werte laufen ab (2026-12-29, ungebaut, ungetestet)
+`SENSOR_RUUVI_STALE_S` (300 s) in `ruuvi_ble_scanner.c`, Details `systemPatterns.md`. Kabelsensoren melden sich schon nach `BME680_MAX_FAIL_COUNT` Lesefehlern ab (`bme680_sensor.c`), das Display zeigt dann jetzt auch „--“.
+
 ### Gasentnahme je Flasche, Leckverdacht (2026-12-26, ungebaut, ungetestet)
 `sensors/gas_usage.c` ersetzt die alte Rate/`active`-Logik in `espnow_modem.c`. Topic `gas` neu mit `sw`/`leak`, `net` ist jetzt Restgas. Testliste: `firmware/display/memory-bank/progress.md`.
 

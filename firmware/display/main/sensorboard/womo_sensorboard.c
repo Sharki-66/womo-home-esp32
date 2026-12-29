@@ -1435,6 +1435,9 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
                     strncpy(s_latest_data.bme680_indoor.press_trend_state, trend_st->valuestring,
                             sizeof(s_latest_data.bme680_indoor.press_trend_state) - 1);
                 if (trend_hpa) s_latest_data.bme680_indoor.press_trend_slope_hpa_h = (float)trend_hpa->valuedouble;
+            } else {
+                // Frame ohne "chip" = kein Sensor bzw. Ruuvi zu lange nicht empfangen → "--"
+                memset(&s_latest_data.bme680_indoor, 0, sizeof(s_latest_data.bme680_indoor));
             }
             s_latest_data.bme_topic_rx_us = esp_timer_get_time();
             notify_snapshot = s_latest_data;
@@ -1474,6 +1477,9 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
                     strncpy(s_latest_data.bme680.press_trend_state, trend_st->valuestring,
                             sizeof(s_latest_data.bme680.press_trend_state) - 1);
                 if (trend_hpa) s_latest_data.bme680.press_trend_slope_hpa_h = (float)trend_hpa->valuedouble;
+            } else {
+                // Frame ohne "chip" = kein Sensor bzw. Ruuvi zu lange nicht empfangen → "--"
+                memset(&s_latest_data.bme680, 0, sizeof(s_latest_data.bme680));
             }
             s_latest_data.bme_topic_rx_us = esp_timer_get_time();
             notify_snapshot = s_latest_data;

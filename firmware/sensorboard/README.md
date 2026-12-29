@@ -67,7 +67,7 @@ Ein JSON-Frame pro ESP-NOW-Paket, max. 250 Byte (`WOMO_ESPNOW_MAX_PAYLOAD`). Kan
 | `cfg` | 10 s (Eco 60 s) | `crc` – CRC-32 über die genutzte Gerätezuordnung (GasBee A/B, Ruuvi innen/außen, bei Belegung TankBee Frisch/Grau/Fäkal, `firmware/shared/womo_cfg_sync.h`); Display sendet bei Abweichung `gasbee_config`, `ruuvi_config` und `tankbee_config` neu (höchstens alle `WOMO_CFG_SYNC_RETRY_MS`); `fw` = eigene Firmware-Version (OTA-Vergleich im Display); `rst` = Startgrund (`poweron`, `sleep`, `sw`, `panic`, `wdt`, `brownout`, `ext`, `usb`, `other`) |
 | `ota` | bei Änderung | Stand des Firmware-Updates nach `cmd:"ota_start"`: `state` (`run`/`done`/`error`), `pct` (0–100, -1 = Größe unbekannt), `err` (`no_wifi`, `http`, `version`, `verify`, `flash`, `no_mem`) – `done` = geprüft, Neustart folgt |
 
-**Ruuvi-MAC-Konfiguration:** Display → Sensorboard `cmd:"ruuvi_config"` (`indoor_mac`, `outdoor_mac`) setzt den MAC-Filter des Ruuvi-BLE-Scanners zur Laufzeit und persistiert ihn in NVS (`ruuvi_cfg`); leer = Slot deaktiviert. Kein Compile-Time-Default mehr.
+**Ruuvi-MAC-Konfiguration:** Display → Sensorboard `cmd:"ruuvi_config"` (`indoor_mac`, `outdoor_mac`) setzt den MAC-Filter des Ruuvi-BLE-Scanners zur Laufzeit und persistiert ihn in NVS (`ruuvi_cfg`); leer = Slot deaktiviert. Kein Compile-Time-Default mehr. Ohne Kabelsensor und ohne Ruuvi-Empfang seit `SENSOR_RUUVI_STALE_S` (300 s) fehlt in `bme_in`/`bme_out` das Feld `chip` = kein Sensor, das Display zeigt „--“ (seit 2026-12-29).
 
 ### GasBee BLE (Gaswaage, Advertising-Format v1)
 

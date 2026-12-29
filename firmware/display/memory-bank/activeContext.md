@@ -6,7 +6,10 @@ Erledigte Themen stehen nicht mehr hier, sondern im Git-Verlauf. Bleibende Entsc
 
 ## Aktuell
 
-### IAQ-Meldung nur bei sichtbarer Luftgüte (2026-12-29, ungebaut, ungetestet)
+### Ruuvi-Werte laufen ab (2026-12-29, ungebaut, ungetestet)
+Bisher blieb der letzte Ruuvi-Wert unbegrenzt stehen: Das Sensorboard sendete ihn weiter, das Display ignorierte Frames ohne `chip`. Jetzt nach 5 min ohne Empfang „--“. Anlass: 15 °C / 50 % außen bei 6–8 °C, Ursache dort noch offen (Tag erwärmt, alter Wert oder falscher Tag). Test in `progress.md`.
+
+### IAQ-Meldung nur bei sichtbarer Luftgüte (2026-12-29, auf Hardware getestet)
 Wunsch Nutzer: Zeigt der Innenluft-Block nur Feuchte und Temperatur (`WOMO_AIR_VIEW_SIMPLE`), gibt es keine IAQ-Warnung und keinen Alarm. Beim Wechsel dorthin wird eine offene Meldung entfernt, beim Zurückschalten kommt sie bei schlechter Luft neu. Test in `progress.md`.
 
 ### Gasentnahme und Leckverdacht (2026-12-26, ungebaut, ungetestet)

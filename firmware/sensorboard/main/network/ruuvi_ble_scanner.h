@@ -62,10 +62,10 @@ typedef struct {
  */
 esp_err_t ruuvi_ble_scanner_init(void);
 
-/** @brief Innen-Snapshot (Tag mit Luftdruck) thread-safe auslesen. */
+/** @brief Innen-Snapshot thread-safe auslesen; valid=false nach SENSOR_RUUVI_STALE_S ohne Empfang. */
 void ruuvi_ble_scanner_get_indoor(ruuvi_snapshot_t *out);
 
-/** @brief Außen-Snapshot (Tag ohne Luftdruck) thread-safe auslesen. */
+/** @brief Außen-Snapshot thread-safe auslesen; valid=false nach SENSOR_RUUVI_STALE_S ohne Empfang. */
 void ruuvi_ble_scanner_get_outdoor(ruuvi_snapshot_t *out);
 
 /**
