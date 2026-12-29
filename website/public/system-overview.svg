@@ -15,10 +15,10 @@
   <polygon points="338,118 333,108 348,115" fill="#22d3ee"/>
   <text x="262" y="76" text-anchor="middle" fill="#22d3ee" font-size="10" font-style="italic">WiFi</text>
 
-  <!-- ── SENSORBEE ── -->
+  <!-- ── FUNK-GASWAAGE ── -->
   <rect x="612" y="16" width="155" height="68" rx="10" fill="#132742" stroke="rgba(129,140,248,0.4)" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <text x="689" y="46" text-anchor="middle" fill="#f3f4f6" font-size="13" font-weight="bold">GasBee A/B</text>
-  <text x="689" y="64" text-anchor="middle" fill="#9ca3af" font-size="10">nRF52840 · Akku</text>
+  <text x="689" y="46" text-anchor="middle" fill="#f3f4f6" font-size="13" font-weight="bold">Gaswaage A/B</text>
+  <text x="689" y="64" text-anchor="middle" fill="#9ca3af" font-size="10">Bluetooth · geplant</text>
   <!-- BLE Funkwellen (linksseitige Bögen) -->
   <path d="M 609,32 A 18,18 0 0,0 609,66" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round"/>
   <path d="M 609,37 A 13,13 0 0,0 609,63" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"/>

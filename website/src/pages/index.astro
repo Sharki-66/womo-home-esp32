@@ -35,7 +35,7 @@ import Layout from '../layouts/Layout.astro';
       WoMoHome ist ein selbst entwickeltes Smart-Home-System für Wohnmobile (mit dem Anzeige Panel LT_45X von Schaudt).
     </p>
     <p class="text-lg md:text-xl text-gray-400 max-w-2xl mb-10">
-      Mit Touch-Display, Sensorboard, Funk-Gaswaage GasBee und LTE-Router zur vollständigen Eigenversorgungsüberwachung – drahtlos per ESP-NOW und Bluetooth.
+      Mit Touch-Display, Sensorboard und LTE-Router zur vollständigen Eigenversorgungsüberwachung – drahtlos per ESP-NOW und Bluetooth.
     </p>
     <div class="flex flex-wrap justify-center gap-4">
       <!-- Foto-Thumbnails -->
@@ -93,7 +93,7 @@ import Layout from '../layouts/Layout.astro';
     </div>
     <!-- Schnellübersicht-Badges -->
     <div class="flex flex-wrap justify-center gap-3 mt-14 text-sm text-gray-400">
-      {["🔥 Gas", "🐝 GasBee (Funk-Gaswaage)", "💧 Tanks", "🔋 Batterie", "✈️ Künstlicher Horizont", "🌡️ Klima / IAQ", "⛅ Wetter", "📡 LTE & GPS", "🖥️ 7\" Touch-Display"].map(f => (
+      {["🔥 Gas", "💧 Tanks", "🔋 Batterie", "✈️ Künstlicher Horizont", "🌡️ Klima / IAQ", "⛅ Wetter", "📡 LTE & GPS", "🖥️ 7\" Touch-Display"].map(f => (
         <span class="bg-gray-800 border border-gray-700 px-3 py-1 rounded-full">{f}</span>
       ))}
     </div>
@@ -120,9 +120,9 @@ import Layout from '../layouts/Layout.astro';
     <div class="max-w-6xl mx-auto">
       <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Was ist WoMoHome?</h2>
       <p class="text-center text-gray-400 max-w-2xl mx-auto mb-16">
-        Vier Komponenten, die zusammen ein vollständiges Fahrzeugmanagementsystem bilden – verbunden per Funk.
+        Drei Komponenten, die zusammen ein vollständiges Fahrzeugmanagementsystem bilden – verbunden per Funk.
       </p>
-      <div class="grid md:grid-cols-2 gap-8">
+      <div class="grid lg:grid-cols-3 gap-8">
         {[
           {
             icon: "🖥️",
@@ -138,15 +138,7 @@ import Layout from '../layouts/Layout.astro';
             chip: "ESP32-S3 · ESP-NOW · BLE",
             img: "/Sensor-Board.png",
             imgStyle: "margin-top:-1rem;margin-right:-1rem",
-            desc: "Erfasst Batterien, Tanks, Gas, Temperatur/Luftdruck/IAQ (BME680 und BME280), Inklination (BNO055), Wägezellen (HX711) sowie den Eigenverbrauch der Elektronik (INA226). Empfängt per Bluetooth GasBee-Waagen und RuuviTags. Schaltet das Bordnetz direkt. Funkt per ESP-NOW zum Display – ohne Kabel und ohne Router."
-          },
-          {
-            icon: "🐝",
-            title: "GasBee",
-            chip: "nRF52840 · BLE · Akku",
-            img: null,
-            imgStyle: "",
-            desc: "Kabellose Gaswaage, je eine pro Flasche (bis zu zwei: A/B): Seeed XIAO nRF52840 mit HX711 und Wägezelle, LiPo-Akku, Laden per USB-C. Sendet Gewicht, Akku und Status per Bluetooth-Advertising – ohne Verbindungsaufbau, Ruhestrom nur 6,7 µA. Einrichten und Kalibrieren per Assistent am Display. Eigene Platine in Entwicklung."
+            desc: "Erfasst Batterien, Tanks, Gas, Temperatur/Luftdruck/IAQ (BME680 und BME280), Inklination (BNO055), Wägezellen (HX711) sowie den Eigenverbrauch der Elektronik (INA226). Empfängt RuuviTags per Bluetooth. Schaltet das Bordnetz direkt. Funkt per ESP-NOW zum Display – ohne Kabel und ohne Router."
           },
           {
             icon: "📡",
@@ -186,8 +178,8 @@ import Layout from '../layouts/Layout.astro';
       <p class="text-center text-gray-400 max-w-xl mx-auto mb-16">Alles was ein Reisemobilist(in) braucht – in einem System.</p>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {[
-          { icon: "🔥", title: "Gasverbrauch",          desc: "Zwei Gasflaschen per Wägezelle – am Kabel (HX711 am Sensorboard) oder kabellos per GasBee; das Kabel hat Vorrang. Füllstand 0–100 %, Verbrauchsrate, Restlaufzeit – auch über kurze Ausschaltzeiten (bis 1 Tag) hinweg. Das Display wechselt automatisch auf die aktive Flasche. Einstellbare Alarmschwellen.", link: null },
-          { icon: "💧", title: "Tank-Überwachung",     desc: "Frisch- und Grauwasser kapazitiv per Votronic-Sensor, Anzeige in % und Litern, mit Verbrauchsrate und Restzeit. Einstellbare Alarmschwellen.", link: null },
+          { icon: "🔥", title: "Gasverbrauch",          desc: "Zwei Gasflaschen nach Gewicht: Füllstand 0–100 %, Verbrauchsrate, Restlaufzeit – auch über kurze Ausschaltzeiten (bis 1 Tag) hinweg. Das Display zeigt automatisch die Flasche, die gerade Gas abgibt. Einstellbare Alarmschwellen.", link: "#gassensoren", tag: "Sensoren →" },
+          { icon: "💧", title: "Tank-Überwachung",     desc: "Frisch- und Grauwasser kapazitiv per Votronic-Tankgeber, alternativ über die vorhandenen Schaudt-Tanksonden (25-%-Stufen). Anzeige in % und Litern, mit Verbrauchsrate und Restzeit. Einstellbare Alarmschwellen.", link: null },
           { icon: "🔋", title: "Batteriemonitor",      desc: "Bordnetz- und Aufbaubatterie in Volt – kontinuierlich überwacht. Alarmschwellen fest vorgegeben.", link: null },
           { icon: "⚡", title: "Eigenverbrauch",       desc: "Spannung, Strom und Leistung (V / mA / W) der Sensor-/Display-Einheit per INA226 – Anzeige im Elec-Widget am Display.", link: null },
           { icon: "✈️", title: "Künstlicher Horizont", desc: "Der Sensorboard-Webserver stellt die Anzeige als Webseite bereit – abrufbar von jedem Handy, Tablet oder Autoradio im WLAN.",          link: "/horizont" },
@@ -196,7 +188,7 @@ import Layout from '../layouts/Layout.astro';
           { icon: "📡", title: "LTE & GPS",             desc: "Echtzeit-Signalstärke, Provider und GPS-Position direkt vom RUTX11 Router. Datenpass-Restvolumen und Ablaufdatum automatisch über pass.telekom.de oder als manueller Termin – mit Warnung vor Ablauf und bei wenig Restvolumen.", link: null },
           { icon: "🖥️", title: "7\" Touch-Display",    desc: "800×480 px IPS-Panel mit GT911 kapazitivem Touch – vollständig per Finger bedienbar.",                                                                                               link: null },
           { icon: "🌐", title: "WLAN-Management",       desc: "Hotspot, gespeicherte Netzwerke, SSID-Scan über 2,4 und 5 GHz, Passwort-Eingabe per QWERTZ-Tastatur. WLAN und LTE per Touch abschaltbar.", link: null },
-          { icon: "⚙️", title: "Einstellungen",        desc: "Übersichtlich in fünf Tabs: AP (WLAN-Zugangspunkt), Sensoren (RuuviTag und GasBee per Scan zuordnen, GasBee-Assistent per USB mit Kalibrierung über Nullpunkt und Referenzgewicht), Grenzwerte (Alarmschwellen), LTE (Mobilfunk-Tarif: Vorlauf, Volumenschwelle, Termin) und System (Töne, Sprache DE/EN, Zeit/RTC).", link: null },
+          { icon: "⚙️", title: "Einstellungen",        desc: "Übersichtlich in fünf Tabs: AP (WLAN-Zugangspunkt), Sensoren (RuuviTag per Scan zuordnen), Grenzwerte (Alarmschwellen), LTE (Mobilfunk-Tarif: Vorlauf, Volumenschwelle, Termin) und System (Töne, Sprache DE/EN, Zeit/RTC).", link: null },
           { icon: "🔔", title: "Alarme & Quittierung", desc: "Fehler-Stack für Gas, Tanks, Batterie, Funkverbindung, Luftqualität und Mobilfunk-Tarif. Alarme bleiben stehen, bis sie per Touch quittiert sind, und melden sich mit Warn- bzw. Alarmton.", link: null },
           { icon: "📊", title: "Web-Dashboard",         desc: "Das Sensorboard zeigt alle Messwerte zusätzlich als Webseite unter Womo-Sensor.local – im WLAN auf Handy oder Tablet abrufbar.", link: null },
           { icon: "🔌", title: "Bordnetz-Steuerung",    desc: "12V-Bordnetz (über das Relais im Schaudt-EBL) und Multimedia per Touch ein-/ausschalten.", link: null },
@@ -208,13 +200,45 @@ import Layout from '../layouts/Layout.astro';
             <div class="flex-1">
               <h3 class="font-semibold mb-1 flex items-center gap-2">
                 {f.title}
-                {f.link && <span class="text-xs text-amber-400 border border-amber-400/40 px-1.5 py-0.5 rounded">Demo →</span>}
+                {f.link && <span class="text-xs text-amber-400 border border-amber-400/40 px-1.5 py-0.5 rounded">{f.tag ?? "Demo →"}</span>}
               </h3>
               <p class="text-gray-400 text-sm">{f.desc}</p>
             </div>
           </a>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- GASSENSOREN -->
+  <section id="gassensoren" class="py-24 px-4 bg-gray-950">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Gassensoren</h2>
+      <p class="text-center text-gray-400 max-w-2xl mx-auto mb-12">
+        Diese Waagen für Gasflaschen werden unterstützt oder sind geplant.
+      </p>
+      <ul class="space-y-4">
+        {[
+          { name: "Wägezellen mit HX711", conn: "Kabel, zwei Flaschen", status: "unterstützt", ok: true,
+            desc: "Anschluss direkt am Sensorboard. Die Waage selbst gehört nicht zum Projekt." },
+          { name: "GOK Senso4s PLUS", conn: "Bluetooth", status: "geplant", ok: false,
+            desc: "Fertige Funkwaage. Laut Hersteller für den belüfteten Gaskasten geeignet (Ex-Zone 2), während der Fahrt bleibt der Messwert stehen." },
+          { name: "Brunner W8 Gascontrol", conn: "Bluetooth", status: "Test geplant", ok: false,
+            desc: "Fertige Funkwaage. Ob sich die Werte auslesen lassen, ist noch offen." },
+        ].map(g => (
+          <li class="rounded-xl p-5 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6" style="background:var(--c-bg-surface);border:1px solid var(--c-border)">
+            <div class="sm:w-56 shrink-0">
+              <h3 class="font-semibold">{g.name}</h3>
+              <span class="text-xs text-gray-400">{g.conn}</span>
+            </div>
+            <p class="text-gray-400 text-sm flex-1">{g.desc}</p>
+            <span class={`text-xs px-2 py-1 rounded-full border self-start shrink-0 ${g.ok ? 'text-amber-400 border-amber-400/40 bg-amber-400/10' : 'text-gray-400 border-gray-600 bg-gray-700'}`}>{g.status}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="text-center text-xs text-gray-500 mt-8">
+        Die Anzeige ist kein Gaswarner und ersetzt keinen.
+      </p>
     </div>
   </section>
 
@@ -244,14 +268,11 @@ import Layout from '../layouts/Layout.astro';
               { comp: "├ Klima inn.", desc: "BME680 (Temperatur / Feuchte / IAQ / BSEC) im 3D-Druck-Halter fürs Panel", indent: true  },
               { comp: "├ Klima auß.", desc: "BME280 (Temperatur / Feuchte / Druck) oder RuuviTag (BLE)", indent: true  },
               { comp: "├ Eigenverbr.", desc: "INA226 (Strom / Leistung der Sensor-/Display-Einheit, I²C)", indent: true  },
-              { comp: "├ Gas",        desc: "2× Gaswaage (Trespa-Platte, 4× 50-kg-Wägezelle) + HX711 ADC (am Kabel)", indent: true  },
-              { comp: "├ Tanks",      desc: "2× Votronic kapazitive Sensoren",               indent: true  },
+              { comp: "├ Gas",        desc: "Eingang für 2 Waagen mit HX711, siehe Gassensoren", indent: true  },
+              { comp: "├ Tanks",      desc: "2× Votronic-Tankgeber (kapazitiv)",               indent: true  },
               { comp: "├ Schaltausg.",desc: "2× 12V-Ausgang (Bordnetz, Multimedia), per Display steuerbar", indent: true  },
               { comp: "├ Display-Strom", desc: "MOSFET schaltet Display-Versorgung ein/aus",           indent: true  },
               { comp: "└ Zeit",       desc: "RTC PCF8523 (Echtzeituhr, I²C, NTP-Abgleich)",   indent: true  },
-              { comp: "GasBee",       desc: "Seeed XIAO nRF52840 (kabellose Gaswaage, bis zu 2×)", indent: false },
-              { comp: "├ Waage",      desc: "Wägezelle + HX711 ADC",                         indent: true  },
-              { comp: "└ Akku",       desc: "LiPo 1S 3,7 V / 1000 mAh, Laden per USB-C",     indent: true  },
               { comp: "Router",       desc: "Teltonika RUTX11 (LTE / WLAN / GNSS)",          indent: false },
               { comp: "└ Relais",     desc: "2× Kfz-Relais mit Freilaufdiode (Versorgung über Zündungsplus)", indent: true  },
             ].map(({ comp, desc, indent }) => (
@@ -265,8 +286,8 @@ import Layout from '../layouts/Layout.astro';
         <!-- Ressourcen -->
         <div class="space-y-6">
           <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
-            <h3 class="font-bold mb-2">💻 Firmware (ESP-IDF / Zephyr)</h3>
-            <p class="text-gray-400 text-sm mb-4">Die Firmware für Sensorboard und Display ist vollständig in C mit ESP-IDF 5.x entwickelt, die GasBee mit dem nRF Connect SDK (Zephyr). Das Sensorboard-Hardware-Design entstand in KiCad.</p>
+            <h3 class="font-bold mb-2">💻 Firmware (ESP-IDF)</h3>
+            <p class="text-gray-400 text-sm mb-4">Die Firmware für Sensorboard und Display ist vollständig in C mit ESP-IDF 5.x entwickelt. Das Sensorboard-Hardware-Design entstand in KiCad.</p>
             <a href="https://github.com/Sharki-66/womo-home-esp32" target="_blank" rel="noopener" class="text-amber-400 text-sm hover:underline">→ GitHub: Sharki-66/womo-home-esp32</a>
           </div>
           <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-amber-400/60 transition">
@@ -277,7 +298,7 @@ import Layout from '../layouts/Layout.astro';
           <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-amber-400/60 transition">
             <h3 class="font-bold mb-2">⚡ Firmware aus den Quellen bauen</h3>
             <p class="text-gray-400 text-sm mb-4">
-              Sensorboard und Display werden mit ESP-IDF 5.5 gebaut und per USB geflasht, die GasBee mit dem nRF Connect SDK.
+              Sensorboard und Display werden mit ESP-IDF 5.5 gebaut und per USB geflasht.
               Die Schritte stehen in den READMEs der jeweiligen Firmware-Verzeichnisse.
             </p>
             <a href="https://github.com/Sharki-66/womo-home-esp32/tree/main/firmware" target="_blank" rel="noopener" class="text-amber-400 text-sm hover:underline">→ Firmware-Verzeichnisse auf GitHub</a>
@@ -292,10 +313,10 @@ import Layout from '../layouts/Layout.astro';
     <div class="max-w-6xl mx-auto">
       <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Mechanik &amp; Einbau</h2>
       <p class="text-center text-gray-400 max-w-2xl mx-auto mb-16">
-        Halter und Waagen sind in FreeCAD konstruiert. Zeichnungen, STL- und STEP-Dateien liegen offen im Repository (CERN-OHL-P v2) –
-        die Druckteile gehen ohne Stützmaterial, die Waagenplatte lässt sich mit Oberfräse oder Kreissäge fertigen.
+        Die Halter sind in FreeCAD konstruiert. Zeichnungen, STL- und STEP-Dateien liegen offen im Repository (CERN-OHL-P v2),
+        gedruckt wird ohne Stützmaterial.
       </p>
-      <div class="grid lg:grid-cols-3 gap-8">
+      <div class="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
         {[
           {
             icon: "🖥️",
@@ -346,30 +367,6 @@ import Layout from '../layouts/Layout.astro';
             glb: "/mechanik/3d/bme680-halter.glb",
             cad: "https://github.com/Sharki-66/womo-home-esp32/tree/main/hardware/3D-Druck/BME680-Halter",
             extra: null,
-          },
-          {
-            icon: "⚖️",
-            title: "Gaswaage",
-            chip: "Trespa 6 mm · 4× 50 kg Wägezellen",
-            img: "/mechanik/gaswaage-unten.png",
-            img2: null,
-            desc: "Achteckige Platte für die Gasflasche auf vier Halbbrücken-Wägezellen. Die Adern laufen in gefrästen Nuten auf der Unterseite zu einem flach eingelassenen JST-XH-Stecker an der Kante. Verdrahtung und Steckerbelegung sind auf die Unterseite graviert.",
-            facts: [
-              "Ecke-Ecke 325 mm, Schlüsselweite 300,3 mm, Bauhöhe 23,1 mm",
-              "Wägezellen an jeder 2. Ecke, Teilkreis Ø265",
-              "Kabelnuten 3 × 3 mm (Fräser Ø3 oder Sägeblatt)",
-              "Stecker Pin 1–4: E+, E−, A−, A+",
-            ],
-            parts: [
-              { name: "DIYmalls 4× Wägezelle 50 kg + Halter", note: "Set, Amazon", href: "https://www.amazon.de/dp/B0DQDGV2QK" },
-              { name: "Trespa Meteon HPL 6 mm, Zuschnitt", note: "z. B. kunststoffplattenonline.de", href: "https://kunststoffplattenonline.de/trespa-platten-formate-masse/" },
-              { name: "JST XH B4B-XH-A, 4-polig", note: "Stiftleiste, z. B. Conrad 741206", href: "https://www.conrad.de/de/p/jst-stiftleiste-standard-xh-polzahl-gesamt-4-rastermass-2-50-mm-800330-1-st-741206.html" },
-            ],
-            pdf: "/mechanik/gaswaage-zeichnung.pdf",
-            glb: "/mechanik/3d/gaswaage.glb",
-            orbit: "30deg 115deg auto",
-            cad: "https://github.com/Sharki-66/womo-home-esp32/tree/main/hardware/Gaswaage",
-            extra: { href: "/mechanik/gaswaage-verdrahtung.pdf", label: "Verdrahtung (PDF)" },
           },
         ].map(m => (
           <div class="rounded-2xl p-6 flex flex-col gap-4" style="background:var(--c-bg-surface);border:1px solid var(--c-border)">
@@ -483,8 +480,6 @@ import Layout from '../layouts/Layout.astro';
       <div class="grid sm:grid-cols-3 gap-6">
         {[
           { title: "Sensorboard", price: "Selbstbau", desc: "In Entwicklung, derzeit kein Verkauf. Schaltplan und Firmware für den Selbstbau auf GitHub.", available: false, badge: "in Entwicklung", href: "https://github.com/Sharki-66/womo-home-esp32" },
-          { title: "GasBee",         price: "Selbstbau", desc: "Kabellose BLE-Gaswaage mit Akku. Aktuell als Selbstbau (Quellen auf GitHub) – eigene Platine in Entwicklung.", available: false, badge: "Platine in Entwicklung", href: "https://github.com/Sharki-66/womo-home-esp32" },
-          { title: "Waageplattform", price: "Selbstbau", desc: "Achteckige Trespa-Platte (6 mm) mit 4 Wägezellen à 50 kg, Kabel in gefrästen Nuten, JST-XH-Stecker an der Kante – eine pro Gasflasche. Pläne siehe Mechanik.", available: false, badge: "in Entwicklung", href: "https://github.com/Sharki-66/womo-home-esp32" },
         ].map(p => (
           <div class="rounded-2xl p-6 flex flex-col gap-3" style={`background:var(--c-bg-surface);border:1px solid var(--c-border);opacity:${p.available ? '1' : '0.7'}`}>
             <div class="flex items-start justify-between gap-2">
@@ -535,7 +530,7 @@ import Layout from '../layouts/Layout.astro';
           },
           {
             q: "Funktioniert das System ohne Internetverbindung?",
-            a: "Ja. Sensorboard und Display funken direkt per ESP-NOW miteinander – ohne Kabel, ohne Router, ohne Internet. GasBee und RuuviTags senden per Bluetooth an das Sensorboard. LTE und GPS sind optional – nur Online-Wetter und Tarifabfrage brauchen Internet."
+            a: "Ja. Sensorboard und Display funken direkt per ESP-NOW miteinander – ohne Kabel, ohne Router, ohne Internet. RuuviTags senden per Bluetooth an das Sensorboard. LTE und GPS sind optional – nur Online-Wetter und Tarifabfrage brauchen Internet."
           },
           {
             q: "Kann ich das Komplettsystem fertig aufgebaut kaufen?",
@@ -543,7 +538,7 @@ import Layout from '../layouts/Layout.astro';
           },
           {
             q: "Wie kommt die Firmware auf die Geräte?",
-            a: "Die Firmware wird aus den Quellen gebaut: Sensorboard und Display mit ESP-IDF 5.5, die GasBee mit dem nRF Connect SDK. Geflasht wird per USB-Kabel. Programmieren muss man dafür nicht, aber die Entwicklungsumgebung einrichten.",
+            a: "Die Firmware wird aus den Quellen gebaut: Sensorboard und Display mit ESP-IDF 5.5. Geflasht wird per USB-Kabel. Programmieren muss man dafür nicht, aber die Entwicklungsumgebung einrichten.",
             link: { href: "https://github.com/Sharki-66/womo-home-esp32/tree/main/firmware", label: "→ Firmware-Verzeichnisse auf GitHub" }
           },
           {
@@ -553,7 +548,7 @@ import Layout from '../layouts/Layout.astro';
           },
           {
             q: "Wird das Projekt weiterentwickelt?",
-            a: "Ja. Aktuell laufende Projekte: eigene Platine für die GasBee sowie Kalibrierung von Batterie- und Tankmessung über die Oberfläche statt fester Werte."
+            a: "Ja. Aktuell laufende Projekte: Anbindung fertiger Funk-Gaswaagen (Senso4s PLUS) sowie Kalibrierung von Batterie- und Tankmessung über die Oberfläche statt fester Werte."
           }
         ].map(item => (
           <details class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden group">

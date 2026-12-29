@@ -17,6 +17,8 @@ Build-Konfiguration: `../netlify.toml` (Basis `website/`, Ausgabe `dist/`).
 
 ## Inhalte aktuell halten
 
+- Abschnitt „Gassensoren“ (`#gassensoren` in `index.astro`): unterstützte und geplante Waagen. Status erst auf
+  „unterstützt“ setzen, wenn die Anbindung auf der Hardware läuft.
 - Feature-Texte und Hardware-Liste in `index.astro` bei Firmware-Änderungen mitziehen
   (Quellen: `firmware/*/README.md`, `firmware/*/memory-bank/progress.md`).
 - Schaltplan-SVG nach Änderungen am KiCad-Projekt neu exportieren und an beide Stellen kopieren:
@@ -28,10 +30,8 @@ Build-Konfiguration: `../netlify.toml` (Basis `website/`, Ausgabe `dist/`).
 
   Revision und KiCad-Version in `schaltplan.astro` anpassen.
 
-- Abschnitt „Mechanik & Einbau“ (`#mechanik` in `index.astro`): Renderbilder, Zeichnungs-PDFs
-  und Verdrahtungs-PDF der Gaswaage liegen in `public/mechanik/`. Das Verdrahtungs-PDF ist aus
-  `hardware/Gaswaage/Gaswaage_Verdrahtung.svg` gedruckt (Chromium headless, A4 quer). Nach Änderungen an den FreeCAD-Modellen
-  (`hardware/3D-Druck/*`, `hardware/Gaswaage`) die PDFs von dort neu hineinkopieren **und die
+- Abschnitt „Mechanik & Einbau“ (`#mechanik` in `index.astro`): Renderbilder und Zeichnungs-PDFs
+  liegen in `public/mechanik/`. Nach Änderungen an den FreeCAD-Modellen (`hardware/3D-Druck/*`) die PDFs von dort neu hineinkopieren **und die
   Renderbilder erneuern** (sonst zeigt die Seite die alte Geometrie, so geschehen beim BME680-Halter).
   Kartenbilder BME680-Halter und Klemmrahmen sind Screenshots der GLB per model-viewer in Chromium
   headless (`--default-background-color=00000000`): Druckteil allein in Anthrazit (Nachbarteile per
