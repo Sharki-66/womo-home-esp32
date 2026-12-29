@@ -183,14 +183,23 @@
 #define SENSOR_TANK2_CAL_SCALE 1.00f
 #define SENSOR_TANK2_CAL_OFFSET_MV 0
 
-// Tank-Prozent-Mapping pro Kanal (EMPTY_MV..FULL_MV => 0..100%)
 // Frischwasser: Votronic Tankelektrode 15-50 K (Art. 5545), Skala auf 50 cm (Maximum).
 // Signal laut Anleitung 0..2,2 V = 0..100 % der eingestellten Wassertiefe.
-// Voll-Wert im Fahrzeug gemessen (2026-12-27): voller Tank = 84..85 % von 2200 mV,
-// also ca. 1860 mV. TODO(messung): mit v1_mv aus /api/data bei vollem Tank bestätigen.
-// Der Sensor misst die Höhe, nicht die Liter (Radkastentank mit tieferem Pumpenteil).
-#define SENSOR_TANK1_EMPTY_MV 0
-#define SENSOR_TANK1_FULL_MV 1860
+// Der Sensor misst die Höhe, nicht die Liter (Radkastentank mit tieferem Pumpenteil),
+// deshalb Kennlinie: Stützpunkte {mV, Liter}, aufsteigend, linear interpoliert.
+// Unter SENSOR_TANK1_VOTRONIC_MIN_MV ist die Sonde trocken (weniger als ca. 10 l).
+// Herkunft der Werte (2026-12-27/29, im Fahrzeug):
+//   10 l   = Wasser erreicht die Sonde, beim Füllen gezählt (bei 8 l noch kein Kontakt)
+//   1860 mV = voller Tank (84..85 % von 2200 mV), 100 l = Nennangabe
+//   dazwischen: 10 l + 90 l * Anteil der Füllzeit bei gleichem Zulauf, GESCHÄTZT
+// TODO(messung): Zwischenwerte mit gezählten Litern und v1_mv aus /api/data prüfen
+// (unter 800 mV kaum Messpunkte), ebenso v1_mv bei vollem Tank.
+#define SENSOR_TANK1_CAPACITY_L 100.0
+#define SENSOR_TANK1_VOTRONIC_CURVE { \
+    {  50,  10.0}, { 800,  24.4}, { 985,  29.8}, {1140,  37.9}, {1300,  46.9}, \
+    {1470,  60.4}, {1575,  68.5}, {1715,  82.0}, {1780,  91.0}, {1860, 100.0} }
+
+// Grauwasser: linear, EMPTY_MV..FULL_MV => 0..100%
 #define SENSOR_TANK2_EMPTY_MV 0
 #define SENSOR_TANK2_FULL_MV 1000
 

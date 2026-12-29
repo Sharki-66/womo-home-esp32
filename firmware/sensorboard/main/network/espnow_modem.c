@@ -108,7 +108,7 @@ static const char *heading_to_compass(float heading_deg)
 
 static inline int adc_mv_to_percent_cal(int mv, int empty_mv, int full_mv)
 {
-    // Kanalbezogene Tank-Kalibrierung: EMPTY_MV..FULL_MV => 0..100%
+    // Lineare Tank-Kalibrierung (Grauwasser): EMPTY_MV..FULL_MV => 0..100%
     if (full_mv <= empty_mv) {
         return 0;
     }
@@ -119,6 +119,25 @@ static inline int adc_mv_to_percent_cal(int mv, int empty_mv, int full_mv)
         return 100;
     }
     return ((mv - empty_mv) * 100) / (full_mv - empty_mv);
+}
+
+// Frischwasser-Votronic: mV -> Liter über die Kennlinie aus sensor_config.h.
+// Unter dem ersten Stützpunkt ist die Sonde trocken -> 0 l.
+typedef struct { int mv; double liters; } tank_curve_point_t;
+static const tank_curve_point_t s_tank1_curve[] = SENSOR_TANK1_VOTRONIC_CURVE;
+#define TANK1_CURVE_POINTS (sizeof(s_tank1_curve) / sizeof(s_tank1_curve[0]))
+
+static double tank1_votronic_mv_to_liters(int mv)
+{
+    if (mv < s_tank1_curve[0].mv) return 0.0;
+    for (size_t i = 1; i < TANK1_CURVE_POINTS; i++) {
+        const tank_curve_point_t *lo = &s_tank1_curve[i - 1];
+        const tank_curve_point_t *hi = &s_tank1_curve[i];
+        if (mv < hi->mv) {
+            return lo->liters + (mv - lo->mv) * (hi->liters - lo->liters) / (hi->mv - lo->mv);
+        }
+    }
+    return s_tank1_curve[TANK1_CURVE_POINTS - 1].liters;
 }
 
 // Original-Tanksonde (Schaudt LT 45x, 4 Elektroden): mV am ADC -> 0/25/50/75/100 %.
@@ -174,7 +193,7 @@ static tank_reading_t tank_read(int tank)
             r.ok = vot_ok;
             if (vot_ok) {
                 r.pct = (tank == 1)
-                    ? adc_mv_to_percent_cal(mv, SENSOR_TANK1_EMPTY_MV, SENSOR_TANK1_FULL_MV)
+                    ? tank1_votronic_mv_to_liters(mv) * 100.0 / SENSOR_TANK1_CAPACITY_L
                     : adc_mv_to_percent_cal(mv, SENSOR_TANK2_EMPTY_MV, SENSOR_TANK2_FULL_MV);
                 ESP_LOGI(TAG, "TANK-QUELLE %s: Votronic %d mV -> %.0f %%", name, mv, r.pct);
             }
@@ -1259,7 +1278,7 @@ static void modem_publish_tank(void)
     const bool tank2_rate_ok = (tank2_src != 'S');
 
     // Verbrauchsberechnung Frischwasser (100L, Verbrauch negativ)
-    double tank1_liters = tank1_ok ? (r1.pct / 100.0) * 100.0 : 0.0;
+    double tank1_liters = tank1_ok ? (r1.pct / 100.0) * SENSOR_TANK1_CAPACITY_L : 0.0;
     double tank1_rate1h = 0.0, tank1_rate2h = 0.0, tank1_rest_h = 0.0;
     bool tank1_state_changed = false;
     if (tank1_ok && tank1_rate_ok && s_tank1_state.last_ts_us > 0) {
@@ -2110,7 +2129,7 @@ esp_err_t espnow_modem_get_snapshot(char **json_out)
         const tank_reading_t r1 = tank_read(1), r2 = tank_read(2);
         char src_str[2] = {0};
 
-        double t1_l = r1.ok ? (r1.pct / 100.0) * 100.0 : 0.0;
+        double t1_l = r1.ok ? (r1.pct / 100.0) * SENSOR_TANK1_CAPACITY_L : 0.0;
         double t1_rate = (r1.src != 'S') ? s_tank1_state.rate2h : 0.0;
         cJSON_AddNumberToObject(j, "t1",       lround(r1.pct));
         cJSON_AddBoolToObject(j,   "nc1",      !r1.ok);

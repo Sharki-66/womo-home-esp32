@@ -22,13 +22,14 @@ Beide Flaschen per GasBee zugeordnet → HX711 aus (`gas_source_update_hx711`), 
 `sensor_wifi.c`: ein Steuer-Task `wifi_ctl_task` für alle Treiberaufrufe. Das Display meldet im `hb` Kanal und Netz, das Sensorboard verbindet nur auf dem Display-Kanal, sucht das Display nach 30 s Stille auf allen Kanälen, holt Zugangsdaten per `wifi_pass_request` und schickt das ACK zu `wifi_config` vor dem Wechsel. Kanal der letzten Verbindung im NVS (`wifi_cfg`/`home_ch`). Tests: `firmware/display/memory-bank/progress.md`.
 
 ### Tanksensoren im Fahrzeug einmessen (2026-12-27, läuft)
-Votronic Frisch: Tankelektrode 15-50 K (Art. 5545, nicht die Kabelversion 5530), Skala auf 50 cm. Umschaltung [S] → [V] beim Füllen funktioniert. Voll = ca. 1860 mV → `SENSOR_TANK1_FULL_MV` 1860 (vorher 1000).
-- Füllkurve bei gleichem Zulauf, 100 l: tiefer Pumpenteil ca. 45 s bis 43 % der Höhe, Rest ca. 265 s bis voll. Höhe ist also nicht proportional zu Litern → Tabelle mV → Liter offen.
-- Tank am Auslauf 64 cm tief, die oberen 30–35 cm fassen den Großteil. Unter der Votronic-Sonde bleibt ein nicht gemessener Rest (geschätzt bis ca. 20 l).
+Votronic Frisch: Tankelektrode 15-50 K (Art. 5545, nicht die Kabelversion 5530), Skala auf 50 cm. Umschaltung [S] → [V] beim Füllen funktioniert. Voll = ca. 1860 mV.
+- Füllkurve bei gleichem Zulauf, 100 l: tiefer Pumpenteil ca. 45 s bis 43 % der Höhe, Rest ca. 265 s bis voll. Höhe ist also nicht proportional zu Litern.
+- Tank am Auslauf 64 cm tief, die oberen 30–35 cm fassen den Großteil. Votronic spricht beim Füllen bei ca. 10 l an (gezählt 2026-12-29, bei 8 l noch kein Kontakt). Die Stufensonde ist kürzer und zeigt bei 10 l noch nichts, 0 % heißt also „unter ca. 10 l“.
 - Schaudt Frisch: alle vier Stäbe ok, Schwellen eingemessen (1730/1930/2300/2800 mV). Schaudt Grau: vorläufig (1790/1980/2360/2800 mV), Werte wandern bei stehendem Wasser, vermutlich Belag.
 - Neu in `/api/data`: `v1_mv`, `v2_mv`, `st1_mv`, `st2_mv`.
 - Füllkurve Votronic (mV → Anteil der Menge oberhalb der Sonde, aus Füllzeit bei gleichem Zulauf, geschätzt): 0→0, 800→16, 985→22, 1140→31, 1300→41, 1470→56, 1575→65, 1715→80, 1780→90, 1860→100 %. Unter 800 mV kaum Messpunkte.
-- Offen: Liter bis zum Wechsel [S] → [V] beim Füllen zählen, dann Tabelle mV → Liter; Grau nach Tankreinigung neu einmessen inkl. „Voll“.
+- Kennlinie mV → Liter seit 2026-12-29 im Code (`SENSOR_TANK1_VOTRONIC_CURVE`, 10 l + 90 l × Anteil), Test im Fahrzeug offen.
+- Offen: Zwischenwerte mit gezählten Litern prüfen; Grau nach Tankreinigung neu einmessen inkl. „Voll“.
 
 ### Platine Rev 0.6 – offene Prüfungen
 - 12V EIN/AUS am EBL testen (Q6/Q7 = IRLML6244 N-Kanal; EIN = GPIO12, AUS = GPIO11).
