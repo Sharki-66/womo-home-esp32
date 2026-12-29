@@ -10,12 +10,16 @@
  * 640×420 wie die anderen Modals. Je Eintrag eine Zeile: Zeit (oder Laufzeit
  * seit dem Start, wenn die Uhrzeit noch fehlte), Art in Stufenfarbe, Quelle und
  * Grund mit Messwert. Neueste oben, scrollbar. „Löschen“ mit Rückfrage.
+ * Zeilen entstehen in Blöcken (ROWS_STEP) beim Scrollen: 200 auf einmal (je vier
+ * LVGL-Objekte) blockierten die Oberfläche spürbar. Grundlage ist eine Kopie der
+ * Einträge beim Öffnen, damit neue Meldungen die Liste nicht verschieben.
  */
 #include "womo_event_log_modal.h"
 #include "womo_event_log.h"
 #include "womo_locale.h"
 #include "womo_fonts_german.h"
 #include "womo_theme.h"
+#include "esp_heap_caps.h"
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
@@ -24,10 +28,15 @@
 #define DLG_H     420
 #define DLG_HDR_H  48
 #define DLG_PAD    12
+#define ROWS_STEP  20    /* Zeilen je Block, mehr als eine Fensterhöhe (ca. 13) */
+#define ROWS_AHEAD 120   /* px vor dem Listenende den nächsten Block anhängen */
 
 static lv_obj_t *s_overlay = NULL;
 static lv_obj_t *s_list    = NULL;
 static lv_obj_t *s_confirm = NULL;
+static womo_evt_t *s_snap = NULL;   /* PSRAM, Einträge beim Füllen, neueste zuerst */
+static size_t s_snap_n = 0;
+static size_t s_shown  = 0;         /* davon schon als Zeile vorhanden */
 
 static void fill_list(void);
 
@@ -142,9 +151,32 @@ static void add_row(const womo_evt_t *e)
     lv_obj_set_pos(lm, 210, 0);
 }
 
+static void add_rows(void)
+{
+    const size_t end = (s_snap_n - s_shown > ROWS_STEP) ? s_shown + ROWS_STEP : s_snap_n;
+    while (s_shown < end) add_row(&s_snap[s_shown++]);
+}
+
+static void list_scroll_cb(lv_event_t *e)
+{
+    (void)e;
+    if (!s_list || !s_snap || s_shown >= s_snap_n) return;
+    if (lv_obj_get_scroll_bottom(s_list) > ROWS_AHEAD) return;
+    add_rows();
+    lv_obj_update_layout(s_list);   /* sonst zählt das alte Listenende gleich noch einmal */
+}
+
+static void snap_free(void)
+{
+    heap_caps_free(s_snap);
+    s_snap = NULL;
+    s_snap_n = s_shown = 0;
+}
+
 static void fill_list(void)
 {
     if (!s_list) return;
+    snap_free();
     lv_obj_clean(s_list);
     if (!womo_event_log_sd_ok()) {
         lv_obj_t *l = lv_label_create(s_list);
@@ -160,10 +192,10 @@ static void fill_list(void)
         lv_obj_set_style_text_color(l, lv_color_hex(0x666666), 0);
         return;
     }
-    womo_evt_t e;
-    for (size_t i = 0; i < n; i++) {
-        if (womo_event_log_get(i, &e)) add_row(&e);
-    }
+    s_snap = heap_caps_malloc(n * sizeof(womo_evt_t), MALLOC_CAP_SPIRAM);
+    if (!s_snap) return;
+    while (s_snap_n < n && womo_event_log_get(s_snap_n, &s_snap[s_snap_n])) s_snap_n++;
+    add_rows();
 }
 
 bool womo_event_log_modal_is_open(void)
@@ -178,6 +210,7 @@ void womo_event_log_modal_close(void)
     s_overlay = NULL;
     s_list = NULL;
     s_confirm = NULL;
+    snap_free();
 }
 
 void womo_event_log_modal_show(lv_obj_t *parent)
@@ -259,6 +292,7 @@ void womo_event_log_modal_show(lv_obj_t *parent)
     lv_obj_set_style_pad_row(s_list, 2, 0);
     lv_obj_set_scroll_dir(s_list, LV_DIR_VER);
     lv_obj_add_flag(s_list, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_event_cb(s_list, list_scroll_cb, LV_EVENT_SCROLL, NULL);
 
     fill_list();
 }

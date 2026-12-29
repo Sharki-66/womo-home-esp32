@@ -86,7 +86,7 @@
 
 - `gui/womo_event_log.c/h` (seit 2026-12-21): RAM-Ring `WOMO_EVT_RAM_MAX` (200, PSRAM) + SD-Datei `/sdcard/logs/meldungen.csv` (`epoch;uptime_s;type;level;src;text`, ab 1 MB → `meldungen.1.csv`). Schreib-Task `evt_log` (interner Stack, Queue) wartet bis 120 s auf das (asynchrone) Einbinden der SD, lädt dann die letzten 200 Zeilen vor den RAM-Inhalt. Ohne SD nur RAM (Hinweis im Fenster).
 - Ereignisse aus `main.c`: Start (`WOMO_EVT_BOOT`, Startgrund über `STR_SW_RST_*`), in der Latch-Schleife des Fehler-Stapels kommt/steigt (`sensor_err_logged[]`, Grund aus `sensor_err_reason_tick`) und wieder OK erst nach `SENSOR_ERR_OK_DEBOUNCE`, Quittieren in `status_label_event_cb`.
-- Fenster `gui/womo_event_log_modal.c`: langer Druck auf die Statuszeile (`LV_EVENT_LONG_PRESSED`; `s_status_long_pressed` verhindert, dass derselbe Druck auch quittiert). Neueste oben, Löschen mit Rückfrage.
+- Fenster `gui/womo_event_log_modal.c`: langer Druck auf die Statuszeile (`LV_EVENT_LONG_PRESSED`; `s_status_long_pressed` verhindert, dass derselbe Druck auch quittiert). Neueste oben, Löschen mit Rückfrage. Zeilen in 20er-Blöcken beim Scrollen (seit 2026-12-29, 200 auf einmal blockierten die Oberfläche).
 
 ## Hintergrundbeleuchtung (Display)
 
