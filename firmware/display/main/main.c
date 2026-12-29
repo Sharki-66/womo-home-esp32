@@ -73,6 +73,7 @@ static const char *PLACEHOLDER_GPS = "GPS : ---";
 #include "gui/womo_tariff.h"
 #include "gui/womo_display_cfg.h"
 #include "gui/womo_event_log.h"
+#include "storage/womo_gas_log.h"
 #include "gui/womo_press_check.h"
 #include "esp_system.h"
 #include "gui/womo_event_log_modal.h"
@@ -4932,6 +4933,9 @@ void app_main()
         womo_locale_init();
         womo_locale_register_change_cb(on_locale_changed);
         womo_event_log_init();
+#if WOMO_ENABLE_GAS_LOG
+        womo_gas_log_init();   /* vorübergehend, siehe womo_gas_log.h */
+#endif
         {
             womo_string_id_t rs;
             switch (esp_reset_reason()) {

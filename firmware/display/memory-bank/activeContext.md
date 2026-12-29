@@ -6,6 +6,12 @@ Erledigte Themen stehen nicht mehr hier, sondern im Git-Verlauf. Bleibende Entsc
 
 ## Aktuell
 
+### Gas-Fehlalarme: Gewichtsprotokoll (2026-12-29, vorübergehend)
+Im Fahrbetrieb kommen Meldungen aus `gas_usage.c`, vermutlich Fehlalarme: `SENSOR_GAS_ACTIVE_EPS_KG` (50 g) ist nicht gemessen, die Anzeige schwankt ähnlich stark (vorne +40 g in 20 min im Stand), und ein Auf und Ab zählt als Verbrauch. `storage/womo_gas_log.c` schreibt `/sdcard/logs/gas.csv` (bei Änderung, sonst alle 5 min). Danach: Leckalarm nur bei dauerhafter Abnahme beider Flaschen, Schwelle aus den Daten, neue Logik am PC mit der Datei prüfen. **Nach der Auswertung entfernen** (Schritte in `womo_gas_log.h`); bewusst nicht im Handbuch.
+
+### Fenster „Meldungen“ hängt bei vielen Einträgen (2026-12-29, offen)
+`womo_event_log_modal.c` baut beim Öffnen alle bis zu 200 Zeilen (je 4 LVGL-Objekte) auf einmal auf, solange reagiert das Display nicht.
+
 ### Ruuvi-Werte laufen ab (2026-12-29, ungebaut, ungetestet)
 Bisher blieb der letzte Ruuvi-Wert unbegrenzt stehen: Das Sensorboard sendete ihn weiter, das Display ignorierte Frames ohne `chip`. Jetzt nach 5 min ohne Empfang „--“. Anlass: 15 °C / 50 % außen bei 6–8 °C, Ursache dort noch offen (Tag erwärmt, alter Wert oder falscher Tag). Test in `progress.md`.
 
