@@ -63,6 +63,9 @@
 - [ ] System-Tab: „RTC-Batterie: OK (> 2,5 V)“, kein Zeilenumbruch-Problem in der 190-px-Spalte
 - [ ] Sensorboard kurz stromlos → nach dem Start „RTC war ohne Strom“, aber nicht „SCHWACH“; Log `Control_3 = 0x..` mit BSF=1
 
+**IAQ-Meldung nur bei sichtbarer Luftgüte (2026-12-29).**
+- [ ] IAQ ≥ 150 bei „Kal. 2/3“ oder höher (Sensor anhauchen): Meldung in „Voll“ und „Text“, beim Wechsel auf „Einfach“ sofort weg und kein Ton, beim Zurückschalten neu mit Ton
+
 **Innenluft: Kalibrierstand (2026-12-22).**
 - [ ] Vollansicht: „Kal. x/3“ über dem IAQ, Farben 0–1 orange / 2 Textfarbe / 3 grün, passt neben langen bVOC-Werten (sonst auf „x/3“ kürzen), Screenshot fürs Handbuch
 

@@ -89,7 +89,7 @@ TODO(Hardware): Lage der Touch-Fläche (Sensorboard GPIO6) im Fahrzeug beschreib
 
 TODO(Bild): Vollansicht Innenluft mit „Kal.“.
 
-**Innenluft-Einfachansicht (Nr. 9):**
+**Innenluft-Einfachansicht (Nr. 9):** nur Feuchte und Temperatur. In dieser Ansicht gibt es **keine Warnung und keinen Alarm bei schlechter Luft**, auch keinen Ton. Eine offene IAQ-Meldung verschwindet beim Umschalten. Wer gewarnt werden möchte, wählt „alle Werte“ oder „Luft als Text“.
 
 ![Einfachansicht Innenluft](img/innenluft-einfach.png)
 
@@ -135,7 +135,7 @@ Die Statuszeile (Nr. 18) zeigt **„Status: OK“** oder die wichtigste Meldung 
 | Bat | Batteriespannung niedrig |
 | Gas / Tank / Bat: keine Daten | Sensorboard ist erreichbar, schickt diese Werte aber seit 3 Sendeintervallen nicht mehr (normal 30 s, bei dunklem Display 3 min) |
 | Sensor | keine Daten vom Sensorboard |
-| IAQ | schlechte Innenluft (IAQ ab 150 Warnung, ab 250 Alarm) |
+| IAQ | schlechte Innenluft (IAQ ab 150 Warnung, ab 250 Alarm). Nicht, wenn innen nur Feuchte und Temperatur angezeigt werden |
 | Tarif | Mobilfunk-Tarif läuft ab oder ist abgelaufen |
 | Daten | Mobilfunk-Restvolumen unter Grenzwert |
 | GasBee | Akku einer Gaswaage unter 10 % oder Laden unter 0 °C |

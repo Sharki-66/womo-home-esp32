@@ -6,6 +6,9 @@ Erledigte Themen stehen nicht mehr hier, sondern im Git-Verlauf. Bleibende Entsc
 
 ## Aktuell
 
+### IAQ-Meldung nur bei sichtbarer Luftgüte (2026-12-29, ungebaut, ungetestet)
+Wunsch Nutzer: Zeigt der Innenluft-Block nur Feuchte und Temperatur (`WOMO_AIR_VIEW_SIMPLE`), gibt es keine IAQ-Warnung und keinen Alarm. Beim Wechsel dorthin wird eine offene Meldung entfernt, beim Zurückschalten kommt sie bei schlechter Luft neu. Test in `progress.md`.
+
 ### Gasentnahme und Leckverdacht (2026-12-26, ungebaut, ungetestet)
 Vorher galt immer die vordere Flasche als aktiv, Verbrauch hinten ging verloren. Jetzt je Flasche im Sensorboard (`sensors/gas_usage.c`, am PC simuliert), Anzeige V / H / V+H, Warnung bei Wechsel, Alarm bei beiden. Test in `progress.md`.
 

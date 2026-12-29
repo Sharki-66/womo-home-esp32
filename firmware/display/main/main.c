@@ -2093,8 +2093,10 @@ static void ui_update_timer_cb(lv_timer_t *timer)
         }
     }
 
-    // IAQ Luftqualität → Sensor-Stapel (unabhängig von Label-Existenz, nur bei kalibriertem Sensor)
-    if (snapshot.bme680_indoor.valid && snapshot.bme680_indoor.iaq_accuracy >= 2) {
+    // IAQ Luftqualität → Sensor-Stapel (nur bei kalibriertem Sensor und nur, wenn die Ansicht
+    // die Luftgüte zeigt; bei "nur Feuchte und Temperatur" keine Meldung, Wunsch Nutzer 2026-12-29)
+    if (s_indoor_view != WOMO_AIR_VIEW_SIMPLE &&
+        snapshot.bme680_indoor.valid && snapshot.bme680_indoor.iaq_accuracy >= 2) {
         uint16_t iaq = snapshot.bme680_indoor.iaq;
         womo_status_level_t iaq_status = WOMO_STATUS_OK;
         if (iaq >= THRESH_IAQ_CRIT_DEFAULT) {
@@ -3980,6 +3982,13 @@ static void indoor_air_long_press_cb(lv_event_t *event)
     if (!event || lv_event_get_code(event) != LV_EVENT_LONG_PRESSED) return;
     s_indoor_view = (uint8_t)((s_indoor_view + 1) % WOMO_AIR_VIEW_COUNT);
     indoor_air_apply_view();
+    if (s_indoor_view == WOMO_AIR_VIEW_SIMPLE) {
+        /* Ohne Luftgüte-Anzeige keine IAQ-Meldung: offene sofort entfernen (nicht nur
+         * quittieren, sonst bliebe sie beim Zurückschalten stumm). Das "wieder OK" im
+         * Meldungsprotokoll schreibt der UI-Tick nach der Entprellung. */
+        sensor_err_states[SENSOR_ERR_SRC_IAQ] = (sensor_err_state_t){0};
+        sensor_err_reason[SENSOR_ERR_SRC_IAQ][0] = '\0';
+    }
     womo_disp_cfg_t cfg;
     womo_disp_cfg_get(&cfg);
     cfg.air_view = s_indoor_view;
