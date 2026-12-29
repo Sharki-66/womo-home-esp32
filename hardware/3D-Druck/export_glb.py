@@ -21,7 +21,7 @@ OUT = os.path.join(REPO, "website/public/mechanik/3d")
 NACHBAR_ALPHA = 0.35
 # Druckteile (PETG schwarz) einheitlich anthrazit statt FreeCAD-Farbe; glTF-Farben sind linear
 DRUCKTEIL_FARBE = (0.045, 0.045, 0.045)
-DRUCKTEILE = {"bme680-halter", "display-klemmrahmen"}  # Gaswaage: Hauptteil ist Trespa, Farbe bleibt
+DRUCKTEILE = {"bme680-halter", "display-klemmrahmen"}
 # Tessellierung (Sehnenfehler mm, Winkelfehler rad); Nachbarteile groeber (Dateigroesse)
 TOL = (0.05, 0.2)
 TOL_NACHBAR = (0.3, 0.5)
@@ -35,11 +35,6 @@ MODELLE = {
                             ["Klemmrahmen"],
                             ["Panelbrett", "Display_Glas", "Display_Modul", "M3_Laschen",
                              "Waveshare_Platine", "Abstandshalter", "HAT"]),  # Loetspitzen: 48k Dreiecke, kaum sichtbar
-    "gaswaage": ("hardware/Gaswaage/Gaswaage.FCStd",
-                 ["Trespaplatte_gefraest"],
-                 ["Fuss_1", "Fuss_2", "Fuss_3", "Fuss_4", "Stecker_4pol",
-                  "Ader_schwarz_1_2", "Ader_gelb_2_3", "Ader_schwarz_3_4", "Ader_gelb_4_1",
-                  "Ader_rot_1_E_", "Ader_rot_2_A_", "Ader_rot_3_Ap", "Ader_rot_4_Ep"]),
 }
 
 

@@ -38,9 +38,6 @@ Bei jeder Code-Änderung die betroffenen Dateien mitaktualisieren:
 |---|---|---|---|
 | **Sensorboard** | ESP32-S3-WROOM-1 N16R8 | `firmware/sensorboard/` | Sensoren erfassen, ESP-NOW → Display, Webdashboard |
 | **Display** | ESP32-S3-Touch-LCD-7 | `firmware/display/` | LVGL-GUI, Visualisierung, Steuerung |
-| **GasBee nRF** | Seeed XIAO nRF52840 | `firmware/gasbee_nrf/` | BLE-Gaswaage (Flaschenwägung), Advertising-Format v1 (Spezifikation: `firmware/sensorboard/README.md`), nRF Connect SDK v3.4.1, siehe dortige README. Die alte ESP32-C3-GasBee (nur GATT, vom Sensorboard nicht mehr unterstützt) liegt seit 2026-12-19 in `archive/firmware-gasbee-esp32c3/` |
-| **TankBee nRF** | Seeed XIAO nRF52840 | `firmware/tankbee_nrf/` | Kapazitiver Füllstandssensor Frisch/Grau/Fäkal (TI FDC1004), Advertising-Format v1, läuft auf der Platine, misst einzeln gegen GND mit CAPDAC (geflasht, Kalibrierung seit 2026-12-27 zurückgestellt), Empfang am Sensorboard gebaut (2026-12-25, Test offen), Platine `hardware/schematics/TankBee/TankBee-nRF/`, Recherche `docs/tankbee/recherche.md` |
-| **Nutzen WoMo-Bees** | – | `hardware/schematics/Nutzen/WoMo-Bees/` | GasBee-nRF + TankBee-nRF als gemeinsame JLCPCB-Bestellung (KiKit-Skript `nutzen.py`) |
 | **Router** | Teltonika RUTX11 | — | WLAN/LTE/GNSS, OpenWRT |
 
 ## Build-System
@@ -51,7 +48,7 @@ cd firmware/<sensorboard|display>
 idf.py build
 ```
 
-GasBee nRF (`firmware/gasbee_nrf/`) und TankBee nRF (`firmware/tankbee_nrf/`) nutzen stattdessen das nRF Connect SDK (Zephyr). Build-Befehl siehe jeweilige README.
+GasBee, TankBee und Waageplatten liegen seit 2026-12-29 im privaten Repo `womo-bees` (lokal `/home/hajo/womo-bees`) und werden hier nicht weiterverfolgt. Der BLE-Empfang im Sensorboard und die Einrichtung am Display bleiben, solange GasBees im Einsatz sind. Geplant: Senso4s PLUS als Gaswaage, Test einer Brunner W8. Frischwasser misst der Votronic-Geber. Webseite: Liste der unterstützten Gassensoren in `website/src/pages/index.astro` (`#gassensoren`) aktuell halten.
 
 Übersicht für Obsidian (Hubs, Architektur-Canvas, offene Punkte): `docs/uebersicht/Start.md`.
 

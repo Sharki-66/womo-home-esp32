@@ -14,9 +14,7 @@ Einstiegsseite für Obsidian. Die Notizen in `docs/uebersicht/` enthalten fast n
 | --------------------------------------------------------------------- | ----------------- |
 | Display (ESP32-S3-Touch-LCD-7, LVGL, ESP-NOW)                         | [[Display]]       |
 | Sensorboard (ESP32-S3, Sensoren, ESP-NOW)                             | [[Sensorboard]]   |
-| GasBee (BLE-Gaswaage, nRF52840) in Verbindung mit Waagemodul          | [[GasBee]]        |
-| TankBee (BLE-Tankgeber, kapazitiver Füllstand, nRF52840)              | [[TankBee]]       |
-| Mechanik (3D-Druck, Gaswaage, Klemmrahmen)                            | [[Mechanik]]      |
+| Mechanik (3D-Druck, Klemmrahmen)                                      | [[Mechanik]]      |
 | Infrastruktur (Router, gemeinsame Konfiguration, OTA, Website, Tools) | [[Infrastruktur]] |
 
 ## Projektweite Dokumente

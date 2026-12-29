@@ -3,7 +3,7 @@ tags: [uebersicht, sensorboard]
 ---
 # Sensorboard
 
-ESP32-S3-WROOM-1 N16R8: Sensoren erfassen, per ESP-NOW ans [[Display]], Web-Dashboard im RUTX11-Netz. Empfängt [[GasBee]], [[TankBee]] und Ruuvi-Tags per BLE (passiver Scan).
+ESP32-S3-WROOM-1 N16R8: Sensoren erfassen, per ESP-NOW ans [[Display]], Web-Dashboard im RUTX11-Netz. Empfängt Ruuvi-Tags sowie GasBee und TankBee (ausgelagert ins private Repo `womo-bees`) per BLE (passiver Scan).
 
 ## Dokumentation
 - [[firmware/sensorboard/README|README]] – Hardware, Pins, Topics, NVS, Struktur
@@ -23,4 +23,4 @@ ESP32-S3-WROOM-1 N16R8: Sensoren erfassen, per ESP-NOW ans [[Display]], Web-Dash
 - KiCad: `hardware/schematics/Sensorboard/`, Schaltplan als PDF: `hardware/schematics/Sensorboard/Sensorboard.pdf`
 - [[hardware/schematics/Sensorboard/memory-bank/activeContext|Platine activeContext]]
 - [[hardware/schematics/Sensorboard/memory-bank/progress|Platine progress]]
-- Sensoren am Kabel: Gaswaage mit HX711 → [[Mechanik]]
+- Sensoren am Kabel: Gaswaage mit HX711

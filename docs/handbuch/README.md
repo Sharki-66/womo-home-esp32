@@ -330,7 +330,7 @@ Einstellungen → Sensoren → nach unten wischen → bei Frisch, Grau oder Fäk
 2. „Tanksensor gefunden“ → **Übernehmen**. War er schon einem anderen Tank zugeordnet, wird er umgehängt.
 3. **OK**, USB-Kabel abziehen.
 
-Ein nicht kalibrierter Sensor zeigt „kein Füllstand“, der Hauptbildschirm nutzt so lange die Original-Sonde. Kalibriert wird derzeit mit der App nRF Connect (siehe [TankBee-Anleitung](../../firmware/tankbee_nrf/README.md#kalibrierung)).
+Ein nicht kalibrierter Sensor zeigt „kein Füllstand“, der Hauptbildschirm nutzt so lange die Original-Sonde. Kalibriert wird derzeit mit der App nRF Connect.
 
 TODO(Bild): Abschnitt „Tanksensor“ und „Tanksensor gefunden“.
 

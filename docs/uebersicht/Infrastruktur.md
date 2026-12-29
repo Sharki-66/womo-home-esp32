@@ -15,8 +15,8 @@ tags: [uebersicht, infrastruktur]
 - [[website/README|Website-README]] – Astro, Deploy über Netlify bei Push auf main
 
 ## Werkzeuge
-- `tools/` – u. a. udev-Regeln (lokal), GasBee-Monitor
+- `tools/` – u. a. udev-Regeln (lokal)
 - Generiertes Wiki: `openwiki/` (in Obsidian ausgeblendet, wird automatisch erzeugt)
 
 ## Archiv
-- `archive/` (alte Firmware Modem/Walter, GasBee ESP32-C3) und `tests/` – in Obsidian ausgeblendet
+- `archive/` (alte Firmware Modem/Walter) und `tests/` – in Obsidian ausgeblendet

@@ -22,8 +22,6 @@ Live eingebettet aus den Memory Banks: Änderungen dort erscheinen hier automati
 
 ## Platinen
 ![[hardware/schematics/Sensorboard/memory-bank/progress]]
-![[hardware/schematics/GasBee/GasBee-nRF/memory-bank/progress]]
-![[hardware/schematics/TankBee/TankBee-nRF/memory-bank/progress]]
 
 ## Suche: alles „nicht gebaut“ oder „Test offen“
 ```query

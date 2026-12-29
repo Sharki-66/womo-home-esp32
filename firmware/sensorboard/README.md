@@ -71,7 +71,7 @@ Ein JSON-Frame pro ESP-NOW-Paket, max. 250 Byte (`WOMO_ESPNOW_MAX_PAYLOAD`). Kan
 
 ### GasBee BLE (Gaswaage, Advertising-Format v1)
 
-Quelle der Vorgabe: `firmware/gasbee_nrf` (XIAO nRF52840). Das Sensorboard **scannt passiv** (`bee_ble_scanner.c`, gemeinsam mit der TankBee). Verbunden wird nur zur Kalibrierung, wenn die GasBee an USB hängt (`gasbee_gatt_cal.c`).
+Quelle der Vorgabe: `firmware/gasbee_nrf` (XIAO nRF52840; GasBee und TankBee liegen seit 2026-12-29 im privaten Repo `womo-bees`, Pfade `firmware/gasbee_nrf`, `firmware/tankbee_nrf` und `hardware/Gaswaage` meinen dieses). Das Sensorboard **scannt passiv** (`bee_ble_scanner.c`, gemeinsam mit der TankBee). Verbunden wird nur zur Kalibrierung, wenn die GasBee an USB hängt (`gasbee_gatt_cal.c`).
 
 - GasBee misst alle 5 min (Testmodus: 1 min) und sendet danach 10 Advertising-Pakete im 1-s-Abstand, alle mit derselben `seq`. Ausgewertet wird nur das erste Paket einer neuen `seq` (jede `seq` ≠ der letzten gilt als neu).
 - Erkennung: Complete Local Name `"GasBee"` + Manufacturer Data mit Company-ID `0xFFFF` (SIG-reserviert für Tests/interne Nutzung) und Format-Version 1. Unbekannte Version → Paket verwerfen.

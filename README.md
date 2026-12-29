@@ -69,13 +69,10 @@ womo-home-esp32/
 ├── firmware/
 │   ├── display/            ← Firmware für das Touchdisplay
 │   ├── sensorboard/        ← Firmware für das Sensorboard
-│   ├── gasbee_nrf/         ← Funk-Gaswaage (Seeed XIAO nRF52840)
-│   ├── tankbee_nrf/        ← Funk-Füllstand Frischwasser (Kanistertest gemessen, Kalibrierung offen)
 │   └── shared/             ← Gemeinsame Konfiguration, OTA
 ├── hardware/
 │   ├── schematics/          ← Schaltpläne und Platinen (KiCad)
-│   ├── 3D-Druck/            ← Halter und Rahmen (FreeCAD)
-│   └── Gaswaage/            ← Mechanik der Gaswaage
+│   └── 3D-Druck/            ← Halter und Rahmen (FreeCAD)
 ├── docs/                    ← Handbuch und Dokumentation (Übersicht: docs/uebersicht/Start.md)
 ├── website/                 ← Projekt-Website (Astro, Netlify)
 ├── tools/                   ← Hilfsskripte (Release, Router-WebUI, Monitor)
@@ -91,7 +88,6 @@ Sensorboard und Display nutzen das [Espressif ESP-IDF](https://docs.espressif.co
 
 - `womo-sensor.code-workspace` – Sensorboard-Entwicklung
 - `womo-display.code-workspace` – Display-Entwicklung
-- `womo-gasbee.code-workspace` – GasBee nRF (nRF Connect SDK)
 - `womo-website.code-workspace` – Website
 
 **!!! Der gesammte Code wurde im Vibe Coding erzeugt !!!**
