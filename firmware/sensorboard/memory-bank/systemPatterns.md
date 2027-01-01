@@ -145,7 +145,7 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
   - Sensor-Z → logisch X (Roll/Quer)
   - Sensor-Y negiert → logisch Y (Pitch/Längs)
   - Sensor-X → logisch Z (Heading/Hoch)
-- Roll und Pitch werden beim Auslesen getauscht (`bno055_task`, 2027-01-01, Befund im Fahrzeug); Kompass um 180° gedreht (`SENSOR_BNO055_HEADING_OFFSET_DEG`). Achsen-Mapping noch zu prüfen
+- Roll und Pitch werden beim Auslesen getauscht (`bno055_task`, 2027-01-01, Befund im Fahrzeug); Kompass um 270° gedreht, Board vermutlich 90° gedreht eingebaut (`SENSOR_BNO055_HEADING_OFFSET_DEG`). Achsen-Mapping noch zu prüfen
 - Offsets nur beim Start und nach dem Aufwachen laden, nicht im Betrieb (startet die Fusion neu)
 - Kalibrierung in NVS (`bno055` Namespace)
 

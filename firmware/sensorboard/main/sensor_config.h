@@ -125,10 +125,12 @@
 #define SENSOR_BNO055_AXIS_Y  NEGATIVE_Y
 #define SENSOR_BNO055_AXIS_Z  POSITIVE_X
 
-// Kompass: Drehung gegen die Fahrtrichtung, 0 bis 360. Gemessen 2027-01-01 im Fahrzeug: Sensor 145°,
-// Handy-Kompass in Fahrtrichtung 320°. Der Rest (5°) ist nicht eingerechnet (Sensor unkalibriert).
-// TODO: in einer zweiten Fahrtrichtung mit kalibriertem Sensor (sys 3) vergleichen.
-#define SENSOR_BNO055_HEADING_OFFSET_DEG  180.0f
+// Kompass: Drehung gegen die Fahrtrichtung, 0 bis 360. Gemessen 2027-01-01 im Fahrzeug mit
+// kalibriertem Sensor (sys 3): Sensor 56,5°, Handy-Kompass in Fahrtrichtung 320°. Passt zu einem
+// um 90° gedrehten Einbau (Chipseite nach hinten), der auch Roll und Pitch vertauscht.
+// Der Rest (6,5°) ist nicht eingerechnet (Handy-Kompass, Blech).
+// TODO: in einer zweiten Fahrtrichtung vergleichen.
+#define SENSOR_BNO055_HEADING_OFFSET_DEG  270.0f
 
 // ====================================================================================
 // INA226 – Strom-/Leistungsmessung Hauptleitung
