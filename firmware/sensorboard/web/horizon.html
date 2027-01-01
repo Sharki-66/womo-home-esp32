@@ -22,14 +22,38 @@
     .cal-2{color:#ffe156;}
     .cal-3{color:#00c853;}
     .status{margin-top:10px;text-align:center;font-size:14px;color:#e6eef2;min-height:20px;}
+    .hint{text-align:center;font-size:12px;color:var(--muted);}
+    .fs .hint,.nofs .hint{display:none;}
+    .gauge{cursor:pointer;-webkit-tap-highlight-color:transparent;}
     @media (max-width:420px){h1{font-size:18px}.info .val{font-size:16px}}
+    /* Querformat (Autoradio): Horizont über die ganze Höhe, Werte rechts, nichts scrollt.
+       Höhe über 100%, nicht 100vh: vh zählt in Android-Browsern die Adresszeile mit. */
+    @media (orientation:landscape){
+      body{overflow:hidden;}
+      .wrap{height:100%;padding:0;box-sizing:border-box;}
+      .card{width:100%;height:100%;box-sizing:border-box;padding:8px;border:0;border-radius:0;display:grid;
+            grid-template-columns:minmax(0,1fr) minmax(130px,27%);grid-template-rows:auto minmax(0,1fr) auto auto auto;column-gap:10px;}
+      .card>*{grid-column:2;}
+      .gauge{grid-column:1;grid-row:1/-1;width:100%;max-width:none;height:100%;min-height:0;margin:0;aspect-ratio:auto;}
+      .gauge svg{display:block;}
+      h1{grid-row:1;font-size:16px;margin:0 0 4px;}
+      .info-row{grid-row:2;flex-direction:column;flex-wrap:nowrap;justify-content:space-evenly;gap:4px;margin:0;min-height:0;}
+      .info{padding:4px 8px;}
+      .info .val{font-size:clamp(20px,8vh,48px);line-height:1.1;}
+      .cal-row{grid-row:3;margin-top:6px;padding:6px 10px;}
+      .status{grid-row:4;margin-top:4px;min-height:0;}
+      .hint{grid-row:5;}
+    }
+    @media (orientation:landscape) and (max-height:430px){
+      h1,.cal-row{display:none;}
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card" role="region" aria-label="WoMoHome : Parkhilfe">
       <h1>WoMoHome : Parkhilfe</h1>
-      <div class="gauge">
+      <div class="gauge" id="gauge">
         <svg id="svg" viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WoMoHome Parkhilfe Anzeige">
           <defs>
             <clipPath id="circleClip"><circle cx="200" cy="200" r="185" /></clipPath>
@@ -77,6 +101,7 @@
         </div>
       </div>
       <div class="status" id="status">Verbinde...</div>
+      <div class="hint">Horizont antippen: Vollbild</div>
     </div>
   </div>
   <script>
@@ -286,7 +311,7 @@
         const rsp=await fetch('/api/imu',{cache:'no-store'});
         if(!rsp.ok) throw new Error('HTTP '+rsp.status);
         const data=await rsp.json();
-        if(!data.ok){statusEl.textContent='Keine IMU-Daten verf&uuml;gbar';return;}
+        if(!data.ok){statusEl.textContent='Keine IMU-Daten verfügbar';return;}
         updateAll(data.yaw_deg, data.roll_deg, data.pitch_deg);
         if(data.cal && data.cal.length===4){
           const vals=[Number(data.cal[0]),Number(data.cal[1]),Number(data.cal[2]),Number(data.cal[3])];
@@ -303,6 +328,22 @@
         statusEl.textContent='Verbindung fehlgeschlagen';
         console.warn('Verbindung fehlgeschlagen',err);
       }
+    }
+    // Vollbild per Antippen (Browser erlauben es nur nach einer Berührung); webkit* für ältere WebViews
+    const root=document.documentElement;
+    const fsElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
+    const fsRequest=root.requestFullscreen||root.webkitRequestFullscreen;
+    const fsExit=document.exitFullscreen||document.webkitExitFullscreen;
+    if(fsRequest&&fsExit){
+      document.getElementById('gauge').addEventListener('click',()=>{
+        const p=fsElement()?fsExit.call(document):fsRequest.call(root,{navigationUI:'hide'});
+        if(p&&p.catch) p.catch(err=>console.warn('Vollbild nicht möglich',err));
+      });
+      const fsChanged=()=>root.classList.toggle('fs',!!fsElement());
+      document.addEventListener('fullscreenchange',fsChanged);
+      document.addEventListener('webkitfullscreenchange',fsChanged);
+    }else{
+      root.classList.add('nofs');
     }
     refresh();
     setInterval(refresh,200);

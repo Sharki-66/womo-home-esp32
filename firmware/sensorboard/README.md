@@ -144,7 +144,7 @@ Erreichbar unter `http://Womo-Sensor.local/` nach WiFi-Verbindung mit RUTX11.
 |---|---|---|
 | `/` | GET | Weiterleitung auf `/dashboard.html` |
 | `/dashboard.html` | GET | Vollständiges Steuer- und Sensor-Dashboard |
-| `/horizon.html` | GET | Horizont-/Parkhilfe-Anzeige |
+| `/horizon.html` | GET | Horizont-/Parkhilfe-Anzeige (Hoch- und Querformat, Antippen = Vollbild) |
 | `/api/status` | GET | Systemstatus (JSON) |
 | `/api/data` | GET | Aktueller Sensor-Snapshot (JSON) |
 | `/api/imu` | GET | IMU-Snapshot (JSON) |

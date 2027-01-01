@@ -215,6 +215,7 @@
 - **Neigung im Fahrzeug (2027-01-01, Sensorboard-Firmware):**
   - Roll und Pitch sind getauscht: Front tiefer → Pitch negativ, rechts/links → Roll; Vorzeichen von Roll mit der Wasserwaage prüfen, auch in der Parkhilfe
   - Kompass um 270° gedreht (180° war am unkalibrierten Sensor bestimmt), `cal.sys` 3 erreicht: in einer zweiten Fahrtrichtung mit dem Handy vergleichen
+- **Parkhilfe auf dem Autoradio (2027-01-01, Sensorboard-Firmware):** Querformat ohne abgeschnittene Ränder, Antippen schaltet Vollbild ein und aus (am PC in 800x400 bis 1280x720 geprüft)
 - **Gasflasche wählen testen (2027-01-01, beide Boards zusammen flashen):**
   - Keine Meldung „GASLECK?“ und „Gas: jetzt …?“ mehr, Füllstand und Voll-Referenzen unverändert
   - Flasche hinten lange drücken → „In Benutzung“ → Anzeige sofort „Gas (H)“, bleibt nach Neustart des Sensorboards; zurück auf vorne

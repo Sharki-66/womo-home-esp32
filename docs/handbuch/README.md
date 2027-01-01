@@ -390,6 +390,8 @@ Wenn Handy oder Laptop im Router-WLAN sind:
 
 Aus Sicherheitsgründen kann man über das Web nur **Multimedia schalten, die benutzte Gasflasche wählen, eine neue Flasche melden und die Neigung nullen**. 12 V, WLAN und Geräte-Zuordnung gehen nur am Display.
 
+**Parkhilfe auf dem Autoradio:** Im Querformat füllt der Horizont die ganze Höhe, die Werte stehen rechts daneben. **Horizont antippen** schaltet auf Vollbild (ohne Adresszeile), noch einmal antippen beendet es. Findet das Radio den Namen `Womo-Sensor.local` nicht, die IP-Adresse des Sensorboards verwenden (Geräteliste des Routers).
+
 ![Parkhilfe](../../website/public/photos/Screen18.png)
 
 Im Eco-Modus (Display dunkel, kein Landstrom) ist das Dashboard nicht erreichbar – Display kurz antippen.
