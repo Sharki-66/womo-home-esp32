@@ -62,7 +62,7 @@ static int64_t s_last_persist_check_us = 0;
 
 // ── Pitch/Roll Einbau-Offset (Nullpunkt-Kalibrierung) ───────────────────
 #define BNO055_NVS_ZERO_KEY "pr_zero"
-#define BNO055_ZERO_VERSION 1
+#define BNO055_ZERO_VERSION 2   // 1 = vor dem Tausch von Roll und Pitch (2027-01-01)
 
 typedef struct {
     uint32_t version;
@@ -84,9 +84,12 @@ static void bno055_load_zero_offsets(void)
     err = nvs_get_blob(h, BNO055_NVS_ZERO_KEY, &blob, &sz);
     nvs_close(h);
 
-    if (err == ESP_OK && sz == sizeof(blob) && blob.version == BNO055_ZERO_VERSION) {
-        s_pitch_offset = blob.pitch_offset;
-        s_roll_offset  = blob.roll_offset;
+    if (err == ESP_OK && sz == sizeof(blob) &&
+        (blob.version == BNO055_ZERO_VERSION || blob.version == 1)) {
+        // Alter Nullpunkt: gehört zu den noch nicht getauschten Winkeln
+        const bool swapped = (blob.version == 1);
+        s_pitch_offset = swapped ? blob.roll_offset  : blob.pitch_offset;
+        s_roll_offset  = swapped ? blob.pitch_offset : blob.roll_offset;
         ESP_LOGI(TAG, "Pitch/Roll Offset aus NVS: pitch=%.2f° roll=%.2f°",
                  s_pitch_offset, s_roll_offset);
     }
@@ -307,12 +310,15 @@ static void bno055_task(void *arg)
         i2c_bus_unlock();
 
         if (err == ESP_OK && err_acc == ESP_OK && err_gyr == ESP_OK && err_mag == ESP_OK && err_tmp == ESP_OK) {
+            // Roll und Pitch getauscht: Im Fahrzeug (2027-01-01, Wasserwaage) stand die Neigung
+            // vorne/hinten im Roll-Wert des Sensors. TODO: Achsen-Mapping in sensor_config.h
+            // prüfen (Wackeltest), dann dort korrigieren und diesen Tausch entfernen.
             bno055_imu_snapshot_t snap = {
                 .valid = true,
                 .calibrated = s_bno.config.is_calibrated,
-                .yaw_deg = s_bno.euler_angle.yaw,
-                .roll_deg = s_bno.euler_angle.roll - s_roll_offset,
-                .pitch_deg = s_bno.euler_angle.pitch - s_pitch_offset,
+                .yaw_deg = fmodf(s_bno.euler_angle.yaw + SENSOR_BNO055_HEADING_OFFSET_DEG + 360.0f, 360.0f),
+                .roll_deg = s_bno.euler_angle.pitch - s_roll_offset,
+                .pitch_deg = s_bno.euler_angle.roll - s_pitch_offset,
                 .temperature_c = s_bno.temperature,
                 .cal_sys = s_bno.config.calibration.sys,
                 .cal_gyro = s_bno.config.calibration.gyro,
@@ -322,7 +328,7 @@ static void bno055_task(void *arg)
             };
             bno055_imu_update(&snap);
             ESP_LOGI(TAG,
-                     "Euler: roll=%.2f pitch=%.2f yaw=%.2f | Acc=%.2f/%.2f/%.2f m/s² | Gyro=%.2f/%.2f/%.2f dps | Mag=%.2f/%.2f/%.2f uT | Temp=%.1f°C | Calib S/G/A/M=%u/%u/%u/%u",
+                     "Sensor-Euler: roll=%.2f pitch=%.2f yaw=%.2f | Acc=%.2f/%.2f/%.2f m/s² | Gyro=%.2f/%.2f/%.2f dps | Mag=%.2f/%.2f/%.2f uT | Temp=%.1f°C | Calib S/G/A/M=%u/%u/%u/%u",
                      s_bno.euler_angle.roll,
                      s_bno.euler_angle.pitch,
                      s_bno.euler_angle.yaw,
@@ -346,17 +352,10 @@ static void bno055_task(void *arg)
             if (now_us - s_last_persist_check_us >= 60000000LL) {
                 s_last_persist_check_us = now_us;
                 
-                // Bei totalem Kalibrierungsverlust (SYS=0 oder 1): gespeicherte Offsets neu laden
-                if (err_cal == ESP_OK && s_bno.config.calibration.sys <= 1 && s_offset_cache_valid) {
-                    ESP_LOGW(TAG, "BNO055 calibration lost (SYS=%u), restoring from NVS", s_bno.config.calibration.sys);
-                    i2c_bus_lock();
-                    bool restored = bno055_restore_calibration(&s_bno);
-                    i2c_bus_unlock();
-                    if (!restored) {
-                        ESP_LOGW(TAG, "Failed to restore calibration");
-                    }
-                }
-                
+                // Gespeicherte Offsets werden nur beim Start und nach dem Aufwachen geladen: Das
+                // Laden schaltet in den CONFIG_MODE und startet die Fusion neu. Jede Minute
+                // bei SYS<=1 wiederholt (bis 2027-01-01), blieb SYS vermutlich deshalb auf 0.
+
                 // Bei guter Kalibrierung (SYS=3): Offsets speichern falls geändert
                 if (s_bno.config.is_calibrated) {
                     bno055_persist_calibration_if_needed(&s_bno);

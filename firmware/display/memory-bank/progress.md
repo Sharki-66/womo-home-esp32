@@ -212,6 +212,9 @@
   - Verworfen am 2026-10-26: ESP-NOW-Empfangsfenster bzw. WLAN-Eingriffe am Display (Datenverlust, laut Sensorboard-Messung nur ≈ 0,1 W durch WLAN-Trennung, Funk empfängt für ESP-NOW dauernd). WLAN wird nicht angefasst.
 - **ESP-NOW Wiederholungsschutz:** Ob CCMP bei ESP-NOW aufgezeichnete Frames abweist, ist nicht dokumentiert. Option: Sensorboard nimmt Kommandos nur mit steigender `seq` an (Display-`seq` müsste dafür einen Neustart überdauern). Noch nicht entschieden.
 
+- **Neigung im Fahrzeug (2027-01-01, Sensorboard-Firmware):**
+  - Roll und Pitch sind getauscht: Front tiefer → Pitch negativ, rechts/links → Roll; Vorzeichen von Roll mit der Wasserwaage prüfen, auch in der Parkhilfe
+  - Kompass um 180° gedreht: in einer zweiten Fahrtrichtung mit dem Handy vergleichen; nach einigen Kurven `cal.sys` 3?
 - **Gasflasche wählen testen (2027-01-01, beide Boards zusammen flashen):**
   - Keine Meldung „GASLECK?“ und „Gas: jetzt …?“ mehr, Füllstand und Voll-Referenzen unverändert
   - Flasche hinten lange drücken → „In Benutzung“ → Anzeige sofort „Gas (H)“, bleibt nach Neustart des Sensorboards; zurück auf vorne
