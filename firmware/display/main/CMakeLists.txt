@@ -42,7 +42,6 @@ idf_component_register(
         "network/womo_buzzer_http.c"
         "network/womo_ota.c"
         "storage/womo_sd.c"
-        "storage/womo_gas_log.c"
         "sensorboard/womo_sensorboard.c"
         "espnow/womo_espnow.c"
         "hardware/lvgl_port.c"

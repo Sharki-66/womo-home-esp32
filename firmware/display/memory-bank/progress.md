@@ -24,7 +24,7 @@
 - **Uhrzeit**: Label mit fester Breite (breiteste Ziffer "dd:dd:dd"), linksbündig → HH:MM springt nicht mehr im Sekundentakt (2026-12-05, auf Hardware geprüft)
 
 ### Error-Stack
-- 12 Fehlerquellen (Gasentnahme/Leck, Gas, Frisch, Grau, Batterie, Sensorboard-Link, IAQ, Tarif, Daten, GasBee-Akku, Druck, TankBee-Akku) mit Latching, Debounce (ok_streak 6 = 3 s) und Acknowledge
+- 11 Fehlerquellen (Gas, Frisch, Grau, Batterie, Sensorboard-Link, IAQ, Tarif, Daten, GasBee-Akku, Druck, TankBee-Akku) mit Latching, Debounce (ok_streak 6 = 3 s) und Acknowledge
 - Buzzer-Triggerung bei neuen unacknowledged Alarmen
 - Widget-Farben folgen `.current` (Echtzeit, unabhängig von Latch/Ack)
 
@@ -59,9 +59,8 @@
 
 ## Offene Hardware-Tests
 
-**Meldungsfenster in Blöcken, Gewichtsprotokoll (2026-12-29, 1.1.9).**
+**Meldungsfenster in Blöcken (2026-12-29, 1.1.9).**
 - [ ] Viele Meldungen (> 100): Fenster öffnet ohne Hängen, Scrollen lädt bis zum ältesten Eintrag nach, keine doppelten Zeilen, Löschen leert die Liste
-- [ ] `/sdcard/logs/gas.csv` wird geschrieben (nach 2–3 Tagen Fahrbetrieb auswerten)
 
 **RTC-Batterie (2026-12-23, braucht neue Sensorboard-Firmware).**
 - [ ] System-Tab: „RTC-Batterie: OK (> 2,5 V)“, kein Zeilenumbruch-Problem in der 190-px-Spalte
@@ -213,13 +212,13 @@
   - Verworfen am 2026-10-26: ESP-NOW-Empfangsfenster bzw. WLAN-Eingriffe am Display (Datenverlust, laut Sensorboard-Messung nur ≈ 0,1 W durch WLAN-Trennung, Funk empfängt für ESP-NOW dauernd). WLAN wird nicht angefasst.
 - **ESP-NOW Wiederholungsschutz:** Ob CCMP bei ESP-NOW aufgezeichnete Frames abweist, ist nicht dokumentiert. Option: Sensorboard nimmt Kommandos nur mit steigender `seq` an (Display-`seq` müsste dafür einen Neustart überdauern). Noch nicht entschieden.
 
-- **Gasentnahme / Leckverdacht testen (2026-12-26, beide Boards zusammen flashen, erst mit Gewichten):**
-  - Zwischen den Schritten je mindestens zwei Messungen abwarten (GasBee 5 min), je Schritt 60 bis 500 g wegnehmen (ab 1 kg gilt es als Flaschentausch)
-  - Vorne zweimal → „Gas (V)“, keine Meldung; dann Hinten → „Gas: jetzt Hinten?“
-  - Weiter Vorne, dann Hinten → „GASLECK? V+H“ mit Ton, auch wenn schon ein anderer Alarm ansteht
-  - „Flasche gewechselt?“ → Leckverdacht endet, benutzte Flasche bleibt
-  - Neustart Sensorboard: benutzte Flasche und Voll-Referenzen bleiben
-  - Ruhende Flaschen über Nacht: Schwankung im Log `GAS[…]`, danach `SENSOR_GAS_ACTIVE_EPS_KG` festlegen
+- **Gasflasche wählen testen (2027-01-01, beide Boards zusammen flashen):**
+  - Keine Meldung „GASLECK?“ und „Gas: jetzt …?“ mehr, Füllstand und Voll-Referenzen unverändert
+  - Flasche hinten lange drücken → „In Benutzung“ → Anzeige sofort „Gas (H)“, bleibt nach Neustart des Sensorboards; zurück auf vorne
+  - Dialog: beide Knöpfe passen in die Breite (DE/EN), × ändert nichts
+  - „Neue volle Flasche“ → voll nach der nächsten Messung, gewählte Flasche bleibt
+  - Web-Dashboard: langer Druck auf die Flasche, beide Knöpfe
+  - Sensorboard neu starten: Gewichte kommen wieder, ohne das Display neu zu starten
 - **Statuszeile testen (2026-12-26):** Anzahl weiterer Meldungen hinter der Klammer („Fehler (Wasser 19%) +3“), Wert läuft mit, Stufe bleibt bis zum Quittieren
 - **Frischwasser 0 % bei tatsächlich 19 % klären:** Zeitpunkt im Meldungsprotokoll; direkt nach dem Start → Verdacht Votronic kurz < 50 mV, Sensorboard fällt auf die offene Stufensonde zurück (Log `Tank Frisch: Quelle S -> V`)
 - **TankBee testen (2026-12-25, beide Boards zusammen flashen):**

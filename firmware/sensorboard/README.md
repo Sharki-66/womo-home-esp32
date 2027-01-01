@@ -55,7 +55,7 @@ Ein JSON-Frame pro ESP-NOW-Paket, max. 250 Byte (`WOMO_ESPNOW_MAX_PAYLOAD`). Kan
 | `bat` | 5 s | `b1`, `b2` (Volt), `nc1`, `nc2` |
 | `tank` | 10 s | `t1`, `t2` (%), `nc1`, `nc2`, `t1_l`, `t2_l` (Liter), `t1_rate1h`, `t1_rate2h`, `t1_rest_h`, `t2_rate1h`, `t2_rate2h`, `t2_rest_h` `s1`, `s2` (aktive Quelle `"V"` Votronic / `"B"` TankBee / `"S"` Stufensonde; bei `"S"`: `t1`/`t2` nur 0/25/50/75/100, Rate-Felder 0) |
 | `hx` | 10 s | `src` (`hx`/`ble`/`none`), `a`, `b` (kg, optional), `sum` (optional), `nc`, `ts`; nur bei `src:"ble"` je Flasche `batt_a_mv`/`batt_a_pct`, `chg_a`, `cal_a`, `cfg_a` (nur wenn an USB/Konfigurationsmodus, analog `_b`) |
-| `gas` | 10 s | `src`, `active` (0 Vorne, 1 Hinten, 2 beide, -1 keine), `sw?` (Flasche gewechselt), `leak?` (Leckverdacht), `net` (Restgas), `rate1h`, `rate2h`, `rest_h`, `net_a`, `net_b`, `cap_kg`, `pct`, `pct_a`, `pct_b` |
+| `gas` | 10 s | `src`, `active` (0 Vorne, 1 Hinten, -1 keine), `net` (Restgas), `rate1h`, `rate2h`, `rest_h`, `net_a`, `net_b`, `cap_kg`, `pct`, `pct_a`, `pct_b` |
 | `bme_in` | 10 s | `chip` (`bme680`/`bme280`/`bme260`/`ruuvi`), `addr`?, `temp_c`, `rh_pct`, `press_hpa`, `ts`; BME680 zusätzlich: `gas_kohm`? (wenn Gas gültig) sowie `iaq`, `iaq_acc` (0–3), `eco2_ppm`, `bvoc_ppm` – erst nach BSEC-Burn-in (fehlen während der Stabilisierung); bei Ruuvi-Fallback zusätzlich `batt_mv`? |
 | `bme_out` | 10 s | `chip`, `addr`?, `temp_c`, `rh_pct`, `press_hpa`, `ts`, `press_trend_state`?, `press_trend_hpa_h`?, `gas_kohm`? (wenn Gas gültig); **kein `iaq`/`eco2`/`bvoc` für den Außensensor**; bei Ruuvi-Fallback zusätzlich `batt_mv`? |
 | `elec` | 1 s | `v_bus` (V), `i_a` (A), `p_w` (W), `v_shunt_mv` (mV), `ts`; `nc=true` wenn INA226 nicht gefunden |
@@ -91,9 +91,9 @@ Tara, Voll-Referenz, Netto, Füllstand und Verbrauchsrate berechnet das Sensorbo
 
 **nc vs. leer (`gas`-Topic `nc_a`/`nc_b`):** GasBee: `nc` nur, wenn keine aktuellen Werte kommen (veraltet, HX711-Fehler-Flag oder **unkalibriert**); gültiger Wert unter `SENSOR_GAS_NO_BOTTLE_THRESHOLD_KG` (1 kg, keine Flasche auf der Waage) = **leer** → `pct_a` 0, Gas-Alarm im Display. HX711 am Kabel: unter Schwelle weiterhin `nc` (abgesteckte Wägezelle sonst nicht erkennbar). Leere Waage wird weder als aktive Flasche gewählt noch als Voll-Referenz übernommen.
 
-**Gasentnahme je Flasche (`sensors/gas_usage.c`, seit 2026-12-26):** Die Abnahme jeder Flasche wird aufsummiert, bis `SENSOR_GAS_ACTIVE_EPS_KG` (50 g) fehlen, bestätigt durch zwei Messungen. Daraus folgen Verbrauch je Flasche und `active` (zuletzt benutzte Flasche, im NVS). Gibt die andere Flasche Gas ab, kommt 10 min lang `sw`. Drei Wechsel in 24 h (V, H, V, H) heißen: beide nehmen ab → `leak`, `active` 2 (Umschaltung im Fahrzeug nur von Hand). `leak` endet 6 h nach dem letzten Wechsel oder mit `gas_bottle_replace`. Sprünge ab 1 kg und über 5 kg/h gelten als Flaschentausch. `net`, `pct` und `rest_h` rechnen nur mit dem Gas, `net_a`/`net_b` sind brutto. Kein Ersatz für einen Gaswarner.
+**Gasentnahme je Flasche (`sensors/gas_usage.c`, neu 2027-01-01):** Die Abnahme jeder Flasche wird aufsummiert, bis `SENSOR_GAS_ACTIVE_EPS_KG` (50 g) fehlen, bestätigt durch zwei Messungen; gemeldet wird der Verbrauch der aktiven Flasche. `active` wählt der Nutzer mit `gas_select` (`slot` 0 Vorne, 1 Hinten; im NVS, `gas`-Topic kommt sofort), ohne Auswahl gilt Vorne bzw. die vorhandene. Automatische Erkennung (`sw`) und Leckverdacht (`leak`) wurden entfernt: Die unbenutzte Flasche schwankt um bis zu 0,6 kg, und im Sommer ist der Verbrauch zu klein. Sprünge ab 1 kg und über 5 kg/h gelten als Flaschentausch. `net`, `pct` und `rest_h` rechnen nur mit dem Gas, `net_a`/`net_b` sind brutto. Kein Ersatz für einen Gaswarner.
 
-**Verbrauch über Ausschalt-Lücken:** Bezugsgewichte, Raten und Wechsel stehen mit Uhrzeit im NVS (`gas_state`/`gas2`, bei Ereignis und alle 30 min). Nach dem Start läuft die Rechnung weiter, wenn die Lücke höchstens `SENSOR_GAS_GAP_MAX_S` (1 Tag) lang ist, sonst mit neuem Bezug.
+**Verbrauch über Ausschalt-Lücken:** Bezugsgewichte, Raten und gewählte Flasche stehen mit Uhrzeit im NVS (`gas_state`/`gas2`, bei Ereignis und alle 30 min). Nach dem Start läuft die Rechnung weiter, wenn die Lücke höchstens `SENSOR_GAS_GAP_MAX_S` (1 Tag) lang ist, sonst mit neuem Bezug.
 
 **TankBee (Füllstand, bis zu 3×: Frisch, Grau, Fäkal):** Format in `firmware/tankbee_nrf/README.md`, Empfang im selben Scanner wie die GasBee (gleicher Takt, gleiche Veraltung). Zuordnung per `cmd:"tankbee_config"` (`fresh_mac`, `grey_mac`, `black_mac`, leer = nicht zugeordnet), Suche per `cmd:"tankbee_scan_request"` (optional `cfg_only`). Der Füllstand gilt nur kalibriert und mit Sensor-Flag. Rang bei Frisch und Grau: Votronic, TankBee, Stufensonde (`tank_read()` in `espnow_modem.c`); fällt die TankBee aus, übernimmt die Stufensonde. Fäkal kommt nur von der TankBee und steht nur im Topic `tankbee`. Die Verbrauchsrate rechnet bei `"B"` nur mit neuen Messungen (alle 5 min). Die Tankart im Advertising wird nicht ausgewertet, es zählt die MAC. Kalibrierung vorerst per nRF Connect.
 
@@ -148,7 +148,7 @@ Erreichbar unter `http://Womo-Sensor.local/` nach WiFi-Verbindung mit RUTX11.
 | `/api/status` | GET | Systemstatus (JSON) |
 | `/api/data` | GET | Aktueller Sensor-Snapshot (JSON) |
 | `/api/imu` | GET | IMU-Snapshot (JSON) |
-| `/api/cmd` | POST | Steuerkommandos (JSON, gleiche `cmd`-Syntax wie über ESP-NOW). **Ohne Anmeldung, daher nur Freigabeliste:** `radio_on/off`, `gas_bottle_replace`, `imu_zero`, alles andere (u. a. `pwr_12v_*`, `wifi_config`, Sensor-Konfiguration) → HTTP 403. Das Dashboard zeigt 12V nur noch an und hat kein WLAN-Formular mehr. |
+| `/api/cmd` | POST | Steuerkommandos (JSON, gleiche `cmd`-Syntax wie über ESP-NOW). **Ohne Anmeldung, daher nur Freigabeliste:** `radio_on/off`, `gas_bottle_replace`, `gas_select`, `imu_zero`, alles andere (u. a. `pwr_12v_*`, `wifi_config`, Sensor-Konfiguration) → HTTP 403. Das Dashboard zeigt 12V nur noch an und hat kein WLAN-Formular mehr. |
 
 Statische Dateien (HTML, PNG, favicon) liegen in `web/` und sind per `EMBED_FILES` in die App eingebettet (`s_web_files` in `sensor_http.c`, neue Datei dort und in `main/CMakeLists.txt` eintragen). Seit dem OTA-Umbau gibt es keine SPIFFS-Partition mehr: ein Update bringt Firmware und Webseiten immer gemeinsam. `/api/status` liefert zusätzlich `fw` (Firmware-Version, Tooltip am WLAN-Symbol).
 
@@ -202,7 +202,7 @@ main/
 │   ├── bno055_sensor       IMU + Kalibrierung
 │   ├── hx711_sensor        Wägezellen (Gas, Kabel)
 │   ├── gas_source          Quellenwahl Gasgewicht: HX711 (Vorrang) oder GasBee
-│   ├── gas_usage           Gasentnahme je Flasche, Wechsel und Leckverdacht
+│   ├── gas_usage           Gasentnahme je Flasche, Auswahl der benutzten Flasche
 │   └── ina226_sensor       INA226 Strom-/Leistungsmessung Eigenverbrauch
 ├── network/
 │   ├── espnow_modem        JSON-Serialisierung aller Topics, Kommandos, ACK, Steuerlogik

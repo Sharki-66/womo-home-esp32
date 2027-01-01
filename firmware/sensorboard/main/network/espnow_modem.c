@@ -725,6 +725,7 @@ static esp_err_t modem_set_radio(bool enable)
 // ── Topic Publishers ────────────────────────────────────────────────────
 
 static volatile bool s_ctrl_immediate = false;
+static volatile bool s_gas_immediate = false;    // gas-Topic sofort nach gas_select
 /* Erst nach dem Einrichten aller Sensoren (Ende app_main) Topics senden. Nach dem OTA-Neustart
  * läuft das Display schon und sein hb kommt sofort – vorher stürzte modem_publish_all() ab,
  * weil der Ruuvi-Scanner noch keinen Mutex hatte (Core Dump 1.1.6, 2026-12-08). */
@@ -1085,14 +1086,12 @@ static void modem_publish_hx(void)
 // Ausgewerteter Gasstand für gas-Topic und Web-Dashboard
 typedef struct {
     gas_src_t src;
-    int    active;        // 0 = Vorne, 1 = Hinten, 2 = beide (Leckverdacht), -1 = keine Flasche
-    bool   switched;      // andere Flasche als bisher gibt Gas ab (SENSOR_GAS_SWITCH_HOLD_S)
-    bool   leak;          // beide Flaschen nehmen nebeneinander ab
+    int    active;        // 0 = Vorne, 1 = Hinten, -1 = keine Flasche
     bool   nc[2];
     bool   empty[2];
     double kg[2];         // Bruttogewicht
     double pct[2];
-    double net;           // Restgas der aktiven Flasche(n) in kg
+    double net;           // Restgas der aktiven Flasche in kg
     double net_pct;
     double rate1h, rate2h;
     double rest_h;
@@ -1167,43 +1166,28 @@ static void gas_compute(gas_view_t *v)
         }
     }
 
-    const int    last_before = s_gas_usage.last;
-    const bool   leak_before = s_gas_usage.leak;
-    dirty |= gas_usage_update(&s_gas_usage, in, now);
-    if (last_before >= 0 && s_gas_usage.last != last_before) {
-        ESP_LOGW(TAG, "Gas: jetzt gibt Flasche %c Gas ab (vorher %c)", 'A' + s_gas_usage.last, 'A' + last_before);
-    }
-    if (s_gas_usage.leak != leak_before) {
-        if (s_gas_usage.leak) ESP_LOGE(TAG, "GASLECK-VERDACHT: beide Flaschen nehmen ab");
-        else                  ESP_LOGI(TAG, "Gasleck-Verdacht beendet");
-    }
+    dirty |= gas_usage_update(&s_gas_usage, in);
     if (dirty || esp_timer_get_time() - s_gas_saved_us > SENSOR_GAS_SAVE_INTERVAL_S * 1000000LL) {
         gas_state_save_to_nvs();
     }
 
-    v->switched = gas_usage_switched(&s_gas_usage, now);
-    v->leak     = s_gas_usage.leak;
-    gas_usage_rates(&s_gas_usage, now, &v->rate1h, &v->rate2h);
-
-    // Angezeigte Flasche: zuletzt benutzte; fehlt sie oder ist noch keine bekannt, die vorhandene
+    // Angezeigte Flasche: vom Nutzer gewählte; noch keine gewählt → Vorne, sonst die vorhandene
     const bool there[2] = { !v->nc[0] && !v->empty[0], !v->nc[1] && !v->empty[1] };
-    v->active = s_gas_usage.last;
-    if (v->active < 0 || !there[v->active]) v->active = there[0] ? 0 : there[1] ? 1 : -1;
-    if (v->leak) v->active = 2;
+    v->active = s_gas_usage.selected;
+    if (v->active < 0) v->active = there[0] ? 0 : there[1] ? 1 : -1;
+    gas_usage_rates(&s_gas_usage, v->active, now, &v->rate1h, &v->rate2h);
 
     // Restgas und Füllstand: referenzbasiert wenn Voll-Referenz gesetzt, sonst Fallback auf Tara
     const double fill = SENSOR_GAS_FILL_KG;
-    int n = 0;
     for (int i = 0; i < 2; i++) {
         const double leer = (s_gas_ref_full[i] > 0.0f) ? s_gas_ref_full[i] - fill : SENSOR_GAS_TARE_KG;
         const double gas  = there[i] ? fmax(0.0, v->kg[i] - leer) : 0.0;
         v->pct[i] = fmin(100.0, gas / fill * 100.0);
-        if (v->active == i || v->active == 2) {
-            v->net += gas;
-            n++;
+        if (v->active == i) {
+            v->net     = gas;
+            v->net_pct = v->pct[i];
         }
     }
-    if (n > 0) v->net_pct = fmin(100.0, v->net / (fill * n) * 100.0);
     const double rate = (v->rate2h > 0.0) ? v->rate2h : v->rate1h;
     if (rate > 0.001) v->rest_h = v->net / rate;
     xSemaphoreGive(s_gas_mutex);
@@ -1219,9 +1203,6 @@ static void modem_publish_gas(void)
     cJSON_AddStringToObject(root, "type", "gas");
     cJSON_AddStringToObject(root, "src", gas_source_name(v.src));
     cJSON_AddNumberToObject(root, "active", v.active);
-    // Vor den übrigen Werten: Warnung/Leckverdacht nur, wenn aktiv (Frame max. 250 Byte)
-    if (v.switched) cJSON_AddBoolToObject(root, "sw", true);
-    if (v.leak)     cJSON_AddBoolToObject(root, "leak", true);
     cJSON_AddNumberToObject(root, "net", round2(v.net));
     cJSON_AddNumberToObject(root, "rate1h", round3(v.rate1h));
     cJSON_AddNumberToObject(root, "rate2h", round3(v.rate2h));
@@ -1235,8 +1216,8 @@ static void modem_publish_gas(void)
     if (v.nc[0]) cJSON_AddBoolToObject(root, "nc_a", true);
     if (v.nc[1]) cJSON_AddBoolToObject(root, "nc_b", true);
 
-    ESP_LOGI(TAG, "GAS[%s]: active=%d%s, Rest %.2f kg (%.0f%%), A=%.3f kg%s, B=%.3f kg%s, rate=%.3f/%.3f kg/h, rest=%.1f h",
-             gas_source_name(v.src), v.active, v.leak ? " LECK?" : v.switched ? " (Wechsel)" : "", v.net, v.net_pct,
+    ESP_LOGI(TAG, "GAS[%s]: active=%d, Rest %.2f kg (%.0f%%), A=%.3f kg%s, B=%.3f kg%s, rate=%.3f/%.3f kg/h, rest=%.1f h",
+             gas_source_name(v.src), v.active, v.net, v.net_pct,
              v.kg[0], v.nc[0] ? " (nc)" : v.empty[0] ? " (leer)" : "",
              v.kg[1], v.nc[1] ? " (nc)" : v.empty[1] ? " (leer)" : "",
              v.rate1h, v.rate2h, v.rest_h);
@@ -1712,18 +1693,34 @@ static bool modem_execute_command(const cJSON *root, const char *cmd_str, esp_er
     } else if (strcmp(cmd_str, "tare_a") == 0 || strcmp(cmd_str, "tare_b") == 0) {
         ESP_LOGI(TAG, "Tare command: %s", cmd_str);
         gas_lock();
+        const int selected = s_gas_usage.selected;   // gewählte Flasche bleibt
         gas_usage_init(&s_gas_usage);
+        s_gas_usage.selected = selected;
         s_gas_ref_full[0] = s_gas_ref_full[1] = 0.0f;
         gas_state_save_to_nvs();
         xSemaphoreGive(s_gas_mutex);
+    } else if (strcmp(cmd_str, "gas_select") == 0) {
+        const cJSON *slot = cJSON_GetObjectItem(root, "slot");
+        const int sel = cJSON_IsNumber(slot) ? slot->valueint : -1;
+        if (sel != 0 && sel != 1) {
+            ESP_LOGW(TAG, "gas_select: slot fehlt oder ungültig");
+            cmd_err = ESP_ERR_INVALID_ARG;
+        } else {
+            gas_lock();
+            gas_usage_select(&s_gas_usage, sel);
+            gas_state_save_to_nvs();
+            xSemaphoreGive(s_gas_mutex);
+            s_gas_immediate = true;
+            ESP_LOGI(TAG, "Gasflasche in Benutzung: %c", 'A' + sel);
+        }
     } else if (strcmp(cmd_str, "gas_bottle_replace") == 0) {
         const cJSON *slot    = cJSON_GetObjectItem(root, "slot");
         const cJSON *channel = cJSON_GetObjectItem(root, "channel");
         const char *chan = (cJSON_IsString(channel) && channel->valuestring) ? channel->valuestring : "";
         int slot_idx = cJSON_IsNumber(slot) ? (int)slot->valuedouble : -1;
 
-        // Nur die getauschte Flasche zurücksetzen (ohne Angabe beide). Welche Flasche benutzt
-        // wird, ergibt sich weiter aus dem Gewicht – getauscht wird meist die leere Reserve.
+        // Nur die getauschte Flasche zurücksetzen (ohne Angabe beide). Die gewählte Flasche
+        // bleibt – getauscht wird meist die leere Reserve.
         bool rep_a = (slot_idx == 0 || chan[0] == 'a' || chan[0] == 'A');
         bool rep_b = !rep_a && (slot_idx == 1 || chan[0] == 'b' || chan[0] == 'B');
         if (!rep_a && !rep_b) rep_a = rep_b = true;
@@ -1735,7 +1732,6 @@ static bool modem_execute_command(const cJSON *root, const char *cmd_str, esp_er
             gas_usage_reset_bottle(&s_gas_usage, i);
             s_gas_ref_req_us[i] = req_us;   // alte Referenz gilt, bis eine neue Messung vorliegt
         }
-        gas_usage_clear_changes(&s_gas_usage);
         gas_state_save_to_nvs();
         xSemaphoreGive(s_gas_mutex);
         ESP_LOGI(TAG, "Gasflasche gewechselt: slot=%d channel=%s -> A=%d B=%d", slot_idx, chan, rep_a, rep_b);
@@ -1936,6 +1932,10 @@ static void modem_tx_task(void *arg)
         }
 
         // Sofort-Ctrl nach Command-Ausführung (Button-Feedback)
+        if (s_display_ready && s_gas_immediate) {
+            s_gas_immediate = false;
+            modem_publish_gas();
+        }
         if (s_display_ready && s_ctrl_immediate) {
             s_ctrl_immediate = false;
             modem_publish_ctrl();
@@ -2187,8 +2187,6 @@ esp_err_t espnow_modem_get_snapshot(char **json_out)
         cJSON_AddBoolToObject(jg, "nc",   v.nc[0] && v.nc[1]);
         cJSON_AddBoolToObject(jg, "nc_a", v.nc[0]);
         cJSON_AddBoolToObject(jg, "nc_b", v.nc[1]);
-        cJSON_AddBoolToObject(jg, "sw",   v.switched);
-        cJSON_AddBoolToObject(jg, "leak", v.leak);
         if (!(v.nc[0] && v.nc[1])) {
             cJSON_AddNumberToObject(jg, "active", v.active);
             cJSON_AddNumberToObject(jg, "net",    round2(v.net));

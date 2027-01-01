@@ -68,8 +68,8 @@ TODO(Hardware): Lage der Touch-Fläche (Sensorboard GPIO6) im Fahrzeug beschreib
 | 7 | **Tanks** Frisch / Grau | Füllstand in %. Hinter dem Namen steht, welcher Sensor misst: **[V]** = Votronic-Sensor (stufenlos), **[B]** = Funksensor TankBee (stufenlos, neuer Wert alle 5 Minuten), **[S]** = Original-Tanksonde des Fahrzeugs (nur 0/25/50/75/100 %). Der Votronic hat Vorrang; meldet er nichts (nicht angeschlossen oder Tank leer), gilt die TankBee, zuletzt die Original-Sonde. Ein leerer Tank und eine abgezogene Sonde sehen gleich aus (0 %). Beim Frischwasser beginnt der Votronic-Sensor erst bei etwa 10 l zu messen: 0 % heißt dort „weniger als etwa 10 l“, darüber springt die Anzeige auf etwa 10 %. Farbe nach [Grenzwerten](#grenzwerte) | – |
 | 8 | **220 V** (Blitz) | Landstrom: gelb = vorhanden, grau = nicht vorhanden | nur Anzeige |
 | 9 | **Luftwerte innen** | Feuchte, Temperatur; mit Luftgütesensor zusätzlich bVOC, CO2 und IAQ (grün/orange/rot), über dem IAQ der Kalibrierstand „Kal. 0/3“ bis „Kal. 3/3“ (orange = IAQ noch unsicher, grün = voll kalibriert) | **Lange drücken** wechselt reihum: alle Werte → Luft als Text → nur Feuchte und Temperatur. Die Ansicht bleibt nach dem Ausschalten erhalten |
-| 10 | **Gas-Werte** | „Gas (V)“ bzw. „(H)“ = zuletzt benutzte Flasche vorne/hinten, erkannt am sinkenden Gewicht; „(V+H)“ = beide nehmen ab, siehe [Gasleck](#gasleck-oder-umgeschaltet). Restgas in kg (ohne Flasche), Verbrauch in g/h, Restlaufzeit in Stunden. „nc“ = keine Messung | – |
-| 11 | **Gasflaschen** Vorne / Hinten | Füllstand in % | **Lange drücken** → „Flasche gewechselt?“ (siehe [Gasflasche wechseln](#gasflasche-wechseln)) |
+| 10 | **Gas-Werte** | „Gas (V)“ bzw. „(H)“ = Flasche in Benutzung, vorne/hinten, [von Hand gewählt](#gasflasche-umschalten-oder-tauschen). Restgas in kg (ohne Flasche), Verbrauch in g/h, Restlaufzeit in Stunden. „nc“ = keine Messung | – |
+| 11 | **Gasflaschen** Vorne / Hinten | Füllstand in % | **Lange drücken** → „In Benutzung“ oder „Neue volle Flasche“ (siehe [Gasflasche umschalten oder tauschen](#gasflasche-umschalten-oder-tauschen)) |
 | 12 | **Neigung** | Pitch (vorn/hinten), Roll (seitlich), Himmelsrichtung | **Lange drücken** → „Neigung kalibrieren“ (siehe [Neigung nullen](#neigung-nullen)) |
 | 13 | **Batterien** Board / Kfz | Spannung. Blau = Ladespannung (Laden aktiv), grün = gut, orange bei 12,0 V und darunter (Warnung), rot bei 11,5 V und darunter (Alarm). „nc“ = nicht angeschlossen | – |
 | 14 | **Zahnrad** | – | **Tippen** öffnet die [Einstellungen](#8-einstellungen) |
@@ -128,8 +128,6 @@ Die Statuszeile (Nr. 18) zeigt **„Status: OK“** oder die wichtigste Meldung 
 | Kürzel | Quelle |
 |---|---|
 | Gas Vorne / Hinten … % | Gasflasche unter Grenzwert (Füllstand dahinter) |
-| Gas: jetzt Vorne? / Hinten? | Die andere Gasflasche gibt Gas ab, siehe [Gasleck oder umgeschaltet?](#gasleck-oder-umgeschaltet) |
-| **GASLECK? V+H** | Beide Gasflaschen werden leichter: **Ventile schließen**, siehe [Gasleck oder umgeschaltet?](#gasleck-oder-umgeschaltet) |
 | Wasser … % | Frischwasser unter Grenzwert |
 | Abw. … % | Grauwasser über Grenzwert |
 | Bat | Batteriespannung niedrig |
@@ -148,22 +146,6 @@ Die Statuszeile (Nr. 18) zeigt **„Status: OK“** oder die wichtigste Meldung 
 - **Tippen auf die Statuszeile quittiert** die angezeigte Meldung; die nächste offene rückt nach.
 - Eine quittierte Meldung verschwindet, sobald der Wert wieder etwa 3 s lang in Ordnung ist. Solange der Wert schlecht bleibt, kommt sie nach dem Quittieren nicht wieder – erst wenn es schlimmer wird (Warnung → Alarm).
 - Die **Farben der Anzeigen** (Tank, Flasche, Batterie) zeigen dagegen immer den aktuellen Zustand.
-
-### Gasleck oder umgeschaltet?
-
-Das System wiegt beide Flaschen und merkt so, welche Gas abgibt. Gedacht ist es für Anlagen, bei denen **von Hand umgeschaltet** wird und immer nur eine Flasche in Betrieb ist.
-
-**„Gas: jetzt Hinten?“ (Warnung):** Die andere Flasche hat 50 g verloren. Selbst umgeschaltet? Dann die Meldung antippen, fertig. **Nicht umgeschaltet? Dann Ventile schließen und die Anlage prüfen.**
-
-**„GASLECK? V+H“ (Alarm):** Beide Flaschen werden abwechselnd leichter. Bei Umschaltung von Hand darf das nicht sein.
-1. Offene Flammen löschen, nicht rauchen, keine elektrischen Schalter betätigen – auch nicht am Display.
-2. Beide Flaschenventile schließen.
-3. Türen und Fenster öffnen, Fahrzeug verlassen.
-4. Gasanlage prüfen lassen, bevor sie wieder benutzt wird.
-
-> **Das ist kein Gaswarner und ersetzt keinen.** Ein Leck an der benutzten Flasche oder in der Leitung sieht aus wie normaler Verbrauch und wird nicht gemeldet. Kleine Lecks fallen erst nach Stunden auf (bei 20 g/h die Warnung nach etwa 2,5 Stunden, der Alarm nach etwa 6 Stunden). Ist das Sensorboard aus, gibt es keine Meldung. Der Ton kommt nur bei eingeschalteten Systemtönen, das dunkle Display geht nur an, wenn „Bei Meldung einschalten“ nicht auf „Nie“ steht.
-
-Wer innerhalb von 24 Stunden dreimal von Hand hin- und herschaltet, löst den Alarm ebenfalls aus. Nach „Flasche gewechselt?“ beginnt die Zählung neu.
 
 ### Meldungsprotokoll
 
@@ -351,11 +333,19 @@ Einstellungen → AP → **Netze suchen**, Netz wählen, Passwort eingeben (mind
 - Klappt die Verbindung des Displays mit dem neuen Netz nicht (z. B. falsches Passwort), geht es von selbst ins bisherige Netz zurück. Die Statuszeile zeigt dann „– zurück zu …“.
 - **Netze aus mehreren Access Points** mit gleichem Namen (z. B. Campingplatz, eigenes Mesh): Das Sensorboard verbindet sich immer mit dem Access Point auf dem Funkkanal des Displays. Display und Sensorboard brauchen denselben Kanal, sonst bekommt das Display keine Messwerte.
 
-### Gasflasche wechseln
+### Gasflasche umschalten oder tauschen
 
-Nach dem Tausch einer Flasche die **Flasche auf dem Hauptbildschirm lange drücken** → „Flasche gewechselt?“ → **Ja**. Damit beginnt die Verbrauchsrechnung für diese Flasche neu, und die nächste Messung gilt als volle Flasche. Erst drücken, wenn die neue Flasche auf der Waage steht. Mit der GasBee dauert es bis zu 5 Minuten, bis der neue Stand erscheint. Welche Flasche benutzt wird, erkennt das System weiter selbst.
+Die **Flasche auf dem Hauptbildschirm lange drücken**, dann:
 
-TODO(Bild): Abfrage „Flasche gewechselt?“.
+- **In Benutzung** – nach dem Umschalten: Diese Flasche ist jetzt angeschlossen. „Gas (V)“ bzw. „Gas (H)“, Restgas, Verbrauch und Restlaufzeit gelten ab dann für sie. Das System merkt das nicht selbst; ohne Auswahl zeigt es weiter die bisherige Flasche.
+- **Neue volle Flasche** – nach dem Tausch: Die Verbrauchsrechnung dieser Flasche beginnt neu, und die nächste Messung gilt als volle Flasche. Erst drücken, wenn die neue Flasche auf der Waage steht. Mit der GasBee dauert es bis zu 5 Minuten, bis der neue Stand erscheint. Die Auswahl der benutzten Flasche ändert sich dadurch nicht.
+- **×** – schließen, nichts ändern.
+
+Solange noch nie gewählt wurde, gilt die vordere Flasche, ohne Flasche vorne die hintere. Bei sehr geringem Verbrauch steht dort 0 g/h und keine Restlaufzeit, der Füllstand stimmt trotzdem.
+
+> **Das System ist kein Gaswarner und ersetzt keinen.** Gaslecks erkennt es nicht.
+
+TODO(Bild): Abfrage nach langem Druck auf die Flasche.
 
 ### Neigung nullen
 
@@ -396,7 +386,7 @@ Wenn Handy oder Laptop im Router-WLAN sind:
 | `http://Womo-Sensor.local/` | Dashboard mit allen Messwerten |
 | `http://Womo-Sensor.local/horizon.html` | **Parkhilfe**: künstlicher Horizont mit Roll/Pitch – praktisch beim Ausrichten mit Auffahrkeilen |
 
-Aus Sicherheitsgründen kann man über das Web nur **Multimedia schalten, Gasflasche-gewechselt melden und die Neigung nullen**. 12 V, WLAN und Geräte-Zuordnung gehen nur am Display.
+Aus Sicherheitsgründen kann man über das Web nur **Multimedia schalten, die benutzte Gasflasche wählen, eine neue Flasche melden und die Neigung nullen**. 12 V, WLAN und Geräte-Zuordnung gehen nur am Display.
 
 ![Parkhilfe](../../website/public/photos/Screen18.png)
 

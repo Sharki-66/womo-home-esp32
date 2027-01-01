@@ -12,13 +12,11 @@
  * Gasentnahme je Flasche aus dem Gewichtsverlauf (reine Rechnung, keine Hardware,
  * nicht thread-safe). Zeiten in Sekunden Laufzeit (esp_timer), im NVS als Uhrzeit.
  *
- * Je Flasche wird die Abnahme ab einem Bezugsgewicht aufsummiert. Fehlen
- * SENSOR_GAS_ACTIVE_EPS_KG (durch zwei Messungen bestätigt), gilt das als "Schritt":
- * Die Flasche gibt Gas ab.
+ * Verbrauch: Je Flasche wird die Abnahme ab einem Bezugsgewicht aufsummiert. Fehlen
+ * SENSOR_GAS_ACTIVE_EPS_KG (durch zwei Messungen bestätigt), ergibt das eine Rate.
  *
- *   - Schritt der anderen Flasche als zuletzt = Wechsel → Warnung (umgeschaltet?)
- *   - 3 Wechsel innerhalb SENSOR_GAS_LEAK_WINDOW_S (V, H, V, H) = beide nehmen
- *     nebeneinander ab. Bei Umschaltung von Hand unmöglich → Verdacht auf Gasleck.
+ * Welche Flasche benutzt wird, wählt der Nutzer (gas_usage_select). Aus dem Gewicht ist
+ * das nicht sicher ableitbar: Die Waagen schwanken, und im Sommer wird kaum Gas verbraucht.
  */
 
 #include <stdbool.h>
@@ -27,8 +25,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define GAS_USAGE_CHANGES 3
 
 typedef struct {
     bool   ok;      // Flasche steht auf der Waage, Wert gültig
@@ -51,13 +47,12 @@ typedef struct {
 
 typedef struct {
     gas_usage_bottle_t b[2];
-    int    last;                          // zuletzt benutzte Flasche (0/1), -1 = unbekannt
-    int    chg_n;                         // gültige Einträge in chg_t
-    double chg_t[GAS_USAGE_CHANGES];      // letzte Wechsel, neuester zuerst
-    bool   leak;
+    int    selected;      // vom Nutzer gewählte Flasche (0/1), -1 = noch nicht gewählt
 } gas_usage_t;
 
-// NVS-Abbild: Zeiten als Uhrzeit (UTC, s)
+// NVS-Abbild: Zeiten als Uhrzeit (UTC, s). Größe nicht ändern, sonst gehen die
+// Voll-Referenzen im selben Blob verloren (Größenprüfung beim Laden).
+#define GAS_USAGE_NVS_FMT 2   // 0 = bis 1.1.9: Flasche automatisch erkannt, unzuverlässig
 typedef struct {
     double  ref_kg[2];
     double  start_kg[2];
@@ -65,12 +60,12 @@ typedef struct {
     double  step_e[2];
     double  rate1h[2];
     double  rate2h[2];
-    double  chg_e[GAS_USAGE_CHANGES];
+    double  unused_d[3];      // früher Zeiten der letzten Wechsel
     uint8_t has_ref[2];
-    int8_t  last;
-    uint8_t chg_n;
-    uint8_t leak;
-    uint8_t reserved[3];
+    int8_t  selected;
+    uint8_t unused_b[2];      // früher Anzahl Wechsel, Leckverdacht
+    uint8_t fmt;              // GAS_USAGE_NVS_FMT
+    uint8_t reserved[2];
 } gas_usage_nvs_t;
 
 void gas_usage_init(gas_usage_t *u);
@@ -78,17 +73,14 @@ void gas_usage_init(gas_usage_t *u);
 /** @brief Bezug und Rate einer Flasche verwerfen (Flaschentausch, Kalibrierung, andere Waage). */
 void gas_usage_reset_bottle(gas_usage_t *u, int i);
 
-/** @brief Wechsel-Historie und Leckverdacht löschen. */
-void gas_usage_clear_changes(gas_usage_t *u);
-
 /** @brief Neue Messwerte auswerten. @return true, wenn der Stand gespeichert werden soll. */
-bool gas_usage_update(gas_usage_t *u, const gas_usage_in_t in[2], double now);
+bool gas_usage_update(gas_usage_t *u, const gas_usage_in_t in[2]);
 
-/** @brief Verbrauch beider Flaschen (kg/h); ohne weitere Schritte fällt er gegen 0. */
-void gas_usage_rates(const gas_usage_t *u, double now, double *rate1h, double *rate2h);
+/** @brief Verbrauch der Flasche @p i (kg/h, -1 = 0); ohne weitere Schritte fällt er gegen 0. */
+void gas_usage_rates(const gas_usage_t *u, int i, double now, double *rate1h, double *rate2h);
 
-/** @brief true, solange der letzte Wechsel höchstens SENSOR_GAS_SWITCH_HOLD_S her ist. */
-bool gas_usage_switched(const gas_usage_t *u, double now);
+/** @brief Benutzte Flasche wählen (0/1). Ihre Verbrauchsrechnung beginnt neu. */
+void gas_usage_select(gas_usage_t *u, int i);
 
 /** @param epoch_now Uhrzeit zu @p now, 0 = unbekannt (dann ohne Zeitbezug) */
 void gas_usage_export(const gas_usage_t *u, double now, double epoch_now, gas_usage_nvs_t *out);

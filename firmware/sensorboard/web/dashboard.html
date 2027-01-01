@@ -283,13 +283,12 @@ svg text{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
 <!-- MODALS -->
 <div class="modal-overlay" id="modal-gas">
   <div class="modal-box" id="modal-gas-box">
-    <div class="modal-title">Gasflasche ersetzen</div>
-    <div style="font-size:14px;margin-bottom:4px">Welche Flasche wurde getauscht?</div>
-    <div style="font-size:12px;opacity:0.7">Gewicht und Zaehler werden zurueckgesetzt.</div>
+    <div class="modal-title" id="gas-modal-title">Gasflasche</div>
+    <div style="font-size:12px;opacity:0.7">„Neue volle Flasche“: Die nächste Messung gilt als voll.</div>
     <div class="modal-btn-row">
       <button class="mbtn mbtn-cancel" id="gas-modal-cancel">Abbrechen</button>
-      <button class="mbtn mbtn-b" id="gas-modal-b">Hinten (B)</button>
-      <button class="mbtn mbtn-a" id="gas-modal-a">Vorne (A)</button>
+      <button class="mbtn mbtn-b" id="gas-modal-new">Neue volle Flasche</button>
+      <button class="mbtn mbtn-a" id="gas-modal-use">In Benutzung</button>
     </div>
   </div>
 </div>
@@ -372,8 +371,6 @@ function $(id){return document.getElementById(id);}
 function computeErrors(d){
   const e=[];
   const gas=d.gas||{};
-  if(gas.leak)e.push({src:'Gas',level:'crit',msg:'GASLECK? Beide Flaschen nehmen ab – Ventile schließen!'});
-  else if(gas.sw)e.push({src:'Gas',level:'warn',msg:'Gas: jetzt '+(gas.active===1?'Hinten':'Vorne')+'? (umgeschaltet?)'});
   if(!gas.nc){
     const pa=gas.pct_a!=null?gas.pct_a:100,pb=gas.pct_b!=null?gas.pct_b:100;
     const ap=gas.active===0?pa:gas.active===1?pb:Math.min(pa,pb);
@@ -630,10 +627,10 @@ function updateAll(d){
   if(!gas.nc){
     updateGas('ga-body','ga-fill','ga-pct',gas.pct_a!=null?gas.pct_a:-1);
     updateGas('gb-body','gb-fill','gb-pct',gas.pct_b!=null?gas.pct_b:-1);
-    const sl=gas.active,lb=sl===0?'V':sl===1?'H':sl===2?'V+H':'-',rG=(gas.rate2h||0)*1000;
+    const sl=gas.active,lb=sl===0?'V':sl===1?'H':'-',rG=(gas.rate2h||0)*1000;
     const ble=(d.hx||{}).src==='ble'?' BLE':''; // Quelle: GasBee statt Kabelwaage
     $('gas-info').innerHTML='Gas ('+lb+ble+'):<br>'+(gas.net||0).toFixed(2)+' kg<br>'+(rG>0?rG.toFixed(0)+' g/h':'-- g/h')+'<br>'+fmtH(gas.rest_h);
-    $('gas-a-lbl').style.fontWeight=sl===0||sl===2?'bold':'normal';
+    $('gas-a-lbl').style.fontWeight=sl===0?'bold':'normal';
   } else {
     updateGas('ga-body','ga-fill','ga-pct',-1);updateGas('gb-body','gb-fill','gb-pct',-1);
     $('gas-info').innerHTML='Gas (nc):<br>--<br>--<br>--';
@@ -685,14 +682,15 @@ $('btn-status').addEventListener('click',()=>{
 });
 
 /* Gas long-press */
-function attachGasLongPress(el){
-  makeLongPress(el,600,()=>openModal('modal-gas'),()=>{});
+let gasSlot=0;
+function attachGasLongPress(el,slot){
+  makeLongPress(el,600,()=>{gasSlot=slot;$('gas-modal-title').textContent='Gasflasche '+(slot?'hinten':'vorne');openModal('modal-gas');},()=>{});
 }
-attachGasLongPress($('gas-a-wrap'));
-attachGasLongPress($('gas-b-wrap'));
+attachGasLongPress($('gas-a-wrap'),0);
+attachGasLongPress($('gas-b-wrap'),1);
 $('gas-modal-cancel').addEventListener('click',()=>closeModal('modal-gas'));
-$('gas-modal-a').addEventListener('click',async()=>{closeModal('modal-gas');await sendCmd({cmd:'gas_bottle_replace',slot:0,channel:'a'});setTimeout(poll,400);});
-$('gas-modal-b').addEventListener('click',async()=>{closeModal('modal-gas');await sendCmd({cmd:'gas_bottle_replace',slot:1,channel:'b'});setTimeout(poll,400);});
+$('gas-modal-use').addEventListener('click',async()=>{closeModal('modal-gas');await sendCmd({cmd:'gas_select',slot:gasSlot});setTimeout(poll,400);});
+$('gas-modal-new').addEventListener('click',async()=>{closeModal('modal-gas');await sendCmd({cmd:'gas_bottle_replace',slot:gasSlot,channel:gasSlot?'b':'a'});setTimeout(poll,400);});
 
 /* IMU long-press */
 makeLongPress($('imu-area'),600,()=>openModal('modal-imu'),()=>{});

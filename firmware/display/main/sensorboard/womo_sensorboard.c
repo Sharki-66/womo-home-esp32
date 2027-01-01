@@ -891,6 +891,22 @@ esp_err_t womo_sensorboard_send_lte_control(bool enable)
     return err;
 }
 
+esp_err_t womo_sensorboard_send_gas_select(uint8_t slot)
+{
+    if (slot > 1) return ESP_ERR_INVALID_ARG;
+
+    cJSON *root = cJSON_CreateObject();
+    if (!root) return ESP_ERR_NO_MEM;
+    cJSON_AddStringToObject(root, "cmd", "gas_select");
+    cJSON_AddNumberToObject(root, "slot", (double)slot);
+    esp_err_t err = sb_send_frame(root, "gas_select");
+    cJSON_Delete(root);
+
+    if (err == ESP_OK) ESP_LOGI(TAG, "Sent gas_select (slot=%u)", (unsigned)slot);
+    else               ESP_LOGW(TAG, "Failed to send gas_select (slot=%u): %s", (unsigned)slot, esp_err_to_name(err));
+    return err;
+}
+
 esp_err_t womo_sensorboard_send_gas_bottle_replace(uint8_t slot, const char *channel)
 {
     if (slot > 1) {
@@ -1539,7 +1555,7 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
             if (a) s_latest_data.hx711.weight_a_kg = (float)a->valuedouble;
             if (b) s_latest_data.hx711.weight_b_kg = (float)b->valuedouble;
             if (sum) s_latest_data.hx711.weight_sum_kg = (float)sum->valuedouble;
-            if (cJSON_IsBool(nc)) s_latest_data.hx711.nc = cJSON_IsTrue(nc);
+            s_latest_data.hx711.nc = cJSON_IsTrue(nc);   // fehlt das Feld, sind Gewichte da
             cJSON *src = cJSON_GetObjectItem(root, "src");
             const char *src_str = (cJSON_IsString(src) && src->valuestring) ? src->valuestring : "";
             s_latest_data.hx711.is_wired  = (strcmp(src_str, "hx") == 0);
@@ -1591,8 +1607,6 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
             cJSON *nc_a  = cJSON_GetObjectItem(root, "nc_a");
             cJSON *nc_b  = cJSON_GetObjectItem(root, "nc_b");
             if (cJSON_IsNumber(active)) s_latest_data.gas.active_idx = (int8_t)active->valueint;
-            s_latest_data.gas.switched = cJSON_IsTrue(cJSON_GetObjectItem(root, "sw"));
-            s_latest_data.gas.leak     = cJSON_IsTrue(cJSON_GetObjectItem(root, "leak"));
             s_latest_data.gas.nc_a = cJSON_IsTrue(nc_a);
             s_latest_data.gas.nc_b = cJSON_IsTrue(nc_b);
             if (cJSON_IsNumber(net))    s_latest_data.gas.net_kg = (float)net->valuedouble;

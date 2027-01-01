@@ -73,7 +73,6 @@ static const char *PLACEHOLDER_GPS = "GPS : ---";
 #include "gui/womo_tariff.h"
 #include "gui/womo_display_cfg.h"
 #include "gui/womo_event_log.h"
-#include "storage/womo_gas_log.h"
 #include "gui/womo_press_check.h"
 #include "esp_system.h"
 #include "gui/womo_event_log_modal.h"
@@ -272,9 +271,7 @@ static womo_status_level_t system_status_sensor_level = WOMO_STATUS_OK;
 #define SENSOR_ERR_OK_DEBOUNCE  6   // 6 Ticks × 500 ms = 3 s stabile Erholung nötig
 
 typedef enum {
-    SENSOR_ERR_SRC_GASUSE = 0, // Entnahme: andere Flasche (Warnung) / beide = Gasleck? (Alarm).
-                               // Muss vorn stehen: bei gleicher Stufe zeigt die Statuszeile die erste Quelle
-    SENSOR_ERR_SRC_GAS,
+    SENSOR_ERR_SRC_GAS = 0,
     SENSOR_ERR_SRC_FRESH,
     SENSOR_ERR_SRC_GREY,
     SENSOR_ERR_SRC_BAT,
@@ -289,7 +286,6 @@ typedef enum {
 } sensor_err_src_t;
 
 static const womo_string_id_t sensor_err_src_str[SENSOR_ERR_SRC_MAX] = {
-    STR_ERR_SRC_GASUSE,
     STR_ERR_SRC_GAS, STR_ERR_SRC_FRESH, STR_ERR_SRC_GREY, STR_ERR_SRC_BAT, STR_ERR_SRC_LINK,
     STR_ERR_SRC_IAQ, STR_ERR_SRC_TARIFF, STR_ERR_SRC_DATA, STR_ERR_SRC_GASBEE, STR_ERR_SRC_PRESS,
     STR_ERR_SRC_TANKBEE
@@ -2132,6 +2128,7 @@ static void ui_update_timer_cb(lv_timer_t *timer)
         static float last_level_a = NAN;
         static float last_level_b = NAN;
         static int8_t last_active_idx = -2;
+        static bool last_active_nc = false;
         static float last_net_kg = NAN;
         static float last_rate = NAN;
         static float last_rest = NAN;
@@ -2264,32 +2261,34 @@ static void ui_update_timer_cb(lv_timer_t *timer)
                 }
             }
 
+            // Gewählte Flasche ohne Messwert (nicht auf der Waage, Waage fehlt): keine 0 kg vortäuschen
+            const bool active_nc = (active_a && nc_a) || (active_b && nc_b);
+            if (active_nc) net = NAN;
+
             char buf[96];
-            const char *flasche = (snapshot.gas.active_idx == 2) ? "V+H" :
-                                  active_a ? "V" : (active_b ? "H" : "--");
+            const char *flasche = active_a ? "V" : (active_b ? "H" : "--");
             if (!isfinite(net)) net = NAN;
             if (!isfinite(rate)) rate = NAN;
             if (!isfinite(rest)) rest = NAN;
 
             // Refresh nur bei Änderungen, um LVGL-Last klein zu halten
-            bool changed = (snapshot.gas.active_idx != last_active_idx) ||
+            bool changed = (snapshot.gas.active_idx != last_active_idx) || (active_nc != last_active_nc) ||
                            (!isnan(net) && (!isfinite(last_net_kg) || fabsf(net - last_net_kg) > 0.05f)) ||
                            (!isnan(rate) && (!isfinite(last_rate) || fabsf(rate - last_rate) > 0.001f)) ||
                            (!isnan(rest) && (!isfinite(last_rest) || fabsf(rest - last_rest) > 0.05f));
 
             if (changed) {
-                float net_disp = isnan(net) ? 0.0f : net;
                 float rate_disp = isnan(rate) ? 0.0f : (rate * 1000.0f);  // kg/h → g/h
-                float rest_disp = isnan(rest) ? 0.0f : rest;
+                char net_txt[16] = "--.--", rest_txt[16] = "--.-";
+                if (!isnan(net)) snprintf(net_txt, sizeof(net_txt), "%.2f", net);
+                // 0 = kein messbarer Verbrauch, Restlaufzeit unbekannt
+                if (!isnan(rest) && rest > 0.0f) snprintf(rest_txt, sizeof(rest_txt), "%.1f", rest);
 
-                snprintf(buf, sizeof(buf),
-                         "Gas (%s):\n%.2f kg\n%.0f g/h\n%.1f h",
-                         flasche,
-                         isnan(net) ? 0.0f : net_disp,
-                         rate_disp,
-                         isnan(rest) ? 0.0f : rest_disp);
+                snprintf(buf, sizeof(buf), "Gas (%s):\n%s kg\n%.0f g/h\n%s h",
+                         flasche, net_txt, rate_disp, rest_txt);
                 lv_label_set_text(gas_info_label, buf);
                 last_active_idx = snapshot.gas.active_idx;
+                last_active_nc = active_nc;
                 last_net_kg = net;
                 last_rate = rate;
                 last_rest = rest;
@@ -2313,30 +2312,6 @@ gas_done:
                      (unsigned)s_gas_fill[i]);
             sensor_err_raise(SENSOR_ERR_SRC_GAS, s_gas_status[i], reason);
         }
-    }
-
-    // Gasentnahme: umgeschaltet wird von Hand. Gibt die andere Flasche Gas ab → Warnung
-    // (selbst umgeschaltet?), nehmen beide ab → Verdacht auf Gasleck. Auswertung im Sensorboard.
-    bool gas_leak_new = false;
-    if (snapshot.gas.valid) {
-        static int8_t s_switch_idx = -1;       // gemeldete Flasche, -1 = keine Meldung
-        static bool s_leak_prev = false;
-        if (snapshot.gas.leak) {
-            sensor_err_raise(SENSOR_ERR_SRC_GASUSE, WOMO_STATUS_ERROR,
-                             womo_locale_get_string(STR_ERR_REASON_GAS_LEAK));
-        } else if (snapshot.gas.switched && (snapshot.gas.active_idx == 0 || snapshot.gas.active_idx == 1)) {
-            char reason[24];
-            snprintf(reason, sizeof(reason), womo_locale_get_string(STR_ERR_REASON_GAS_SWITCH),
-                     womo_locale_get_string(snapshot.gas.active_idx == 0 ? STR_GAS_FRONT : STR_GAS_REAR));
-            sensor_err_raise(SENSOR_ERR_SRC_GASUSE, WOMO_STATUS_WARNING, reason);
-            // Erneuter Wechsel meldet trotz Quittierung wieder
-            if (s_switch_idx >= 0 && s_switch_idx != snapshot.gas.active_idx) {
-                sensor_err_states[SENSOR_ERR_SRC_GASUSE].acked = WOMO_STATUS_OK;
-            }
-        }
-        s_switch_idx = snapshot.gas.switched ? snapshot.gas.active_idx : -1;
-        gas_leak_new = snapshot.gas.leak && !s_leak_prev;
-        s_leak_prev  = snapshot.gas.leak;
     }
 
     // Tank summary (Frischwasser: Verbrauch L/h, Restlaufzeit)
@@ -2765,10 +2740,7 @@ gas_done:
             }
             // Aktuellen Grund für die Statuszeile merken, auch wenn die Stufe inzwischen unter
             // der gelatchten liegt (sonst bliebe z. B. "Wasser 0%" bei 19 % stehen)
-            // Ausnahme Gasleck: der Text darf nicht durch einen späteren Flaschenwechsel verschwinden.
-            if (sensor_err_reason_tick[_si][0] &&
-                (_si != SENSOR_ERR_SRC_GASUSE ||
-                 sensor_err_states[_si].current >= sensor_err_states[_si].latched)) {
+            if (sensor_err_reason_tick[_si][0]) {
                 memcpy(sensor_err_reason[_si], sensor_err_reason_tick[_si], sizeof(sensor_err_reason[_si]));
             }
         } else {
@@ -2824,8 +2796,7 @@ gas_done:
     // Buzzer: steigende Flanke → lokaler Ton (direkt, kein Sensorboard-Kommando)
     {
         static womo_status_level_t s_prev_stack_max = WOMO_STATUS_OK;
-        // Gasleck immer melden, auch wenn schon ein anderer Alarm unquittiert ansteht
-        if (stack_max > s_prev_stack_max || gas_leak_new) {
+        if (stack_max > s_prev_stack_max) {
             if (stack_max >= WOMO_STATUS_ERROR) {
                 display_buzzer_alarm();
             } else {
@@ -3757,30 +3728,38 @@ static void gas_replace_close_modal(void)
     }
 }
 
+/* Aktion = Flasche (Bit 0: 0 vorne, 1 hinten) und GAS_ACTION_SELECT = "In Benutzung",
+ * sonst "Neue volle Flasche" */
+#define GAS_ACTION_SELECT 0x02
+
+static void gas_action_send(uint8_t action)
+{
+    const uint8_t slot = action & 0x01;
+    /* Fehler protokollieren die Sendefunktionen selbst */
+    if (action & GAS_ACTION_SELECT) womo_sensorboard_send_gas_select(slot);
+    else                            womo_sensorboard_send_gas_bottle_replace(slot, NULL);
+}
+
 static void gas_replace_msgbox_event_cb(lv_event_t *event)
 {
     if (!event || lv_event_get_code(event) != LV_EVENT_CLICKED) {
         return;
     }
 
-    uint8_t slot = (uint8_t)(uintptr_t)lv_event_get_user_data(event);
+    uint8_t action = (uint8_t)(uintptr_t)lv_event_get_user_data(event);
 
     gas_replace_close_modal();
 
-    if (slot == 255) return; /* Nein-Button: nur schließen */
+    if (action == 255) return; /* X: nur schließen */
 
-    /* btn_id: 0=Ja – Timer senden */
+    /* Timer senden */
     {
-        lv_timer_t *t = lv_timer_create(gas_replace_send_timer_cb, 0, (void *)(uintptr_t)slot);
+        lv_timer_t *t = lv_timer_create(gas_replace_send_timer_cb, 0, (void *)(uintptr_t)action);
         if (t) {
             lv_timer_set_repeat_count(t, 1);
         } else {
             ESP_LOGW(TAG, "Timer create failed, sending directly");
-            const char *channel = (slot == 0) ? "front" : "back";
-            esp_err_t err = womo_sensorboard_send_gas_bottle_replace(slot, channel);
-            if (err != ESP_OK) {
-                ESP_LOGW(TAG, "Sensor gas_bottle_replace (slot=%u) failed: %s", (unsigned)slot, esp_err_to_name(err));
-            }
+            gas_action_send(action);
         }
     }
 }
@@ -3793,22 +3772,17 @@ static void gas_replace_show_modal(uint8_t slot)
 
     gas_replace_close_modal();
 
-    static const char *btns[3] = {0};
-    btns[0] = womo_locale_get_string(STR_GAS_MODAL_BTN_YES);
-    btns[1] = womo_locale_get_string(STR_GAS_MODAL_BTN_NO);
-    btns[2] = "";
-
     const char *title = (slot == 0)
                             ? womo_locale_get_string(STR_GAS_MODAL_TITLE_FRONT)
                             : womo_locale_get_string(STR_GAS_MODAL_TITLE_REAR);
-    const char *question = womo_locale_get_string(STR_GAS_MODAL_QUESTION);
 
     /* LVGL v9 msgbox API */
     gas_replace_modal = lv_msgbox_create(NULL);
+    lv_obj_set_width(gas_replace_modal, 400);   /* zwei lange Knöpfe nebeneinander */
     lv_msgbox_add_title(gas_replace_modal, title);
-    lv_msgbox_add_text(gas_replace_modal, question);
-    lv_obj_t *yes_btn = lv_msgbox_add_footer_button(gas_replace_modal, btns[0]);
-    lv_obj_t *no_btn  = lv_msgbox_add_footer_button(gas_replace_modal, btns[1]);
+    lv_msgbox_add_text(gas_replace_modal, womo_locale_get_string(STR_GAS_MODAL_TEXT));
+    lv_obj_t *use_btn = lv_msgbox_add_footer_button(gas_replace_modal, womo_locale_get_string(STR_GAS_MODAL_BTN_USE));
+    lv_obj_t *new_btn = lv_msgbox_add_footer_button(gas_replace_modal, womo_locale_get_string(STR_GAS_MODAL_BTN_NEW));
     lv_obj_center(gas_replace_modal);
     /* X-Button oben rechts im Header */
     lv_obj_t *gas_hdr = lv_msgbox_get_header(gas_replace_modal);
@@ -3824,8 +3798,8 @@ static void gas_replace_show_modal(uint8_t slot)
         lv_obj_center(x_lbl);
         lv_obj_add_event_cb(x_btn, gas_replace_msgbox_event_cb, LV_EVENT_CLICKED, (void *)(uintptr_t)255);
     }
-    lv_obj_add_event_cb(yes_btn, gas_replace_msgbox_event_cb, LV_EVENT_CLICKED, (void *)(uintptr_t)slot);
-    lv_obj_add_event_cb(no_btn,  gas_replace_msgbox_event_cb, LV_EVENT_CLICKED, (void *)(uintptr_t)255);
+    lv_obj_add_event_cb(use_btn, gas_replace_msgbox_event_cb, LV_EVENT_CLICKED, (void *)(uintptr_t)(slot | GAS_ACTION_SELECT));
+    lv_obj_add_event_cb(new_btn, gas_replace_msgbox_event_cb, LV_EVENT_CLICKED, (void *)(uintptr_t)slot);
 }
 
 static void gas_bottle_clicked_cb(lv_event_t *event)
@@ -3854,13 +3828,7 @@ static void gas_replace_send_timer_cb(lv_timer_t *timer)
         return;
     }
 
-    uint8_t slot = (uint8_t)(uintptr_t)lv_timer_get_user_data(timer);
-    const char *channel = (slot == 0) ? "front" : "back";
-
-    esp_err_t err = womo_sensorboard_send_gas_bottle_replace(slot, channel);
-    if (err != ESP_OK) {
-        ESP_LOGW(TAG, "Sensor gas_bottle_replace (slot=%u) failed: %s", (unsigned)slot, esp_err_to_name(err));
-    }
+    gas_action_send((uint8_t)(uintptr_t)lv_timer_get_user_data(timer));
 }
 
 // ── IMU Zero (Pitch/Roll Kalibrierung) ──────────────────────────────
@@ -4933,9 +4901,6 @@ void app_main()
         womo_locale_init();
         womo_locale_register_change_cb(on_locale_changed);
         womo_event_log_init();
-#if WOMO_ENABLE_GAS_LOG
-        womo_gas_log_init();   /* vorübergehend, siehe womo_gas_log.h */
-#endif
         {
             womo_string_id_t rs;
             switch (esp_reset_reason()) {

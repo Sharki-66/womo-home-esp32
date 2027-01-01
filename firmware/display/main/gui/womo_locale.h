@@ -76,9 +76,9 @@ typedef enum {
     // Gas bottle dialog
     STR_GAS_MODAL_TITLE_FRONT,
     STR_GAS_MODAL_TITLE_REAR,
-    STR_GAS_MODAL_QUESTION,
-    STR_GAS_MODAL_BTN_YES,
-    STR_GAS_MODAL_BTN_NO,
+    STR_GAS_MODAL_TEXT,
+    STR_GAS_MODAL_BTN_USE,
+    STR_GAS_MODAL_BTN_NEW,
     // Air value headings
     STR_AIR_OUTDOOR,
     STR_AIR_INDOOR,
@@ -228,9 +228,6 @@ typedef enum {
     STR_ERR_REASON_NO_DATA,
     STR_ERR_REASON_PCT,
     STR_ERR_REASON_GAS_PCT,
-    STR_ERR_SRC_GASUSE,
-    STR_ERR_REASON_GAS_SWITCH,
-    STR_ERR_REASON_GAS_LEAK,
     // GasBee-Akku (Fehler-Stapel, Tab Sensoren, Einrichten-Assistent)
     STR_GASBEE_SRC_BATT_LOW,
     STR_GASBEE_SRC_COLD_CHARGE,

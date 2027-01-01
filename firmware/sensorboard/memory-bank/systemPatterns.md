@@ -95,7 +95,7 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
 - Dual-Channel (A + B), 3 Samples gemittelt
 - Kalibrierung: `Gewicht = (raw - OFFSET) * SCALE`
 - Gasverbrauch: EMA-basierte Rate (1h + 2h Fenster), in NVS persistiert (gilt für HX711 und GasBee)
-- Gasentnahme je Flasche in `sensors/gas_usage.c` (reine Rechnung, am PC testbar): Abnahme aufsummieren bis 50 g, Wechsel → `sw`, drei Wechsel in 24 h → `leak`. Entscheidung Nutzer 2026-12-26: Umschaltung von Hand, beide Flaschen gleichzeitig = Gasleck. Ausschalt-Lücke bis 1 Tag wird über die gespeicherten Bezugsgewichte mitgerechnet
+- Gasentnahme je Flasche in `sensors/gas_usage.c` (reine Rechnung, am PC testbar): Rate aus Schritten zu 50 g. Benutzte Flasche wählt der Nutzer (`gas_select`), kein Leckalarm. Entscheidung Nutzer 2027-01-01: Waagen schwanken, im Sommer zu wenig Verbrauch für eine Erkennung. Ausschalt-Lücke bis 1 Tag wird über die gespeicherten Bezugsgewichte mitgerechnet
 
 ### BME680 / BSEC (bme680_sensor.c)
 - Bosch BSEC Bibliothek (3.3V, 3s Sample Rate, 4d)

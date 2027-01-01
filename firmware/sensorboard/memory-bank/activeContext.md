@@ -9,8 +9,8 @@ Erledigte Themen stehen im Git-Verlauf. Feste Abläufe und Entscheidungen: `syst
 ### Ruuvi-Werte laufen ab (2026-12-29, ungebaut, ungetestet)
 `SENSOR_RUUVI_STALE_S` (300 s) in `ruuvi_ble_scanner.c`, Details `systemPatterns.md`. Kabelsensoren melden sich schon nach `BME680_MAX_FAIL_COUNT` Lesefehlern ab (`bme680_sensor.c`), das Display zeigt dann jetzt auch „--“.
 
-### Gasentnahme je Flasche, Leckverdacht (2026-12-26, ungebaut, ungetestet)
-`sensors/gas_usage.c` ersetzt die alte Rate/`active`-Logik in `espnow_modem.c`. Topic `gas` neu mit `sw`/`leak`, `net` ist jetzt Restgas. Testliste: `firmware/display/memory-bank/progress.md`.
+### Benutzte Gasflasche wählt der Nutzer (2027-01-01, ungetestet)
+Kommando `gas_select`, `gas_usage.c` rechnet nur noch den Verbrauch. `sw`, `leak` und `active` 2 gibt es nicht mehr. NVS-Blob gleich groß (Voll-Referenzen bleiben), die früher automatisch erkannte Flasche wird einmalig verworfen. Testliste: `firmware/display/memory-bank/progress.md`.
 
 ### PCF8523: Bits BSF/BLF falsch (2026-12-23, behoben, ungetestet)
 `rtc_pcf8523.c` las BSF auf Bit 4 (unbenutzt) und BLF auf Bit 3 (= BSF), laut NXP-Datenblatt Rev. 7, Tabelle 9 BSF = Bit 3, BLF = Bit 2. Jetzt richtig; BSF wird beim Start gemerkt (`s_bsf_at_boot`) und dann gelöscht, BLF ist nur lesbar und wird nicht mehr „quittiert“. Schwelle BLF typ. 2,5 V (nicht ~1,2 V). Test: `firmware/display/memory-bank/progress.md`.

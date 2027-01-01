@@ -58,9 +58,7 @@ typedef struct {
         bool valid;
         bool nc_a;           // true: keine Flasche auf Kanal A (Gewicht < Schwellwert)
         bool nc_b;           // true: keine Flasche auf Kanal B (Gewicht < Schwellwert)
-        int8_t active_idx;   // 0=A/Vorne, 1=B/Hinten, 2=beide (Leckverdacht), -1=keine
-        bool switched;       // Feld "sw": andere Flasche als bisher gibt Gas ab (nach Wechsel 10 min)
-        bool leak;           // Feld "leak": beide Flaschen nehmen ab → Verdacht auf Gasleck
+        int8_t active_idx;   // 0=A/Vorne, 1=B/Hinten, -1=keine
         float net_kg;        // Restgas der aktiven Flasche(n), ohne Flaschengewicht
         float rate_kgph_1h;  // Verbrauch kg/h (1h-Glättung)
         float rate_kgph_2h;  // Verbrauch kg/h (2h-Glättung)
@@ -355,6 +353,8 @@ esp_err_t womo_sensorboard_send_tankbee_setup_scan(void);
 esp_err_t womo_sensorboard_send_gasbee_cal_session(int slot, bool start);
 // Kalibrierschritt per GATT: zero = Nullpunkt, sonst Referenzgewicht grams
 esp_err_t womo_sensorboard_send_gasbee_cal(const char *mac, bool zero, uint32_t grams);
+// Flasche, die gerade angeschlossen ist (0 = vorne, 1 = hinten)
+esp_err_t womo_sensorboard_send_gas_select(uint8_t slot);
 esp_err_t womo_sensorboard_send_gas_bottle_replace(uint8_t slot, const char *channel);
 esp_err_t womo_sensorboard_send_pwr_12v(bool enable);
 /* Eco-Wunsch (Hintergrundlicht aus) – geht mit jedem hb ans Sensorboard, bei Änderung sofort.

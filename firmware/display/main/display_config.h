@@ -72,10 +72,6 @@
 // 1 = aktiv, 0 = vollständig auskompiliert
 #define WOMO_ENABLE_BUZZER_STUDIO_HTTP 0
 
-// VORÜBERGEHEND (2026-12-29): Gewichte/Gasstatus nach /sdcard/logs/gas.csv, siehe
-// storage/womo_gas_log.h. Nach der Auswertung samt Modul entfernen.
-#define WOMO_ENABLE_GAS_LOG            1
-
 // ====================================================================================
 // Material Symbols Icons – UTF-8-kodierte Codepoints für runde Buttons
 // Font: lv_font_material_16.c (MaterialSymbolsOutlined.ttf, 16 px)

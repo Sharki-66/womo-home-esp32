@@ -93,7 +93,7 @@ static esp_err_t cmd_post_handler(httpd_req_t *req)
     // Freigabeliste: über HTTP (ohne Anmeldung, jeder im WLAN) nur ungefährliche
     // Kommandos. 12V schalten, WLAN- und Sensor-Konfiguration nur am Display.
     static const char *const allowed[] = {
-        "radio_on", "radio_off", "gas_bottle_replace", "imu_zero",
+        "radio_on", "radio_off", "gas_bottle_replace", "gas_select", "imu_zero",
     };
     const cJSON *j_cmd = cJSON_GetObjectItem(root, "cmd");
     const char *cmd = cJSON_IsString(j_cmd) ? j_cmd->valuestring : NULL;

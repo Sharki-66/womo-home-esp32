@@ -6,8 +6,8 @@ Erledigte Themen stehen nicht mehr hier, sondern im Git-Verlauf. Bleibende Entsc
 
 ## Aktuell
 
-### Gas-Fehlalarme: Gewichtsprotokoll (2026-12-29, vorübergehend)
-Im Fahrbetrieb kommen Meldungen aus `gas_usage.c`, vermutlich Fehlalarme: `SENSOR_GAS_ACTIVE_EPS_KG` (50 g) ist nicht gemessen, die Anzeige schwankt ähnlich stark (vorne +40 g in 20 min im Stand), und ein Auf und Ab zählt als Verbrauch. `storage/womo_gas_log.c` schreibt `/sdcard/logs/gas.csv` (bei Änderung, sonst alle 5 min). Danach: Leckalarm nur bei dauerhafter Abnahme beider Flaschen, Schwelle aus den Daten, neue Logik am PC mit der Datei prüfen. **Nach der Auswertung entfernen** (Schritte in `womo_gas_log.h`); bewusst nicht im Handbuch.
+### Gasflasche von Hand wählen, Leckalarm entfernt (2027-01-01, ungetestet)
+Entscheidung Nutzer: Leckalarm, Gewichtsprotokoll und automatische Erkennung raus, die angeschlossene Flasche wählt der Nutzer (langer Druck auf die Flasche → „In Benutzung“ / „Neue volle Flasche“, Kommando `gas_select`). Gründe: Leckalarm stand laut Protokoll (68 h) 71 % der Zeit falsch an, weil die unbenutzte Flasche schwankt (21,31–21,98 kg); im Sommer reicht der Verbrauch für keine Erkennung. Dazu behoben: `hx711.nc` blieb nach einem `nc`-Frame bis zum Display-Neustart gesetzt. Test in `progress.md`.
 
 ### Fenster „Meldungen“ hängt bei vielen Einträgen (2026-12-29, ungetestet)
 `womo_event_log_modal.c` baute beim Öffnen alle bis zu 200 Zeilen (je 4 LVGL-Objekte) auf einmal auf. Jetzt 20er-Blöcke beim Scrollen. Test in `progress.md`.
@@ -17,9 +17,6 @@ Bisher blieb der letzte Ruuvi-Wert unbegrenzt stehen: Das Sensorboard sendete ih
 
 ### IAQ-Meldung nur bei sichtbarer Luftgüte (2026-12-29, auf Hardware getestet)
 Wunsch Nutzer: Zeigt der Innenluft-Block nur Feuchte und Temperatur (`WOMO_AIR_VIEW_SIMPLE`), gibt es keine IAQ-Warnung und keinen Alarm. Beim Wechsel dorthin wird eine offene Meldung entfernt, beim Zurückschalten kommt sie bei schlechter Luft neu. Test in `progress.md`.
-
-### Gasentnahme und Leckverdacht (2026-12-26, ungebaut, ungetestet)
-Vorher galt immer die vordere Flasche als aktiv, Verbrauch hinten ging verloren. Jetzt je Flasche im Sensorboard (`sensors/gas_usage.c`, am PC simuliert), Anzeige V / H / V+H, Warnung bei Wechsel, Alarm bei beiden. Test in `progress.md`.
 
 ### Statuszeile: Zähler und Wert (2026-12-26, ungebaut, ungetestet)
 „+N“ steht hinter der Klammer (`sensor_detail_more`), der Grund zeigt den aktuellen Wert statt des Auslösewerts, die Stufe bleibt gelatcht. Test in `progress.md`.
