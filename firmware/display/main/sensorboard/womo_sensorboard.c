@@ -1595,8 +1595,7 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
             s_latest_data.gas.valid = true;
             cJSON *active = cJSON_GetObjectItem(root, "active");
             cJSON *net = cJSON_GetObjectItem(root, "net");
-            cJSON *rate1h = cJSON_GetObjectItem(root, "rate1h");
-            cJSON *rate2h = cJSON_GetObjectItem(root, "rate2h");
+            cJSON *rate = cJSON_GetObjectItem(root, "rate");
             cJSON *rest_h = cJSON_GetObjectItem(root, "rest_h");
             cJSON *net_a = cJSON_GetObjectItem(root, "net_a");
             cJSON *net_b = cJSON_GetObjectItem(root, "net_b");
@@ -1610,8 +1609,7 @@ static void parse_json_packet(const char *json_str, size_t raw_line_len, bool tr
             s_latest_data.gas.nc_a = cJSON_IsTrue(nc_a);
             s_latest_data.gas.nc_b = cJSON_IsTrue(nc_b);
             if (cJSON_IsNumber(net))    s_latest_data.gas.net_kg = (float)net->valuedouble;
-            if (cJSON_IsNumber(rate1h)) s_latest_data.gas.rate_kgph_1h = (float)rate1h->valuedouble;
-            if (cJSON_IsNumber(rate2h)) s_latest_data.gas.rate_kgph_2h = (float)rate2h->valuedouble;
+            s_latest_data.gas.rate_kgph = cJSON_IsNumber(rate) ? (float)rate->valuedouble : NAN;
             if (cJSON_IsNumber(rest_h)) s_latest_data.gas.rest_hours = (float)rest_h->valuedouble;
             if (cJSON_IsNumber(net_a))  s_latest_data.gas.net_a_kg = (float)net_a->valuedouble;
             if (cJSON_IsNumber(net_b))  s_latest_data.gas.net_b_kg = (float)net_b->valuedouble;

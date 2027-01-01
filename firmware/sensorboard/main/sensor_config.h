@@ -397,18 +397,13 @@
 #define SENSOR_GAS_FILL_KG                11.0f  // Netto-Inhalt einer vollen 11-kg-Flasche (alle Flaschentypen)
 #define SENSOR_GAS_TARE_KG                10.5f  // Fallback-Tara wenn noch keine Voll-Referenz gesetzt (Stahlflasche)
 #define SENSOR_GAS_NO_BOTTLE_THRESHOLD_KG  1.0f  // Unter diesem Gewicht = keine Flasche auf der Waage (HX711: nc, GasBee: leer/0 %)
-#define SENSOR_GAS_RATE_MIN_DT_SEC  30       // Minimaler Messpunkt-Abstand (Sek)
-// Verbrauch je Flasche (sensors/gas_usage.c): Abnahme wird aufsummiert, bis EPS erreicht ist.
+// Verbrauch je Flasche (sensors/gas_usage.c): Durchschnitt über 12 h aus geglätteten Gewichten.
 // Die benutzte Flasche wählt der Nutzer (Kommando gas_select).
-#define SENSOR_GAS_ACTIVE_EPS_KG    0.05f    // Abnahme, aus der die Rate berechnet wird
-#define SENSOR_GAS_IDLE_S           21600    // So lange kein Schritt → Verbrauch 0
-#define SENSOR_GAS_RATE_SLACK_S     900      // GasBee-Messabstand (5 min) + Bestätigung, bevor die Rate ausläuft
-#define SENSOR_GAS_SAVE_INTERVAL_S  1800     // NVS spätestens so oft (sonst nur bei Ereignis)
-// Sprung zwischen zwei Messungen: Flasche getauscht/angehoben statt Verbrauch.
-// Setzwerte, nicht gemessen: eine Abnahme über 5 kg/h würde als Entnehmen der Flasche gewertet.
+// Kleinster angezeigter Verbrauch: WOMO_GAS_RATE_MIN_KGPH (womo_config.h).
+// Sprung: Flasche getauscht oder etwas abgestellt statt Verbrauch. Setzwerte; gemessen wurden
+// höchstens 0,65 kg Abnahme in 2 h (Heizen, 2026-12-29 bis 2027-01-01).
 #define SENSOR_GAS_JUMP_KG          1.0f
-#define SENSOR_GAS_JUMP_RATE_KGPH   5.0f
-#define SENSOR_GAS_GAP_MAX_S        86400    // Max. Ausschalt-Lücke, über die der Verbrauch gemittelt wird (1 Tag)
+#define SENSOR_GAS_JUMP_RATE_KGPH   1.0f
 
 // =============================================================================
 // Tank Rate Calculation (EMA-based, analog zu Gas)

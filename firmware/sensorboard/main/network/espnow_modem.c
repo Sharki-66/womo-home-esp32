@@ -499,7 +499,6 @@ static gas_usage_t s_gas_usage;
 static float   s_gas_ref_full[2] = {0};
 static int32_t s_gas_ref_src = GAS_SRC_NONE;      // Quelle der Bezugsgewichte
 static int64_t s_gas_ref_req_us[2] = {0, 0};      // Flasche gewechselt: erste Messung danach = Voll-Referenz
-static int64_t s_gas_saved_us = 0;
 
 #define GAS_NVS_NAMESPACE  "gas_state"
 #define GAS_NVS_KEY_OLD    "gas"
@@ -542,9 +541,8 @@ static void gas_state_load_from_nvs(void)
 
 static void gas_state_save_to_nvs(void)
 {
-    s_gas_saved_us = esp_timer_get_time();
     gas_state_v2_t v2 = { .ref_full = { s_gas_ref_full[0], s_gas_ref_full[1] }, .src = s_gas_ref_src };
-    gas_usage_export(&s_gas_usage, s_gas_saved_us / 1e6, gas_epoch_now(), &v2.usage);
+    gas_usage_export(&s_gas_usage, esp_timer_get_time() / 1e6, gas_epoch_now(), &v2.usage);
 
     nvs_handle_t handle;
     if (nvs_open(GAS_NVS_NAMESPACE, NVS_READWRITE, &handle) != ESP_OK) return;
@@ -1093,8 +1091,9 @@ typedef struct {
     double pct[2];
     double net;           // Restgas der aktiven Flasche in kg
     double net_pct;
-    double rate1h, rate2h;
-    double rest_h;
+    bool   rate_known;    // false: noch kein Durchschnitt (erst nach einigen Stunden)
+    double rate;          // kg/h, 0 = unter WOMO_GAS_RATE_MIN_KGPH
+    double rest_h;        // 0 = unbekannt
 } gas_view_t;
 
 static void gas_compute(gas_view_t *v)
@@ -1150,7 +1149,7 @@ static void gas_compute(gas_view_t *v)
         v->nc[i] = !valid[i] || (!bee && v->empty[i]) || cal;
         if (cal || v->empty[i]) gas_usage_reset_bottle(&s_gas_usage, i);
 
-        in[i] = (gas_usage_in_t){ .ok = !v->nc[i] && !v->empty[i], .kg = v->kg[i], .t = ts[i] / 1e6 };
+        in[i] = (gas_usage_in_t){ .ok = !v->nc[i] && !v->empty[i], .kg = v->kg[i] };
 
         // Flasche gewechselt: nur eine Messung nach dem Kommando zählt. Eine ältere (GasBee
         // misst alle 5 min) gehört noch zur alten Flasche.
@@ -1166,16 +1165,15 @@ static void gas_compute(gas_view_t *v)
         }
     }
 
-    dirty |= gas_usage_update(&s_gas_usage, in);
-    if (dirty || esp_timer_get_time() - s_gas_saved_us > SENSOR_GAS_SAVE_INTERVAL_S * 1000000LL) {
-        gas_state_save_to_nvs();
-    }
+    dirty |= gas_usage_update(&s_gas_usage, in, now);
+    if (dirty) gas_state_save_to_nvs();
 
     // Angezeigte Flasche: vom Nutzer gewählte; noch keine gewählt → Vorne, sonst die vorhandene
     const bool there[2] = { !v->nc[0] && !v->empty[0], !v->nc[1] && !v->empty[1] };
     v->active = s_gas_usage.selected;
     if (v->active < 0) v->active = there[0] ? 0 : there[1] ? 1 : -1;
-    gas_usage_rates(&s_gas_usage, v->active, now, &v->rate1h, &v->rate2h);
+    v->rate_known = gas_usage_rate(&s_gas_usage, v->active, now, &v->rate);
+    if (v->rate < WOMO_GAS_RATE_MIN_KGPH) v->rate = 0.0;
 
     // Restgas und Füllstand: referenzbasiert wenn Voll-Referenz gesetzt, sonst Fallback auf Tara
     const double fill = SENSOR_GAS_FILL_KG;
@@ -1188,8 +1186,7 @@ static void gas_compute(gas_view_t *v)
             v->net_pct = v->pct[i];
         }
     }
-    const double rate = (v->rate2h > 0.0) ? v->rate2h : v->rate1h;
-    if (rate > 0.001) v->rest_h = v->net / rate;
+    if (v->rate > 0.0) v->rest_h = v->net / v->rate;
     xSemaphoreGive(s_gas_mutex);
 }
 
@@ -1204,8 +1201,7 @@ static void modem_publish_gas(void)
     cJSON_AddStringToObject(root, "src", gas_source_name(v.src));
     cJSON_AddNumberToObject(root, "active", v.active);
     cJSON_AddNumberToObject(root, "net", round2(v.net));
-    cJSON_AddNumberToObject(root, "rate1h", round3(v.rate1h));
-    cJSON_AddNumberToObject(root, "rate2h", round3(v.rate2h));
+    if (v.rate_known) cJSON_AddNumberToObject(root, "rate", round3(v.rate));
     cJSON_AddNumberToObject(root, "rest_h", nearbyint(v.rest_h * 10.0) / 10.0);
     cJSON_AddNumberToObject(root, "net_a", round2(v.kg[0]));
     cJSON_AddNumberToObject(root, "net_b", round2(v.kg[1]));
@@ -1216,11 +1212,11 @@ static void modem_publish_gas(void)
     if (v.nc[0]) cJSON_AddBoolToObject(root, "nc_a", true);
     if (v.nc[1]) cJSON_AddBoolToObject(root, "nc_b", true);
 
-    ESP_LOGI(TAG, "GAS[%s]: active=%d, Rest %.2f kg (%.0f%%), A=%.3f kg%s, B=%.3f kg%s, rate=%.3f/%.3f kg/h, rest=%.1f h",
+    ESP_LOGI(TAG, "GAS[%s]: active=%d, Rest %.2f kg (%.0f%%), A=%.3f kg%s, B=%.3f kg%s, rate=%.3f kg/h%s, rest=%.1f h",
              gas_source_name(v.src), v.active, v.net, v.net_pct,
              v.kg[0], v.nc[0] ? " (nc)" : v.empty[0] ? " (leer)" : "",
              v.kg[1], v.nc[1] ? " (nc)" : v.empty[1] ? " (leer)" : "",
-             v.rate1h, v.rate2h, v.rest_h);
+             v.rate, v.rate_known ? "" : " (unbekannt)", v.rest_h);
 
     modem_send_frame("gas", root, false);
     cJSON_Delete(root);
@@ -2193,8 +2189,8 @@ esp_err_t espnow_modem_get_snapshot(char **json_out)
             cJSON_AddNumberToObject(jg, "pct",    round2(v.net_pct));
             cJSON_AddNumberToObject(jg, "pct_a",  round2(v.pct[0]));
             cJSON_AddNumberToObject(jg, "pct_b",  round2(v.pct[1]));
-            cJSON_AddNumberToObject(jg, "rate1h", round3(v.rate1h));
-            cJSON_AddNumberToObject(jg, "rate2h", round3(v.rate2h));
+            if (v.rate_known) cJSON_AddNumberToObject(jg, "rate", round3(v.rate));
+            cJSON_AddNumberToObject(jg, "rate_min", round3(WOMO_GAS_RATE_MIN_KGPH));
             cJSON_AddNumberToObject(jg, "rest_h", round2(v.rest_h));
         }
     }

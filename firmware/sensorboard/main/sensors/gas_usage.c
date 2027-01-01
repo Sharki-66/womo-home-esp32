@@ -7,8 +7,16 @@
 #include "gas_usage.h"
 #include "sensor_config.h"
 
+#include <assert.h>
 #include <math.h>
+#include <stddef.h>
 #include <string.h>
+
+#define HOUR_SLOTS (GAS_USAGE_HOURS + 1)
+
+static_assert(sizeof(gas_usage_nvs_t) == 128, "NVS-Blob gas2: Größe muss gleich bleiben");
+static_assert(offsetof(gas_usage_nvs_t, selected) == 122 && offsetof(gas_usage_nvs_t, fmt) == 125,
+              "NVS-Blob gas2: Lage von selected/fmt muss gleich bleiben");
 
 void gas_usage_init(gas_usage_t *u)
 {
@@ -21,166 +29,143 @@ void gas_usage_reset_bottle(gas_usage_t *u, int i)
     memset(&u->b[i], 0, sizeof(u->b[i]));
 }
 
-static void bottle_anchor(gas_usage_bottle_t *b, double kg, double t)
-{
-    b->has_ref    = true;
-    b->ref_kg     = kg;
-    b->start_kg   = kg;
-    b->start_t    = t;
-}
-
-static void bottle_remember(gas_usage_bottle_t *b, double kg, double t)
-{
-    b->prev_valid = true;
-    b->prev_kg    = kg;
-    b->prev_t     = t;
-}
-
-static double smooth(double old, double rate, double dt_s, double tau_s)
-{
-    if (old <= 0.0) return rate;   // Entnahme beginnt: direkt übernehmen
-    const double a = 1.0 - exp(-dt_s / tau_s);
-    return old + (rate - old) * a;
-}
-
-// Wertet eine Messung aus und führt Bezug und Rate nach.
-static void bottle_update(gas_usage_bottle_t *b, double kg, double t, bool *dirty)
-{
-    const double eps = SENSOR_GAS_ACTIVE_EPS_KG;
-
-    if (!b->has_ref) {
-        bottle_anchor(b, kg, t);
-        bottle_remember(b, kg, t);
-        *dirty = true;
-        return;
-    }
-
-    // Vergleichspunkt: vorige Messung, nach einem Neustart der gespeicherte Punkt
-    const double cmp_kg = b->prev_valid ? b->prev_kg : b->start_kg;
-    const double cmp_t  = b->prev_valid ? b->prev_t  : b->start_t;
-    const double dt     = t - cmp_t;
-    if (dt < SENSOR_GAS_RATE_MIN_DT_SEC) {
-        if (!b->prev_valid && dt >= 0.0) bottle_remember(b, kg, t);
-        return;
-    }
-
-    // Großer Sprung: Flasche getauscht, angehoben oder etwas abgestellt – kein Verbrauch
-    const double jump = kg - cmp_kg;
-    if (fabs(jump) >= SENSOR_GAS_JUMP_KG &&
-        (jump > 0.0 || -jump / dt * 3600.0 > SENSOR_GAS_JUMP_RATE_KGPH)) {
-        bottle_anchor(b, kg, t);
-        bottle_remember(b, kg, t);
-        b->rate1h = b->rate2h = 0.0;
-        *dirty = true;
-        return;
-    }
-
-    if (!b->prev_valid) {            // erste Messung nach dem Laden: noch unbestätigt
-        bottle_remember(b, kg, t);
-        return;
-    }
-
-    // Nur werten, was zwei Messungen hintereinander zeigen (Erschütterung, Fahrt)
-    const double hi   = fmax(b->prev_kg, kg);
-    const double hi_t = (b->prev_kg > kg) ? b->prev_t : t;
-    const double lo   = fmin(b->prev_kg, kg);
-
-    if (lo - b->ref_kg >= eps) {                 // schwerer geworden → neuer Bezug
-        bottle_anchor(b, lo, t);
-        *dirty = true;
-    } else if (b->ref_kg - hi >= eps) {
-        const double span = hi_t - b->start_t;
-        if (span > 0.0) {
-            const double rate = (b->start_kg - hi) / span * 3600.0;
-            b->rate1h = smooth(b->rate1h, rate, span, 3600.0);
-            b->rate2h = smooth(b->rate2h, rate, span, 7200.0);
-        }
-        bottle_anchor(b, hi, hi_t);
-        b->step_t = t;
-        *dirty = true;
-    } else if (kg >= b->ref_kg - eps / 4.0) {    // noch keine Abnahme → Beginn nachführen
-        b->start_kg = kg;
-        b->start_t  = t;
-    }
-
-    bottle_remember(b, kg, t);
-}
-
-bool gas_usage_update(gas_usage_t *u, const gas_usage_in_t in[2])
-{
-    bool dirty = false;
-    for (int i = 0; i < 2; i++) {
-        if (in[i].ok) bottle_update(&u->b[i], in[i].kg, in[i].t, &dirty);
-    }
-    return dirty;
-}
-
-void gas_usage_rates(const gas_usage_t *u, int i, double now, double *rate1h, double *rate2h)
-{
-    *rate1h = *rate2h = 0.0;
-    if (i < 0 || i > 1) return;
-    const gas_usage_bottle_t *b = &u->b[i];
-    // Seit dem letzten Schritt fehlt weniger als eps → Obergrenze der Rate.
-    // Abzug: Messabstand der GasBee plus Bestätigung durch die zweite Messung.
-    const double idle = now - b->step_t;
-    if (idle > SENSOR_GAS_IDLE_S) return;
-    double cap = 1e9;
-    if (idle > SENSOR_GAS_RATE_SLACK_S) {
-        cap = SENSOR_GAS_ACTIVE_EPS_KG / (idle - SENSOR_GAS_RATE_SLACK_S) * 3600.0;
-    }
-    *rate1h = fmin(b->rate1h, cap);
-    *rate2h = fmin(b->rate2h, cap);
-}
-
 void gas_usage_select(gas_usage_t *u, int i)
 {
     if (i < 0 || i > 1 || u->selected == i) return;
     u->selected = i;
-    // Schwankungen vor dem Umschalten nicht als Verbrauch mitnehmen
-    gas_usage_bottle_t *b = &u->b[i];
-    b->rate1h = b->rate2h = 0.0;
-    if (b->has_ref && b->prev_valid) bottle_anchor(b, b->prev_kg, b->prev_t);
+    gas_usage_reset_bottle(u, i);   // die unbenutzte Zeit davor gehört nicht in den Durchschnitt
+}
+
+// Platz für n neue Werte vorn, 0 = kein Wert
+static void shift(float *v, int len, int n)
+{
+    if (n > len) n = len;
+    memmove(v + n, v, (size_t)(len - n) * sizeof(v[0]));
+    memset(v, 0, (size_t)n * sizeof(v[0]));
+}
+
+// Median der Einzelwerte; 0, wenn weniger als die Hälfte vorliegt
+static float smoothed(const gas_usage_bottle_t *b)
+{
+    float s[GAS_USAGE_SAMPLES];
+    int n = 0;
+    for (int i = 0; i < GAS_USAGE_SAMPLES; i++) {
+        const float kg = b->sample[i];
+        if (kg <= 0.0f) continue;
+        int k = n++;
+        for (; k > 0 && s[k - 1] > kg; k--) s[k] = s[k - 1];
+        s[k] = kg;
+    }
+    if (n < GAS_USAGE_SAMPLES / 2) return 0.0f;
+    return (n % 2) ? s[n / 2] : (s[n / 2 - 1] + s[n / 2]) / 2.0f;
+}
+
+// Aktuelles geglättetes Gewicht und seine Zeit; nach einem Neustart zunächst der letzte Stundenwert
+static float current(const gas_usage_t *u, int i, double *t)
+{
+    const float kg = smoothed(&u->b[i]);
+    if (kg > 0.0f) {
+        *t = u->sample_t;
+        return kg;
+    }
+    for (int k = 0; u->hour_valid && k < HOUR_SLOTS; k++) {
+        if (u->b[i].hour[k] > 0.0f) {
+            *t = u->hour_t - k * 3600.0;
+            return u->b[i].hour[k];
+        }
+    }
+    return 0.0f;
+}
+
+// Sprung gegen den letzten Stundenwert: Flasche getauscht oder etwas abgestellt, kein Verbrauch
+static bool jumped(const gas_usage_t *u, int i, float kg, double now)
+{
+    for (int k = 0; u->hour_valid && k < HOUR_SLOTS; k++) {
+        const float old = u->b[i].hour[k];
+        if (old <= 0.0f) continue;
+        const double hours = fmax(1.0, (now - u->hour_t) / 3600.0 + k);
+        const double diff  = kg - old;
+        return diff >= SENSOR_GAS_JUMP_KG ||
+               (-diff >= SENSOR_GAS_JUMP_KG && -diff / hours > SENSOR_GAS_JUMP_RATE_KGPH);
+    }
+    return false;
+}
+
+bool gas_usage_update(gas_usage_t *u, const gas_usage_in_t in[2], double now)
+{
+    if (u->started && now - u->sample_t < GAS_USAGE_SAMPLE_S) return false;
+    u->started  = true;
+    u->sample_t = now;
+
+    bool  dirty = false;
+    float kg[2];
+    for (int i = 0; i < 2; i++) {
+        shift(u->b[i].sample, GAS_USAGE_SAMPLES, 1);
+        if (in[i].ok) u->b[i].sample[0] = (float)in[i].kg;
+        kg[i] = smoothed(&u->b[i]);
+        if (kg[i] > 0.0f && jumped(u, i, kg[i], now)) {
+            gas_usage_reset_bottle(u, i);
+            kg[i] = 0.0f;
+            dirty = true;
+        }
+    }
+
+    // Stundenwerte; nach einer Ausschalt-Lücke bleiben die Plätze dazwischen leer
+    int n = HOUR_SLOTS;
+    if (u->hour_valid) {
+        const double hours = (now - u->hour_t) / 3600.0;
+        if (hours < 1.0) return dirty;
+        n = (hours < HOUR_SLOTS) ? (int)(hours + 0.5) : HOUR_SLOTS;
+    }
+    if (kg[0] <= 0.0f && kg[1] <= 0.0f) return dirty;   // erste Stunde nach dem Start: noch nichts geglättet
+    for (int i = 0; i < 2; i++) {
+        shift(u->b[i].hour, HOUR_SLOTS, n);
+        u->b[i].hour[0] = kg[i];
+    }
+    u->hour_valid = true;
+    u->hour_t = now;
+    return true;
+}
+
+bool gas_usage_rate(const gas_usage_t *u, int i, double now, double *rate)
+{
+    *rate = 0.0;
+    if (i < 0 || i > 1 || !u->hour_valid) return false;
+    double t = 0.0;
+    const float cur = current(u, i, &t);
+    if (cur <= 0.0f || now - t > GAS_USAGE_MIN_HOURS * 3600.0) return false;   // Stand zu alt
+
+    // Ältester Stundenwert innerhalb des Zeitraums
+    for (int k = GAS_USAGE_HOURS; k >= 0; k--) {
+        const float old = u->b[i].hour[k];
+        if (old <= 0.0f) continue;
+        const double hours = (t - u->hour_t) / 3600.0 + k;
+        if (hours > GAS_USAGE_HOURS + 0.5) continue;
+        if (hours < GAS_USAGE_MIN_HOURS) return false;
+        *rate = fmax(0.0, (old - cur) / hours);
+        return true;
+    }
+    return false;
 }
 
 void gas_usage_export(const gas_usage_t *u, double now, double epoch_now, gas_usage_nvs_t *out)
 {
     memset(out, 0, sizeof(*out));
-    out->fmt  = GAS_USAGE_NVS_FMT;
+    out->fmt      = GAS_USAGE_NVS_FMT;
     out->selected = (int8_t)u->selected;
-    if (epoch_now <= 0.0) return;   // ohne Uhrzeit nur die gewählte Flasche
-
-    const double ofs = epoch_now - now;
-    for (int i = 0; i < 2; i++) {
-        const gas_usage_bottle_t *b = &u->b[i];
-        out->has_ref[i]  = b->has_ref;
-        out->ref_kg[i]   = b->ref_kg;
-        out->start_kg[i] = b->start_kg;
-        out->start_e[i]  = b->start_t + ofs;
-        out->step_e[i]   = b->step_t + ofs;
-        out->rate1h[i]   = b->rate1h;
-        out->rate2h[i]   = b->rate2h;
-    }
+    if (epoch_now <= 0.0 || !u->hour_valid) return;   // ohne Uhrzeit nur die gewählte Flasche
+    out->hour_e = u->hour_t + (epoch_now - now);
+    for (int i = 0; i < 2; i++) memcpy(out->hour[i], u->b[i].hour, sizeof(out->hour[i]));
 }
 
 void gas_usage_import(gas_usage_t *u, double now, double epoch_now, const gas_usage_nvs_t *in)
 {
     gas_usage_init(u);
-    if (in->fmt == GAS_USAGE_NVS_FMT && (in->selected == 0 || in->selected == 1)) {
+    if (in->fmt >= GAS_USAGE_NVS_FMT_SELECTED && (in->selected == 0 || in->selected == 1)) {
         u->selected = in->selected;
     }
-    if (epoch_now <= 0.0) return;
-
-    const double ofs = epoch_now - now;
-    for (int i = 0; i < 2; i++) {
-        const double age = epoch_now - in->start_e[i];
-        if (!in->has_ref[i] || age < 0.0 || age > SENSOR_GAS_GAP_MAX_S) continue;
-        gas_usage_bottle_t *b = &u->b[i];
-        b->has_ref  = true;
-        b->ref_kg   = in->ref_kg[i];
-        b->start_kg = in->start_kg[i];
-        b->start_t  = in->start_e[i] - ofs;
-        b->step_t   = in->step_e[i] - ofs;
-        b->rate1h   = in->rate1h[i];
-        b->rate2h   = in->rate2h[i];
-    }
+    if (in->fmt != GAS_USAGE_NVS_FMT || in->hour_e <= 0.0 || epoch_now < in->hour_e) return;
+    u->hour_valid = true;
+    u->hour_t = now - (epoch_now - in->hour_e);
+    for (int i = 0; i < 2; i++) memcpy(u->b[i].hour, in->hour[i], sizeof(in->hour[i]));
 }

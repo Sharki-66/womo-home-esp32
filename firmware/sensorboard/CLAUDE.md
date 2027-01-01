@@ -41,7 +41,7 @@ Topics (Round-Robin, max. 1 pro 100 ms, Intervalle aus `firmware/shared/womo_con
 | `bat` | 5 s | `b1`, `b2` (V), `nc1`, `nc2` |
 | `tank` | 10 s | `t1`, `t2` (%), `t1_l`, `t2_l` (L), Rate-Felder; `s1`/`s2` = aktive Quelle (`"V"` Votronic GPIO1/2, `"B"` TankBee, `"S"` Original-Elektrodensonde J2/J3 GPIO10/9 in 25-%-Stufen, dann Rate-Felder 0); `SENSOR_TANKx_SRC` AUTO = Votronic ab 50 mV, sonst TankBee (zugeordnet, kalibriert, aktuell), sonst Sonde |
 | `hx` | 10 s | `src` (`hx`/`ble`/`none`), `a`, `b` (kg), `sum`, `nc`; bei `src:"ble"` `batt_a_mv`, `batt_a_pct`, `chg_a`, `cal_a`, `cfg_a` (nur wenn an USB/Konfigurationsmodus, analog `_b`) |
-| `gas` | 10 s | `src`, `active` (0/1, -1; vom Nutzer gewählt), `net` (Restgas), `rate1h`, `rate2h`, `rest_h`, … (Logik `sensors/gas_usage.c`) |
+| `gas` | 10 s | `src`, `active` (0/1, -1; vom Nutzer gewählt), `net` (Restgas), `rate?` (kg/h, 12-h-Durchschnitt, 0 = unter 25 g/h, fehlt = noch unbekannt), `rest_h`, … (Logik `sensors/gas_usage.c`) |
 | `bme_in` | 10 s | `chip`, `addr`, `temp_c`, `rh_pct`, `press_hpa`, `ts`; nur BME680: `gas_kohm` sowie – erst nach BSEC-Burn-in – `iaq`, `iaq_acc` (0–3), `eco2_ppm`, `bvoc_ppm`; Ruuvi-Fallback zusätzlich `batt_mv` |
 | `bme_out` | 10 s | `chip`, `addr`, `temp_c`, `rh_pct`, `press_hpa`, `ts`; bei Trend `press_trend_state` (`fall_fast`/`fall_slow`/`steady`/`rise_slow`/`rise_fast`) + `press_trend_hpa_h`; nur BME680: `gas_kohm`; kein IAQ/BSEC außen; Ruuvi-Fallback zusätzlich `batt_mv` |
 

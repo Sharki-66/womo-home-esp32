@@ -219,6 +219,8 @@
   - „Neue volle Flasche“ → voll nach der nächsten Messung, gewählte Flasche bleibt
   - Web-Dashboard: langer Druck auf die Flasche, beide Knöpfe
   - Sensorboard neu starten: Gewichte kommen wieder, ohne das Display neu zu starten
+  - Verbrauch: nach dem Update „-- g/h“, nach etwa 7 h ein Wert; nach einem Neustart danach bleibt er erhalten
+  - Nach einigen Tagen: g/h mit der Abnahme auf der Waage vergleichen
 - **Statuszeile testen (2026-12-26):** Anzahl weiterer Meldungen hinter der Klammer („Fehler (Wasser 19%) +3“), Wert läuft mit, Stufe bleibt bis zum Quittieren
 - **Frischwasser 0 % bei tatsächlich 19 % klären:** Zeitpunkt im Meldungsprotokoll; direkt nach dem Start → Verdacht Votronic kurz < 50 mV, Sensorboard fällt auf die offene Stufensonde zurück (Log `Tank Frisch: Quelle S -> V`)
 - **TankBee testen (2026-12-25, beide Boards zusammen flashen):**

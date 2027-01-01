@@ -40,6 +40,11 @@
 //  Kategorie 2: Topic-Intervalle (Sensor sendet, Display erwartet)
 // ═══════════════════════════════════════════════════════════════════════
 
+// Kleinster Gasverbrauch (12-h-Durchschnitt), der sich von der Schwankung der Waagen
+// unterscheiden lässt. Gemessen 2026-12-29 bis 2027-01-01: unbenutzte Flasche bis 25 g/h.
+// Darunter sendet das Sensorboard rate 0, Anzeige "< 25 g/h" ohne Restlaufzeit.
+#define WOMO_GAS_RATE_MIN_KGPH              0.025f
+
 #define WOMO_TOPIC_CTRL_INTERVAL_MS         2000
 #define WOMO_TOPIC_ELEC_INTERVAL_MS         1000
 #define WOMO_TOPIC_IMU_INTERVAL_MS          2000

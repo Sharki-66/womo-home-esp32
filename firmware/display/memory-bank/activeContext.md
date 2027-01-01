@@ -7,7 +7,7 @@ Erledigte Themen stehen nicht mehr hier, sondern im Git-Verlauf. Bleibende Entsc
 ## Aktuell
 
 ### Gasflasche von Hand wählen, Leckalarm entfernt (2027-01-01, ungetestet)
-Entscheidung Nutzer: Leckalarm, Gewichtsprotokoll und automatische Erkennung raus, die angeschlossene Flasche wählt der Nutzer (langer Druck auf die Flasche → „In Benutzung“ / „Neue volle Flasche“, Kommando `gas_select`). Gründe: Leckalarm stand laut Protokoll (68 h) 71 % der Zeit falsch an, weil die unbenutzte Flasche schwankt (21,31–21,98 kg); im Sommer reicht der Verbrauch für keine Erkennung. Dazu behoben: `hx711.nc` blieb nach einem `nc`-Frame bis zum Display-Neustart gesetzt. Test in `progress.md`.
+Entscheidung Nutzer: Leckalarm, Gewichtsprotokoll und automatische Erkennung raus, die angeschlossene Flasche wählt der Nutzer (langer Druck auf die Flasche → „In Benutzung“ / „Neue volle Flasche“, Kommando `gas_select`). Gründe: Leckalarm stand laut Protokoll (68 h) 71 % der Zeit falsch an, weil die unbenutzte Flasche schwankt (21,31–21,98 kg); im Sommer reicht der Verbrauch für keine Erkennung. Dazu behoben: `hx711.nc` blieb nach einem `nc`-Frame bis zum Display-Neustart gesetzt. Verbrauch jetzt 12-h-Durchschnitt (`rate`), vorher etwa doppelt so hoch angezeigt. Test in `progress.md`.
 
 ### Fenster „Meldungen“ hängt bei vielen Einträgen (2026-12-29, ungetestet)
 `womo_event_log_modal.c` baute beim Öffnen alle bis zu 200 Zeilen (je 4 LVGL-Objekte) auf einmal auf. Jetzt 20er-Blöcke beim Scrollen. Test in `progress.md`.

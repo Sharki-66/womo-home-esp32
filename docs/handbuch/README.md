@@ -68,7 +68,7 @@ TODO(Hardware): Lage der Touch-Fläche (Sensorboard GPIO6) im Fahrzeug beschreib
 | 7 | **Tanks** Frisch / Grau | Füllstand in %. Hinter dem Namen steht, welcher Sensor misst: **[V]** = Votronic-Sensor (stufenlos), **[B]** = Funksensor TankBee (stufenlos, neuer Wert alle 5 Minuten), **[S]** = Original-Tanksonde des Fahrzeugs (nur 0/25/50/75/100 %). Der Votronic hat Vorrang; meldet er nichts (nicht angeschlossen oder Tank leer), gilt die TankBee, zuletzt die Original-Sonde. Ein leerer Tank und eine abgezogene Sonde sehen gleich aus (0 %). Beim Frischwasser beginnt der Votronic-Sensor erst bei etwa 10 l zu messen: 0 % heißt dort „weniger als etwa 10 l“, darüber springt die Anzeige auf etwa 10 %. Farbe nach [Grenzwerten](#grenzwerte) | – |
 | 8 | **220 V** (Blitz) | Landstrom: gelb = vorhanden, grau = nicht vorhanden | nur Anzeige |
 | 9 | **Luftwerte innen** | Feuchte, Temperatur; mit Luftgütesensor zusätzlich bVOC, CO2 und IAQ (grün/orange/rot), über dem IAQ der Kalibrierstand „Kal. 0/3“ bis „Kal. 3/3“ (orange = IAQ noch unsicher, grün = voll kalibriert) | **Lange drücken** wechselt reihum: alle Werte → Luft als Text → nur Feuchte und Temperatur. Die Ansicht bleibt nach dem Ausschalten erhalten |
-| 10 | **Gas-Werte** | „Gas (V)“ bzw. „(H)“ = Flasche in Benutzung, vorne/hinten, [von Hand gewählt](#gasflasche-umschalten-oder-tauschen). Restgas in kg (ohne Flasche), Verbrauch in g/h, Restlaufzeit in Stunden. „nc“ = keine Messung | – |
+| 10 | **Gas-Werte** | „Gas (V)“ bzw. „(H)“ = Flasche in Benutzung, vorne/hinten, [von Hand gewählt](#gasflasche-umschalten-oder-tauschen). Restgas in kg (ohne Flasche), Verbrauch in g/h (Durchschnitt der letzten 12 Stunden), Restlaufzeit in Stunden. „nc“ = keine Messung | – |
 | 11 | **Gasflaschen** Vorne / Hinten | Füllstand in % | **Lange drücken** → „In Benutzung“ oder „Neue volle Flasche“ (siehe [Gasflasche umschalten oder tauschen](#gasflasche-umschalten-oder-tauschen)) |
 | 12 | **Neigung** | Pitch (vorn/hinten), Roll (seitlich), Himmelsrichtung | **Lange drücken** → „Neigung kalibrieren“ (siehe [Neigung nullen](#neigung-nullen)) |
 | 13 | **Batterien** Board / Kfz | Spannung. Blau = Ladespannung (Laden aktiv), grün = gut, orange bei 12,0 V und darunter (Warnung), rot bei 11,5 V und darunter (Alarm). „nc“ = nicht angeschlossen | – |
@@ -341,7 +341,9 @@ Die **Flasche auf dem Hauptbildschirm lange drücken**, dann:
 - **Neue volle Flasche** – nach dem Tausch: Die Verbrauchsrechnung dieser Flasche beginnt neu, und die nächste Messung gilt als volle Flasche. Erst drücken, wenn die neue Flasche auf der Waage steht. Mit der GasBee dauert es bis zu 5 Minuten, bis der neue Stand erscheint. Die Auswahl der benutzten Flasche ändert sich dadurch nicht.
 - **×** – schließen, nichts ändern.
 
-Solange noch nie gewählt wurde, gilt die vordere Flasche, ohne Flasche vorne die hintere. Bei sehr geringem Verbrauch steht dort 0 g/h und keine Restlaufzeit, der Füllstand stimmt trotzdem.
+Solange noch nie gewählt wurde, gilt die vordere Flasche, ohne Flasche vorne die hintere.
+
+**Verbrauch und Restlaufzeit** sind ein Durchschnitt der letzten 12 Stunden, weil die Waagen schwanken. Nach „In Benutzung“ oder „Neue volle Flasche“ steht dort etwa 7 Stunden lang „--“, dann kommt der erste Wert. Nach stärkerem oder schwächerem Heizen dauert es einige Stunden, bis sich die Anzeige anpasst. „< 25 g/h“ heißt: zu wenig Verbrauch zum Messen (z. B. im Sommer), dann gibt es keine Restlaufzeit. Der Füllstand stimmt trotzdem.
 
 > **Das System ist kein Gaswarner und ersetzt keinen.** Gaslecks erkennt es nicht.
 

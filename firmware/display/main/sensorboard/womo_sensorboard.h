@@ -60,8 +60,7 @@ typedef struct {
         bool nc_b;           // true: keine Flasche auf Kanal B (Gewicht < Schwellwert)
         int8_t active_idx;   // 0=A/Vorne, 1=B/Hinten, -1=keine
         float net_kg;        // Restgas der aktiven Flasche(n), ohne Flaschengewicht
-        float rate_kgph_1h;  // Verbrauch kg/h (1h-Glättung)
-        float rate_kgph_2h;  // Verbrauch kg/h (2h-Glättung)
+        float rate_kgph;     // Verbrauch kg/h (12-h-Durchschnitt), 0 = unter WOMO_GAS_RATE_MIN_KGPH, NAN = noch unbekannt
         float rest_hours;    // Restlaufzeit in Stunden
         float net_a_kg;      // Gewicht Flasche A brutto
         float net_b_kg;      // Gewicht Flasche B brutto

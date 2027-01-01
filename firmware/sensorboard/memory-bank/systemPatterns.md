@@ -60,7 +60,7 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
 | `bat` | 5 s | `b1`, `b2` (V), `nc1`, `nc2` |
 | `tank` | 10 s | `t1`, `t2` (%), `t1_l`, `t2_l` (L), Rate-Felder; `s1`/`s2` = aktive Quelle `"V"` Votronic (GPIO1/2, stufenlos), `"B"` TankBee oder `"S"` Original-Elektrodensonde (GPIO10/9, 0/25/50/75/100 %, Rate-Felder = 0); `SENSOR_TANKx_SRC` VOTRONIC/STAGES/AUTO, AUTO (Standard): Votronic hat Vorrang ab `SENSOR_TANKx_VOTRONIC_MIN_MV` (50 mV, leerer Tank misst 7 mV), darunter (Votronic fehlt oder leer) gilt die Stufensonde, Quellwechsel setzt Rate-Basis zurück. Votronic Frisch über Kennlinie mV → Liter (`SENSOR_TANK1_VOTRONIC_CURVE`), Grau linear |
 | `hx` | 10 s | `src` (`hx`/`ble`/`none`), `a`, `b` (kg), `sum`, `nc`; bei `src:"ble"` `batt_a_mv`, `batt_a_pct`, `chg_a`, `cal_a`, `cfg_a` (nur wenn an USB/Konfigurationsmodus, analog `_b`) |
-| `gas` | 10 s | `src`, `active`, `net`, `rate1h`, `rate2h`, `rest_h`, ... |
+| `gas` | 10 s | `src`, `active`, `net`, `rate?` (kg/h, 12-h-Durchschnitt, 0 = unter 25 g/h, fehlt = noch unbekannt), `rest_h`, ... |
 | `bme_in` | 10 s | `chip` (`bme680`/`bme280`/`bme260`/`ruuvi`), `addr`, `temp_c`, `rh_pct`, `press_hpa`, `ts`; nur BME680: `gas_kohm` (wenn Gas gültig) sowie – erst wenn BSEC einen IAQ-Wert liefert (nach Burn-in) – `iaq`, `iaq_acc` (0–3), `eco2_ppm`, `bvoc_ppm`; Ruuvi-Fallback zusätzlich `batt_mv` |
 | `bme_out` | 10 s | `chip`, `addr`, `temp_c`, `rh_pct`, `press_hpa`, `ts`; bei Trenddaten `press_trend_state` (`fall_fast`/`fall_slow`/`steady`/`rise_slow`/`rise_fast`) + `press_trend_hpa_h`; nur BME680: `gas_kohm` (wenn Gas gültig); **kein IAQ/BSEC** für den Außensensor; Ruuvi-Fallback zusätzlich `batt_mv` |
 | `elec` | 1 s | `v_bus`, `i_a`, `p_w`, `v_shunt_mv`; `nc=true` wenn INA226 fehlt |
@@ -95,7 +95,7 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
 - Dual-Channel (A + B), 3 Samples gemittelt
 - Kalibrierung: `Gewicht = (raw - OFFSET) * SCALE`
 - Gasverbrauch: EMA-basierte Rate (1h + 2h Fenster), in NVS persistiert (gilt für HX711 und GasBee)
-- Gasentnahme je Flasche in `sensors/gas_usage.c` (reine Rechnung, am PC testbar): Rate aus Schritten zu 50 g. Benutzte Flasche wählt der Nutzer (`gas_select`), kein Leckalarm. Entscheidung Nutzer 2027-01-01: Waagen schwanken, im Sommer zu wenig Verbrauch für eine Erkennung. Ausschalt-Lücke bis 1 Tag wird über die gespeicherten Bezugsgewichte mitgerechnet
+- Gasentnahme je Flasche in `sensors/gas_usage.c` (reine Rechnung, am PC testbar): Durchschnitt über 12 h aus geglätteten Gewichten (Nutzer 2027-01-01; 50-g-Schritte zählten Schwankung mit, Faktor 2). Benutzte Flasche wählt der Nutzer (`gas_select`), kein Leckalarm. Entscheidung Nutzer 2027-01-01: Waagen schwanken, im Sommer zu wenig Verbrauch für eine Erkennung. Verlauf steht im NVS und übersteht Neustarts
 
 ### BME680 / BSEC (bme680_sensor.c)
 - Bosch BSEC Bibliothek (3.3V, 3s Sample Rate, 4d)

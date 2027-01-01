@@ -2244,7 +2244,7 @@ static void ui_update_timer_cb(lv_timer_t *timer)
             bool active_a = (snapshot.gas.active_idx == 0);
             bool active_b = (snapshot.gas.active_idx == 1);
             float net = snapshot.gas.net_kg;
-            float rate = snapshot.gas.rate_kgph_1h;
+            float rate = snapshot.gas.rate_kgph;
             float rest = snapshot.gas.rest_hours;
 
             // Fallback: falls active_idx nicht geliefert, aktive Flasche anhand net_a/net_b schätzen
@@ -2273,19 +2273,22 @@ static void ui_update_timer_cb(lv_timer_t *timer)
 
             // Refresh nur bei Änderungen, um LVGL-Last klein zu halten
             bool changed = (snapshot.gas.active_idx != last_active_idx) || (active_nc != last_active_nc) ||
+                           (isnan(rate) != isnan(last_rate)) ||
                            (!isnan(net) && (!isfinite(last_net_kg) || fabsf(net - last_net_kg) > 0.05f)) ||
                            (!isnan(rate) && (!isfinite(last_rate) || fabsf(rate - last_rate) > 0.001f)) ||
                            (!isnan(rest) && (!isfinite(last_rest) || fabsf(rest - last_rest) > 0.05f));
 
             if (changed) {
-                float rate_disp = isnan(rate) ? 0.0f : (rate * 1000.0f);  // kg/h → g/h
-                char net_txt[16] = "--.--", rest_txt[16] = "--.-";
+                char net_txt[16] = "--.--", rate_txt[16] = "--", rest_txt[16] = "--.-";
                 if (!isnan(net)) snprintf(net_txt, sizeof(net_txt), "%.2f", net);
-                // 0 = kein messbarer Verbrauch, Restlaufzeit unbekannt
+                if (!isnan(rate)) {   // kg/h → g/h; 0 = zu klein zum Messen
+                    snprintf(rate_txt, sizeof(rate_txt), rate > 0.0f ? "%.0f" : "< %.0f",
+                             (rate > 0.0f ? rate : WOMO_GAS_RATE_MIN_KGPH) * 1000.0f);
+                }
                 if (!isnan(rest) && rest > 0.0f) snprintf(rest_txt, sizeof(rest_txt), "%.1f", rest);
 
-                snprintf(buf, sizeof(buf), "Gas (%s):\n%s kg\n%.0f g/h\n%s h",
-                         flasche, net_txt, rate_disp, rest_txt);
+                snprintf(buf, sizeof(buf), "Gas (%s):\n%s kg\n%s g/h\n%s h",
+                         flasche, net_txt, rate_txt, rest_txt);
                 lv_label_set_text(gas_info_label, buf);
                 last_active_idx = snapshot.gas.active_idx;
                 last_active_nc = active_nc;
