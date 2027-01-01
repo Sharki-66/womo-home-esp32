@@ -375,7 +375,7 @@ Siehe [Service](#service-mit-pin) → „Neu koppeln“. Die Zuordnung von Gaswa
 - **Nachtruhe 22–8 Uhr** (abschaltbar, siehe [System](#system)): Das Display geht nach spätestens 5 Minuten ohne Berührung aus (bzw. früher, wenn die Display-Aus-Automatik kürzer eingestellt ist), um 8 Uhr wieder an. Nachts weckt nur ein Alarm.
 - **Display-Aus-Automatik:** siehe [System](#system).
 - **Bei Meldung einschalten:** Ein dunkles Display geht bei Warnung/Alarm von selbst an (einstellbar).
-- **Eco-Modus:** Ist das Display dunkel und **kein Landstrom** da, spart das Sensorboard Strom (seltener messen, WLAN zum Router getrennt, Web-Dashboard dann nicht erreichbar). Mit dem Einschalten des Displays ist sofort alles wieder aktuell.
+- **Eco-Modus:** Ist das Display dunkel und **kein Landstrom** da, spart das Sensorboard Strom (seltener messen); Web-Dashboard und Parkhilfe bleiben erreichbar. Mit dem Einschalten des Displays ist sofort alles wieder aktuell.
 
 ---
 
@@ -394,7 +394,7 @@ Aus Sicherheitsgründen kann man über das Web nur **Multimedia schalten, die be
 
 ![Parkhilfe](../../website/public/photos/Screen18.png)
 
-Im Eco-Modus (Display dunkel, kein Landstrom) ist das Dashboard nicht erreichbar – Display kurz antippen.
+Dashboard und Parkhilfe gehen auch bei dunklem Display und ohne Landstrom.
 
 ---
 
@@ -409,7 +409,7 @@ Im Eco-Modus (Display dunkel, kein Landstrom) ist das Dashboard nicht erreichbar
 | Multimedia lässt sich nicht einschalten | 12-V-Bordnetz ist aus → zuerst Ein/Aus-Taste lange drücken |
 | Keine Wetterdaten / kein Ort | Display hat kein Internet: [Konnektivität](#7-konnektivität-router-wlan-lte) prüfen (LTE, Tarif abgelaufen?). Ohne GPS: [Standort von Hand](#standort-von-hand) setzen |
 | Meldung „Tarif“ oder „Daten“ | Prepaid-Guthaben aufladen, danach in [LTE](#lte) **Heute aufgeladen** |
-| Web-Dashboard nicht erreichbar | Eco-Modus: Display antippen; Handy im Router-WLAN? |
+| Web-Dashboard nicht erreichbar | Handy im selben WLAN wie das Display? Nach einem Neustart kurz warten; statt des Namens die IP-Adresse des Sensorboards versuchen |
 | „Keine Verbindung zum Update-Server“ | Display hat kein Internet → [Konnektivität](#7-konnektivität-router-wlan-lte) prüfen |
 | „Uhrzeit noch nicht gestellt“ beim Update | kurz nach dem Einschalten: etwas warten, dann erneut **Nach Updates suchen** |
 | „Sensorboard antwortet nicht“ beim Update | Sensorboard aus oder ohne WLAN (Reiter [AP](#ap) zeigt rechts oben sein WLAN); dann erneut **Installieren** |

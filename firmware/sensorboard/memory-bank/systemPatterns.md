@@ -79,8 +79,8 @@ Sofort-Ctrl: Wenn `pwr_12v_on/off` oder `radio_on/off` ausgeführt wird, wird `c
   - `ble_manager_set_scan_enabled()`: Scan nur, wenn `bee_ble_scanner_burst_expected()` oder Ruuvi-Fenster offen. Innerhalb der Fenster bleibt das Tastverhältnis 100 % (bei 30/50 ms kamen nur 2/10 GasBee-Pakete an).
   - GasBee-Takt: Bezug = erstes Paket einer neuen seq, Intervall = Abstand / seq-Differenz (zählt verpasste Bursts mit), plausibel 15–3600 s, sonst unbekannt. Konfigurationsmodus (USB) → unbekannt. Fenster −5 s … +15 s um den erwarteten Burst, nach 2 verpassten Fenstern Dauer-Scan bis zur nächsten seq.
   - Ruuvi: alle 60 s ein Fenster (max. `SENSOR_ECO_RUUVI_WINDOW_S`), endet sobald alle konfigurierten Tags ein Paket geliefert haben.
-  - `sensor_wifi_set_paused()`: trennt, keine Reconnects, setzt den zuletzt verbundenen Kanal fest (ESP-NOW). Nicht während `wifi_trial`.
-  - `bno055_app_set_suspended()`: Umschaltung im BNO055-Task, letzter Snapshot bleibt stehen, beim Aufwecken NDOF + Kalibrierung aus NVS.
+  - `sensor_wifi_set_paused()` (seit 2027-01-01 abgeschaltet, Parkhilfe bei dunklem Display): trennt, keine Reconnects, setzt den zuletzt verbundenen Kanal fest (ESP-NOW). Nicht während `wifi_trial`.
+  - `bno055_app_set_suspended()` (seit 2027-01-01 abgeschaltet, Parkhilfe bei dunklem Display): Umschaltung im BNO055-Task, letzter Snapshot bleibt stehen, beim Aufwecken NDOF + Kalibrierung aus NVS.
   - Topics mit `eco_interval_ms`. Wechsel zurück auf Normal → `modem_publish_all()`.
 
 ## Sensor-Muster

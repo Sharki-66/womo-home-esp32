@@ -485,8 +485,10 @@
 #define SENSOR_PM_CPU_MAX_MHZ         240
 #define SENSOR_PM_CPU_MIN_MHZ         80
 #define SENSOR_ECO_BLE_WINDOWS        1      // BLE-Scan nur in Fenstern (GasBee-/TankBee-Takt, Ruuvi)
-#define SENSOR_ECO_WIFI_OFF           1      // WLAN zum Router trennen (kein Web-Dashboard/NTP)
-#define SENSOR_ECO_IMU_SUSPEND        1      // BNO055 in Suspend
+// WLAN und Lagesensor bleiben seit 2027-01-01 an: Die Parkhilfe wird gebraucht, wenn das Display
+// dunkel und noch kein Landstrom da ist. Der ganze Eco-Modus spart nur ~0,1 W (Messung 2026-10).
+#define SENSOR_ECO_WIFI_OFF           0      // 1 = WLAN zum Router trennen (kein Web-Dashboard/NTP)
+#define SENSOR_ECO_IMU_SUSPEND        0      // 1 = BNO055 in Suspend
 #define SENSOR_ECO_SLOW_TOPICS        1      // Topics mit WOMO_TOPIC_*_ECO_INTERVAL_MS
 // Ohne hb vom Display so lange (ms) → zurück in den Normalmodus
 #define SENSOR_ECO_REQUEST_TIMEOUT_MS 10000
